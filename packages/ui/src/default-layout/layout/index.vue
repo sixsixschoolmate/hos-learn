@@ -11,15 +11,8 @@ import { NLayout, NLayoutHeader, NLayoutContent, NCard } from 'naive-ui'
 import { css } from "@bios/utils"
 import { useDefaultLayoutStore, defaultLayoutConf as dlc } from './store'
 
-import MainHeader from './header.vue'
-import MainMenu from './menu.vue'
-
 const route = useRoute()
 const store = useDefaultLayoutStore()
-
-defineProps<{
-    mainMenuOptions: any
-}>()
 
 const rightStyle = computed<StyleData>(() => ({
     marginLeft: css.px(dlc.NAVI_MARGIN_LEFT + store.siderWidth),
@@ -53,15 +46,14 @@ const cardContentStyle: StyleData = {
     <n-layout has-sider>
         <div class="h-screen fixed" style="position: fixed">
             <slot name="menu">
-                <!-- The 'menu' slot is empty! -->
-                <MainMenu v-bind="mainMenuOptions"></MainMenu>
+                The 'menu' slot is unrealized!
             </slot>
         </div>
         <n-layout :style="rightStyle">
             <n-layout-header>
                 <div :style="headerStyle">
                     <slot name="header">
-                        <MainHeader></MainHeader>
+                        The 'header' slot is unrealized!
                     </slot>
                 </div>
             </n-layout-header>

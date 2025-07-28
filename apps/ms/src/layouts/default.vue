@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { DefaultLayout } from '@bios/ui'
-import dataMenuOptions from './menu-data'
+import {DefaultLayout, DefaultMainMenu, DefaultMainHeader } from '@bios/ui'
+import menuOptions from './menu-data'
 
-const mainMenuOptions = {
-    menuOptions: dataMenuOptions,
-    logoPath: "/logo.png"
-}
 </script>
 
 <template>
-    <DefaultLayout :main-menu-options="mainMenuOptions"></DefaultLayout>
+    <DefaultLayout>
+        <template #menu>
+            <DefaultMainMenu :menu-options="menuOptions" logo-path="/logo.png">
+                <template #title>
+                    Bio Smart Platform
+                </template>
+            </DefaultMainMenu>
+        </template>
+        <template #header>
+            <DefaultMainHeader></DefaultMainHeader>
+        </template>
+    </DefaultLayout>
 </template>

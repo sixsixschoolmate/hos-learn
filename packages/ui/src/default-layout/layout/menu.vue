@@ -73,7 +73,7 @@ const expandedKeys = useLocalStorage('main-menu.expanded-keys', [])
                 <n-divider :style="{ marginTop: 0, marginBottom: 0 }" />
             </template>
             <BrMenu :menu-options="menuOptions" :active-key="breadcrumbStore.key"
-                v-model:expanded-keys="expandedKeys" />
+                v-model:expanded-keys="expandedKeys" :collapsed="layoutStore.isSiderCollapsed" />
         </n-card>
     </n-layout-sider>
 </template>
