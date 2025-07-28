@@ -1,26 +1,6 @@
 import saveAs from 'file-saver'
 import type { AxiosInstance } from 'axios'
-
-type PagedResponseData<T> = {
-  page: number
-  pages: number
-  total: number
-  rows: T[]
-}
-
-const $message = window['$message']
-
-interface QueryParams {
-  [x: string]: any
-  fields?: string | string[]
-  Q_creator__id?: number[]
-}
-
-const pop = <T>(data: any, key: string) => {
-  const val: T = data[key]
-  delete data[key]
-  return val
-}
+import { $message, pop, type QueryParams, type PagedResponseData } from './helper'
 
 /**
  * @param axios Axios 实例
@@ -28,8 +8,11 @@ const pop = <T>(data: any, key: string) => {
  * @param getPrefix 自定义资源URL前缀，否则使用rtk的值作为前缀
  * @returns 一套请求方法集合
  */
-export function getRest<T extends { id: number }>(axios: AxiosInstance, rtk: string, getPrefix?: (rtk: string) => string) {
+export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rtk: string, getPrefix?: (rtk: string) => string) {
   const prefix = getPrefix ? getPrefix(rtk) : rtk
+
+  /** 非标准请求可以用此方法拼接请求 URL 路径 */
+  const getExtraUrl = (extra: string, pk?: number) => (pk ? `${prefix}/${pk}/${extra}/` : `${prefix}/${extra}/`)
 
   const list = async (params?: QueryParams) => {
     const resp = await axios.get<T[]>(`${prefix}/`, { params })
@@ -43,6 +26,13 @@ export function getRest<T extends { id: number }>(axios: AxiosInstance, rtk: str
     params = { ...params, page, page_size }
     const resp = await axios.get(`${prefix}/`, { params })
     return resp.data as PagedResponseData<T>
+  }
+
+  /** （测试）获取所有可用的数据标签 */
+  const listTags = async () => {
+    const urlpath = getExtraUrl('tags')
+    const resp = await axios.get(urlpath)
+    return resp.data as BfDataTag[]
   }
 
   /** 获取资源详情 */
@@ -92,27 +82,28 @@ export function getRest<T extends { id: number }>(axios: AxiosInstance, rtk: str
   const updatePoster = async (pk: number, file: File | string) => {
     const fd = new FormData()
     fd.append('file', file)
-    const resp = await axios.post(`/${prefix}/${pk}/poster/`, fd)
-    return resp.data as string //?
+    const urlpath = getExtraUrl('poster', pk)
+    const resp = await axios.post(urlpath, fd)
+    return resp.data
   }
 
   /** 导出资源 */
-  const exportItem = async (id: number | string, params?: Record<string, any>) => {
-    const response = await axios.get<Blob>(`${prefix}/${id}/eximport/`, { params, responseType: 'blob' })
+  const exportInstance = async (pk: number, params?: any) => {
+    const urlpath = getExtraUrl('export', pk)
+    const response = await axios.get<Blob>(urlpath, { params, responseType: 'blob' })
     const filename = /filename="(.*)"/.exec(response.headers['content-disposition'])![1]
     saveAs(response.data, filename)
   }
 
   /** 导入资源 */
-  const importItems = async (files: File[], params?: { updatable?: boolean }) => {
+  const importInstances = async (files: File[], params?: any) => {
+    const urlpath = getExtraUrl('import')
     const fd = new FormData()
     files.forEach(f => fd.append('files', f))
-    type D = { ok: boolean; message: string; data: T }[]
-    const response = await axios.post<D>(`${prefix}/eximport/`, fd, { params })
-    return response.data
+    const response = await axios.post(urlpath, fd, { params })
+    return response.data as { ok: boolean; message: string; data: T }[]
   }
 
-  const getUrl = (extra: string, pk?: number) => (pk ? `${prefix}/${pk}/${extra}/` : `${prefix}/${extra}/`)
   return {
     /** 资源在URL中的关键词 */
     rtk,
@@ -121,16 +112,18 @@ export function getRest<T extends { id: number }>(axios: AxiosInstance, rtk: str
     /** Axios 实例 */
     axios,
     /** 资源URL拼接 */
-    getUrl,
+    getExtraUrl,
+    // 通用请求方法
     list,
     listPaged,
+    listTags,
     retrieve,
     destroy,
+    destroyBatch,
     create,
     update,
     updatePoster,
-    exportItem,
-    // exportItems,
-    // importItems,
+    exportInstance,
+    importInstances,
   }
 }
