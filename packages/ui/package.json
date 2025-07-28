@@ -1,0 +1,10 @@
+{
+  "name": "@bios/ui",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "scripts": {},
+  "dependencies": {
+    "@bios/utils": "workspace:*",
+    "vue-router": "^4.5.1"
+  }
+}
