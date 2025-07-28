@@ -14,7 +14,7 @@ import MdiCloudOutline from '~icons/mdi/cloud-outline'
 import IReport from '~icons/carbon/report'
 import IDocker from '~icons/fa6-brands/docker'
 import IProject from '~icons/arcticons/projectm'
-import type { BrMenuOption } from '@bios/ui'
+import type { BrMenuOption } from '@bios/ui/br'
 
 const confdata = window.bios.breadcrumb.confdata as Record<string, { label: string; urlpath: string }>
 const divider = { type: 'divider', attrs: { style: { 'background-color': '#d9d2d2' } } }
@@ -37,7 +37,7 @@ const gen = (key: string, icon: any, children?: MenuItem[]): MenuItem => {
   }
 }
 
-export default [
+export const dataMenuOptions = [
   gen('summary', ISummary),
   divider,
   gen('projects', IProject),
@@ -53,10 +53,6 @@ export default [
     key: 'else',
     icon: IMore,
     label: '其他',
-    children: [
-      gen('docs', IDocker),
-      gen('links_more', IMore)
-      
-    ],
+    children: [gen('docs', IDocker), gen('links_more', IMore)],
   },
 ] as BrMenuOption[]

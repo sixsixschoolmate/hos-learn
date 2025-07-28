@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-import type { RouteLocationRaw } from 'vue-router'
+import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { useBreadcrumbStore } from './store'
 
 const router = useRouter()
 const store = useBreadcrumbStore()
-
 const goto = (route: RouteLocationRaw) => router.push(route)
 </script>
 

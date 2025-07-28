@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { get } from 'lodash';
 import { computed, toRefs } from 'vue';
-import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider } from 'naive-ui';
-import type { MenuOption } from 'naive-ui';
-
+import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider, type MenuOption } from 'naive-ui';
 // @ts-ignore
 import DefaultAvatar from './avatar.png';
 
-interface Props {
+export interface Props {
     user?: {
         name: string
         email: string
@@ -15,18 +13,12 @@ interface Props {
     }
     version?: number[]
 }
+
 const props = defineProps<Props>()
 const { user } = toRefs(props)
-
 const showOrgInfo: boolean | undefined = get(window, 'bios.ui.showOrgInfo')
-
 const cardContentStyle = { width: '200px' }
-
-const menuOptions = computed<MenuOption[]>(() => {
-    return [
-
-    ]
-})
+const menuOptions = computed<MenuOption[]>(() => [])
 </script>
 
 <template>

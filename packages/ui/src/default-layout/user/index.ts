@@ -1,1 +1,1 @@
-export { default as UserButton } from './button.vue'
+export { default as UserButton, type Props as UserButtonProps } from './button.vue'

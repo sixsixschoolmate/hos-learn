@@ -1,1 +1,1 @@
-export { default as BrTooltip } from './index.vue'
+export { default as BrTooltip, type Props as BrTooltipProps } from './index.vue'

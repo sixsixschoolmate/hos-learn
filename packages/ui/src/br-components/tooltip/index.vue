@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { isEmpty } from 'lodash'
-import { NTooltip } from 'naive-ui'
-import type { TooltipProps } from 'naive-ui'
+import { NTooltip, type TooltipProps } from 'naive-ui'
 import { css } from '@bios/utils'
 
-interface Props {
+export interface Props {
     content?: string
     width?: number
     nprops?: TooltipProps

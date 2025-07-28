@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "scripts": {},
+  "exports": {
+    "./default-layout": "./src/default-layout/index.ts",
+    "./br": "./src/br-components/index.ts"
+  },
   "dependencies": {
     "@bios/utils": "workspace:*",
     "vue-router": "^4.5.1"

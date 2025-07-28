@@ -5,8 +5,7 @@ import { NLayoutSider, NCard, NDivider } from 'naive-ui'
 import { useLocalStorage } from '@vueuse/core'
 
 import { css } from '@bios/utils'
-import { BrMenu } from '../../br-components/menu'
-import type { BrMenuOption } from '../../br-components/menu'
+import { BrMenu, type BrMenuOption } from '../../br-components/menu'
 import { useBreadcrumbStore } from '../breadcrumb'
 import { useDefaultLayoutStore, defaultLayoutConf as DLC } from '.'
 
@@ -72,8 +71,8 @@ const expandedKeys = useLocalStorage('main-menu.expanded-keys', [])
                 </div>
                 <n-divider :style="{ marginTop: 0, marginBottom: 0 }" />
             </template>
-            <BrMenu :menu-options="menuOptions" :active-key="breadcrumbStore.key"
-                v-model:expanded-keys="expandedKeys" :collapsed="layoutStore.isSiderCollapsed" />
+            <BrMenu :menu-options="menuOptions" :active-key="breadcrumbStore.key" v-model:expanded-keys="expandedKeys"
+                :collapsed="layoutStore.isSiderCollapsed" />
         </n-card>
     </n-layout-sider>
 </template>
