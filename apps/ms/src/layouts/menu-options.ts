@@ -2,7 +2,7 @@ import ISummary from '~icons/lets-icons/stat'
 import IModule from '~icons/bx/unite'
 import IPipeline from '~icons/ph/tree-structure-thin'
 import ITask from '~icons/arcticons/carreport'
-import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
+// import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
 // import IHelpDoc from '~icons/mdi/cast-tutorial'
 import IChart from '~icons/material-symbols/pie-chart'
 import IChartcomponent from '~icons/fluent-mdl2/web-components'
@@ -41,7 +41,8 @@ export const dataMenuOptions = [
   gen('summary', ISummary),
   divider,
   gen('projects', IProject),
-  gen('modules', IModule, [gen('moduleimages', IDocker), gen('quickmodule', IModule), gen('fileformats', IFileformat)]),
+  // gen('modules', IModule, [gen('moduleimages', IDocker), gen('quickmodule', IModule), gen('fileformats', IFileformat)]),
+  gen('modules', IModule, [gen('moduleimages', IDocker)]),
   gen('pipelines', IPipeline),
   gen('charts', IChart, [gen('chartpreloads', IChartpreload), gen('chartcomponents', IChartcomponent), gen('vdplugins', IVdplugin)]),
   divider,
@@ -53,6 +54,7 @@ export const dataMenuOptions = [
     key: 'else',
     icon: IMore,
     label: '其他',
-    children: [gen('docs', IDocker), gen('links_more', IMore)],
+    // children: [gen('docs', IDocker), gen('links_more', IMore)],
+    children: [gen('links_more', IMore)],
   },
 ] as BrMenuOption[]
