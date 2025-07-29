@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { get } from 'lodash';
 import { computed, toRefs } from 'vue';
 import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider, type MenuOption } from 'naive-ui';
 // @ts-ignore
@@ -16,7 +15,7 @@ export interface Props {
 
 const props = defineProps<Props>()
 const { user } = toRefs(props)
-const showOrgInfo: boolean | undefined = get(window, 'bios.ui.showOrgInfo')
+const showOrgInfo: boolean | undefined = window.biosConf.ui.showOrgInfo
 const cardContentStyle = { width: '200px' }
 const menuOptions = computed<MenuOption[]>(() => [])
 </script>

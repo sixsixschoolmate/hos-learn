@@ -5,7 +5,8 @@
   "scripts": {},
   "exports": {
     "./default-layout": "./src/default-layout/index.ts",
-    "./br": "./src/br-components/index.ts"
+    "./br": "./src/br-components/index.ts",
+    "./data-model": "./src/data-model/index.ts"
   },
   "dependencies": {
     "@bios/utils": "workspace:*",

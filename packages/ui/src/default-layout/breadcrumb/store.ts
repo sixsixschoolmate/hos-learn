@@ -1,18 +1,16 @@
 import type { RouteLocationRaw } from 'vue-router'
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { get } from 'lodash'
 
 type breadcrumbConf = Record<string, { label: string; urlpath: string }>
 export type BreadcrumbItem = { title: string; route: RouteLocationRaw }
 
 const getConfData = (): breadcrumbConf => {
-  const confdata = get(window, 'bios.breadcrumb.confdata')
-  if (!confdata) throw new Error('使用面包屑导航栏需要在应用中配置 window.bios.breadcrumb.confdata')
+  const confdata = window.biosConf.breadcrumb.confdata
+  if (!confdata) throw new Error('使用面包屑导航栏需要在应用中配置 window.biosConf.breadcrumb.confdata')
   return confdata
 }
 
-// window.bios.breadcrumb.confdata <= window.bs.AppConf.rt
 export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
   const confdata = getConfData()
 
