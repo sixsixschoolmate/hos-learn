@@ -24,6 +24,7 @@ const VITE_DATA = '.vitedata'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
+  const mockable = process.argv.includes('--enable-mock-server')
   return {
     plugins: [
       vue(),
@@ -43,7 +44,7 @@ export default defineConfig(({ mode }) => {
       }),
       AutoIcons({ autoInstall: true }),
       UnoCSS(),
-      viteMockServe({ mockPath: './mock', enable: true, logger: true }),
+      mockable ? viteMockServe({ mockPath: './mock', enable: true, logger: true }) : undefined,
     ],
     resolve: {
       alias: {
@@ -53,6 +54,7 @@ export default defineConfig(({ mode }) => {
     server: {
       host: env.VITE_HOST,
       port: parseInt(env.VITE_PORT),
+      // 有mock时不会触发下面的代理
       proxy: {
         '/api': {
           target: env.VITE_BASE_API,
