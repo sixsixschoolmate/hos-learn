@@ -15,7 +15,8 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   const getExtraUrl = (extra: string, pk?: number) => (pk ? `${prefix}/${pk}/${extra}/` : `${prefix}/${extra}/`)
 
   const list = async (params?: QueryParams) => {
-    const resp = await axios.get<T[]>(`${prefix}/`, { params })
+    // 强制禁用后端分页功能，服务器总是返回所有数据！
+    const resp = await axios.get<T[]>(`${prefix}/`, { params, headers: { 'X-Disable-Backend-Pagination': 'True' } })
     return resp.data
   }
 
@@ -26,13 +27,6 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     params = { ...params, page, page_size }
     const resp = await axios.get(`${prefix}/`, { params })
     return resp.data as PagedResponseData<T>
-  }
-
-  /** （测试）获取所有可用的数据标签 */
-  const listTags = async () => {
-    const urlpath = getExtraUrl('tags')
-    const resp = await axios.get(urlpath)
-    return resp.data as BfDataTag[]
   }
 
   /** 获取资源详情 */
@@ -116,7 +110,6 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     // 通用请求方法
     list,
     listPaged,
-    listTags,
     retrieve,
     destroy,
     destroyBatch,
