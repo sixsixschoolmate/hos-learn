@@ -15,11 +15,6 @@ declare global {
   type StyleData = import('vue').CSSProperties
   /** 多个 CSS 样式字典的打包 */
   type StyleDataSet = Record<string, StyleData>
-
-  // window
-  interface Window {
-    bios: any
-  }
 }
 
 declare module '*.png' {
