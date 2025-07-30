@@ -9,11 +9,3 @@ export const getBioflowApiSet = (axios: AxiosInstance) => {
   const dataTagApi = getDataTagApiSet(axios)
   return { moduleApi, graphApi, dataTagApi }
 }
-
-declare global {
-  interface BDataTag {
-    id: number
-    label: string
-    value: string
-  }
-}

@@ -1,4 +1,4 @@
-export {}
+import './models/globals'
 
 declare global {
   // 空值相关类型的扩展
