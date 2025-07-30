@@ -1,5 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { moduleApi } from '@/api'
+import { useRoutePk } from '@bios/utils/vue'
+
+const pk = useRoutePk()
+
+const routeKey = 'modules'
+window.biosNavi.list(routeKey)
+const { data: record } = useRequest(() => moduleApi.retrieve(pk))
+</script>
 
 <template>
-    <div>1233</div>
+    <div>{{ record }}</div>
 </template>

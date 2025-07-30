@@ -25,6 +25,8 @@ export type ApiSetInfo<T> = {
 
   /** 一次性获取所有资源 */
   list: (params?: QueryParams) => Promise<T[]>
+  /** 获取资源详情 */
+  retrieve: (_1: number, ...args: LeftArgs) => Promise<T>
   /** 导出一个资源 */
   export: (_1: number, ...args: LeftArgs) => Promise<void>
   /** 删除一个资源 */

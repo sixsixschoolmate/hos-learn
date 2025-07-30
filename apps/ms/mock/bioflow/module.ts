@@ -345,4 +345,9 @@ export default [
         },
       }),
   },
+  {
+    url: /\/api\/modules\/?.*\//,
+    method: 'get',
+    response: () => ALPHA_DIVERSITY,
+  },
 ] as MockMethod[]
