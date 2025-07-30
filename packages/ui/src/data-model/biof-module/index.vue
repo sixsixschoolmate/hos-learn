@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends BfModule">
 import { uniqBy } from 'lodash'
 import { computed, h, nextTick, ref } from 'vue'
+import { raise } from '@bios/utils'
 import {
     ModelDataTable,
     PosterModal,
@@ -19,7 +20,6 @@ import {
     useRunningButton,
     type DataTableColumn,
     type BaseModel,
-    raise,
 } from '../model-table'
 
 export type BfModule = BaseModel & { bindings: { chart: { id: number; name: string } }[] }
@@ -33,8 +33,8 @@ const props = withDefaults(defineProps<{
 }>(), {
     obpm: false,
     routeKey: 'modules',
-    export: (_: T) => raise(true, "export is undefined"),
-    destroy: (_: T) => raise(true, "destroy is undefined"),
+    export: (_: T) => raise("export is undefined"),
+    destroy: (_: T) => raise("destroy is undefined"),
 })
 
 const { obpm, routeKey } = props
@@ -104,7 +104,7 @@ const columns = computed(() => {
     <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
         :table-key="tableKey" :route-key="routeKey" :records="records ?? []" :columns="columns">
         <template #poster-modal>
-            <PosterModal :img-id="posterImgId" :data="activePosterRef" />
+            <PosterModal :data="activePosterRef" :img-id="posterImgId" />
         </template>
     </ModelDataTable>
 </template>

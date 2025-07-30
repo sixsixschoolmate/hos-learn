@@ -14,11 +14,7 @@ export interface BaseRecord {
 
 export type PosterData<T> = {
   show: boolean
+  mode: 'view' | 'edit' | null
   src: string
   record: T | null
-}
-
-/** 条件为真时抛出异常 */
-export const raise = (cond: boolean, message: string) => {
-  if (cond) throw new Error(message)
 }

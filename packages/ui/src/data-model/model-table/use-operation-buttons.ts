@@ -6,11 +6,12 @@ import IExport from '~icons/clarity/export-line'
 import IDetail from '~icons/icon-park-outline/view-grid-detail'
 import IDestroy from '~icons/material-symbols/delete-outline-rounded'
 import IRun from '~icons/codicon/debug-start'
-import { raise, type BaseRecord, type PosterData } from './utils'
+import { raiseUnless } from '@bios/utils'
+import { type BaseRecord, type PosterData } from './types'
 
 export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
   const elementId = options?.elementId ?? 'bios-modal-poster-img'
-  const data = ref<PosterData<T>>({ show: false, src: '', record: null })
+  const data = ref<PosterData<T>>({ show: false, mode: null, src: '', record: null })
 
   const fix = () => {
     const img = document.getElementById(elementId)
@@ -32,7 +33,7 @@ export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: bo
           disabled: obpm && !row.permissions?.can_edit,
           onClick: () => {
             tableKeyRef.value = tableKeyRef.value + 1
-            data.value = { show: true, src: row.poster ?? '/logo.jpg', record: row }
+            data.value = { show: true, mode: 'edit', src: row.poster ?? '/logo.jpg', record: row }
             nextTick(fix)
           },
         },
@@ -56,8 +57,8 @@ export const useDetailButton = <T extends BaseRecord>(checked: boolean, obpm: bo
           onClick: () => {
             if (options.click) options.click(row)
             else {
-              raise(!options.routeKey, '默认跳转到详情页时需要提供资源的路由关键字')
-              raise(!row.id, '默认跳转到详情页时需要提供资源的 ID')
+              raiseUnless(options.routeKey, '默认跳转到详情页时需要提供资源的路由关键字')
+              raiseUnless(row.id, '默认跳转到详情页时需要提供资源的 ID')
               window.open(`/${options.routeKey}/${row.id}`, '_blank')
             }
           },
@@ -81,8 +82,8 @@ export const useEditButton = <T extends BaseRecord>(checked: boolean, obpm: bool
           onClick: () => {
             if (options.click) options?.click(row)
             else {
-              raise(!options.routeKey, '默认跳转到编辑页时需要提供资源的路由关键字')
-              raise(!row.id, '默认跳转到编辑页时需要提供资源的 ID')
+              raiseUnless(options.routeKey, '默认跳转到编辑页时需要提供资源的路由关键字')
+              raiseUnless(row.id, '默认跳转到编辑页时需要提供资源的 ID')
               window.open(`/${options.routeKey}/${row.id}/edit`, '_blank')
             }
           },
@@ -145,8 +146,8 @@ export const useRunningButton = <T extends BaseRecord>(checked: boolean, obpm: b
           onClick: () => {
             if (options.click) options?.click(row)
             else {
-              raise(!options.routeKey, '默认跳转到运行页时需要提供资源的路由关键字')
-              raise(!row.id, '默认跳转到运行页时需要提供资源的 ID')
+              raiseUnless(options.routeKey, '默认跳转到运行页时需要提供资源的路由关键字')
+              raiseUnless(row.id, '默认跳转到运行页时需要提供资源的 ID')
               window.open(`/${options.routeKey}/${row.id}/running`, '_blank')
             }
           },

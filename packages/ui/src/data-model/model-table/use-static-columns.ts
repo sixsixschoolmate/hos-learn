@@ -1,8 +1,9 @@
 import { h, type UnwrapRef } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
+import { raiseUnless } from '@bios/utils'
 import { BrTime } from '../../br-components/time'
 import { BrTooltip } from '../../br-components/tooltip'
-import { raise, type BaseRecord, type PosterData } from './utils'
+import { type BaseRecord, type PosterData } from './types'
 
 export const getIdColumn = <T extends { id: number }>(): DataTableColumn<T> => {
   return { title: 'ID', key: 'id', width: 60, align: 'center', sorter: (a, b) => a.id - b.id }
@@ -59,7 +60,7 @@ export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption
       if (!options.poster?.enable) return vTitle
 
       //- Enable Poster -//
-      raise(!options.poster.active, '启用资源海报时需要提供海报模态框绑定的响应式数据')
+      raiseUnless(options.poster.active, '启用资源海报时需要提供海报模态框绑定的响应式数据')
       const defaultPoster = options.poster.default ?? '/logo.jpg'
       const src = row.poster ?? defaultPoster
       const width: number = window.biosConf.ui!.posterSize ?? 28
@@ -71,7 +72,7 @@ export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption
         height: width,
         style: 'cursor: pointer',
         onClick: () => {
-          activeRef.value = { show: true, src, record: row }
+          activeRef.value = { show: true, mode: 'view', src, record: row }
           if (options.poster?.afterActive) {
             options.poster.afterActive()
           }
