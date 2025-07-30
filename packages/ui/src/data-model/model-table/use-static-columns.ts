@@ -1,4 +1,4 @@
-import { h } from 'vue'
+import { h, type UnwrapRef } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
 import { BrTime } from '../../br-components/time'
 import { BrTooltip } from '../../br-components/tooltip'
@@ -40,13 +40,13 @@ type UseNameColumnOption<T> = {
   poster?: {
     enable?: boolean
     default?: string
-    active?: Ref<PosterData<T>>
+    active?: Ref<PosterData<T | UnwrapRef<T>>>
     afterActive?: () => void
   }
 }
 
-export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption<T>): { column: DataTableColumn<T> } => {
-  const column = {
+export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption<T>) => {
+  const column: DataTableColumn<T> = {
     title: '名称',
     key: 'name',
     render: (row: T) => {

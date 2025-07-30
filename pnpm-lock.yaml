@@ -131,6 +131,9 @@ importers:
       '@bios/utils':
         specifier: workspace:*
         version: link:../utils
+      vue-request:
+        specifier: ^2.0.4
+        version: 2.0.4(vue@3.5.17(typescript@5.8.3))
       vue-router:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.17(typescript@5.8.3))

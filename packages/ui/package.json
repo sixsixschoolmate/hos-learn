@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@bios/utils": "workspace:*",
+    "vue-request": "^2.0.4",
     "vue-router": "^4.5.1"
   }
 }
