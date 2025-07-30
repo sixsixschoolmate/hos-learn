@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T extends BfModule">
 import { uniqBy } from 'lodash'
 import { computed, h, ref } from 'vue'
-import { raise } from '@bios/utils'
+import { raise } from '@bios/utils/exjs'
 import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import {
     ModelDataTable,

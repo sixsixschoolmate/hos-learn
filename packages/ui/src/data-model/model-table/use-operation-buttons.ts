@@ -7,7 +7,7 @@ import IDetail from '~icons/icon-park-outline/view-grid-detail'
 import IDestroy from '~icons/material-symbols/delete-outline-rounded'
 import IRun from '~icons/codicon/debug-start'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
-import { raiseUnless } from '@bios/utils'
+import { raiseUnless } from '@bios/utils/exjs'
 
 export const usePosterButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
   const elementId = options?.elementId ?? 'bios-modal-poster-img'

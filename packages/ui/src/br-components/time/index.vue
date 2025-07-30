@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { isNil } from 'lodash'
 import { computed } from 'vue'
-import { useDateNow, formatSpanMilliseconds } from '@bios/utils'
+import { useDateNow, formatSpanMilliseconds } from '@bios/utils/date'
 
 interface Props {
     value?: number | null

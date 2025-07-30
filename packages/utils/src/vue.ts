@@ -36,3 +36,9 @@ export function computedRef<T>(
   Object.defineProperty(data, 'reset', { value: reset })
   return data as Ref<T> & { reset: typeof reset }
 }
+
+export const useRouteId = () => {
+  // @ts-ignore
+  const route = useRoute()
+  return parseInt((route.params as any).id as string)
+}

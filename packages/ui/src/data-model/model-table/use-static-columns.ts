@@ -1,6 +1,6 @@
 import { h } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
-import { raiseUnless } from '@bios/utils'
+import { raiseUnless } from '@bios/utils/exjs'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
 import { BrTime } from '../../br-components/time'
 import { BrTooltip } from '../../br-components/tooltip'

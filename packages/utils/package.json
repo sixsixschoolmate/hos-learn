@@ -4,8 +4,10 @@
   "main": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./ex-vue": "./src/ex-vue.ts",
-    "./css": "./src/css.ts"
+    "./vue": "./src/vue.ts",
+    "./css": "./src/css.ts",
+    "./date": "./src/date.ts",
+    "./exjs": "./src/exjs.ts"
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*"

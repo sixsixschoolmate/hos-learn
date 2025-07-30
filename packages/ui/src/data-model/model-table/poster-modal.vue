@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends BaseModel">
 import { NModal } from 'naive-ui'
-import { raiseUnless } from '@bios/utils'
+import { raiseUnless } from '@bios/utils/exjs'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
 import PosterUploader from './poster-uploader.vue'
 

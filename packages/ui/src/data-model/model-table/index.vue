@@ -2,7 +2,7 @@
 import { NCollapseTransition, NTag, NButton, NDivider, NDataTable, type DataTableColumn } from 'naive-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { computedRef } from '@bios/utils/ex-vue'
+import { computedRef } from '@bios/utils/vue'
 import { BrTooltip } from '../../br-components/tooltip'
 import { useTagFilter, useKeywordFilter, type Tag } from './use-filters'
 
