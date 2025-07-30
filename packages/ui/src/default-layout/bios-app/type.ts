@@ -13,4 +13,8 @@ export type BiosConfType = {
     showOrgInfo?: boolean
     posterSize?: number
   }
+  site: {
+    alwaysNewPage?: boolean
+    $target?: string
+  }
 }

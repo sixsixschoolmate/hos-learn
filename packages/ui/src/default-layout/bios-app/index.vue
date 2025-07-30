@@ -42,6 +42,8 @@ const alive = ref(true)
 const themeStore = useThemeStore()
 
 biosConf.ui = biosConf.ui ?? {}
+biosConf.site = biosConf.site ?? {}
+biosConf.site.$target = biosConf.site.alwaysNewPage ? "_blank" : undefined
 window.biosConf = biosConf
 window.biosNavi = biosNavi
 window.biosLoading = ref(false)

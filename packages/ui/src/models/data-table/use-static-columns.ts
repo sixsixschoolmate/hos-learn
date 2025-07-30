@@ -51,10 +51,11 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
     key: 'name',
     render: (row: T) => {
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
+      const target = window.biosConf.site.$target
       const vTitle = h(
         BrTooltip,
         { content: row.description },
-        { default: () => h('a', { href: `/${options.routeKey}/${row.id}`, target: '_blank' }, row.name) }
+        { default: () => h('a', { href: `/${options.routeKey}/${row.id}`, target }, row.name) }
       )
       if (!options.poster?.enable) return vTitle
 

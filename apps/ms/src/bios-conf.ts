@@ -34,4 +34,7 @@ export default {
   ui: {
     showOrgInfo: true,
   },
+  site: {
+    alwaysNewPage: false,
+  },
 } as BiosConfType

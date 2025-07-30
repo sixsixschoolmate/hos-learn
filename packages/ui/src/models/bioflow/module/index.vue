@@ -67,7 +67,8 @@ const columns = computed(() => {
         key: 'charts',
         render: row => {
             const charts = uniqBy(row.bindings.map(r => r.chart), 'id')
-            const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target: '_blank' }, x.name))
+            const target = window.biosConf.site.$target
+            const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target }, x.name))
             return h('div', { class: 'fy-l' }, vnodes)
         },
     }]
