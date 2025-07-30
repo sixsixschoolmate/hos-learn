@@ -32,7 +32,7 @@ export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: bo
           disabled: obpm && !row.permissions?.can_edit,
           onClick: () => {
             tableKeyRef.value = tableKeyRef.value + 1
-            data.value = { show: true, src: row.poster ?? '/logo.png', record: row }
+            data.value = { show: true, src: row.poster ?? '/logo.jpg', record: row }
             nextTick(fix)
           },
         },

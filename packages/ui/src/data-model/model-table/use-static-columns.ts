@@ -60,7 +60,7 @@ export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption
 
       //- Enable Poster -//
       raise(!options.poster.active, '启用资源海报时需要提供海报模态框绑定的响应式数据')
-      const defaultPoster = options.poster.default ?? '/logo.png'
+      const defaultPoster = options.poster.default ?? '/logo.jpg'
       const src = row.poster ?? defaultPoster
       const width: number = window.biosConf.ui!.posterSize ?? 28
       const activeRef = options.poster!.active!
