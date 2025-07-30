@@ -5,3 +5,5 @@ declare global {
     value: string
   }
 }
+
+export { BDataTag }

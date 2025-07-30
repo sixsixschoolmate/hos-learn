@@ -4,9 +4,9 @@
   "main": "src/index.ts",
   "scripts": {},
   "exports": {
-    "./default-layout": "./src/default-layout/index.ts",
     "./br": "./src/br-components/index.ts",
-    "./data-model": "./src/data-model/index.ts"
+    "./models": "./src/models/index.ts",
+    "./default-layout": "./src/default-layout/index.ts"
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*",

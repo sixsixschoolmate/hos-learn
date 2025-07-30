@@ -72,3 +72,5 @@ declare global {
     project: { id: number; uuid: string; name: string } | null
   }
 }
+
+export { BModuleOutput, BModuleParam, BModuleChartBinding, BModuleContainer, BModule }

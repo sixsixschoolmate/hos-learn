@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends BfModule">
+<script setup lang="ts" generic="T extends BModule">
 import { uniqBy } from 'lodash'
 import { computed, h, ref } from 'vue'
 import { raise } from '@bios/utils/exjs'
@@ -20,10 +20,8 @@ import {
     useDestroyButton,
     useRunningButton,
     type DataTableColumn,
-} from '../model-table'
-import type { BaseModel } from '@bios/interfaces/models'
+} from '../../data-table'
 
-export type BfModule = BaseModel & { bindings: { chart: { id: number; name: string } }[] }
 
 const props = withDefaults(defineProps<{
     apiSet: Partial<ApiSetInfo<T>>

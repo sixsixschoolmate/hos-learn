@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { moduleApi } from '@/api'
-import { ModuleDataTable } from '@bios/ui/data-model'
+import { ModuleDataTable } from '@bios/ui/models'
 
 const routeKey = 'modules'
 window.biosNavi.list(routeKey)
