@@ -25,7 +25,7 @@ import {
 
 const props = withDefaults(defineProps<{
     apiSet: Partial<ApiSetInfo<T>>
-    records: T[]
+    records?: T[]
     obpm?: boolean
     routeKey?: string
 }>(), {

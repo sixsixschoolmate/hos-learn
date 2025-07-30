@@ -8,5 +8,5 @@ const { data: records } = useRequest(moduleApi.list)
 </script>
 
 <template>
-  <ModuleDataTable :api-set="moduleApi" :records="records ?? []" />
+  <ModuleDataTable :api-set="moduleApi" :records="records" />
 </template>
