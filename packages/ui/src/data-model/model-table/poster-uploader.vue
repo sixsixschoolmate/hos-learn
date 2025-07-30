@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { type UploadFileInfo } from 'naive-ui'
 
-interface Props {
+const props = defineProps<{
   title: string
-  upload: (file: string | File) => Promise<string>
-}
-const props = defineProps<Props>()
-const emit = defineEmits(['success'])
+  /** 组件将调用此方法完成异步上传 */
+  upload: (_1: string | File) => Promise<{ path: string }>
+}>()
+
+const emit = defineEmits<{
+  /** 上传完成时调用 */
+  (e: 'finished', value: { success: boolean; path?: string }): void;
+}>()
 
 const fileList = ref<UploadFileInfo[]>([])
 const fileUrl = ref('')
@@ -38,11 +42,11 @@ const updateLogo = async () => {
     isUploading.value = false
     return
   }
-
   try {
-    const path = await props.upload(file)
-    emit('success', path)
+    const res = await props.upload(file)
+    emit("finished", { success: true, ...res })
   } catch (reason) {
+    emit("finished", { success: false })
   } finally {
     isUploading.value = false
   }

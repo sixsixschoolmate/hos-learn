@@ -1,6 +1,7 @@
 import saveAs from 'file-saver'
 import type { AxiosInstance } from 'axios'
-import { $message, pop, type QueryParams, type PagedResponseData } from './helper'
+import type { ApiSetInfo, QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
+import { $message, pop } from './helper'
 
 /**
  * @param axios Axios 实例
@@ -78,7 +79,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     fd.append('file', file)
     const urlpath = getExtraUrl('poster', pk)
     const resp = await axios.post(urlpath, fd)
-    return resp.data
+    return resp.data as { path: string }
   }
 
   /** 导出资源 */
@@ -116,7 +117,9 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     create,
     update,
     updatePoster,
+    uploadPoster: updatePoster,
     exportInstance,
+    export: exportInstance,
     importInstances,
-  }
+  } as ApiSetInfo<T>
 }

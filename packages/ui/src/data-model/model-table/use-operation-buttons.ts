@@ -1,4 +1,4 @@
-import { h, nextTick, ref, type Ref } from 'vue'
+import { h, ref, type Ref } from 'vue'
 import { NButton, NPopconfirm } from 'naive-ui'
 import IPoster from '~icons/uil/image-upload'
 import IEdit from '~icons/akar-icons/edit'
@@ -11,17 +11,7 @@ import { type BaseRecord, type PosterData } from './types'
 
 export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
   const elementId = options?.elementId ?? 'bios-modal-poster-img'
-  const data = ref<PosterData<T>>({ show: false, mode: null, src: '', record: null })
-
-  const fix = () => {
-    const img = document.getElementById(elementId)
-    if (img) {
-      const div = img.previousElementSibling
-      if (div) {
-        div.setAttribute('aria-hidden', 'false')
-      }
-    }
-  }
+  const data: Ref<PosterData<T>> = ref({ show: false, mode: null, src: '', record: null })
 
   const config = (options: { tableKeyRef: Ref<number> }) => {
     const { tableKeyRef } = options
@@ -34,7 +24,6 @@ export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: bo
           onClick: () => {
             tableKeyRef.value = tableKeyRef.value + 1
             data.value = { show: true, mode: 'edit', src: row.poster ?? '/logo.jpg', record: row }
-            nextTick(fix)
           },
         },
         { default: () => [h(IPoster), '海报'] }
@@ -43,7 +32,7 @@ export const usePosterButton = <T extends BaseRecord>(checked: boolean, obpm: bo
     return { label: '海报', key: 'poster', checked, render }
   }
 
-  return { elementId, data, config, fix }
+  return { elementId, data, config }
 }
 
 export const useDetailButton = <T extends BaseRecord>(checked: boolean, obpm: boolean, options: { routeKey?: string; click?: (_1: T) => void }) => {

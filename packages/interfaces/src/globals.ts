@@ -1,3 +1,5 @@
+export {}
+
 declare global {
   // 空值相关类型的扩展
   type Nillable<T> = T | null | undefined
@@ -15,16 +17,8 @@ declare global {
   type StyleData = import('vue').CSSProperties
   /** 多个 CSS 样式字典的打包 */
   type StyleDataSet = Record<string, StyleData>
-}
 
-declare module '*.png' {
-  const image: string
-  export default image
-}
-
-declare module '*.jpg' {
-  const image: string
-  export default image
+  type LeftArgs = any[]
 }
 
 export {}

@@ -42,7 +42,6 @@ type UseNameColumnOption<T> = {
     enable?: boolean
     default?: string
     active?: Ref<PosterData<T | UnwrapRef<T>>>
-    afterActive?: () => void
   }
 }
 
@@ -73,9 +72,6 @@ export const useNameColumn = <T extends BaseRecord>(options: UseNameColumnOption
         style: 'cursor: pointer',
         onClick: () => {
           activeRef.value = { show: true, mode: 'view', src, record: row }
-          if (options.poster?.afterActive) {
-            options.poster.afterActive()
-          }
         },
       })
       return h('div', { class: 'fx-l sx-2' }, [vPoster, vTitle])

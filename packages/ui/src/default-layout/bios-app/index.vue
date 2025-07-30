@@ -4,9 +4,7 @@
  */
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { NConfigProvider, NGlobalStyle, NBackTop, NMessageProvider, useMessage } from 'naive-ui'
-//@ts-ignore
 import { DndProvider } from 'vue3-dnd'
-//@ts-ignore
 import { HTML5Backend } from 'react-dnd-html5-backend'
 
 import { useThemeStore, biosNavi } from '@bios/ui/default-layout'
@@ -64,6 +62,8 @@ window.reload = () => {
     alive.value = false
     setTimeout(() => nextTick(() => (alive.value = true)), 200)
 }
+
+const loading = computed(() => window.biosLoading.value)
 </script>
 
 <template>
@@ -73,6 +73,11 @@ window.reload = () => {
         </n-message-provider>
         <dnd-provider :backend="HTML5Backend">
             <router-view v-if="alive" />
+            <n-modal :show="loading">
+                <div class="w-screen h-screen fx-c">
+                    <n-spin :size="80" />
+                </div>
+            </n-modal>
         </dnd-provider>
         <n-back-top :right="20" :bottom="20" />
         <n-global-style />
@@ -83,5 +88,10 @@ window.reload = () => {
 .n-cascader-menu .n-cascader-submenu.n-cascader-submenu--virtual {
     width: auto;
     max-width: 600px;
+}
+
+/* 移除 NModal 组件的警告信息 */
+.n-modal-scroll-content>div[tabindex='0'] {
+    display: none;
 }
 </style>

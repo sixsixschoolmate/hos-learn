@@ -1,7 +1,8 @@
 <script setup lang="ts" generic="T extends BfModule">
 import { uniqBy } from 'lodash'
-import { computed, h, nextTick, ref } from 'vue'
+import { computed, h, ref } from 'vue'
 import { raise } from '@bios/utils'
+import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import {
     ModelDataTable,
     PosterModal,
@@ -25,19 +26,16 @@ import {
 export type BfModule = BaseModel & { bindings: { chart: { id: number; name: string } }[] }
 
 const props = withDefaults(defineProps<{
+    apiSet: Partial<ApiSetInfo<T>>
     records: T[]
-    export?: (row: T) => void
-    destroy?: (row: T) => void
     obpm?: boolean
     routeKey?: string
 }>(), {
     obpm: false,
     routeKey: 'modules',
-    export: (_: T) => raise("export is undefined"),
-    destroy: (_: T) => raise("destroy is undefined"),
 })
-
-const { obpm, routeKey } = props
+const { obpm, routeKey, apiSet } = props
+const _f = (..._1: LeftArgs) => raise("api not provided")
 
 const tableKey = ref(1)
 const checkedRowKeys = ref<number[]>([])
@@ -45,22 +43,14 @@ const showSelectionColumn = ref(false)
 
 //== 数据表列和操作按钮 ==//
 
-const { config: configPoster, data: activePosterRef, elementId: posterImgId, fix: fixPosterModal } = usePosterButton<T>(true, obpm)
+const { config: configPoster, data: activePosterRef, elementId: posterImgId } = usePosterButton<T>(true, obpm)
 const { config: configDetail } = useDetailButton(true, obpm, { routeKey })
 const { config: configedit } = useEditButton(true, obpm, { routeKey })
-const { config: configExport } = useExportButton(true, obpm, { confirm: props.export })
-const { config: configDestroy } = useDestroyButton(true, obpm, { confirm: props.destroy })
+const { config: configExport } = useExportButton(true, obpm, { confirm: r => (apiSet.export ?? _f)(r.id) })
+const { config: configDestroy } = useDestroyButton(true, obpm, { confirm: r => (apiSet.destroy ?? _f)(r.id) })
 const { config: configRunning } = useRunningButton(true, obpm, { routeKey })
 
-const { column: nameColumn } = useNameColumn<T>({
-    routeKey,
-    poster: {
-        enable: true,
-        active: activePosterRef,
-        afterActive: () => nextTick(fixPosterModal)
-    }
-})
-
+const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: true, active: activePosterRef } })
 const { column: operColumn } = useOperationColumn({
     checkable: true,
     items: [
@@ -104,7 +94,8 @@ const columns = computed(() => {
     <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
         :table-key="tableKey" :route-key="routeKey" :records="records ?? []" :columns="columns">
         <template #poster-modal>
-            <PosterModal :data="activePosterRef" :img-id="posterImgId" />
+            <PosterModal :data="activePosterRef" :view-options="{ imgId: posterImgId }"
+                :edit-options="{ upload: (r, f) => (apiSet.uploadPoster ?? _f)(r.id, f) }" />
         </template>
     </ModelDataTable>
 </template>

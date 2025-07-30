@@ -9,8 +9,14 @@
     "./data-model": "./src/data-model/index.ts"
   },
   "dependencies": {
+    "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
     "vue-request": "^2.0.4",
     "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "naive-ui": "^2.42.0",
+    "react-dnd-html5-backend": "^16.0.1",
+    "vue3-dnd": "^2.1.0"
   }
 }

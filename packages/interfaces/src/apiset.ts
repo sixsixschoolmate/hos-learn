@@ -1,0 +1,32 @@
+import './globals'
+
+/** 查询参数集合 */
+export interface QueryParams {
+  [x: string]: any
+  /** 限制返回的字段，自持字符串数组或者逗号分隔的字符串 */
+  fields?: string | string[]
+  /** 限制资源创建者 */
+  Q_created_by__id?: number[]
+  /** 限制资源更新者 */
+  Q_updated_by__id?: number[]
+}
+
+/** 分页请求返回的数据 */
+export type PagedResponseData<T> = {
+  page: number
+  pages: number
+  page_size: number
+  total: number
+  rows: T[]
+}
+
+export type ApiSetInfo<T> = {
+  /** 一次性获取所有资源 */
+  list: (params?: QueryParams) => Promise<T[]>
+  /** 导出一个资源 */
+  export: (_1: number, ...args: LeftArgs) => Promise<void>
+  /** 删除一个资源 */
+  destroy: (_1: number, ...args: LeftArgs) => Promise<boolean>
+  /** 为指定的资源上传海报 */
+  uploadPoster: (_1: number, _2: string | File, ...args: LeftArgs) => Promise<{ path: string }>
+}

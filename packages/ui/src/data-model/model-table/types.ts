@@ -1,3 +1,5 @@
+import type { UnwrapRef } from 'vue'
+
 export interface BaseRecord {
   id: number
   name: string
@@ -16,5 +18,6 @@ export type PosterData<T> = {
   show: boolean
   mode: 'view' | 'edit' | null
   src: string
+  // record: T | UnwrapRef<T> | null
   record: T | null
 }

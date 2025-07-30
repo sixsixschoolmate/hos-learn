@@ -8,6 +8,8 @@
     "./mock": "./src/mock/index.ts"
   },
   "dependencies": {
+    "@bios/interfaces": "workspace:*",
+    "@bios/utils": "workspace:*",
     "axios": "^1.11.0",
     "file-saver": "^2.0.5"
   },
