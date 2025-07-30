@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { moduleApi } from '@/api'
-import { BfModuleDataTable } from '@bios/ui/data-model'
+import { ModuleDataTable } from '@bios/ui/data-model'
 
 const routeKey = 'modules'
 window.biosNavi.list(routeKey)
@@ -11,5 +11,5 @@ const { data: records } = useRequest(moduleApi.list)
 </script>
 
 <template>
-  <BfModuleDataTable :records="records ?? []" />
+  <ModuleDataTable :records="records ?? []" />
 </template>
