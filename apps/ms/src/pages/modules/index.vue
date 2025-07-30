@@ -4,7 +4,7 @@ import { ModuleDataTable } from '@bios/ui/models'
 
 const routeKey = 'modules'
 window.biosNavi.list(routeKey)
-const { data: records } = useRequest(moduleApi.list)
+const { data: records } = useRequest(() => window.biosBlock(moduleApi.list))
 </script>
 
 <template>

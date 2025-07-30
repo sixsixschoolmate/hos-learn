@@ -6,7 +6,7 @@ const pk = useRoutePk()
 
 const routeKey = 'modules'
 window.biosNavi.list(routeKey)
-const { data: record } = useRequest(() => moduleApi.retrieve(pk))
+const { data: record } = useRequest(() => window.biosBlock(() => moduleApi.retrieve(pk)))
 </script>
 
 <template>

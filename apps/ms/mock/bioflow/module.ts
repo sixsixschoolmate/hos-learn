@@ -344,10 +344,12 @@ export default [
           return row
         },
       }),
+    timeout: 1000,
   },
   {
     url: /\/api\/modules\/?.*\//,
     method: 'get',
     response: () => ALPHA_DIVERSITY,
+    timeout: 1000,
   },
 ] as MockMethod[]
