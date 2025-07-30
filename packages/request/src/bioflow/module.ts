@@ -54,6 +54,12 @@ declare global {
     created_by: any
     updated_by: any
     tags: BDataTag[]
+    permissions?: {
+      [key: string]: boolean
+      can_view: boolean
+      can_edit: boolean
+      can_delete: boolean
+    }
 
     bindings: BModuleChartBinding[]
     containers: BModuleContainer[]
@@ -76,7 +82,7 @@ export default (axios: AxiosInstance) => {
     run: async (pk: number, data: any) => {
       const urlpath = apiSet.getExtraUrl('running', pk)
       const resp = await axios.post(urlpath, data)
-      return resp.data as BfGraph
+      return resp.data as BGraph
     },
   }
 }

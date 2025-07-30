@@ -1,12 +1,12 @@
 import { getRestApiSet, type AxiosInstance } from '../utils'
 
 declare global {
-  interface BfGraph {
+  interface BGraph {
     id: number
   }
 }
 
 export default (axios: AxiosInstance) => {
-  const apiSet = getRestApiSet<BfGraph>(axios, 'graphs')
+  const apiSet = getRestApiSet<BGraph>(axios, 'graphs')
   return { ...apiSet }
 }

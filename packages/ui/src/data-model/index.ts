@@ -1,1 +1,1 @@
-export * from './model-data-table'
+export * from './model-table'

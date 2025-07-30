@@ -8,7 +8,8 @@ import type { Ref, UnwrapRef } from 'vue'
  * - 当依赖的响应式变量改变时，会重置修改，根据依赖重新计算值
  */
 export function computedRef<T>(
-  computedCallable: () => UnwrapRef<T>,
+  // computedCallable: () => UnwrapRef<T>,
+  computedCallable: () => T,
   options?: {
     /** 提供默认值 */
     defaultValue?: T | undefined

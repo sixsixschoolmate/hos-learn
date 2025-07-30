@@ -32,7 +32,7 @@ export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
   return { loading, preset, items, title, key, setItems }
 })
 
-export const navi = {
+export const biosNavi = {
   getItems: () => useBreadcrumbStore().items,
   getKey: () => useBreadcrumbStore().key,
   cancelPreset: () => {
@@ -54,24 +54,24 @@ export const navi = {
   },
   // v2
   /** 资源动作页：/{resources}[/{action}] */
-  actionPage(rtkey: string, action?: string) {
+  actionPage(routeKey: string, action?: string) {
     const confdata = getConfData()
-    const d = confdata[rtkey]
+    const d = confdata[routeKey]
     const n1 = { title: d.label, route: '/' + d.urlpath }
     useBreadcrumbStore().setItems(action ? [n1, action] : [d.label])
   },
   /** 对象列表页：/{resources} */
-  listPage(rtKey: string) {
-    this.actionPage(rtKey)
+  list(rtk: string) {
+    this.actionPage(rtk)
   },
   /** 对象新建页：/{resources}/create */
-  createPage(rtKey: string) {
-    this.actionPage(rtKey, '新建')
+  createPage(routeKey: string) {
+    this.actionPage(routeKey, '新建')
   },
   /** 对象动作页：/{resources}/{id}[/{action}] */
-  detailActionPage(rtKey: string, action: string | undefined, objName: string, objId?: number | string) {
+  detailActionPage(routeKey: string, action: string | undefined, objName: string, objId?: number | string) {
     const confdata = getConfData()
-    const d = confdata[rtKey]
+    const d = confdata[routeKey]
     const n1 = { title: d.label, route: '/' + d.urlpath }
     if (action) {
       const n2 = objId ? { title: objName, route: `/${d.urlpath}/${objId}` } : objName
@@ -81,15 +81,15 @@ export const navi = {
     }
   },
   /** 对象详情页：/{resources}/{id} */
-  detailPage(rtKey: string, objName: string) {
-    this.detailActionPage(rtKey, undefined, objName)
+  detailPage(routeKey: string, objName: string) {
+    this.detailActionPage(routeKey, undefined, objName)
   },
   /** 对象编辑页：/{resources}/{id}/edit */
-  editPage(rtKey: string, objName: string, objId?: number | string) {
-    this.detailActionPage(rtKey, '编辑', objName, objId)
+  editPage(routeKey: string, objName: string, objId?: number | string) {
+    this.detailActionPage(routeKey, '编辑', objName, objId)
   },
   /** 对象运行页：/{resources}/{id}/start */
-  startPage(rtKey: string, objName: string, objId?: number | string) {
-    this.detailActionPage(rtKey, '运行', objName, objId)
+  startPage(routeKey: string, objName: string, objId?: number | string) {
+    this.detailActionPage(routeKey, '运行', objName, objId)
   },
 }

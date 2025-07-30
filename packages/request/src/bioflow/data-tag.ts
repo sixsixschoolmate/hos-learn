@@ -1,12 +1,14 @@
 import { getRestApiSet, type AxiosInstance } from '../utils'
 
 declare global {
-  interface BfDataTag {
+  interface BDataTag {
     id: number
+    label: string
+    value: string
   }
 }
 
 export default (axios: AxiosInstance) => {
-  const apiSet = getRestApiSet<BfDataTag>(axios, 'modules')
+  const apiSet = getRestApiSet<BDataTag>(axios, 'tags')
   return { ...apiSet }
 }

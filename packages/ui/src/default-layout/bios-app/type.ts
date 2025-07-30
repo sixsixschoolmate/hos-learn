@@ -2,7 +2,7 @@ export type BiosConfType = {
   /** 顶部导航栏配置 */
   breadcrumb: {
     confdata: {
-      [rtkey: string]: {
+      [routeKey: string]: {
         label: string
         urlpath: string
       }

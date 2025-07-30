@@ -9,7 +9,7 @@ import { DndProvider } from 'vue3-dnd'
 //@ts-ignore
 import { HTML5Backend } from 'react-dnd-html5-backend'
 
-import { useThemeStore } from '@bios/ui/default-layout'
+import { useThemeStore, biosNavi } from '@bios/ui/default-layout'
 import type { BiosConfType } from './type'
 
 
@@ -19,8 +19,17 @@ const { biosConf } = defineProps<{
 
 declare global {
     interface Window {
+        /** 表“全局加载等待中”的【响应式变量】 */
+        biosLoading: Ref<boolean>
+        /** 调用此函数执行异步函数可触发“全局加载等待中”效果 */
+        biosBlock: <T>(_1: () => Promise<T>, _2?: { reload?: boolean }) => Promise<T>
+        /** 提供设置导航栏数据的工具集 */
+        biosNavi: typeof biosNavi
+        /** bios-conf 文件提供的配置信息 */
         biosConf: BiosConfType
+        /** 重载当前页面 */
         reload: () => void
+        /** NaiveUI 提供的消息弹出组件 */
         $message: import('naive-ui').MessageApi
     }
 }
@@ -36,6 +45,21 @@ const themeStore = useThemeStore()
 
 biosConf.ui = biosConf.ui ?? {}
 window.biosConf = biosConf
+window.biosNavi = biosNavi
+window.biosLoading = ref(false)
+watch(window.biosLoading, v => console.log(`window.biosLoading=${v}`))
+window.biosBlock = async <T>(coro: () => T | Promise<T>, conf?: { reload?: boolean }) => {
+    window.biosLoading.value = true
+    try {
+        const result = await coro()
+        if (conf?.reload) window.reload()
+        return result
+    } catch (e) {
+        throw e
+    } finally {
+        window.biosLoading.value = false
+    }
+}
 window.reload = () => {
     alive.value = false
     setTimeout(() => nextTick(() => (alive.value = true)), 200)

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const alive = ref(true)
+import { BiosAppWrapper } from '@bios/ui/default-layout'
+import biosConf from './bios-conf'
 </script>
 
 <template>
-  <router-view v-if="alive" />
+  <BiosAppWrapper :bios-conf="biosConf" />
 </template>

@@ -1,3 +1,5 @@
+import type { BiosConfType } from '@bios/ui/default-layout'
+
 export default {
   breadcrumb: {
     confdata: {
@@ -13,7 +15,7 @@ export default {
       moduleimages: { label: '模块镜像', urlpath: 'module-containers' },
       servers: { label: '分析服务器', urlpath: 'servers' },
       files: { label: '我的文件', urlpath: 'server-volumes' },
-      
+
       reports: { label: '任务报告模板', urlpath: 'reports' },
       // quickmodule: { label: '轻模块(测试)', urlpath: 'quick-modules' },
       // fileformats: { label: '文件格式(测试)', urlpath: 'fileformats' },
@@ -32,4 +34,4 @@ export default {
   ui: {
     showOrgInfo: true,
   },
-}
+} as BiosConfType

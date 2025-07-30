@@ -19,8 +19,4 @@ import { createPinia } from 'pinia'
 const pinia = createPinia()
 app.use(pinia)
 
-import appConf from './app-conf'
-window.bios = { ...appConf }
-window.bios.ui = window.bios.ui ?? {}
-
 app.mount('#app')

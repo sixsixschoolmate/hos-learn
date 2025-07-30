@@ -1,4 +1,5 @@
-import { getListPaged, type MockMethod } from '../helper'
+// import { getList, type MockMethod } from '@bios/request/mock'
+import { getList, type MockMethod } from '../helper'
 
 const ALPHA_DIVERSITY = {
   id: 15,
@@ -333,6 +334,15 @@ export default [
   {
     url: '/api/modules/',
     method: 'get',
-    response: () => getListPaged([ALPHA_DIVERSITY], { page: 2, total: 32 }),
+    response: () =>
+      getList([ALPHA_DIVERSITY], {
+        total: 43,
+        modfify: (row, idx) => {
+          const id = idx % 5
+          row.name = `模块${idx}`
+          row.tags = [{ id, label: `测试${id}`, value: `test${id}` }]
+          return row
+        },
+      }),
   },
 ] as MockMethod[]
