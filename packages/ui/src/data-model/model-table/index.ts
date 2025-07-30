@@ -1,5 +1,4 @@
 export type { DataTableColumn } from 'naive-ui'
-export type { BaseRecord as BaseModel } from './types'
 export { default as ModelDataTable } from './index.vue'
 export { default as PosterModal } from './poster-modal.vue'
 export { default as PosterUploader } from './poster-uploader.vue'

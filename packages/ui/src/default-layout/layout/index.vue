@@ -8,36 +8,36 @@
 import { computed } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { NLayout, NLayoutHeader, NLayoutContent, NCard } from 'naive-ui'
-import { css } from "@bios/utils"
+import { px, mcalc } from "@bios/utils/css"
 import { useDefaultLayoutStore, defaultLayoutConf as DLC } from './store'
 
 const route = useRoute()
 const store = useDefaultLayoutStore()
 
 const rightStyle = computed<StyleData>(() => ({
-    marginLeft: css.px(DLC.NAVI_MARGIN_LEFT + store.siderWidth),
-    marginRight: css.px(DLC.NAVI_MARGIN_RIGHT),
+    marginLeft: px(DLC.NAVI_MARGIN_LEFT + store.siderWidth),
+    marginRight: px(DLC.NAVI_MARGIN_RIGHT),
     transition: 'margin-left 250ms',
 }))
 
 const headerStyle = computed<StyleData>(() => ({
     width: store.topboxWidth,
-    height: css.px(DLC.NAVI_HEIGHT),
-    marginTop: css.px((DLC.MENU_HEADER_HEIGHT - DLC.NAVI_HEIGHT) / 2),
+    height: px(DLC.NAVI_HEIGHT),
+    marginTop: px((DLC.MENU_HEADER_HEIGHT - DLC.NAVI_HEIGHT) / 2),
     transition: 'width 250ms',
     position: 'fixed',
     top: 0,
 }))
 
-const contentStyle: StyleData = { marginTop: css.px(DLC.MENU_HEADER_HEIGHT) }
+const contentStyle: StyleData = { marginTop: px(DLC.MENU_HEADER_HEIGHT) }
 
 const contentBodyStyle: StyleData = {
-    height: css.mcalc('100vh', DLC.MENU_HEADER_HEIGHT),
+    height: mcalc('100vh', DLC.MENU_HEADER_HEIGHT),
     overflowY: route.meta.contentScrollingDisabled ? 'hidden' : 'auto',
 }
 
 const cardContentStyle: StyleData = {
-    padding: css.px(DLC.CONTENT_PADDING),
+    padding: px(DLC.CONTENT_PADDING),
     height: route.meta.contentScrollingDisabled ? '100%' : 'auto'
 }
 </script>

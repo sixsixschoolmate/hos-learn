@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { isEmpty } from 'lodash'
 import { NTooltip, type TooltipProps } from 'naive-ui'
-import { css } from '@bios/utils'
+import { px } from '@bios/utils/css'
 
 export interface Props {
     content?: string
@@ -11,7 +11,7 @@ export interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), { width: 500 })
-const style = computed(() => ({ maxWidth: css.px(props.width) }))
+const style = computed(() => ({ maxWidth: px(props.width) }))
 </script>
 
 <template>

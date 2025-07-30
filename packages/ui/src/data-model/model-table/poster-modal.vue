@@ -1,12 +1,12 @@
-<script setup lang="ts" generic="T extends BaseRecord">
+<script setup lang="ts" generic="T extends BaseModel">
 import { NModal } from 'naive-ui'
 import { raiseUnless } from '@bios/utils'
-import { type BaseRecord, type PosterData } from './types'
+import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
 import PosterUploader from './poster-uploader.vue'
 
 const props = withDefaults(
   defineProps<{
-    data: PosterData<T>
+    data: ModelPosterData<T>
     /** 浏览模式下必须提供该配置 */
     viewOptions?: {
       imgId: string

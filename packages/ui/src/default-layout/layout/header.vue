@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { NCard } from 'naive-ui'
-import { css } from '@bios/utils'
+import { px } from '@bios/utils/css'
 import { defaultLayoutConf as DLC } from './store'
 import { UserButton, type UserButtonProps } from '../user'
 import { BreadcrumbCard } from '../breadcrumb'
 
-defineProps<{userButtonProps?: UserButtonProps}>()
+defineProps<{ userButtonProps?: UserButtonProps }>()
 
 const themeOverrides = { borderRadius: '2px' }
 const style: StyleDataSet = {
     card: {
-        height: css.px(DLC.NAVI_HEIGHT),
+        height: px(DLC.NAVI_HEIGHT),
         boxShadow: '1px 1px 2px var(--n-border-color)',
     },
     cardContent: {
@@ -19,7 +19,7 @@ const style: StyleDataSet = {
         alignItems: 'center',
         justifyContent: 'space-between',
     },
-    divider: { height: css.px(DLC.NAVI_HEIGHT) },
+    divider: { height: px(DLC.NAVI_HEIGHT) },
 }
 </script>
 

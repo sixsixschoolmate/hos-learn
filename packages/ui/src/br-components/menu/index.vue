@@ -3,7 +3,7 @@ import { isNil } from 'lodash'
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { NPopselect, NCollapseTransition } from 'naive-ui'
-import { computedRef } from '@bios/utils'
+import { computedRef } from '@bios/utils/ex-vue'
 import { BrTooltip } from '../tooltip'
 import type { KeyType, MenuOption } from './type'
 

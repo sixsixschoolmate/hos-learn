@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 import { NLayoutSider, NCard, NDivider } from 'naive-ui'
 import { useLocalStorage } from '@vueuse/core'
 
-import { css } from '@bios/utils'
+import { px } from '@bios/utils/css'
 import { BrMenu, type BrMenuOption } from '../../br-components/menu'
 import { useBreadcrumbStore } from '../breadcrumb'
 import { useDefaultLayoutStore, defaultLayoutConf as DLC } from '.'
@@ -34,13 +34,13 @@ const setCollapsed = (v: boolean) => {
 
 const styled = computed<StyleDataSet>(() => ({
     logoWrapper: {
-        width: css.px(DLC.MENU_COLLAPSED_WIDTH - 8),
-        height: css.px(DLC.MENU_COLLAPSED_WIDTH - 8),
+        width: px(DLC.MENU_COLLAPSED_WIDTH - 8),
+        height: px(DLC.MENU_COLLAPSED_WIDTH - 8),
         marginLeft: '2px',
     },
     titleWrapper: {
-        width: layoutStore.isSiderCollapsed ? 0 : css.px(DLC.MENU_EXPANDED_WIDTH - DLC.MENU_COLLAPSED_WIDTH),
-        height: css.px(DLC.MENU_COLLAPSED_WIDTH),
+        width: layoutStore.isSiderCollapsed ? 0 : px(DLC.MENU_EXPANDED_WIDTH - DLC.MENU_COLLAPSED_WIDTH),
+        height: px(DLC.MENU_COLLAPSED_WIDTH),
         opacity: layoutStore.isSiderCollapsed ? 0 : 1,
     },
 }))
@@ -58,8 +58,7 @@ const expandedKeys = useLocalStorage('main-menu.expanded-keys', [])
         <n-card content-style="padding:0" header-style="padding: 0" class="min-h-screen rounded-none"
             :style="cardStyle">
             <template #header>
-                <div class="fx-l cursor-pointer" :style="{ height: css.px(DLC.MENU_HEADER_HEIGHT) }"
-                    @click="clickSiteLogo">
+                <div class="fx-l cursor-pointer" :style="{ height: px(DLC.MENU_HEADER_HEIGHT) }" @click="clickSiteLogo">
                     <img :src="logoPath" :style="styled.logoWrapper" />
                     <div v-show="showTitle" :style="styled.titleWrapper" class="fx-l duration-300 p-2">
                         <slot name="title">

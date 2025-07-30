@@ -20,8 +20,8 @@ import {
     useDestroyButton,
     useRunningButton,
     type DataTableColumn,
-    type BaseModel,
 } from '../model-table'
+import type { BaseModel } from '@bios/interfaces/models'
 
 export type BfModule = BaseModel & { bindings: { chart: { id: number; name: string } }[] }
 

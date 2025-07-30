@@ -5,7 +5,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./globals": "./src/globals.ts",
-    "./apiset": "./src/apiset.ts"
+    "./apiset": "./src/apiset.ts",
+    "./models": "./src/models/index.ts"
   },
   "dependencies": {},
   "devDependencies": {}

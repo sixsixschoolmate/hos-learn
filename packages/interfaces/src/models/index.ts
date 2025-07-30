@@ -1,6 +1,5 @@
-import type { UnwrapRef } from 'vue'
-
-export interface BaseRecord {
+/** 资源模型的底模 */
+export interface BaseModel {
   id: number
   name: string
   poster?: string | null
@@ -14,10 +13,10 @@ export interface BaseRecord {
   }
 }
 
-export type PosterData<T> = {
+/** 资源海报的展示数据 */
+export type ModelPosterData<T> = {
   show: boolean
   mode: 'view' | 'edit' | null
   src: string
-  // record: T | UnwrapRef<T> | null
   record: T | null
 }
