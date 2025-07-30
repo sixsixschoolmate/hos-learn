@@ -4,6 +4,11 @@ export interface BaseModel {
   name: string
   poster?: string | null
   description?: string
+  tags?: BDataTag[]
+  created_at?: number
+  created_by?: { id: number; name: string }
+  updated_at?: number
+  updated_by?: { id: number; name: string }
   /** 用户对该数据实例的操作权限信息 */
   permissions?: {
     [key: string]: boolean

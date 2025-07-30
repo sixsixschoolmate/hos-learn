@@ -1,27 +1,78 @@
-import { h, ref, type VNode } from 'vue'
+// 这里是操作列以及按钮组的定义
+import { computed, ref, h, type Ref, type VNode } from 'vue'
 import { NButtonGroup, NCheckbox, NCheckboxGroup, NPopover, type DataTableColumn } from 'naive-ui'
 import IFilter from '~icons/gridicons/filter'
+import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
+import type { ApiSetInfo } from '@bios/interfaces/apiset'
+import { operationButtonQueryDict } from './use-operation-buttons'
 
-type OperationItem<T> = {
-  /** 操作名称 */
-  label: string
+export type OperationItem<T extends BaseModel = any> = {
   /** 操作UID */
   key: string
   /** 该操作是否展示在操作列中 */
-  checked: boolean
+  checked?: boolean
+  /** 操作名称 */
+  label?: string
   /** 渲染操作按钮的函数 */
-  render: (_1: T) => VNode
+  render?: (_1: T) => VNode
 }
 
-type UseOperationColumnOption<T> = {
-  items: OperationItem<T>[]
-  /** 展示更多操作选择面板 */
-  checkable?: boolean
+type _Option<T extends BaseModel> = {
+  apiSet: ApiSetInfo<T>
+  obpm: boolean
+  routeKey: string
 }
 
-export const useOperationColumn = <T>(options: UseOperationColumnOption<T>) => {
-  const { items, checkable } = Object.assign({ checkable: true }, options)
+export type OperationKeyType = OperationItem | string
+
+const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], options: _Option<T>) => {
+  const { obpm, routeKey, apiSet } = options
+  const items: Required<OperationItem<T>>[] = []
+  let posterData: Ref<ModelPosterData<T>> | null = null
+  let posterImgId: string | null = null
+  for (const d of keys) {
+    const key = typeof d === 'string' ? d : d.key
+    const checked = typeof d === 'string' ? true : d.checked ?? true
+    if (key === 'poster') {
+      const useButton = operationButtonQueryDict[key]
+      const { config, data, elementId } = useButton<T>(checked, obpm)
+      posterData = data
+      posterImgId = elementId
+      items.push(config())
+    } else if (key === 'detail') {
+      const useButton = operationButtonQueryDict[key]
+      const { config } = useButton(checked, obpm, { routeKey })
+      items.push(config())
+    } else if (key === 'edit') {
+      const useButton = operationButtonQueryDict[key]
+      const { config } = useButton(checked, obpm, { routeKey })
+      items.push(config())
+    } else if (key === 'export') {
+      const useButton = operationButtonQueryDict[key]
+      const { config } = useButton(checked, obpm, { confirm: r => apiSet.export(r.id) })
+      items.push(config())
+    } else if (key === 'destroy') {
+      const useButton = operationButtonQueryDict[key]
+      const { config } = useButton(checked, obpm, { confirm: r => apiSet.destroy(r.id) })
+      items.push(config())
+    } else if (key === 'running') {
+      const useButton = operationButtonQueryDict[key]
+      const { config } = useButton(checked, obpm, { routeKey })
+      items.push(config())
+    }
+  }
+  return { items, posterData, posterImgId }
+}
+
+/** 用于渲染【列表页】的操作列和按钮组 */
+export const useOperationColumn = <T extends BaseModel>(checkable: boolean, keys: OperationKeyType[], options: _Option<T>) => {
+  const { items, posterData, posterImgId } = useOperationItems(keys, options)
   const checked = ref<string[]>(items.filter(d => d.checked).map(d => d.key))
+  const render = (row: T) => {
+    return h(NButtonGroup, { size: 'small' }, () => {
+      return items.filter(d => checked.value!.includes(d.key)).map(d => d.render(row))
+    })
+  }
   const column = computed<DataTableColumn<T>>(() => ({
     key: '$operations',
     title: () => {
@@ -56,13 +107,16 @@ export const useOperationColumn = <T>(options: UseOperationColumnOption<T>) => {
       )
       return h('div', { class: 'fx-c' }, ['操作', oList])
     },
-    render: (row: T) => {
-      return h(NButtonGroup, { size: 'small' }, () => {
-        return items.filter(d => checked.value!.includes(d.key)).map(d => d.render(row))
-      })
-    },
+    render,
     width: Math.max(65 * checked.value.length + 40, 80),
     align: 'center',
   }))
-  return { checked, column }
+  return { checked, column, render, posterData, posterImgId }
+}
+
+/** 用于渲染【详情页】的操作按钮组 */
+export const useOperationButtonGroup = <T extends BaseModel>(keys: OperationKeyType[], options: _Option<T>) => {
+  const { items, posterData, posterImgId } = useOperationItems(keys, options)
+  const render = (row: T) => h(NButtonGroup, { size: 'small' }, () => items.map(d => d.render(row)))
+  return { render, posterData, posterImgId }
 }

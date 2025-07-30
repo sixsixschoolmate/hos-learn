@@ -14,7 +14,6 @@ export type BiosConfType = {
     posterSize?: number
   }
   site: {
-    alwaysNewPage?: boolean
-    $target?: string
+    defaultTarget?: '_blank' | '_self' | '_parent' | '_top' | string
   }
 }

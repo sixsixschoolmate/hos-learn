@@ -1,6 +1,5 @@
 import type { Ref } from 'vue'
 import { ref, watch, computed } from 'vue'
-import { useRoute } from 'vue-router'
 import { cloneDeep, debounce } from 'lodash'
 
 /**
@@ -36,9 +35,4 @@ export function computedRef<T>(
   }
   Object.defineProperty(data, 'reset', { value: reset })
   return data as Ref<T> & { reset: typeof reset }
-}
-
-export const useRoutePk = () => {
-  const route = useRoute()
-  return parseInt((route.params as any).pk as string)
 }

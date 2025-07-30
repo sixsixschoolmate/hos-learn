@@ -1,20 +1,15 @@
+// 标签过滤器和搜索过滤器
 import { debounce, get, set } from 'lodash'
 import { computed, ref, type Ref } from 'vue'
 
-export interface Tag {
-  id: number
-  label: string
-  value: string
-}
-
 /** 数据标签过滤器 */
-export const useTagFilter = <T extends { tags?: Tag[] }>(records: Ref<T[]>) => {
+export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>) => {
   const isTagFilterShown = ref(true)
   const activeTagIndex = ref(0)
   const tagOptions = computed(() => {
     // 标签统计
     const pks: number[] = []
-    const qdict: Record<number, Tag> = {}
+    const qdict: Record<number, BDataTag> = {}
     const countdict: Record<number, number> = {}
     records.value.forEach(rec => {
       rec.tags?.forEach(tag => {

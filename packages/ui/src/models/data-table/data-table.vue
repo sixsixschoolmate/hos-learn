@@ -1,10 +1,10 @@
-<script setup lang="ts" generic="T extends {id: number; tags?: Tag[]; }">
+<script setup lang="ts" generic="T extends {id: number; tags?: BDataTag[]; }">
 import { NCollapseTransition, NTag, NButton, NDivider, NDataTable, type DataTableColumn } from 'naive-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { computedRef } from '@bios/utils/vue'
 import { BrTooltip } from '../../br-components/tooltip'
-import { useTagFilter, useKeywordFilter, type Tag } from './use-filters'
+import { useTagFilter, useKeywordFilter } from './use-filters'
 
 const router = useRouter()
 

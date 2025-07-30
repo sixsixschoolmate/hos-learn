@@ -2,8 +2,7 @@
 import { moduleApi } from '@/api'
 import { ModuleDataTable } from '@bios/ui/models'
 
-const routeKey = 'modules'
-window.biosNavi.list(routeKey)
+window.biosNavi.list('modules')
 const { data: records } = useRequest(() => window.biosBlock(moduleApi.list))
 </script>
 

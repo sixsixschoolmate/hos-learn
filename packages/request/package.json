@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "exports": {
-    "./utils": "./src/utils/index.ts",
     "./bioflow": "./src/bioflow/index.ts",
-    "./mock": "./src/mock/index.ts"
+    "./mock": "./src/mock/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./use": "./src/use.ts"
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*",

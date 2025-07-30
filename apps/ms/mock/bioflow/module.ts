@@ -4,7 +4,8 @@ import { getList, type MockMethod } from '../helper'
 const ALPHA_DIVERSITY = {
   id: 15,
   uuid: 'e21d2f36-e6aa-4a1a-85f6-f82fbc5f4f6b',
-  description: '',
+  description:
+    '# Introduction\n\nModule **Alpha diversity** calculates the alpha diversity of samples using multiple methods based on the profiling from different taxonomy levels.\n\nCurrent available methods are:\n\n- `shannon` (default)\n- `simpson`\n- `invsimpson`\n- `ACE`\n- `Chao1`\n- `observedSpecies`\n\nCurrent available testing methods are:\n\n- `t.test` (default)\n- `wilcox.test`\n- `kruskal.test`\n- `aov`',
   created_by: { id: 1, name: '管理员' },
   updated_by: { id: 1, name: '管理员' },
   created_at: 1751345534771,

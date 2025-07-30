@@ -1,1 +1,1 @@
-export { default as ModuleDataTable } from './index.vue'
+export { default as ModuleDataTable } from './data-table.vue'

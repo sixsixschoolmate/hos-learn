@@ -81,8 +81,8 @@ export const biosNavi = {
     }
   },
   /** 对象详情页：/{resources}/{id} */
-  detailPage(routeKey: string, objName: string) {
-    this.detailActionPage(routeKey, undefined, objName)
+  detail(rtk: string, name: string) {
+    this.detailActionPage(rtk, undefined, name)
   },
   /** 对象编辑页：/{resources}/{id}/edit */
   editPage(routeKey: string, objName: string, objId?: number | string) {

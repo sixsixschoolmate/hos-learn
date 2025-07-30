@@ -1,3 +1,4 @@
+// 这里是操作列用到的所有按钮
 import { h, ref, type Ref } from 'vue'
 import { NButton, NPopconfirm } from 'naive-ui'
 import IPoster from '~icons/uil/image-upload'
@@ -13,8 +14,7 @@ export const usePosterButton = <T extends BaseModel>(checked: boolean, obpm: boo
   const elementId = options?.elementId ?? 'bios-modal-poster-img'
   const data: Ref<ModelPosterData<T>> = ref({ show: false, mode: null, src: '', record: null })
 
-  const config = (options: { tableKeyRef: Ref<number> }) => {
-    const { tableKeyRef } = options
+  const config = (options?: { tableKeyRef?: Ref<number> }) => {
     const render = (row: T) => {
       return h(
         NButton,
@@ -22,7 +22,9 @@ export const usePosterButton = <T extends BaseModel>(checked: boolean, obpm: boo
           type: 'default',
           disabled: obpm && !row.permissions?.can_edit,
           onClick: () => {
-            tableKeyRef.value = tableKeyRef.value + 1
+            if (options?.tableKeyRef) {
+              options.tableKeyRef.value = options.tableKeyRef.value + 1
+            }
             data.value = { show: true, mode: 'edit', src: row.poster ?? '/logo.jpg', record: row }
           },
         },
@@ -48,7 +50,8 @@ export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boo
             else {
               raiseUnless(options.routeKey, '默认跳转到详情页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到详情页时需要提供资源的 ID')
-              window.open(`/${options.routeKey}/${row.id}`, window.biosConf.site.$target)
+              const target = window.biosConf.site.defaultTarget
+              window.open(`/${options.routeKey}/${row.id}`, target)
             }
           },
         },
@@ -73,7 +76,7 @@ export const useEditButton = <T extends BaseModel>(checked: boolean, obpm: boole
             else {
               raiseUnless(options.routeKey, '默认跳转到编辑页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到编辑页时需要提供资源的 ID')
-              const target = window.biosConf.site.$target
+              const target = window.biosConf.site.defaultTarget
               window.open(`/${options.routeKey}/${row.id}/edit`, target)
             }
           },
@@ -138,7 +141,7 @@ export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: bo
             else {
               raiseUnless(options.routeKey, '默认跳转到运行页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到运行页时需要提供资源的 ID')
-              const target = window.biosConf.site.$target
+              const target = window.biosConf.site.defaultTarget
               window.open(`/${options.routeKey}/${row.id}/running`, target)
             }
           },
@@ -149,4 +152,13 @@ export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: bo
     return { label: '运行', key: 'running', checked, render }
   }
   return { config }
+}
+
+export const operationButtonQueryDict = {
+  poster: usePosterButton,
+  detail: useDetailButton,
+  edit: useEditButton,
+  export: useExportButton,
+  destroy: useDestroyButton,
+  running: useRunningButton,
 }

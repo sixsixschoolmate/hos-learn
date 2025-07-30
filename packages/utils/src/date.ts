@@ -1,3 +1,4 @@
+import { isNil } from 'lodash'
 import { onUnmounted, ref } from 'vue'
 
 export const useDateNow = (interval?: number) => {
@@ -8,7 +9,7 @@ export const useDateNow = (interval?: number) => {
 }
 
 /** 将毫秒时间格式化成 '2 天 3 时 4 分 6 秒' 这样的字符串 */
-export function formatSpanMilliseconds(milliseconds: number) {
+export const formatSpanMilliseconds = (milliseconds: number) => {
   let seconds = Math.floor(milliseconds / 1000)
   let minutes = Math.floor(seconds / 60)
   let hours = Math.floor(minutes / 60)
@@ -33,4 +34,22 @@ export function formatSpanMilliseconds(milliseconds: number) {
     result += seconds + '秒'
   }
   return result.trim()
+}
+
+export const formatMilliseconds = (milliseconds: number) => {
+  return new Date(milliseconds)
+    .toLocaleString('zh-CN', {
+      timeZone: 'Asia/Shanghai',
+      year: '2-digit',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    })
+    .replace(/\//g, '-')
+}
+
+export const formatMillisecondsEx = (num: number | null | undefined) => {
+  return isNil(num) ? undefined : formatMilliseconds(num)
 }

@@ -1,4 +1,5 @@
-import { h } from 'vue'
+// 这里是数据表的常用列
+import { h, type Ref } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
 import { raiseUnless } from '@bios/utils/exjs'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
@@ -51,6 +52,7 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
     key: 'name',
     render: (row: T) => {
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
+      // @ts-ignore
       const target = window.biosConf.site.$target
       const vTitle = h(
         BrTooltip,
@@ -63,6 +65,7 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
       raiseUnless(options.poster.active, '启用资源海报时需要提供海报模态框绑定的响应式数据')
       const defaultPoster = options.poster.default ?? '/logo.jpg'
       const src = row.poster ?? defaultPoster
+      // @ts-ignore
       const width: number = window.biosConf.ui!.posterSize ?? 28
       const activeRef = options.poster!.active!
       // 展示资源海报，点击将海报设为激活状态

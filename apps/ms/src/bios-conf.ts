@@ -35,6 +35,6 @@ export default {
     showOrgInfo: true,
   },
   site: {
-    alwaysNewPage: false,
+    defaultTarget: '_self',
   },
 } as BiosConfType
