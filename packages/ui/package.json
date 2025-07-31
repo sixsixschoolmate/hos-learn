@@ -11,6 +11,7 @@
   "dependencies": {
     "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
+    "dnd-core": "^16.0.1",
     "dompurify": "^3.2.6",
     "he": "^1.2.0",
     "highlight.js": "^11.11.1",

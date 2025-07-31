@@ -3,9 +3,8 @@ import { useBlockedRetrieve } from '@bios/request/use'
 import { ModelDetailFrame, ModuleDetailTabs } from '@bios/ui/models'
 import { moduleApi } from '@/api'
 
-const routeKey = 'modules'
 const operationKeys = ['poster', 'edit', 'export', 'running', 'destroy']
-const { record } = useBlockedRetrieve(moduleApi.retrieve, routeKey)
+const { record } = useBlockedRetrieve(moduleApi.retrieve, moduleApi.routeKey, 'detail')
 </script>
 
 <template>
