@@ -73,8 +73,12 @@ export const methods = {
     method: 'get',
     timeout: 1000,
     rawResponse(req, res) {
+      const m = /\/(\w+)\/(\d+)\/export/.exec(req.url)!
+      const rtk = m[1]
+      const pk = m[2]
+      const filename = `${rtk}.${pk}.json`
       res.setHeader('Content-Type', 'application/json')
-      res.setHeader('Content-Disposition', 'attachment; filename="example.json"')
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
       res.end(JSON.stringify(record))
     },
   }),
