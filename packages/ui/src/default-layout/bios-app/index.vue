@@ -46,7 +46,7 @@ biosConf.site = biosConf.site ?? {}
 window.biosConf = biosConf
 window.biosNavi = biosNavi
 window.biosLoading = ref(false)
-watch(window.biosLoading, v => console.log(`window.biosLoading=${v}`))
+// watch(window.biosLoading, v => console.log(`window.biosLoading=${v}`))
 window.biosBlock = async <T>(coro: () => T | Promise<T>, conf?: { reload?: boolean }) => {
     window.biosLoading.value = true
     try {

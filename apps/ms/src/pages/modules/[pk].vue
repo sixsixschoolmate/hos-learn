@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { moduleApi } from '@/api'
-import { ModelDetailFrame, ModuleDetailTabs } from '@bios/ui/models'
 import { useBlockedRetrieve } from '@bios/request/use'
+import { ModelDetailFrame, ModuleDetailTabs } from '@bios/ui/models'
+import { moduleApi } from '@/api'
 
 const routeKey = 'modules'
 const operationKeys = ['poster', 'edit', 'export', 'running', 'destroy']

@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 import type { DataTableColumn } from 'naive-ui'
 import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import { useNameColumn, getIdColumn, getCreatedAtColumn, getCreatedByColumn, getUpdatedAtColumn, getUpdatedByColumn } from './use-columns'
-import { useOperationColumn, type OperationKeyType } from './use-operation-column'
+import { useOperationColumn, type OperationItem, type OperationKeyType } from './use-operation-column'
 import ModelDataTable from './data-table.vue'
 import PosterModal from './poster-modal.vue'
 
@@ -17,6 +17,9 @@ const props = defineProps<{
   extraColumns?: () => DataTableColumn<T>[]
 }>()
 const { obpm, routeKey, apiSet, operationKeys } = props
+const emit = defineEmits<{
+  (e: "update:operation-keys", _1: OperationItem[]): void,
+}>()
 
 /** 启用 poster 按钮时，此RV用于修改海报后刷新表格的显示 */
 const tableKey = ref(1)
@@ -25,14 +28,21 @@ const tableKey = ref(1)
 const checkedRowKeys = ref<number[]>([])
 
 /** 是否显示复选框列 */
-const showSelectionColumn = ref(false)
+const showSelectionColumn = useLocalStorage("bios-module-list-show-selection-column", false)
 
 //== 数据表列和操作按钮 ==//
 
 // 启用 poster 时，activePosterRef, posterImgId 才有值
-const { column: operColumn, posterData: activePosterRef, posterImgId } = useOperationColumn(
+const { column: operColumn, checked, posterData: activePosterRef, posterImgId } = useOperationColumn(
   true, operationKeys, { obpm, routeKey, apiSet, tableKeyRef: tableKey }
 )
+
+// 操作列按钮的 checked 状态变更时同步给父组件的 operationKeys
+watch(checked, vs => emit("update:operation-keys",
+  operationKeys.map(d => {
+    const key = typeof d === 'string' ? d : d.key
+    return { key, checked: vs.includes(key) }
+  })))
 
 const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: true, active: activePosterRef! } })
 

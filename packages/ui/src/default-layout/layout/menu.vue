@@ -48,7 +48,7 @@ const styled = computed<StyleDataSet>(() => ({
 const router = useRouter()
 const clickSiteLogo = () => router.push('/')
 
-const expandedKeys = useLocalStorage('main-menu.expanded-keys', [])
+const expandedKeys = useLocalStorage('bios-main-menu-expanded-keys', [])
 </script>
 
 <template>

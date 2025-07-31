@@ -31,7 +31,14 @@ export default defineConfig(({ mode }) => {
       VueRouter({ dts: VITE_DATA + '/typed-router.d.ts' }),
       Layouts(),
       AutoImport({
-        imports: ['vue', { 'vue-request': ['useRequest'] }],
+        imports: [
+          'vue',
+          {
+            'vue-router': ['useRouter'],
+            'vue-request': ['useRequest'],
+            '@vueuse/core': ['useLocalStorage'],
+          },
+        ],
         eslintrc: {
           enabled: true,
           filepath: VITE_DATA + '/eslintrc-auto-import.json',

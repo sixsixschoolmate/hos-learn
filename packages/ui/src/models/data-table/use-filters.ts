@@ -4,8 +4,8 @@ import { computed, ref, type Ref } from 'vue'
 
 /** 数据标签过滤器 */
 export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>) => {
-  const isTagFilterShown = ref(true)
-  const activeTagIndex = ref(0)
+  const isTagFilterShown = useLocalStorage('bios-module-list-show-tag-filter', true)
+  const activeTagIndex = useLocalStorage('bios-module-list-active-tag-index', 0)
   const tagOptions = computed(() => {
     // 标签统计
     const pks: number[] = []
@@ -36,12 +36,9 @@ export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>)
     return [all, ...orderedOptions]
   })
   const filterOnTag = (seqs: T[]) => {
-    // 无效索引
-    if (!tagOptions.value[activeTagIndex.value]) activeTagIndex.value = 0
-    // 所有
-    if (activeTagIndex.value === 0) return [...seqs]
-    // 特定标签
-    const opt = tagOptions.value[activeTagIndex.value]
+    const index = tagOptions.value[activeTagIndex.value] ? activeTagIndex.value : 0
+    if (index === 0) return [...seqs]
+    const opt = tagOptions.value[index]
     return seqs.filter(d => {
       if (d.tags) {
         for (const tag of d.tags) {

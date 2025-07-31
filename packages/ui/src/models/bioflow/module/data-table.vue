@@ -19,15 +19,7 @@ const props = withDefaults(
         operationKeys?: OperationKeyType[]
     }>(), {
     obpm: false,
-    routeKey: 'modules',
-    operationKeys: () => [
-        { key: 'poster', checked: false },
-        { key: 'detail', checked: true },
-        { key: "edit", checked: true },
-        { key: "export", checked: false },
-        { key: "running", checked: true },
-        { key: "destroy", checked: false },
-    ]
+    routeKey: 'modules'
 })
 
 const extraColumns = () => [{
@@ -40,8 +32,19 @@ const extraColumns = () => [{
         return h('div', { class: 'fy-l' }, vnodes)
     },
 }]
+
+const operationKeys = useLocalStorage("bios-module-list-operations",
+    props.operationKeys ?? [
+        { key: 'poster', checked: false },
+        { key: 'detail', checked: true },
+        { key: "edit", checked: true },
+        { key: "export", checked: false },
+        { key: "running", checked: true },
+        { key: "destroy", checked: false },
+    ])
 </script>
 
 <template>
-    <ModelDataTableWrap2 v-bind="props" :extra-columns="extraColumns" />
+    <ModelDataTableWrap2 :api-set="apiSet" :records="records" :obpm="obpm" :route-key="routeKey"
+        v-model:operation-keys="operationKeys" :extra-columns="extraColumns" />
 </template>

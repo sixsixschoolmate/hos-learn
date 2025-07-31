@@ -93,7 +93,9 @@ export const useOperationColumn = <T extends BaseModel>(checkable: boolean, keys
               NCheckboxGroup,
               {
                 value: checked.value,
-                onUpdateValue: vs => (checked.value = vs as string[]),
+                onUpdateValue: vs => {
+                  checked.value = vs as string[]
+                },
               },
               () => {
                 // 选项
