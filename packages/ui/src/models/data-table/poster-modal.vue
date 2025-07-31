@@ -23,10 +23,19 @@ if (props.data.mode === 'view') {
 } else {
   raiseUnless(props.editOptions, "编辑模式下必须指定 editOptions")
 }
+const emit = defineEmits<{ (e: "finish", _1: T, _2: { success: boolean; path?: string }): void }>()
 
 const title = computed(() => `${props.data.record!.name} 的海报`)
 const upload = (file: string | File) => props.editOptions!.upload(props.data.record!, file)
-const finish = (res: { success: boolean; path?: string }) => { console.log(res) }
+const finish = (res: { success: boolean; path?: string }) => {
+  if (res.success) {
+    props.data.record!.poster = res.path
+    props.data.show = false
+    props.data.src = ""
+    props.data.mode = null
+  }
+  emit('finish', props.data.record!, res)
+}
 </script>
 
 <template>

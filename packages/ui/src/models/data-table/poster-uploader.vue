@@ -43,7 +43,7 @@ const updateLogo = async () => {
     return
   }
   try {
-    const res = await props.upload(file)
+    const res = await window.biosBlock(() => props.upload(file))
     emit("finished", { success: true, ...res })
   } catch (reason) {
     emit("finished", { success: false })
@@ -56,7 +56,8 @@ const updateLogo = async () => {
 <template>
   <n-card>
     <template #header>{{ title }}</template>
-    <n-upload v-model:file-list="fileList" @before-upload="beforeUpload" @update:file-list="updateFileList">
+    <n-upload v-model:file-list="fileList" accept=".png,.jpg,.jpeg,.webp" @before-upload="beforeUpload"
+      @update:file-list="updateFileList">
       <n-upload-dragger>
         <div style="margin-bottom: 12px">
           <i-clarity-upload-line class="w-64px h-64px" />
