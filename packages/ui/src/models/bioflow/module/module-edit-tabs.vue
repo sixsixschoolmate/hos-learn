@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { get } from 'lodash'
+import { get, pick } from 'lodash'
+import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
-import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
+import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 
 const props = defineProps<{ record: BModule; tags: BDataTag[]; api: ApiType<BModule> }>()
 const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")
+const origin = cloneDeep(props.record)
+const record = ref(cloneDeep(props.record))
 
 const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()
@@ -16,10 +19,14 @@ const refs = { base: baseRef, params: paramRef, outputs: outputRef, extra: extra
 
 const save = async () => {
   const xref = get(refs, tabValue.value)
-  const delta = await xref.value!.getValidatedData()
+  let delta = await xref.value!.getValidatedData()
   if (isEmpty(delta)) return window.$message.info("没有修改内容")
-  await props.api.update(props.record.id, delta)
+  delta = diffObjects(pick(origin, Object.keys(delta)), delta)
+  if (isEmpty(delta)) return window.$message.info("没有修改内容")
+  const res = await props.api.update(record.value.id, delta)
   window.$message.success("保存成功")
+  Object.assign(origin, res)
+  record.value = res
 }
 </script>
 

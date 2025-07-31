@@ -1,3 +1,5 @@
+import { get } from 'lodash'
+
 export interface GetListOption<T> {
   total: number
   updateIdValue?: boolean // 使数据 id 值与索引保持一致
@@ -48,6 +50,11 @@ const getListPaged = <T>(demo: T[], options: GetListPagedOption<T>) => {
 
 type UrlTyle = string | RegExp
 
+const getPk = (url: string) => {
+  const m = /\/(\w+)\/(\d+)\//.exec(url)!
+  return parseInt(m[2])
+}
+
 export const methods = {
   list: <T>(url: UrlTyle, demo: T[], options: GetListOption<T>) => ({
     url,
@@ -61,14 +68,23 @@ export const methods = {
     response: () => record,
     timeout: 500,
   }),
+  update: (url: UrlTyle, record: any) => ({
+    url,
+    method: 'patch',
+    statusCode: 200,
+    timeout: 500,
+    response: ({ url, body, query, headers }) => {
+      const pk = getPk(url)
+      return { ...record, id: pk, ...body }
+    },
+  }),
   destroy: (url: UrlTyle) => ({
     url,
     method: 'delete',
     statusCode: 204,
     timeout: 500,
     rawResponse(req, res) {
-      const m = /\/(\w+)\/(\d+)\//.exec(req.url)!
-      const pk = parseInt(m[2])
+      const pk = getPk(req.url)
       res.statusCode = pk < 5 ? 403 : 204
       res.end()
     },

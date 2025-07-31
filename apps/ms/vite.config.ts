@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
           {
             'vue-router': ['useRouter'],
             'vue-request': ['useRequest'],
-            '@vueuse/core': ['useLocalStorage'],
+            '@vueuse/core': ['useLocalStorage', 'watchOnce'],
             '@bios/utils/vue': ['computedRef', 'hashableTabRef'],
             lodash: ['cloneDeep', 'isNil', 'isEmpty'],
           },
