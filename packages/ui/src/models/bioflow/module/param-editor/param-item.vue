@@ -1,21 +1,7 @@
 <script setup lang="ts">
-import type { FormItemRule } from 'naive-ui';
+import { isEmpty, isNil, truncate } from 'lodash'
+import type { FormItemRule } from 'naive-ui'
 import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '../../../../br-components'
-
-const props = defineProps<{ index: number; value: BModuleParam }>()
-const emit = defineEmits<{
-  (e: "update:value", _1: BModuleParam): void;
-  (e: 'move', _from: number, _to: number): void;
-  (e: 'remove', index: number): void;
-}>()
-
-const param = ref(props.value)
-const isChoices = computed(() => param.value.type === 'choices')
-const isNumber = computed(() => param.value.type === 'int' || param.value.type === 'float')
-const numberModal = ref(false)
-const choiceModal = ref(false)
-
-const update = () => emit('update:value', { ...param.value })
 
 const LABEL_WIDTH = 120
 const TYPE_OPTIONS = [
@@ -29,12 +15,27 @@ const TYPE_OPTIONS = [
   { label: '* 命名值列表（支持对参数值字符串命名的列表）', value: 'arglist' },
 ]
 
+const props = defineProps<{ index: number; value: BModuleParam }>()
+const emit = defineEmits<{
+  (e: "update", _1: number, _2: BModuleParam): void;
+  (e: "update:value", _2: BModuleParam): void;
+  (e: 'move', _from: number, _to: number): void;
+  (e: 'remove', index: number): void;
+}>()
+
+const param = deepClonedRef(props.value)
+const isChoices = computed(() => param.value.type === 'choices')
+const isNumber = computed(() => param.value.type === 'int' || param.value.type === 'float')
+const numberModal = ref(false)
+const choiceModal = ref(false)
+
+watch(param, () => emit('update:value', param.value), { deep: true })
+
 const updateParamType = (type: string) => {
   if (type === 'int' || type === 'float') param.value.default = param.value.props.min ?? undefined
   else if (type === 'bool') param.value.default = false
   else if (type === 'mflist' || type === 'mvlist') param.value.default = []
   else param.value.default = undefined
-  update()
 }
 
 const defaultValueRule: FormItemRule = {
@@ -57,23 +58,33 @@ const defaultValueRule: FormItemRule = {
     </template>
 
     <div class="flex w-full space-x-2">
-      <n-collapse-item class="flex-grow w-full" style="flex-grow: 1">
+      <n-collapse-item :name="param.uuid" class="flex-grow w-full" style="flex-grow: 1">
         <template #header>
-          <div ref="collapseHeader" class="w-full bg-[#eeeeee] pl-2 py-2px">
-            {{ !param.name ? '请设置参数名称' : param.name }}
-            {{ param.required ? ', 必须参数' : '' }}
-            {{ param.is_input ? ', 输入参数' : '' }}
-            {{ param.is_output ? ', 输出参数' : '' }}
-            {{ param.flag ? `, ${param.flag}` : '' }}
-            {{ param.long_flag ? `, ${param.long_flag}` : '' }}
-            {{ param.default ? `, 默认值: ${param.default}` : '' }}
+          <div ref="collapseHeader" class="w-full bg-gray-1 pl-1 py-1 rounded-4px sx-1">
+            <n-tag v-if="param.name" type="success" :bordered="false" class="w-200px">
+              {{ truncate(param.name, { length: 20 }) }}
+            </n-tag>
+            <n-tag v-else type="error" :bordered="false" class="w-200px">没有参数名称</n-tag>
+            <n-tag v-if="param.is_input" type="success" :bordered="false">输入</n-tag>
+            <template v-else-if="param.is_output">
+              <n-tag :type="isNil(param.default) ? 'error' : 'warning'" :bordered="false">输出</n-tag>
+            </template>
+            <template v-else-if="param.required">
+              <n-tag :type="isNil(param.default) ? 'error' : 'info'" :bordered="false">必须</n-tag>
+            </template>
+            <n-tag v-else type="default" :bordered="false">可选</n-tag>
+            <n-tag :bordered="false">
+              {{[param.flag, param.long_flag].filter(s => !isEmpty(s)).join('/')}}
+              {{ param.default }}
+            </n-tag>
           </div>
         </template>
         <n-form :show-feedback="false" label-placement="left" class="fl-y sy-1">
+
           <n-form-item label="参数名称" :label-width="LABEL_WIDTH">
-            <n-input v-model:value="param.name" @update:value="update"
-              placeholder="参数名称, 例如 method, input_vcf_file, num_threads" />
+            <n-input v-model:value="param.name" placeholder="参数名称, 例如 method, input_vcf_file, num_threads" />
           </n-form-item>
+
           <n-form-item label="参数类型" :label-width="LABEL_WIDTH">
             <n-select v-model:value="param.type" :options="TYPE_OPTIONS" placeholder="参数类型（可选）。默认为 String 类型"
               @update:value="updateParamType" />
@@ -85,16 +96,13 @@ const defaultValueRule: FormItemRule = {
                 <BrSubmitCard width="800px" @submit="() => (numberModal = false)" @close="() => (numberModal = false)">
                   <n-form label-placement="top" class="flex flex-col justify-center items-center">
                     <n-form-item label="设置最小值">
-                      <n-input-number class="min-w-300px" v-model:value="param.props.min" @update:value="update"
-                        placeholder="请输入" />
+                      <n-input-number class="min-w-300px" v-model:value="param.props.min" placeholder="请输入" />
                     </n-form-item>
                     <n-form-item label="设置最大值">
-                      <n-input-number class="min-w-300px" v-model:value="param.props.max" @update:value="update"
-                        placeholder="请输入" />
+                      <n-input-number class="min-w-300px" v-model:value="param.props.max" placeholder="请输入" />
                     </n-form-item>
                     <n-form-item label="设置用于数值输入时快捷按钮增减的步长">
-                      <n-input-number class="min-w-300px" v-model:value="param.props.step" @update:value="update"
-                        placeholder="请输入" />
+                      <n-input-number class="min-w-300px" v-model:value="param.props.step" placeholder="请输入" />
                     </n-form-item>
                   </n-form>
                 </BrSubmitCard>
@@ -109,7 +117,7 @@ const defaultValueRule: FormItemRule = {
                   <n-form label-placement="top">
                     <!-- 修改枚举参数的选项数据 -->
                     <n-form-item label="设置枚举列表">
-                      <BrLvObjectListInput v-model:tags="param.props.options" @update:value="update" />
+                      <BrLvObjectListInput v-model:tags="param.props.options" />
                     </n-form-item>
                   </n-form>
                 </BrSubmitCard>
@@ -120,18 +128,18 @@ const defaultValueRule: FormItemRule = {
           <n-form-item v-if="param.type === 'mvlist'" label="&nbsp;" :label-width="LABEL_WIDTH">
             <div class="w-full fx-l sx-2">
               <span class="w-64px text-gray-4">连接符</span>
-              <n-input v-model:value="param.props.jointer" size="small" placeholder="默认为空格" @update:value="update" />
+              <n-input v-model:value="param.props.jointer" size="small" placeholder="默认为空格" />
             </div>
           </n-form-item>
 
           <n-form-item v-if="param.type === 'arglist'" label="&nbsp;" :label-width="LABEL_WIDTH">
             <div>
               <div class="sx-4">
-                <n-switch v-model:value="param.props.disableName" size="small" @update:value="update" />
+                <n-switch v-model:value="param.props.disableName" size="small" />
                 <span class="text-gray-4">禁用命名列</span>
               </div>
               <div class="sx-4">
-                <n-switch v-model:value="param.props.disableHeader" size="small" @update:value="update" />
+                <n-switch v-model:value="param.props.disableHeader" size="small" />
                 <span class="text-gray-4">隐藏列标题</span>
               </div>
             </div>
@@ -141,12 +149,12 @@ const defaultValueRule: FormItemRule = {
             <template #label>
               <BrTooltip content="运行该模块时必须要为该参数指定参数值">必须参数</BrTooltip>
             </template>
-            <n-switch v-model:value="param.required" @update:value="update" />
+            <n-switch v-model:value="param.required" />
           </n-form-item>
           <template v-if="!param.is_input && !param.is_output && param.type === 'int'">
             <n-form-item :label-width="LABEL_WIDTH">
               <template #label>多线程参数</template>
-              <n-switch v-model:value="param.is_multi_threads" @update:value="update" />
+              <n-switch v-model:value="param.is_multi_threads" />
             </n-form-item>
           </template>
 
@@ -155,13 +163,13 @@ const defaultValueRule: FormItemRule = {
               <template #label>
                 <BrTooltip content="该参数接受一个或者多个文件路径作为模块的输入数据">输入参数</BrTooltip>
               </template>
-              <n-switch v-model:value="param.is_input" @update:value="update" />
+              <n-switch v-model:value="param.is_input" />
             </n-form-item>
             <template v-if="param.is_input">
               <span class="mx-4">|</span>
               <n-form-item>
                 <template #label>Multi-Feeds</template>
-                <n-switch v-model:value="param.props.isMultiFeeds" @update:value="update" />
+                <n-switch v-model:value="param.props.isMultiFeeds" />
               </n-form-item>
             </template>
           </div>
@@ -171,7 +179,7 @@ const defaultValueRule: FormItemRule = {
               <template #label>
                 <BrTooltip content="该模块可通过本参数控制输入位置">输出参数</BrTooltip>
               </template>
-              <n-switch v-model:value="param.is_output" @update:value="update" />
+              <n-switch v-model:value="param.is_output" />
             </n-form-item>
             <template v-if="param.is_output">
               <span class="mx-4">|</span>
@@ -179,27 +187,26 @@ const defaultValueRule: FormItemRule = {
                 <template #label>
                   <BrTooltip content="该输出参数指向一个目录">输出为目录</BrTooltip>
                 </template>
-                <n-switch v-model:value="param.is_notfile" @update:value="update" />
+                <n-switch v-model:value="param.is_notfile" />
               </n-form-item>
             </template>
           </div>
 
           <n-form-item label="参数短标" :label-width="LABEL_WIDTH">
-            <n-input v-model:value="param.flag" @update:value="update" placeholder="参数短标（可选）, 例如 -i。位置参数不需要提供短标。" />
+            <n-input v-model:value="param.flag" placeholder="参数短标（可选）, 例如 -i。位置参数不需要提供短标。" />
           </n-form-item>
           <n-form-item label="参数长标" :label-width="LABEL_WIDTH">
             <BrTooltip content="参数长标（可选）, 例如 --input-file, --num-threads。位置参数不需要提供长标。">
-              <n-input v-model:value="param.long_flag" @update:value="update"
+              <n-input v-model:value="param.long_flag"
                 placeholder="参数长标（可选）, 例如 --input-file, --num-threads。位置参数不需要提供长标。" />
             </BrTooltip>
           </n-form-item>
           <n-form-item label="默认值" :label-width="LABEL_WIDTH" :rule="defaultValueRule">
             <BrParamInput v-model:value="param.default" :data-type="param.type" :comp-props="param.props"
-              placeholder="参数默认值（可选, 当参数为输出参数时必填）" @update:value="update" />
+              placeholder="参数默认值（可选, 当参数为输出参数时必填）" />
           </n-form-item>
           <n-form-item label="描述信息" :label-width="LABEL_WIDTH">
-            <n-input type="textarea" v-model:value="param.description" @update:value="update"
-              placeholder="参数的描述信息（可选）" />
+            <n-input type="textarea" v-model:value="param.description" placeholder="参数的描述信息（可选）" />
           </n-form-item>
         </n-form>
       </n-collapse-item>

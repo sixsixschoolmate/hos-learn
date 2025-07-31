@@ -7,12 +7,16 @@ import { BrTooltip } from '../tooltip'
 const props = defineProps<{ content?: string; size: number }>()
 const short = props.content ? (props.content.length <= props.size ? props.content : props.content.slice(0, props.size) + '...') : null
 const show = ref(false)
+const click = (e: Event) => {
+  e.stopPropagation()
+  show.value = true
+}
 </script>
 
 <template>
   <div v-if="content">
     <BrTooltip content="点击查看详情">
-      <n-button text @click="show = true">
+      <n-button text @click="click">
         <slot name="short">
           {{ short }}
         </slot>

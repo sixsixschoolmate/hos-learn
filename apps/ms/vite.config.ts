@@ -37,6 +37,7 @@ export default defineConfig(({ mode }) => {
             'vue-router': ['useRouter'],
             'vue-request': ['useRequest'],
             '@vueuse/core': ['useLocalStorage'],
+            '@bios/utils/vue': ['deepClonedRef', 'computedRef', 'hashableTabRef'],
           },
         ],
         eslintrc: {

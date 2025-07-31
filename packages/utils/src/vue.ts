@@ -64,3 +64,5 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
 
   return tabRef
 }
+
+export const deepClonedRef = <T>(data: T) => ref<T>(data)
