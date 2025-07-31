@@ -1,6 +1,6 @@
 export { default as ModuleListTable } from './module-list-table.vue'
 export { default as ModuleDetailTabs } from './module-detail-tabs.vue'
-export { default as ModuleEditorTabs } from './module-edit-tabs.vue'
+export { default as ModuleEditTabs } from './module-edit-tabs.vue'
 export * from './base'
 export * from './param'
 export * from './output'
