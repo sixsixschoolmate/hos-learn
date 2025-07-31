@@ -9,7 +9,7 @@ const { record } = useBlockedRetrieve(moduleApi.retrieve, routeKey)
 </script>
 
 <template>
-  <ModelDetailFrame :record="record" :operation-keys="operationKeys" :api-set="moduleApi">
+  <ModelDetailFrame v-model:record="record" :operation-keys="operationKeys" :api-set="moduleApi">
     <ModuleDetailTabs v-if="record" :record="record" />
   </ModelDetailFrame>
 </template>
