@@ -4,4 +4,4 @@ declare global {
   }
 }
 
-export { BGraph }
+export type { BGraph }

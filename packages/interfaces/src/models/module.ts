@@ -73,4 +73,4 @@ declare global {
   }
 }
 
-export { BModuleOutput, BModuleParam, BModuleChartBinding, BModuleContainer, BModule }
+export type { BModuleOutput, BModuleParam, BModuleChartBinding, BModuleContainer, BModule }

@@ -6,4 +6,4 @@ declare global {
   }
 }
 
-export { BDataTag }
+export type { BDataTag }
