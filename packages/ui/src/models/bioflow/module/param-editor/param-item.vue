@@ -3,6 +3,7 @@ import { isEmpty, isNil, truncate } from 'lodash'
 import type { FormItemRule } from 'naive-ui'
 import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '../../../../br-components'
 
+const TRUNCATE_SIZE = 25
 const LABEL_WIDTH = 120
 const TYPE_OPTIONS = [
   { label: '简单字符串', value: 'str' },
@@ -29,7 +30,10 @@ const isNumber = computed(() => param.value.type === 'int' || param.value.type =
 const numberModal = ref(false)
 const choiceModal = ref(false)
 
-watch(param, () => emit('update:value', param.value), { deep: true })
+watch(param, () => {
+  emit("update", props.index, param.value)
+  emit('update:value', param.value)
+}, { deep: true })
 
 const updateParamType = (type: string) => {
   if (type === 'int' || type === 'float') param.value.default = param.value.props.min ?? undefined
@@ -62,7 +66,7 @@ const defaultValueRule: FormItemRule = {
         <template #header>
           <div ref="collapseHeader" class="w-full bg-gray-1 pl-1 py-1 rounded-4px sx-1">
             <n-tag v-if="param.name" type="success" :bordered="false" class="w-200px">
-              {{ truncate(param.name, { length: 20 }) }}
+              {{ truncate(param.name, { length: TRUNCATE_SIZE }) }}
             </n-tag>
             <n-tag v-else type="error" :bordered="false" class="w-200px">没有参数名称</n-tag>
             <n-tag v-if="param.is_input" type="success" :bordered="false">输入</n-tag>

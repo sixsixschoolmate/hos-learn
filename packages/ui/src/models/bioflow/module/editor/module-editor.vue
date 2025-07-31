@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import { BrSugguestiveInput } from '../../../../br-components'
 import { DataTagSelector } from '../../../data-tag'
 import { ModuleParamEditor } from '../param-editor'
@@ -9,7 +10,7 @@ const props = defineProps<{
   tagOptions: BDataTag[]
 }>()
 const record = ref(props.record ?? {} as BModule)
-// watch(record, r => console.log(r.params), { deep: true })
+watch(() => record.value.params, vs => console.log(123, vs), { deep: true })
 
 const rules = {
   name: {
