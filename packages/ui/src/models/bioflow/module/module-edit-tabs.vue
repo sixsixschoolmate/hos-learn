@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { get } from 'lodash'
 import { hashableTabRef } from '@bios/utils/vue'
-import { ModuleBaseEditor } from './base'
+import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
 
@@ -11,7 +11,8 @@ const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")
 const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()
 const outputRef = ref<InstanceType<typeof ModuleOutputEditor>>()
-const refs = { base: baseRef, params: paramRef, outputs: outputRef }
+const extraRef = ref<InstanceType<typeof ModuleExtraEditor>>()
+const refs = { base: baseRef, params: paramRef, outputs: outputRef, extra: extraRef }
 
 const save = async () => {
   const xref = get(refs, tabValue.value)
@@ -36,7 +37,8 @@ const save = async () => {
     </n-tab-pane>
     <n-tab-pane name="images" tab="镜像管理" display-directive="show">
     </n-tab-pane>
-    <n-tab-pane name="other" tab="其他设置" display-directive="show">
+    <n-tab-pane name="extra" tab="其他设置" display-directive="show">
+      <ModuleExtraEditor ref="extraRef" :record="record" />
     </n-tab-pane>
     <template #suffix>
       <n-button type="primary" class="w-80px" @click="save">保存</n-button>
