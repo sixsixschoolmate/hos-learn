@@ -2,13 +2,12 @@
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
 import { h } from 'vue'
 import { uniqBy } from 'lodash'
-import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import { ModelDataTableWrap2, type OperationKeyType } from '../../data-table'
 
 const props = withDefaults(
     defineProps<{
         /** 即 moduleApi 对象 */
-        apiSet: ApiSetInfo<T>
+        apiSet: ApiType<T>
         /** 模块对象数组 */
         records?: T[]
         /** 是否启用对象权限控制 (default: false) */

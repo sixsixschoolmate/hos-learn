@@ -3,7 +3,6 @@ import { computed, ref, h, type Ref, type VNode } from 'vue'
 import { NButtonGroup, NCheckbox, NCheckboxGroup, NPopover, type DataTableColumn } from 'naive-ui'
 import IFilter from '~icons/gridicons/filter'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
-import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import { operationButtonQueryDict } from './use-operation-buttons'
 
 export type OperationItem<T extends BaseModel = any> = {
@@ -18,7 +17,7 @@ export type OperationItem<T extends BaseModel = any> = {
 }
 
 type _Option<T extends BaseModel> = {
-  apiSet: ApiSetInfo<T>
+  apiSet: ApiType<T>
   obpm: boolean
   routeKey: string
   /** 启用 poster 按钮后，此属性用于修改海报后刷新表格显示 */

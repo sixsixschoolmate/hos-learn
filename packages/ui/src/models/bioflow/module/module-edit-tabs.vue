@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { get } from 'lodash'
 import { hashableTabRef } from '@bios/utils/vue'
 import { ModuleBaseEditor } from './base'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
-import { get } from 'lodash'
 
 const props = defineProps<{ record: BModule; tags: BDataTag[]; api: ApiType<BModule> }>()
 const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")

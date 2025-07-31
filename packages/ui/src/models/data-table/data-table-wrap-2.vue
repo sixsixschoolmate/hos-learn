@@ -3,7 +3,6 @@
 import { computed, ref } from 'vue'
 import type { DataTableColumn } from 'naive-ui'
 import { computedRef } from '@bios/utils/vue'
-import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import { useNameColumn, getIdColumn, getCreatedAtColumn, getCreatedByColumn, getUpdatedAtColumn, getUpdatedByColumn } from './use-columns'
 import { useOperationColumn, type OperationItem, type OperationKeyType } from './use-operation-column'
 import ModelDataTable from './data-table.vue'
@@ -12,7 +11,7 @@ import { batchOperateHelper } from './utils'
 
 
 const props = defineProps<{
-  apiSet: ApiSetInfo<T>
+  apiSet: ApiType<T>
   records?: T[]
   obpm: boolean
   routeKey: string

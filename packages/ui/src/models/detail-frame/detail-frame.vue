@@ -1,6 +1,5 @@
 <script setup lang="ts" generic="T extends BaseModel">
 import type { BaseModel } from '@bios/interfaces/models';
-import type { ApiSetInfo } from '@bios/interfaces/apiset';
 import { formatMillisecondsEx } from '@bios/utils/date';
 import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';
@@ -8,7 +7,7 @@ import { computedRef } from '@bios/utils/vue';
 const props = defineProps<{
   record?: T | undefined
   operationKeys: string[]
-  apiSet: ApiSetInfo<T>
+  apiSet: ApiType<T>
   width?: number
 }>()
 const emit = defineEmits<{ (e: 'update:record', _1: T): void }>()

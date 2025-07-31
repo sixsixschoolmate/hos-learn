@@ -1,6 +1,6 @@
 import saveAs from 'file-saver'
 import type { AxiosInstance } from 'axios'
-import type { ApiSetInfo, QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
+import type { QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
 import { exdict } from '@bios/utils/exjs'
 import { $message } from './helper'
 
@@ -116,5 +116,5 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     uploadPoster,
     export: export_,
     importInstances,
-  } as ApiSetInfo<T>
+  } as ApiType<T>
 }
