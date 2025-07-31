@@ -1,4 +1,5 @@
-export type { MockMethod } from 'vite-plugin-mock'
+import type { MockMethod } from 'vite-plugin-mock'
+export type { MockMethod }
 
 export interface GetListOption<T> {
   total: number
@@ -6,7 +7,7 @@ export interface GetListOption<T> {
   modfify?: (row: T, index: number) => T
 }
 
-export const getList = <T>(demo: T[], options: GetListOption<T>): T[] => {
+const getList = <T>(demo: T[], options: GetListOption<T>): T[] => {
   const { total, updateIdValue } = Object.assign({ total: 32, updateIdValue: true }, options)
   const size = Math.ceil(total / demo.length) * demo.length
   const rawRows = new Array(size).fill(demo).flat().slice(0, total)
@@ -24,12 +25,12 @@ export const getList = <T>(demo: T[], options: GetListOption<T>): T[] => {
   }
 }
 
-export interface GetListPagedOption<T> extends GetListOption<T> {
+interface GetListPagedOption<T> extends GetListOption<T> {
   page?: number // 1
   pageSize?: number // 10
 }
 
-export const getListPaged = <T>(demo: T[], options: GetListPagedOption<T>) => {
+const getListPaged = <T>(demo: T[], options: GetListPagedOption<T>) => {
   const { total, page, pageSize, updateIdValue } = Object.assign({ page: 1, pageSize: 10, updateIdValue: true }, options)
   const size = Math.ceil(total / demo.length) * demo.length
   const rawRows = new Array(size).fill(demo).flat().slice(0, total)
@@ -46,4 +47,38 @@ export const getListPaged = <T>(demo: T[], options: GetListPagedOption<T>) => {
     total,
     rows: rows.slice((page - 1) * pageSize, Math.min(page * pageSize, total)),
   }
+}
+
+type UrlTyle = string | RegExp
+
+export const methods = {
+  list: <T>(url: UrlTyle, demo: T[], options: GetListOption<T>) => ({
+    url,
+    method: 'get',
+    response: () => getList(demo, options),
+    timeout: 1000,
+  }),
+  detail: (url: UrlTyle, record: any) => ({
+    url,
+    method: 'get',
+    response: () => record,
+    timeout: 1000,
+  }),
+  destroy: (url: UrlTyle, success: boolean) => ({
+    url,
+    method: 'delete',
+    statusCode: 204,
+    timeout: 1000,
+    response: () => success,
+  }),
+  export: (url: UrlTyle, record: any) => ({
+    url,
+    method: 'get',
+    timeout: 1000,
+    rawResponse(req, res) {
+      res.setHeader('Content-Type', 'application/json')
+      res.setHeader('Content-Disposition', 'attachment; filename="example.json"')
+      res.end(JSON.stringify(record))
+    },
+  }),
 }

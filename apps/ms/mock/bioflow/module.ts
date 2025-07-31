@@ -1,5 +1,4 @@
-// import { getList, type MockMethod } from '@bios/request/mock'
-import { getList, type MockMethod } from '../helper'
+import { methods, type MockMethod } from '../helper'
 
 const ALPHA_DIVERSITY = {
   id: 15,
@@ -332,25 +331,16 @@ const ALPHA_DIVERSITY = {
 }
 
 export default [
-  {
-    url: '/api/modules/',
-    method: 'get',
-    response: () =>
-      getList([ALPHA_DIVERSITY], {
-        total: 43,
-        modfify: (row, idx) => {
-          const id = idx % 5
-          row.name = `模块${idx}`
-          row.tags = [{ id, label: `测试${id}`, value: `test${id}` }]
-          return row
-        },
-      }),
-    timeout: 1000,
-  },
-  {
-    url: /\/api\/modules\/?.*\//,
-    method: 'get',
-    response: () => ALPHA_DIVERSITY,
-    timeout: 1000,
-  },
-] as MockMethod[]
+  methods.list('/api/modules/', [ALPHA_DIVERSITY], {
+    total: 43,
+    modfify: (row, idx) => {
+      const id = idx % 5
+      row.name = `模块${idx}`
+      row.tags = [{ id, label: `测试${id}`, value: `test${id}` }]
+      return row
+    },
+  }),
+  methods.detail(/\/api\/modules\/\d+\/$/, ALPHA_DIVERSITY),
+  methods.export(/\/api\/modules\/\d+\/export\/$/, ALPHA_DIVERSITY),
+  methods.destroy(/\/api\/modules\/\d+\/$/, true),
+]

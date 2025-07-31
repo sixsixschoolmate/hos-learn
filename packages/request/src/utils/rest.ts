@@ -1,7 +1,8 @@
 import saveAs from 'file-saver'
 import type { AxiosInstance } from 'axios'
 import type { ApiSetInfo, QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
-import { $message, pop } from './helper'
+import { exdict } from '@bios/utils/exjs'
+import { $message } from './helper'
 
 /**
  * @param axios Axios 实例
@@ -37,12 +38,9 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 删除资源, 删除成功则返回 true */
-  const destroy = async (pk: number, options?: { params?: QueryParams; oklog?: string }) => {
-    const oklog = pop<string>(options, 'oklog')
-    const resp = await axios.delete(`${prefix}/${pk}/`, options)
-    const isok = resp && resp.status === 204
-    if (isok && oklog) $message.success(oklog)
-    return isok
+  const destroy = async (pk: number, params?: QueryParams) => {
+    const resp = await axios.delete(`${prefix}/${pk}/`, { params })
+    return resp && resp.status === 204
   }
 
   /** 批量删除资源, 删除成功则返回 true */
@@ -56,7 +54,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
 
   /** 创建新的资源 */
   const create = async <D = Record<string, any>>(data: D, options?: { oklog?: string }) => {
-    const oklog = pop<string>(options, 'oklog')
+    const oklog = exdict.pop2<string>(options, 'oklog')
     const resp = await axios.post<T>(`${prefix}/`, data)
     if (!!resp.data.id && oklog) $message.success(oklog)
     return resp.data
@@ -64,7 +62,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
 
   /** 更新资源（此方法使用 PATCH 请求） */
   const update = async (pk: number, data: Partial<T> | FormData, options?: { oklog?: string }) => {
-    const oklog = pop<string>(options, 'oklog')
+    const oklog = exdict.pop2<string>(options, 'oklog')
     const resp = await axios.patch<T>(`${prefix}/${pk}/`, data)
     if (!!resp.data.id && oklog) $message.success(oklog)
     return resp.data
@@ -74,7 +72,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
    * @param pk 资源主键
    * @param file 文件或文件路径
    */
-  const updatePoster = async (pk: number, file: File | string) => {
+  const uploadPoster = async (pk: number, file: File | string) => {
     const fd = new FormData()
     fd.append('file', file)
     const urlpath = getExtraUrl('poster', pk)
@@ -83,9 +81,10 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 导出资源 */
-  const exportInstance = async (pk: number, params?: any) => {
+  const export_ = async (pk: number, params?: any) => {
     const urlpath = getExtraUrl('export', pk)
     const response = await axios.get<Blob>(urlpath, { params, responseType: 'blob' })
+    console.log(response.headers['content-disposition'])
     const filename = /filename="(.*)"/.exec(response.headers['content-disposition'])![1]
     saveAs(response.data, filename)
   }
@@ -116,10 +115,8 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     destroyBatch,
     create,
     update,
-    updatePoster,
-    uploadPoster: updatePoster,
-    exportInstance,
-    export: exportInstance,
+    uploadPoster,
+    export: export_,
     importInstances,
   } as ApiSetInfo<T>
 }

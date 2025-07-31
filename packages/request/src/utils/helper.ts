@@ -7,19 +7,6 @@ export const $message = (window as any)['$message'] ?? {
   error: console.error,
 }
 
-/** 移除并返回指定数据对象的某个属性，类似于 Python 的 `{}.pop` */
-export const pop = <T>(data: any, key: string, defaultValue?: T) => {
-  if (key in data) {
-    const val: T = data[key]
-    delete data[key]
-    return val
-  } else if (defaultValue === undefined) {
-    throw new Error(`KeyError: ${key}`)
-  } else {
-    return defaultValue
-  }
-}
-
 export const parseFileResponse = (
   response: AxiosResponse,
   options?: {

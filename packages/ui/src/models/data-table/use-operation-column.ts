@@ -51,11 +51,19 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       items.push(config())
     } else if (key === 'export') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { confirm: r => apiSet.export(r.id) })
+      const { config } = useButton(checked, obpm, { confirm: r => window.biosBlock(() => apiSet.export(r.id)) })
       items.push(config())
     } else if (key === 'destroy') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { confirm: r => apiSet.destroy(r.id) })
+      const { config } = useButton(checked, obpm, {
+        confirm: r => {
+          window.biosBlock(async () => {
+            const ok = await apiSet.destroy(r.id)
+            console.log(ok)
+            if (ok) window.$message.success('删除成功！')
+          })
+        },
+      })
       items.push(config())
     } else if (key === 'running') {
       const useButton = operationButtonQueryDict[key]
