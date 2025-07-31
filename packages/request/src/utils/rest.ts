@@ -100,6 +100,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   return {
     /** 资源在URL中的关键词 */
     rtk,
+    routeKey: rtk,
     /** 资源的URL前缀 */
     prefix,
     /** Axios 实例 */

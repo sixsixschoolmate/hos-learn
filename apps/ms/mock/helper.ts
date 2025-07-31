@@ -53,19 +53,19 @@ export const methods = {
     url,
     method: 'get',
     response: () => getList(demo, options),
-    timeout: 1000,
+    timeout: 500,
   }),
   detail: (url: UrlTyle, record: any) => ({
     url,
     method: 'get',
     response: () => record,
-    timeout: 1000,
+    timeout: 500,
   }),
   destroy: (url: UrlTyle) => ({
     url,
     method: 'delete',
     statusCode: 204,
-    timeout: 1000,
+    timeout: 500,
     rawResponse(req, res) {
       const m = /\/(\w+)\/(\d+)\//.exec(req.url)!
       const pk = parseInt(m[2])
@@ -76,7 +76,7 @@ export const methods = {
   export: (url: UrlTyle, record: any) => ({
     url,
     method: 'get',
-    timeout: 1000,
+    timeout: 500,
     rawResponse(req, res) {
       const m = /\/(\w+)\/(\d+)\/export/.exec(req.url)!
       const rtk = m[1]
@@ -90,7 +90,7 @@ export const methods = {
   uploadPoster: (url: UrlTyle) => ({
     url,
     methods: 'post',
-    timeout: 1000,
+    timeout: 500,
     response: () => ({
       path: 'https://ms.byoryn.cn/assets/avatar-4b4566f1.png',
     }),

@@ -2,21 +2,20 @@
 import type { BaseModel } from '@bios/interfaces/models';
 import type { ApiSetInfo } from '@bios/interfaces/apiset';
 import { formatMillisecondsEx } from '@bios/utils/date';
-import { raiseWhen } from '@bios/utils/exjs';
 import { useOperationButtonGroup } from '../data-table';
 
-const props = withDefaults(
-  defineProps<{
-    record?: T
-    operationKeys?: string[]
-    apiSet?: ApiSetInfo<T>
-    width?: number
-  }>(), {
-  operationKeys: () => []
-})
+const props = defineProps<{
+  record?: T | undefined
+  operationKeys: string[]
+  apiSet: ApiSetInfo<T>
+  width?: number
+}>()
 
-raiseWhen(props.operationKeys.length === 0 && props.apiSet === undefined, "apiSet is required!")
-const { render } = useOperationButtonGroup(props.operationKeys, { routeKey: 'modules', obpm: false, apiSet: props.apiSet! })
+const router = useRouter()
+const { render } = useOperationButtonGroup(props.operationKeys, {
+  routeKey: 'modules', obpm: false, apiSet: props.apiSet!,
+  onDestroySuccess: () => setTimeout(() => router.replace('/' + props.apiSet.routeKey), 300)
+})
 </script>
 
 <template>

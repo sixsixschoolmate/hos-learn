@@ -21,6 +21,7 @@ export type PagedResponseData<T> = {
 }
 
 export type ApiSetInfo<T> = {
+  routeKey: string
   getExtraUrl: (extra: string, pk?: number) => string
 
   /** 一次性获取所有资源 */
