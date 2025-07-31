@@ -7,6 +7,7 @@ import { useNameColumn, getIdColumn, getCreatedAtColumn, getCreatedByColumn, get
 import { useOperationColumn, type OperationItem, type OperationKeyType } from './use-operation-column'
 import ModelDataTable from './data-table.vue'
 import PosterModal from './poster-modal.vue'
+import { computedRef } from '@bios/utils/vue'
 
 const props = defineProps<{
   apiSet: ApiSetInfo<T>
@@ -21,8 +22,10 @@ const emit = defineEmits<{
   (e: "update:operation-keys", _1: OperationItem[]): void,
 }>()
 
+const records = computedRef(() => props.records)
+
 /** 启用 poster 按钮时，此RV用于修改海报后刷新表格的显示 */
-const tableKey = ref(1)
+const tableKeyRef = ref(1)
 
 /** 通过复选框列选择的资源 */
 const checkedRowKeys = ref<number[]>([])
@@ -33,9 +36,15 @@ const showSelectionColumn = useLocalStorage("bios-module-list-show-selection-col
 //== 数据表列和操作按钮 ==//
 
 // 启用 poster 时，activePosterRef, posterImgId 才有值
-const { column: operColumn, checked, posterData: activePosterRef, posterImgId } = useOperationColumn(
-  true, operationKeys, { obpm, routeKey, apiSet, tableKeyRef: tableKey }
-)
+const { column: operColumn, checked, posterData: activePosterRef, posterImgId } =
+  useOperationColumn(true, operationKeys,
+    {
+      obpm, routeKey, apiSet, tableKeyRef,
+      onDestroySuccess: (row: T) => {
+        records.value = records.value?.filter(d => d.id !== row.id)
+      }
+    }
+  )
 
 // 操作列按钮的 checked 状态变更时同步给父组件的 operationKeys
 watch(checked, vs => emit("update:operation-keys",
@@ -67,7 +76,7 @@ const columns = computed(() => {
 
 <template>
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
-    :table-key="tableKey" :route-key="routeKey" :records="records ?? []" :columns="columns">
+    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns">
     <template #poster-modal>
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
         :edit-options="{ upload: (r, f) => apiSet.uploadPoster(r.id, f) }" />

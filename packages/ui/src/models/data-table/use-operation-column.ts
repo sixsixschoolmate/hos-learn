@@ -23,6 +23,8 @@ type _Option<T extends BaseModel> = {
   routeKey: string
   /** 启用 poster 按钮后，此属性用于修改海报后刷新表格显示 */
   tableKeyRef?: Ref<number>
+  /** 启用 destroy 按钮后，删除资源成功后可执行此函数 */
+  onDestroySuccess?: (_1: T) => void
 }
 
 export type OperationKeyType = OperationItem | string
@@ -59,8 +61,12 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
         confirm: r => {
           window.biosBlock(async () => {
             const ok = await apiSet.destroy(r.id)
-            console.log(ok)
-            if (ok) window.$message.success('删除成功！')
+            if (ok) {
+              window.$message.success('删除成功！')
+              if (options.onDestroySuccess) {
+                options.onDestroySuccess(r as T)
+              }
+            }
           })
         },
       })
