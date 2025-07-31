@@ -14,7 +14,7 @@ export const batchOperateHelper = async (name: string, pks: number[], task: (pk:
     .filter(x => !x.v)
     .map(x => pks[x.i])
   if (failed.length > 0) {
-    window.$message.success(`${name}失败: ${failed.join(', ')}`)
+    window.$message.error(`${name}失败: ${failed.join(', ')}`)
   }
   if (success.length > 0) {
     window.$message.success(`${name}成功: ${success.join(', ')}`)
