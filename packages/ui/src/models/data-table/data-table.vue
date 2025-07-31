@@ -51,14 +51,19 @@ const props = withDefaults(
   }
 )
 const records = computedRef(() => props.records)
-const emit = defineEmits(['update:checked-row-keys', 'update:show-selection-column'])
+const emit = defineEmits<{
+  (e: 'update:checked-row-keys', _1: number[]): void,
+  (e: 'update:show-selection-column', _1: boolean): void,
+  (e: 'export-records', _1: number[]): void,
+  (e: 'destroy-records', _1: number[]): void,
+}>()
 
 // 标签过滤器 & 搜索过滤器
 const { updateKeyword, filterOnKeyword } = useKeywordFilter({})
 const { isTagFilterShown, activeTagIndex, tagOptions, filterOnTag } = useTagFilter(records)
 
-const exportRecords = () => { }
-const destroyRecords = () => { }
+const exportRecords = () => emit('export-records', props.checkedRowKeys ?? [])
+const destroyRecords = () => emit('destroy-records', props.checkedRowKeys ?? [])
 
 /** 最终展示的资源 */
 const shownRecords = computed(() => {
@@ -105,6 +110,7 @@ const shownRecords = computed(() => {
       <!-- 批量操作按钮组 -->
       <template v-if="enableSelectionColumn">
         <div v-show="showSelectionColumn && checkedRowKeys?.length" class="fx-l sx-2">
+          <div class="text-nowrap">已选择 {{ checkedRowKeys?.length }}</div>
           <n-button-group size="small">
             <!-- 批量导出 -->
             <template v-if="enableMultiExport">
@@ -159,6 +165,6 @@ const shownRecords = computed(() => {
   <n-divider style="margin: 8px 0" />
   <n-data-table :key="String(tableKey)" size="small" :bordered="false" :data="shownRecords" :columns="columns"
     :row-key="(r: T) => r.id" :max-height="850" virtual-scroll :checked-row-keys="checkedRowKeys"
-    @update:checked-row-keys="v => emit('update:checked-row-keys', v)" />
+    @update:checked-row-keys="v => emit('update:checked-row-keys', v as number[])" />
   <slot name="poster-modal"></slot>
 </template>

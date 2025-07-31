@@ -2,12 +2,14 @@
 // 这是一个中间组件，目的是简化具体资源对 ModelDataTable 组件的调用
 import { computed, ref } from 'vue'
 import type { DataTableColumn } from 'naive-ui'
+import { computedRef } from '@bios/utils/vue'
 import type { ApiSetInfo } from '@bios/interfaces/apiset'
 import { useNameColumn, getIdColumn, getCreatedAtColumn, getCreatedByColumn, getUpdatedAtColumn, getUpdatedByColumn } from './use-columns'
 import { useOperationColumn, type OperationItem, type OperationKeyType } from './use-operation-column'
 import ModelDataTable from './data-table.vue'
 import PosterModal from './poster-modal.vue'
-import { computedRef } from '@bios/utils/vue'
+import { batchOperateHelper } from './utils'
+
 
 const props = defineProps<{
   apiSet: ApiSetInfo<T>
@@ -72,11 +74,30 @@ const columns = computed(() => {
   cols.push(operColumn.value)
   return cols
 })
+
+const exportRecords = async (pks: number[]) => {
+  const { failed } = await batchOperateHelper('导出', pks, async pk => {
+    try {
+      await apiSet.export(pk)
+      return true
+    } catch (e) { return false }
+  })
+  checkedRowKeys.value = failed
+}
+const destroyRecords = async (pks: number[]) => {
+  const { success, failed } = await batchOperateHelper('删除', pks, async pk => {
+    try { return await apiSet.destroy(pk) }
+    catch (e) { return false }
+  })
+  records.value = records.value?.filter(r => !success.includes(r.id))
+  checkedRowKeys.value = failed
+}
 </script>
 
 <template>
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
-    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns">
+    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns"
+    @export-records="exportRecords" @destroy-records="destroyRecords">
     <template #poster-modal>
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
         :edit-options="{ upload: (r, f) => apiSet.uploadPoster(r.id, f) }" />

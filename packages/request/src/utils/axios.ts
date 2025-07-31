@@ -35,9 +35,9 @@ export const getAxiosInstance = (options: GetAxiosInstanceOptions) => {
       return Promise.reject(response)
     },
     async error => {
-      const contentType: string = error.response.headers['content-type']
+      const contentType: string | undefined = error.response.headers['content-type']
       let responseData = error.response.data
-      if (contentType.includes('application/json')) {
+      if (contentType?.includes('application/json')) {
         // 部分文件流请求返回的异常消息可能存储在 Blob 对象中
         if (responseData instanceof Blob) {
           responseData = await responseData.text()

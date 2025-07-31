@@ -84,7 +84,6 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   const export_ = async (pk: number, params?: any) => {
     const urlpath = getExtraUrl('export', pk)
     const response = await axios.get<Blob>(urlpath, { params, responseType: 'blob' })
-    console.log(response.headers['content-disposition'])
     const filename = /filename="(.*)"/.exec(response.headers['content-disposition'])![1]
     saveAs(response.data, filename)
   }

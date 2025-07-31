@@ -61,12 +61,17 @@ export const methods = {
     response: () => record,
     timeout: 1000,
   }),
-  destroy: (url: UrlTyle, success: boolean) => ({
+  destroy: (url: UrlTyle) => ({
     url,
     method: 'delete',
     statusCode: 204,
     timeout: 1000,
-    response: () => success,
+    rawResponse(req, res) {
+      const m = /\/(\w+)\/(\d+)\//.exec(req.url)!
+      const pk = parseInt(m[2])
+      res.statusCode = pk < 5 ? 403 : 204
+      res.end()
+    },
   }),
   export: (url: UrlTyle, record: any) => ({
     url,
