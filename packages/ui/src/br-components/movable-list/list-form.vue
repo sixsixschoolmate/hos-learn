@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { fromPairs, has, isFunction, sumBy } from 'lodash'
+import { has, isFunction, sumBy } from 'lodash'
 import { getRandomString } from '@bios/utils/random'
 import { BrTooltip } from '../tooltip'
 import ListReorderItem from './list-reorder-item.vue'
@@ -71,7 +71,7 @@ const onCreateItem = () => {
     item.__id__ = new Date().getTime().toString()
     list.value.push(item as Item)
   } else {
-    const item = fromPairs(
+    const item = Object.fromEntries(
       props.columns.map(col => {
         const value = isFunction(col.default) ? col.default() : col.default ?? null
         return [col.key, value]

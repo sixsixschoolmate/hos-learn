@@ -61,10 +61,8 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 更新资源（此方法使用 PATCH 请求） */
-  const update = async (pk: number, data: Partial<T> | FormData, options?: { oklog?: string }) => {
-    const oklog = exdict.pop2<string>(options, 'oklog')
+  const update = async (pk: number, data: Partial<T> | FormData) => {
     const resp = await axios.patch<T>(`${prefix}/${pk}/`, data)
-    if (!!resp.data.id && oklog) $message.success(oklog)
     return resp.data
   }
 

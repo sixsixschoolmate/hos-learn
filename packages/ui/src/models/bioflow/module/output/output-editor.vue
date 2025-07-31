@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { diffObjects } from '@bios/utils/exjs'
 import { BrMovableListItem } from '../../../../br-components'
 
 const props = defineProps<{ value: BModuleOutput[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleOutput[]): void }>()
 
-const items = deepClonedRef(props.value)
+const items = ref(cloneDeep(props.value))
 watch(items, () => emit('update:value', items.value), { deep: true })
 
 const moveItem = (fromIndex: number, toIndex: number) => {
@@ -19,6 +20,13 @@ const createItem = () => {
   const newd = { name: '', value: '', description: '', is_dir: false } as BModuleOutput
   items.value.push(newd)
 }
+
+const getValidatedData = () => {
+  const delta = diffObjects({ outputs: props.value }, { outputs: items.value })
+  return Promise.resolve(delta)
+}
+
+defineExpose({ getValidatedData })
 </script>
 
 <template>

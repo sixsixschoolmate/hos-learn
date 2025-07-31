@@ -29,3 +29,46 @@ export const exdict = {
     return this.pop(data, key, defaultValue)
   },
 }
+
+// 计算两个对象（支持数组和嵌套对象）之间的差异，返回差异部分
+type DiffResult = {
+  [key: string]: any
+}
+
+export const diffObjects = (a: any, b: any) => {
+  if (a === b) return {}
+  const diff: DiffResult = {}
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
+  for (const key of keys) {
+    if (!deepEqual(a[key], b[key])) {
+      diff[key] = b[key]
+    }
+  }
+  return diff
+}
+
+/** 依赖的深度比较函数, 支持基本类型、对象和数组 */
+export const deepEqual = (a: any, b: any) => {
+  if (a === b) return true
+  // 都是数组
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) return false
+    for (let i = 0; i < a.length; i++) {
+      if (!deepEqual(a[i], b[i])) return false
+    }
+    return true
+  }
+  // 都是对象
+  if (typeof a === 'object' && typeof b === 'object' && a && b) {
+    const keysA = Object.keys(a)
+    const keysB = Object.keys(b)
+    if (keysA.length !== keysB.length) return false
+    const keys = new Set([...keysA, ...keysB])
+    for (const key of keys) {
+      if (!deepEqual(a[key], b[key])) return false
+    }
+    return true
+  }
+  // 类型不一致
+  return false
+}

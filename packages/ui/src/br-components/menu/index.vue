@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { isNil } from 'lodash'
-import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { NPopselect, NCollapseTransition } from 'naive-ui'
 import { computedRef } from '@bios/utils/vue'

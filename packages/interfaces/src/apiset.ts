@@ -27,11 +27,16 @@ export type ApiSetInfo<T> = {
   /** 一次性获取所有资源 */
   list: (params?: QueryParams) => Promise<T[]>
   /** 获取资源详情 */
-  retrieve: (_1: number, ...args: LeftArgs) => Promise<T>
+  retrieve: (pk: number, options?: { params?: QueryParams }) => Promise<T>
+  update: (pk: number, data: Partial<T> | FormData) => Promise<T>
   /** 导出一个资源 */
   export: (_1: number, ...args: LeftArgs) => Promise<void>
   /** 删除一个资源 */
   destroy: (_1: number, ...args: LeftArgs) => Promise<boolean>
   /** 为指定的资源上传海报 */
   uploadPoster: (_1: number, _2: string | File, ...args: LeftArgs) => Promise<{ path: string }>
+}
+
+declare global {
+  type ApiType<T> = ApiSetInfo<T>
 }

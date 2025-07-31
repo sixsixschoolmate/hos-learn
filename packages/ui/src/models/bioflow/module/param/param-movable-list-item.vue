@@ -24,7 +24,7 @@ const emit = defineEmits<{
   (e: 'remove', index: number): void;
 }>()
 
-const param = deepClonedRef(props.value)
+const param = ref(cloneDeep(props.value))
 const isChoices = computed(() => param.value.type === 'choices')
 const isNumber = computed(() => param.value.type === 'int' || param.value.type === 'float')
 const numberModal = ref(false)

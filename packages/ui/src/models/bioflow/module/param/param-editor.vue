@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { diffObjects } from '@bios/utils/exjs'
 import ParamMovableListItem from './param-movable-list-item.vue'
 
 const props = defineProps<{ value: BModuleParam[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleParam[]): void }>()
 
-const params = deepClonedRef(props.value)
+const params = ref(cloneDeep(props.value))
 watch(params, () => emit('update:value', params.value), { deep: true })
 
 const updateItem = (index: number, data: BModuleParam) => { params.value[index] = data }
@@ -22,6 +23,13 @@ const createItem = () => {
 }
 
 const expandedNames = ref<string[]>([])
+
+const getValidatedData = () => {
+  const delta = diffObjects({ params: props.value }, { params: params.value })
+  return Promise.resolve(delta)
+}
+
+defineExpose({ getValidatedData })
 </script>
 
 <template>
