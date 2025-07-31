@@ -36,29 +36,23 @@ declare global {
     module_output: BModuleOutput
   }
 
-  interface BModuleContainer {
-    id: number
-    uuid: string
-    name: string
+  interface BModuleContainer extends BaseDataModel {
+    document: string
+    repository: string
+    tag: string
+    source: string
+    size_h: string
+    size: number
+    diguest: string
+    is_ready: boolean
+    image_id: string
+    process_info: unknown
+    module: BModule
+    shortname: string
+    fullname: Readonly<string>
   }
 
-  interface BModule {
-    id: number
-    uuid: string
-    name: string
-    description: string
-    created_at: number
-    updated_at: number
-    created_by: any
-    updated_by: any
-    tags: BDataTag[]
-    permissions?: {
-      [key: string]: boolean
-      can_view: boolean
-      can_edit: boolean
-      can_delete: boolean
-    }
-
+  interface BModule extends BaseDataModel {
     bindings: BModuleChartBinding[]
     containers: BModuleContainer[]
     default_container: BModuleContainer | null
