@@ -23,8 +23,8 @@ const { render, posterData, posterImgId } = useOperationButtonGroup(props.operat
 })
 
 const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: string }) => {
-  if (record.value && success) {
-    record.value.poster = path!
+  if (record.value && success && path) {
+    record.value.poster = path
     emit('update:record', record.value)
   }
 }
