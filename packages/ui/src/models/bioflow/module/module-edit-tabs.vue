@@ -1,9 +1,9 @@
 <script setup lang="ts" generic="T extends BModule">
 import { hashableTabRef } from '@bios/utils/vue'
 import { dataTagApi } from '@/api'
-import { ModuleBaseEditor } from './module-editor'
-import { ModuleParamEditor } from './param-editor'
-import { ModuleOutputEditor } from './output-editor'
+import { ModuleBaseEditor } from './base'
+import { ModuleParamEditor } from './param'
+import { ModuleOutputEditor } from './output'
 
 // const props = 
 defineProps<{ record?: T }>()

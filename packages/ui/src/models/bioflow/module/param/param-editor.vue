@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ParamItem from './param-item.vue'
+import ParamMovableListItem from './param-movable-list-item.vue'
 
 const props = defineProps<{ value: BModuleParam[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleParam[]): void }>()
@@ -28,7 +28,8 @@ const expandedNames = ref<string[]>([])
   <div class="w-full">
     <n-collapse display-directive="show" v-model:expanded-names="expandedNames">
       <template v-for="(param, index) in params" :key="param.uuid">
-        <ParamItem :index="index" :value="param" @update="updateItem" @remove="removeItem" @move="moveItem" />
+        <ParamMovableListItem :index="index" :value="param" @update="updateItem" @remove="removeItem"
+          @move="moveItem" />
       </template>
     </n-collapse>
     <n-button size="small" type="default" class="w-full h-40px" @click="createItem">

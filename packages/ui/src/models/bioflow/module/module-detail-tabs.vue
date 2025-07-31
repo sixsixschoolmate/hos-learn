@@ -1,9 +1,8 @@
 <script setup lang="ts" generic="T extends BModule">
 import { hashableTabRef } from '@bios/utils/vue'
-import { BrMarkdownViewer } from '../../../../br-components'
-import BModuleInputParamTable from './module-input-param-table.vue'
-import BModuleAlgoParamTable from './module-algo-param-table.vue'
-import BModuleOutputPortTable from './module-output-port-table.vue'
+import { BrMarkdownViewer } from '../../../br-components'
+import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
+import { ModuleOutputTable } from './output'
 
 defineProps<{ record: T }>()
 const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
@@ -17,13 +16,13 @@ const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
       <div v-else>暂无介绍文档</div>
     </n-tab-pane>
     <n-tab-pane name="inputs" tab="输入接口">
-      <BModuleInputParamTable :data="record.params" />
+      <ModuleInputParamTable :data="record.params" />
     </n-tab-pane>
     <n-tab-pane name="outputs" tab="输出接口">
-      <BModuleOutputPortTable :data="record.outputs" />
+      <ModuleOutputTable :data="record.outputs" />
     </n-tab-pane>
     <n-tab-pane name="params" tab="分析参数">
-      <BModuleAlgoParamTable :data="record.params" />
+      <ModuleAlgoParamTable :data="record.params" />
     </n-tab-pane>
   </n-tabs>
 </template>
