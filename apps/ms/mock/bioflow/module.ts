@@ -1,4 +1,4 @@
-import { methods, type MockMethod } from '../helper'
+import { methods } from '../helper'
 
 const ALPHA_DIVERSITY = {
   id: 15,
@@ -343,4 +343,5 @@ export default [
   methods.detail(/\/api\/modules\/\d+\/$/, ALPHA_DIVERSITY),
   methods.export(/\/api\/modules\/\d+\/export\/$/, ALPHA_DIVERSITY),
   methods.destroy(/\/api\/modules\/\d+\/$/, true),
+  methods.uploadPoster(/\/api\/modules\/\d+\/poster\/$/),
 ]

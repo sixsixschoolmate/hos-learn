@@ -1,6 +1,3 @@
-import type { MockMethod } from 'vite-plugin-mock'
-export type { MockMethod }
-
 export interface GetListOption<T> {
   total: number
   updateIdValue?: boolean // 使数据 id 值与索引保持一致
@@ -80,5 +77,13 @@ export const methods = {
       res.setHeader('Content-Disposition', 'attachment; filename="example.json"')
       res.end(JSON.stringify(record))
     },
+  }),
+  uploadPoster: (url: UrlTyle) => ({
+    url,
+    methods: 'post',
+    timeout: 1000,
+    response: () => ({
+      path: 'https://ms.byoryn.cn/assets/avatar-4b4566f1.png',
+    }),
   }),
 }
