@@ -6,7 +6,7 @@ import BModuleAlgoParamTable from './module-algo-param-table.vue'
 import BModuleOutputPortTable from './module-output-port-table.vue'
 
 defineProps<{ record: T }>()
-const tabValue = hashableTabRef("intro", "bios-module-detail-main-tabs")
+const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
 </script>
 
 <template>

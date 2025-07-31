@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DataTableColumn } from 'naive-ui'
-import { BModalableTruncatedText } from '../../../../br-components'
+import { BrModalableTruncatedText } from '../../../../br-components'
 
 const props = defineProps<{ data: BModuleParam[] }>()
 const params = computed(() => props.data.filter(d => !d.is_input && !d.is_output))
@@ -21,7 +21,7 @@ const columns: DataTableColumn<BModuleParam>[] = [
     minWidth: 140,
     render: row => {
       const content = row.props ? JSON.stringify(row.props, undefined, 2) : ''
-      return h(BModalableTruncatedText, { content, size: 18 }, { default: () => h('pre', content) })
+      return h(BrModalableTruncatedText, { content, size: 18 }, { default: () => h('pre', content) })
     },
   },
   { title: '默认值', key: 'default', minWidth: 300 },
@@ -29,7 +29,7 @@ const columns: DataTableColumn<BModuleParam>[] = [
     title: '参数功能描述',
     key: 'description',
     minWidth: 400,
-    render: row => h(BModalableTruncatedText, { content: row.description, size: 60 }),
+    render: row => h(BrModalableTruncatedText, { content: row.description, size: 60 }),
   },
 ]
 </script>
