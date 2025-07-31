@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
       AutoComponents({
         dts: VITE_DATA + '/auto-components.d.ts',
         resolvers: [NaiveUiResolver(), IconsResolver()],
+        globs: ['@bios/ui/br'],
       }),
       AutoIcons({ autoInstall: true }),
       UnoCSS(),
