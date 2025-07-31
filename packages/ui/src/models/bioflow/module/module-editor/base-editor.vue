@@ -1,12 +1,9 @@
-<script setup lang="ts">
+<script setup lang="ts" name="ModuleBaseEditor">
 import { BrSugguestiveInput } from '../../../../br-components'
 import { DataTagSelector } from '../../../data-tag'
-import { ModuleParamEditor } from '../param-editor'
-import { ModuleOutputEditor } from '../output-editor'
 
 const props = defineProps<{
   record: BModule | undefined
-  chartOptions: BChart[]
   tagOptions: BDataTag[]
 }>()
 const record = ref(props.record ?? {} as BModule)
@@ -39,11 +36,11 @@ const rules = {
       </BrSugguestiveInput>
     </n-form-item>
     <n-form-item label="简要描述" path="description">
-      <n-input type="textarea" v-model:value="record.description" :autosize="{ minRows: 1, maxRows: 1 }"
+      <n-input type="textarea" v-model:value="record.description" :autosize="{ minRows: 3, maxRows: 6 }"
         placeholder="简单描述一下模块的功能" />
     </n-form-item>
     <n-form-item label="详细文档" path="document">
-      <n-input type="textarea" v-model:value="record.document" :autosize="{ minRows: 5, maxRows: 5 }"
+      <n-input type="textarea" v-model:value="record.document" :autosize="{ minRows: 5, maxRows: 30 }"
         placeholder="在这里详细介绍本模块的功能" />
     </n-form-item>
     <n-form-item label="标签" path="tags">
@@ -51,15 +48,6 @@ const rules = {
     </n-form-item>
     <n-form-item label="主程序" path="executor">
       <n-input v-model:value="record.executor" placeholder="选择或输入主程序" />
-    </n-form-item>
-    <n-form-item label="参数列表" path="params">
-      <ModuleParamEditor v-model:value="record.params" />
-    </n-form-item>
-    <n-form-item label="输出接口" path="outputs">
-      <div class="w-full fy-l mt-6px">
-        <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递</n-text>
-        <ModuleOutputEditor v-model:value="record.outputs" class="mt-4 " />
-      </div>
     </n-form-item>
   </n-form>
 </template>
