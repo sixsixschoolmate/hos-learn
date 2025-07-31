@@ -3,7 +3,7 @@ import { BrSugguestiveInput } from '../../../../br-components'
 import { DataTagSelector } from '../../../data-tag'
 
 const props = defineProps<{
-  record: BModule | undefined
+  record: BModule
   tagOptions: BDataTag[]
 }>()
 const record = ref(props.record ?? {} as BModule)
