@@ -21,6 +21,8 @@ type _Option<T extends BaseModel> = {
   apiSet: ApiSetInfo<T>
   obpm: boolean
   routeKey: string
+  /** 启用 poster 按钮后，此属性用于修改海报后刷新表格显示 */
+  tableKeyRef?: Ref<number>
 }
 
 export type OperationKeyType = OperationItem | string
@@ -38,7 +40,7 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       const { config, data, elementId } = useButton<T>(checked, obpm)
       posterData = data
       posterImgId = elementId
-      items.push(config())
+      items.push(config({ tableKeyRef: options.tableKeyRef }))
     } else if (key === 'detail') {
       const useButton = operationButtonQueryDict[key]
       const { config } = useButton(checked, obpm, { routeKey })

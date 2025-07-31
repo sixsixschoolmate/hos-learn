@@ -1,29 +1,23 @@
 <script setup lang="ts" generic="T extends BModule">
+// 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
+import { h } from 'vue'
 import { uniqBy } from 'lodash'
-import { computed, h, ref } from 'vue'
 import type { ApiSetInfo } from '@bios/interfaces/apiset'
-import {
-    ModelDataTable,
-    PosterModal,
-    getIdColumn,
-    getCreatedAtColumn,
-    getCreatedByColumn,
-    getUpdatedAtColumn,
-    getUpdatedByColumn,
-    useNameColumn,
-    useOperationColumn,
-    type DataTableColumn,
-    type OperationKeyType,
-} from '../../data-table'
+import { ModelDataTableWrap2, type OperationKeyType } from '../../data-table'
 
-
-const props = withDefaults(defineProps<{
-    apiSet: ApiSetInfo<T>
-    records?: T[]
-    obpm?: boolean
-    routeKey?: string
-    operationKeys?: OperationKeyType[]
-}>(), {
+const props = withDefaults(
+    defineProps<{
+        /** 即 moduleApi 对象 */
+        apiSet: ApiSetInfo<T>
+        /** 模块对象数组 */
+        records?: T[]
+        /** 是否启用对象权限控制 (default: false) */
+        obpm?: boolean
+        /** 路由关键字 (default: 'modules') */
+        routeKey?: string
+        /** 对象操作按钮配置 (默认展示 detail, edit, running, 隐藏 poster, export, destroy) */
+        operationKeys?: OperationKeyType[]
+    }>(), {
     obpm: false,
     routeKey: 'modules',
     operationKeys: () => [
@@ -35,51 +29,19 @@ const props = withDefaults(defineProps<{
         { key: "destroy", checked: false },
     ]
 })
-const { obpm, routeKey, apiSet } = props
 
-const tableKey = ref(1)
-const checkedRowKeys = ref<number[]>([])
-const showSelectionColumn = ref(false)
-
-//== 数据表列和操作按钮 ==//
-
-const { column: operColumn, posterData: activePosterRef, posterImgId } = useOperationColumn(true, props.operationKeys, { obpm, routeKey, apiSet })
-const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: true, active: activePosterRef! } })
-
-const columns = computed(() => {
-    const _customs: DataTableColumn<T>[] = [{
-        title: '可视化',
-        key: 'charts',
-        render: row => {
-            const charts = uniqBy(row.bindings.map(r => r.chart), 'id')
-            const target = window.biosConf.site.defaultTarget
-            const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target }, x.name))
-            return h('div', { class: 'fy-l' }, vnodes)
-        },
-    }]
-    const _columns: DataTableColumn<T>[] = [
-        getIdColumn(),
-        nameColumn,
-        ..._customs,
-        getCreatedByColumn(),
-        getCreatedAtColumn(),
-        getUpdatedByColumn(),
-        getUpdatedAtColumn(),
-    ]
-    if (showSelectionColumn.value) {
-        _columns.unshift({ type: 'selection' })
-    }
-    _columns.push(operColumn.value)
-    return _columns
-})
+const extraColumns = () => [{
+    title: '可视化',
+    key: 'charts',
+    render: (row: T) => {
+        const charts = uniqBy(row.bindings.map(r => r.chart), 'id')
+        const target = window.biosConf.site.defaultTarget
+        const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target }, x.name))
+        return h('div', { class: 'fy-l' }, vnodes)
+    },
+}]
 </script>
 
 <template>
-    <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
-        :table-key="tableKey" :route-key="routeKey" :records="records ?? []" :columns="columns">
-        <template #poster-modal>
-            <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
-                :edit-options="{ upload: (r, f) => apiSet.uploadPoster(r.id, f) }" />
-        </template>
-    </ModelDataTable>
+    <ModelDataTableWrap2 v-bind="props" :extra-columns="extraColumns" />
 </template>
