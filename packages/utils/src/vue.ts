@@ -1,6 +1,7 @@
 import type { Ref } from 'vue'
 import { ref, watch, computed } from 'vue'
 import { cloneDeep, debounce } from 'lodash'
+import { useRoute, useRouter } from 'vue-router'
 
 /**
  * 结合了可读写响应式变量和计算响应式变量的特点：
@@ -35,4 +36,31 @@ export function computedRef<T>(
   }
   Object.defineProperty(data, 'reset', { value: reset })
   return data as Ref<T> & { reset: typeof reset }
+}
+
+/** 用于 NTabs 组件的 model 值，支持从 URL 读取，支持使用 localStorage 缓存到本地 */
+export function hashableTabRef(defaultValue: string, cachedKey?: string) {
+  const route = useRoute()
+  const router = useRouter()
+
+  let value: string
+  if (cachedKey === undefined) {
+    value = defaultValue
+  } else {
+    const val = localStorage.getItem(cachedKey)
+    value = val === null ? defaultValue : val
+  }
+
+  const tabRef = ref(route.hash === '' ? value : route.hash.slice(1))
+
+  const change = (v: string) => {
+    if (cachedKey !== undefined) {
+      localStorage.setItem(cachedKey, v)
+    }
+    router.replace({ ...route, hash: '#' + v })
+  }
+
+  watch(tabRef, change, { immediate: true })
+
+  return tabRef
 }
