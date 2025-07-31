@@ -16,14 +16,23 @@ const moveItem = (fromIndex: number, toIndex: number) => {
   params.value.splice(toIndex, 0, item)
 }
 const removeItem = (index: number) => { params.value.splice(index, 1) }
+const createItem = () => {
+  const newd = { name: '', type: 'string' } as BModuleParam
+  params.value.push(newd)
+}
 
 const expandedNames = ref<string[]>([])
 </script>
 
 <template>
-  <n-collapse display-directive="show" v-model:expanded-names="expandedNames">
-    <template v-for="(param, index) in params" :key="param.uuid">
-      <ParamItem :index="index" :value="param" @update="updateItem" @remove="removeItem" @move="moveItem" />
-    </template>
-  </n-collapse>
+  <div class="w-full">
+    <n-collapse display-directive="show" v-model:expanded-names="expandedNames">
+      <template v-for="(param, index) in params" :key="param.uuid">
+        <ParamItem :index="index" :value="param" @update="updateItem" @remove="removeItem" @move="moveItem" />
+      </template>
+    </n-collapse>
+    <n-button size="small" type="default" class="w-full h-40px" @click="createItem">
+      <i-material-symbols-add /> 新建参数
+    </n-button>
+  </div>
 </template>

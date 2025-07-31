@@ -1,9 +1,30 @@
 <script setup lang="ts">
-defineProps<{
+import { isNumber, toNumber } from 'lodash'
+
+const props = defineProps<{
   index: number
   text?: string
+  /** 启用输入框输入索引排序 */
+  orderInput?: boolean
   moveCard: (fromIndex: number, toIndex: number) => void
 }>()
+
+// 输入框输入索引排序 //
+
+const orderValue = ref('')
+const keydown = (e: KeyboardEvent) => {
+  if (e.key === 'Enter') {
+    let v2 = toNumber(orderValue.value)
+    if (isNumber(v2)) {
+      if (v2 < 0) v2 = 0
+      console.log(v2)
+      e.preventDefault()
+      e.stopPropagation()
+      props.moveCard(props.index, v2)
+      orderValue.value = ''
+    }
+  }
+}
 </script>
 
 <template>
@@ -23,6 +44,8 @@ defineProps<{
       <n-button size="small" text @click="() => moveCard(index, index + 1)">
         <i-ph-arrow-down />
       </n-button>
+      <n-input v-if="orderInput" v-model:value="orderValue" size="small" :placeholder="index.toString()"
+        style="width: 40px; font-size: 10px;" @keydown="keydown" />
       <slot name="right-toolbox"></slot>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isEmpty, isNil, truncate } from 'lodash'
+import { isEmpty, truncate } from 'lodash'
 import type { FormItemRule } from 'naive-ui'
 import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '../../../../br-components'
 
@@ -54,7 +54,7 @@ const defaultValueRule: FormItemRule = {
 </script>
 
 <template>
-  <BrMovableListItem :index="index" :move-card="(from, to) => emit('move', from, to)">
+  <BrMovableListItem :index="index" :order-input="true" :move-card="(from, to) => emit('move', from, to)">
     <template #left-toolbox>
       <n-button size="small" text type="warning" @click="() => emit('remove', index)">
         <i-material-symbols-delete-outline-rounded />
@@ -64,20 +64,22 @@ const defaultValueRule: FormItemRule = {
     <div class="flex w-full space-x-2">
       <n-collapse-item :name="param.uuid" class="flex-grow w-full" style="flex-grow: 1">
         <template #header>
-          <div ref="collapseHeader" class="w-full bg-gray-1 pl-1 py-1 rounded-4px sx-1">
+          <div ref="collapseHeader" class="w-full bg-gray-1 pl-1 py-1 rounded-4px sx-1 items-center">
             <n-tag v-if="param.name" type="success" :bordered="false" class="w-200px">
               {{ truncate(param.name, { length: TRUNCATE_SIZE }) }}
             </n-tag>
             <n-tag v-else type="error" :bordered="false" class="w-200px">没有参数名称</n-tag>
             <n-tag v-if="param.is_input" type="success" :bordered="false">输入</n-tag>
             <template v-else-if="param.is_output">
-              <n-tag :type="isNil(param.default) ? 'error' : 'warning'" :bordered="false">输出</n-tag>
+              <n-tag :type="isEmpty(param.default) ? 'error' : 'warning'" :bordered="false">输出</n-tag>
             </template>
             <template v-else-if="param.required">
-              <n-tag :type="isNil(param.default) ? 'error' : 'info'" :bordered="false">必须</n-tag>
+              <n-tag :type="isEmpty(param.default) ? 'error' : 'info'" :bordered="false">必须</n-tag>
             </template>
             <n-tag v-else type="default" :bordered="false">可选</n-tag>
+            <n-tag type="default" :bordered="false" class="w-60px">{{ param.type }}</n-tag>
             <n-tag :bordered="false">
+              &nbsp;
               {{[param.flag, param.long_flag].filter(s => !isEmpty(s)).join('/')}}
               {{ param.default }}
             </n-tag>
