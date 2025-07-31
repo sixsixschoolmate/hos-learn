@@ -11,14 +11,14 @@ import { batchOperateHelper } from './utils'
 
 
 const props = defineProps<{
-  apiSet: ApiType<T>
+  api: ApiType<T>
   records?: T[]
   obpm: boolean
   routeKey: string
   operationKeys: OperationKeyType[]
   extraColumns?: () => DataTableColumn<T>[]
 }>()
-const { obpm, routeKey, apiSet, operationKeys } = props
+const { obpm, routeKey, api, operationKeys } = props
 const emit = defineEmits<{
   (e: "update:operation-keys", _1: OperationItem[]): void,
 }>()
@@ -40,7 +40,7 @@ const showSelectionColumn = useLocalStorage("bios-module-list-show-selection-col
 const { column: operColumn, checked, posterData: activePosterRef, posterImgId } =
   useOperationColumn(true, operationKeys,
     {
-      obpm, routeKey, apiSet, tableKeyRef,
+      obpm, routeKey, api, tableKeyRef,
       onDestroySuccess: (row: T) => {
         records.value = records.value?.filter(d => d.id !== row.id)
       }
@@ -77,7 +77,7 @@ const columns = computed(() => {
 const exportRecords = async (pks: number[]) => {
   const { failed } = await batchOperateHelper('导出', pks, async pk => {
     try {
-      await apiSet.export(pk)
+      await api.export(pk)
       return true
     } catch (e) { return false }
   })
@@ -85,7 +85,7 @@ const exportRecords = async (pks: number[]) => {
 }
 const destroyRecords = async (pks: number[]) => {
   const { success, failed } = await batchOperateHelper('删除', pks, async pk => {
-    try { return await apiSet.destroy(pk) }
+    try { return await api.destroy(pk) }
     catch (e) { return false }
   })
   records.value = records.value?.filter(r => !success.includes(r.id))
@@ -99,7 +99,7 @@ const destroyRecords = async (pks: number[]) => {
     @export-records="exportRecords" @destroy-records="destroyRecords">
     <template #poster-modal>
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
-        :edit-options="{ upload: (r, f) => apiSet.uploadPoster(r.id, f) }" />
+        :edit-options="{ upload: (r, f) => api.uploadPoster(r.id, f) }" />
     </template>
   </ModelDataTable>
 </template>

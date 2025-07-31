@@ -7,5 +7,5 @@ const { data: records } = useRequest(() => window.biosBlock(moduleApi.list))
 </script>
 
 <template>
-  <ModuleListTable :api-set="moduleApi" :records="records" />
+  <ModuleListTable :api="moduleApi" :records="records" />
 </template>

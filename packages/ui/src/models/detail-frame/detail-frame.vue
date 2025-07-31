@@ -7,7 +7,7 @@ import { computedRef } from '@bios/utils/vue';
 const props = defineProps<{
   record?: T | undefined
   operationKeys: string[]
-  apiSet: ApiType<T>
+  api: ApiType<T>
   width?: number
 }>()
 const emit = defineEmits<{ (e: 'update:record', _1: T): void }>()
@@ -16,9 +16,9 @@ const router = useRouter()
 const record = computedRef(() => props.record)
 
 const { render, posterData, posterImgId } = useOperationButtonGroup(props.operationKeys, {
-  routeKey: 'modules', obpm: false, apiSet: props.apiSet!,
+  routeKey: 'modules', obpm: false, api: props.api!,
   // 删除成功时从路由栈上将本页面替换成资源列表页
-  onDestroySuccess: () => setTimeout(() => router.replace('/' + props.apiSet.routeKey), 300)
+  onDestroySuccess: () => setTimeout(() => router.replace('/' + props.api.routeKey), 300)
 })
 
 const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: string }) => {
@@ -66,7 +66,6 @@ const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: stri
   </div>
   <template v-if="posterData">
     <PosterModal :data="posterData" :view-options="{ imgId: posterImgId! }"
-      :edit-options="{ upload: (r, f) => apiSet.uploadPoster(r.id, f) }"
-      @finish="(_1, _2) => onUploadPosterFinish(_2)" />
+      :edit-options="{ upload: (r, f) => api.uploadPoster(r.id, f) }" @finish="(_1, _2) => onUploadPosterFinish(_2)" />
   </template>
 </template>

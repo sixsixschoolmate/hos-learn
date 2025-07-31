@@ -7,7 +7,7 @@ import { ModelDataTableWrap2, type OperationKeyType } from '../../data-table'
 const props = withDefaults(
     defineProps<{
         /** 即 moduleApi 对象 */
-        apiSet: ApiType<T>
+        api: ApiType<T>
         /** 模块对象数组 */
         records?: T[]
         /** 是否启用对象权限控制 (default: false) */
@@ -44,6 +44,6 @@ const operationKeys = useLocalStorage("bios-module-list-operations",
 </script>
 
 <template>
-    <ModelDataTableWrap2 :api-set="apiSet" :records="records" :obpm="obpm" :route-key="routeKey"
+    <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
         v-model:operation-keys="operationKeys" :extra-columns="extraColumns" />
 </template>

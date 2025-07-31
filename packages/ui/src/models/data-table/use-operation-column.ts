@@ -17,7 +17,7 @@ export type OperationItem<T extends BaseModel = any> = {
 }
 
 type _Option<T extends BaseModel> = {
-  apiSet: ApiType<T>
+  api: ApiType<T>
   obpm: boolean
   routeKey: string
   /** 启用 poster 按钮后，此属性用于修改海报后刷新表格显示 */
@@ -29,7 +29,7 @@ type _Option<T extends BaseModel> = {
 export type OperationKeyType = OperationItem | string
 
 const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], options: _Option<T>) => {
-  const { obpm, routeKey, apiSet } = options
+  const { obpm, routeKey, api } = options
   const items: Required<OperationItem<T>>[] = []
   let posterData: Ref<ModelPosterData<T>> | null = null
   let posterImgId: string | null = null
@@ -52,14 +52,14 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       items.push(config())
     } else if (key === 'export') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { confirm: r => window.biosBlock(() => apiSet.export(r.id)) })
+      const { config } = useButton(checked, obpm, { confirm: r => window.biosBlock(() => api.export(r.id)) })
       items.push(config())
     } else if (key === 'destroy') {
       const useButton = operationButtonQueryDict[key]
       const { config } = useButton(checked, obpm, {
         confirm: r => {
           window.biosBlock(async () => {
-            const ok = await apiSet.destroy(r.id)
+            const ok = await api.destroy(r.id)
             if (ok) {
               window.$message.success('删除成功！')
               if (options.onDestroySuccess) {
