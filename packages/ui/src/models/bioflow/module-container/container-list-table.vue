@@ -45,7 +45,7 @@ const extraColumns = (): DataTableColumn<M>[] => [
 ]
 
 const extraOptions: ModelDataTableExtraOption<M> = {
-    enableNameColumn: true,
+    enableNameColumn: false,
     enableOperationColumn: true,
     enableKeywordFilter: true,
     keywordFilterOptions: {
