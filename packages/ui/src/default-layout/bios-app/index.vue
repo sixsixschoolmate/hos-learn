@@ -17,6 +17,9 @@ const { biosConf } = defineProps<{
 
 declare global {
     interface Window {
+        bios: {
+            open: (url: string | URL) => void
+        }
         /** 表“全局加载等待中”的【响应式变量】 */
         biosLoading: Ref<boolean>
         /** 调用此函数执行异步函数可触发“全局加载等待中”效果 */
@@ -61,6 +64,9 @@ window.biosBlock = async <T>(coro: () => T | Promise<T>, conf?: { reload?: boole
 window.reload = () => {
     alive.value = false
     setTimeout(() => nextTick(() => (alive.value = true)), 200)
+}
+window.bios = {
+    open: url => window.open(url)
 }
 
 const loading = computed(() => window.biosLoading.value)

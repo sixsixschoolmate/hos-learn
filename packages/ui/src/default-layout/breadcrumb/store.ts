@@ -65,8 +65,8 @@ export const biosNavi = {
     this.actionPage(rtk)
   },
   /** 对象新建页：/{resources}/create */
-  createPage(routeKey: string) {
-    this.actionPage(routeKey, '新建')
+  create(rtk: string) {
+    this.actionPage(rtk, '新建')
   },
   /** 对象动作页：/{resources}/{id}[/{action}] */
   detailActionPage(routeKey: string, action: string | undefined, objName: string, objId?: number | string) {

@@ -343,6 +343,7 @@ export default [
   }),
   methods.detail(/\/api\/modules\/\d+\/$/, ALPHA_DIVERSITY),
   methods.update(/\/api\/modules\/\d+\/$/, ALPHA_DIVERSITY),
+  methods.create('/api/modules/', ALPHA_DIVERSITY),
   methods.export(/\/api\/modules\/\d+\/export\/$/, ALPHA_DIVERSITY),
   methods.destroy(/\/api\/modules\/\d+\/$/),
   methods.uploadPoster(/\/api\/modules\/\d+\/poster\/$/),

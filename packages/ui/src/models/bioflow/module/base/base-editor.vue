@@ -8,10 +8,11 @@ import { DataTagSelector } from '../../../data-tag'
 const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', 'executor']
 
 const props = defineProps<{ record: BModule; tagOptions: BDataTag[] }>()
-// const emit = defineEmits<{ (e: 'update:record', record: BModule): void }>()
+const emit = defineEmits<{ (e: 'update:record', record: BModule): void }>()
 
 const origin = pick(props.record, ALLOWED_FIELDS)
 const record = ref(cloneDeep(origin))
+watch(record, r => emit('update:record', { ...props.record, ...r }), { deep: true })
 
 const formRef = ref<InstanceType<typeof NForm>>()
 const rules = {
@@ -32,15 +33,17 @@ const rules = {
   },
 }
 
-const getValidatedData = async () => {
-  if (!formRef.value) return null
+const validate = async () => {
+  if (!formRef.value) return false
   let valid = true
   await formRef.value.validate().catch(() => valid = false)
-  if (!valid) return null
-  return diffObjects(origin, record.value)
+  return valid
+}
+const getValidatedData = async () => {
+  return (await validate()) ? diffObjects(origin, record.value) : null
 }
 
-defineExpose({ getValidatedData })
+defineExpose({ validate, getValidatedData })
 </script>
 
 <template>

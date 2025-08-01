@@ -30,6 +30,7 @@ declare global {
     /** 获取资源详情 */
     retrieve: (pk: number, options?: { params?: QueryParams }) => Promise<T>
     update: (pk: number, data: Partial<T> | FormData) => Promise<T>
+    create: (data: any) => Promise<T>
     /** 导出一个资源 */
     export: (_1: number, ...args: LeftArgs) => Promise<void>
     /** 删除一个资源 */

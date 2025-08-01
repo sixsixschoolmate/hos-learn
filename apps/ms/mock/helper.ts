@@ -78,6 +78,15 @@ export const methods = {
       return { ...record, id: pk, ...body }
     },
   }),
+  create: (url: UrlTyle, record: any) => ({
+    url,
+    method: 'post',
+    statusCode: 201,
+    timeout: 500,
+    response: ({ url, body, query, headers }) => {
+      return { ...record, ...body }
+    },
+  }),
   destroy: (url: UrlTyle, threshold = 0) => ({
     url,
     method: 'delete',

@@ -1,8 +1,6 @@
 import saveAs from 'file-saver'
 import type { AxiosInstance } from 'axios'
 import type { QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
-import { exdict } from '@bios/utils/exjs'
-import { $message } from './helper'
 
 /**
  * @param axios Axios 实例
@@ -53,10 +51,8 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 创建新的资源 */
-  const create = async <D = Record<string, any>>(data: D, options?: { oklog?: string }) => {
-    const oklog = exdict.pop2<string>(options, 'oklog')
+  const create = async <D = Record<string, any>>(data: D) => {
     const resp = await axios.post<T>(`${prefix}/`, data)
-    if (!!resp.data.id && oklog) $message.success(oklog)
     return resp.data
   }
 
