@@ -3,7 +3,7 @@ import { BrMarkdownViewer } from '../../../br-components'
 import { ModuleContainerListTable } from '../module-container'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
-import { useContainerLazyLoading } from './use'
+import { useContainerLazyLoading, useDefaultContainerColumn } from './use'
 
 type M = BModule
 interface Props {
@@ -13,6 +13,11 @@ interface Props {
 }
 const props = defineProps<Props>()
 const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
+const { column: defaultContainerColumn } = useDefaultContainerColumn({
+  editable: false,
+  module: props.record,
+  containersRef: containers,
+})
 </script>
 
 <template>
@@ -32,7 +37,8 @@ const { tabValue, containers } = useContainerLazyLoading('detail', 'containers',
       <ModuleAlgoParamTable :data="record.params" />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="容器镜像">
-      <ModuleContainerListTable :api="containerApi" :records="containers" />
+      <ModuleContainerListTable :api="containerApi" :records="containers"
+        :default-container-column="defaultContainerColumn" />
     </n-tab-pane>
   </n-tabs>
 </template>

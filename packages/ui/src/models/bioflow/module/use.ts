@@ -2,6 +2,7 @@ import { pick } from 'lodash'
 import { ref, watch } from 'vue'
 import { hashableTabRef } from '@bios/utils/vue'
 import { diffObjects } from '@bios/utils/exjs'
+import { NSwitch, type DataTableColumn } from 'naive-ui'
 
 /** 只有打开标签页时才请求模块的镜像列表 */
 export const useContainerLazyLoading = (page: 'detail' | 'edit', tab: string, load: () => Promise<BModuleContainer[]>) => {
@@ -31,4 +32,42 @@ export const useComparableRecords = <T>(initialRecord: T) => {
     return { delta: res, empty: isEmpty(res) }
   }
   return { origin, record, diffWithDelta }
+}
+
+/** 镜像表格的默认镜像列，支持详情页和编辑页两种视图 */
+export const useDefaultContainerColumn = (options: {
+  editable: boolean
+  module?: BModule
+  moduleRef?: Ref<BModule>
+  containersRef: Ref<BModuleContainer[] | undefined>
+  update?: (delta: any) => Promise<BModule>
+}) => {
+  const { editable, module, moduleRef, containersRef, update } = options
+  const column: DataTableColumn<BModuleContainer> = {
+    title: '默认',
+    key: '$defaultVersion',
+    align: 'center',
+    width: 80,
+    resizable: true,
+    render: row => {
+      const m = editable ? moduleRef!.value : module!
+      const dv = m?.default_container?.id
+      return h(NSwitch, {
+        value: row.id === dv,
+        disabled: editable ? !row.is_ready : true,
+        onUpdateValue: async (v: boolean) => {
+          if (containersRef.value && v) {
+            const target = containersRef.value.find(d => d.id === row.id)!
+            const delta = { default_container: { id: target.id } } as any
+            const res = await window.biosBlock(() => update!(delta))
+            if (editable) {
+              moduleRef!.value = res
+              moduleRef!.value.default_container = target
+            }
+          }
+        },
+      })
+    },
+  }
+  return { column }
 }

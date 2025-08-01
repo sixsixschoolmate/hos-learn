@@ -5,7 +5,7 @@ import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
-import { useContainerLazyLoading } from './use'
+import { useContainerLazyLoading, useDefaultContainerColumn } from './use'
 
 type M = BModule
 interface Props {
@@ -20,6 +20,12 @@ const props = defineProps<Props>()
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
 const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
+const { column: defaultContainerColumn } = useDefaultContainerColumn({
+  editable: true,
+  moduleRef: record,
+  containersRef: containers,
+  update: delta => props.api.update(record.value.id, delta)
+})
 
 const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()
@@ -53,12 +59,13 @@ const save = async () => {
       <ModuleOutputEditor ref="outputRef" v-model:value="record.outputs" class="mt-4 " />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
-      <ModuleContainerListTable editable :api="containerApi" :records="containers" />
+      <ModuleContainerListTable editable :api="containerApi" :records="containers"
+        :default-container-column="defaultContainerColumn" />
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
       <ModuleExtraEditor ref="extraRef" :record="record" />
     </n-tab-pane>
-    <template #suffix>
+    <template v-if="tabValue !== 'containers'" #suffix>
       <n-button type="primary" class="w-80px" @click="save">保存</n-button>
     </template>
   </n-tabs>

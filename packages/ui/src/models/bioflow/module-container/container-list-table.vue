@@ -17,6 +17,8 @@ const props = withDefaults(
         obpm?: boolean
         routeKey?: string
         operationKeys?: OperationKeyType[]
+        /** 默认容器列 */
+        defaultContainerColumn?: DataTableColumn<M>
     }>(), {
     editable: false,
     obpm: false,
@@ -28,24 +30,29 @@ const { editable } = props
 const errors = ref<SSRecord>({})
 
 const getDetailStatus = (_: M) => { }
-const extraColumns = (): DataTableColumn<M>[] => [
-    { title: '镜像名称', key: 'shortname', titleAlign: 'center', width: 300, resizable: true },
-    { title: '镜像源', key: 'source', align: "center", width: 120, resizable: true, sorter: true },
-    {
-        title: '就绪', key: 'is_ready', align: "center", width: 70, resizable: true,
-        sorter: true, render: (row: M) => {
-            const iStyle = (color?: string) => ({ width: '1.5rem', height: '1.5rem', color })
-            if (row.is_ready) {
-                return h(ISuccess, iStyle('green'))
-            } else if (errors.value[row.id]) {
-                return h(BrTooltip, { content: errors.value[row.id] }, () => h(IError, iStyle('red')))
-            } else {
-                return h(NButton, { text: true, onClick: () => getDetailStatus(row) }, () => h(ILoading, iStyle()))
-            }
+const extraColumns = () => {
+    const columns: DataTableColumn<M>[] = [
+        { title: '镜像名称', key: 'shortname', titleAlign: 'center', width: 300, resizable: true },
+        { title: '镜像源', key: 'source', align: "center", width: 120, resizable: true, sorter: true },
+        {
+            title: '就绪', key: 'is_ready', align: "center", width: 70, resizable: true,
+            sorter: true, render: row => {
+                const iStyle = (color?: string) => ({ width: '1.5rem', height: '1.5rem', color })
+                if (row.is_ready) {
+                    return h(ISuccess, iStyle('green'))
+                } else if (errors.value[row.id]) {
+                    return h(BrTooltip, { content: errors.value[row.id] }, () => h(IError, iStyle('red')))
+                } else {
+                    return h(NButton, { text: true, onClick: () => getDetailStatus(row) }, () => h(ILoading, iStyle()))
+                }
+            },
         },
-    },
-    { title: '大小', key: 'size_h', align: 'right', width: 85, resizable: true, sorter: (x: M, y: M) => x.size - y.size },
-]
+        { title: '大小', key: 'size_h', align: 'right', width: 85, resizable: true, sorter: (x, y) => x.size - y.size },
+    ]
+    if (props.defaultContainerColumn) columns.push(props.defaultContainerColumn)
+    return columns
+}
+
 
 const extraOptions: ModelDataTableExtraOption<M> = {
     enableNameColumn: false,
