@@ -64,3 +64,21 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
 
   return tabRef
 }
+
+/** 从 URL 查询参数中提取资源主键 */
+export function useRouteQueryPk(name: string) {
+  const route = useRoute()
+  const data = { pk: -1, ok: true, error: '' }
+  if (route.query[name] === undefined) {
+    data.ok = false
+    data.error = `Missing query parameter: ${name}`
+    return data
+  }
+  try {
+    data.pk = parseInt(route.query[name] as string)
+  } catch (e) {
+    data.ok = false
+    data.error = `Invalid ${name} ID: ${route.query[name]}`
+  }
+  return data
+}
