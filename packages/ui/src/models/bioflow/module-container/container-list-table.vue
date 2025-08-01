@@ -1,13 +1,18 @@
 <script setup lang="ts">
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
-// import { h } from 'vue'
-// import { uniqBy } from 'lodash'
+import { NButton, type DataTableColumn } from 'naive-ui'
+import IError from '~icons/iwwa/delete'
+import ISuccess from '~icons/mdi/success'
+import ILoading from '~icons/eos-icons/loading'
 import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } from '../../data-table'
+import { BrTooltip } from '../../../br-components'
+
+type M = BModuleContainer
 
 const props = withDefaults(
     defineProps<{
-        api: ApiType<BModuleContainer>
-        records?: BModuleContainer[]
+        api: ApiType<M>
+        records?: M[]
         obpm?: boolean
         routeKey?: string
         operationKeys?: OperationKeyType[]
@@ -16,7 +21,28 @@ const props = withDefaults(
     routeKey: 'module-containers'
 })
 
-const extraColumns = () => []
+/** 每个资源的错误日志 */
+const errors = ref<SSRecord>({})
+
+const getDetailStatus = (_: M) => { }
+const extraColumns = (): DataTableColumn<M>[] => [
+    { title: '镜像名称', key: 'shortname', titleAlign: 'center', width: 300, resizable: true },
+    { title: '镜像源', key: 'source', align: "center", width: 120, resizable: true, sorter: true },
+    {
+        title: '就绪', key: 'is_ready', align: "center", width: 70, resizable: true,
+        sorter: true, render: (row: M) => {
+            const iStyle = (color?: string) => ({ width: '1.5rem', height: '1.5rem', color })
+            if (row.is_ready) {
+                return h(ISuccess, iStyle('green'))
+            } else if (errors.value[row.id]) {
+                return h(BrTooltip, { content: errors.value[row.id] }, () => h(IError, iStyle('red')))
+            } else {
+                return h(NButton, { text: true, onClick: () => getDetailStatus(row) }, () => h(ILoading, iStyle()))
+            }
+        },
+    },
+    { title: '大小', key: 'size_h', align: 'right', width: 85, resizable: true, sorter: (x: M, y: M) => x.size - y.size },
+]
 
 const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",
     props.operationKeys ?? [
@@ -28,5 +54,6 @@ const operationKeys = useCachedOperationKeys("bios-module-container-list-operati
 
 <template>
     <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
-        v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :extra-options="{}" />
+        v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :enable-name-column="false"
+        :extra-options="{}" />
 </template>
