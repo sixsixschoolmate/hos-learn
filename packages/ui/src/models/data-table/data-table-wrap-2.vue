@@ -1,11 +1,11 @@
-<script setup lang="ts" generic="T extends BModule">
+<script setup lang="ts" generic="T extends BaseDataModel">
 // 这是一个中间组件，目的是简化具体资源对 ModelDataTable 组件的调用
 import { computed, ref } from 'vue'
 import type { DataTableColumn } from 'naive-ui'
 import { computedRef } from '@bios/utils/vue'
 import { useNameColumn, getIdColumn, getCreatedAtColumn, getCreatedByColumn, getUpdatedAtColumn, getUpdatedByColumn } from './use-columns'
 import { useOperationColumn, type OperationItem, type OperationKeyType } from './use-operation-column'
-import ModelDataTable from './data-table.vue'
+import ModelDataTable, { type ExtraOption } from './data-table.vue'
 import PosterModal from './poster-modal.vue'
 import { batchOperateHelper } from './utils'
 
@@ -17,13 +17,16 @@ const props = defineProps<{
   routeKey: string
   operationKeys: OperationKeyType[]
   extraColumns?: () => DataTableColumn<T>[]
+  extraOptions?: ExtraOption
 }>()
 const { obpm, routeKey, api, operationKeys } = props
 const emit = defineEmits<{
   (e: "update:operation-keys", _1: OperationItem[]): void,
 }>()
 
+
 const records = computedRef(() => props.records)
+const enablePoster = operationKeys.includes('poster')
 
 /** 启用 poster 按钮时，此RV用于修改海报后刷新表格的显示 */
 const tableKeyRef = ref(1)
@@ -54,7 +57,7 @@ watch(checked, vs => emit("update:operation-keys",
     return { key, checked: vs.includes(key) }
   })))
 
-const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: true, active: activePosterRef! } })
+const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: enablePoster, active: activePosterRef! } })
 
 const columns = computed(() => {
   const customs = props.extraColumns ? props.extraColumns() : []
@@ -95,9 +98,9 @@ const destroyRecords = async (pks: number[]) => {
 
 <template>
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
-    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns"
+    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns" v-bind="extraOptions"
     @export-records="exportRecords" @destroy-records="destroyRecords">
-    <template #poster-modal>
+    <template v-if="enablePoster" #poster-modal>
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
         :edit-options="{ upload: (r, f) => api.uploadPoster(r.id, f) }" />
     </template>

@@ -1,7 +1,7 @@
 export type { DataTableColumn } from 'naive-ui'
 export { default as PosterModal } from './poster-modal.vue'
 export { default as PosterUploader } from './poster-uploader.vue'
-export { default as ModelDataTable } from './data-table.vue'
+export { default as ModelDataTable, type ExtraOption as ModelDataTableExtraOption } from './data-table.vue'
 export { default as ModelDataTableWrap2 } from './data-table-wrap-2.vue'
 export * from './use-columns'
 export * from './use-operation-column'

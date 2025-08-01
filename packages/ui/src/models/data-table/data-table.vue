@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends {id: number; tags?: BDataTag[]; }">
+<script setup lang="ts" generic="T extends BaseDataModel">
 import { NCollapseTransition, NTag, NButton, NDivider, NDataTable, type DataTableColumn } from 'naive-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
@@ -6,38 +6,40 @@ import { computedRef } from '@bios/utils/vue'
 import { BrTooltip } from '../../br-components/tooltip'
 import { useTagFilter, useKeywordFilter } from './use-filters'
 
+export type ExtraOption = {
+  /** 启用数据标签搜索功能 (default: true) */
+  enableTagFilter?: boolean
+  /** 启用资源多选功能 (default: true) */
+  enableSelectionColumn?: boolean
+  /** 启用资源多选功能时，允许导出多个资源 (default: true) */
+  enableMultiExport?: boolean
+  /** 启用资源多选功能时，允许删除多个资源 (default: true) */
+  enableMultiDestroy?: boolean
+  /** 启用文本搜索功能 (default: true) */
+  enableKeywordFilter?: boolean
+  /** 允许创建新的资源 (default: true) */
+  enableCreateButton?: boolean
+  /** 启用数据实例导入功能 (default: true) */
+  enableImportButton?: boolean
+}
+type Props = {
+  /** 数据实例列表总是由外部提供 */
+  records: T[]
+  /** 表格列的配置 */
+  columns: DataTableColumn<T>[]
+  /** 数据模型的路由关键词 */
+  routeKey: string
+  /** 给 NDataTable 组件指定 key 强制刷新 */
+  tableKey?: number
+  /** model: 通过复选框选中的资源（ID列表） */
+  checkedRowKeys?: number[]
+  /** model: 是否显示复选框列 */
+  showSelectionColumn?: boolean
+} & ExtraOption
+
 const router = useRouter()
-
 const props = withDefaults(
-  defineProps<{
-    /** 数据实例列表总是由外部提供 */
-    records: T[]
-    /** 表格列的配置 */
-    columns: DataTableColumn<T>[]
-    /** 数据模型的路由关键词 */
-    routeKey: string
-    /** 给 NDataTable 组件指定 key 强制刷新 */
-    tableKey?: number
-    /** model: 通过复选框选中的资源（ID列表） */
-    checkedRowKeys?: number[]
-    /** model: 是否显示复选框列 */
-    showSelectionColumn?: boolean
-
-    /** 启用数据标签搜索功能 (default: true) */
-    enableTagFilter?: boolean
-    /** 启用资源多选功能 (default: true) */
-    enableSelectionColumn?: boolean
-    /** 启用资源多选功能时，允许导出多个资源 (default: true) */
-    enableMultiExport?: boolean
-    /** 启用资源多选功能时，允许删除多个资源 (default: true) */
-    enableMultiDestroy?: boolean
-    /** 启用文本搜索功能 (default: true) */
-    enableKeywordFilter?: boolean
-    /** 允许创建新的资源 (default: true) */
-    enableCreateButton?: boolean
-    /** 启用数据实例导入功能 (default: true) */
-    enableImportButton?: boolean
-  }>(),
+  defineProps<Props>(),
   {
     tableKey: 0,
     showSelectionColumn: false,
