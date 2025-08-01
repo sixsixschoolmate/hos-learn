@@ -5,10 +5,14 @@ import { hashableTabRef } from '@bios/utils/vue'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
+import { ModuleContainerListTable } from '../module-container'
 
 const props = defineProps<{
-  record: BModule; tags: BDataTag[]; api: ApiType<BModule>
-  getContainerList: () => Promise<BModuleContainer[]>
+  record: BModule;
+  tags: BDataTag[];
+  api: ApiType<BModule>;
+  containerApi: ApiType<BModuleContainer>;
+  getContainerList: () => Promise<BModuleContainer[]>;
 }>()
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
@@ -56,7 +60,7 @@ const save = async () => {
       <ModuleOutputEditor ref="outputRef" v-model:value="record.outputs" class="mt-4 " />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
-      {{ containers }}
+      <ModuleContainerListTable :api="containerApi" :records="containers" />
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
       <ModuleExtraEditor ref="extraRef" :record="record" />
