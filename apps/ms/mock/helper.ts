@@ -1,5 +1,3 @@
-import { get } from 'lodash'
-
 export interface GetListOption<T> {
   total: number
   updateIdValue?: boolean // 使数据 id 值与索引保持一致

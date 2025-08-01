@@ -1,4 +1,5 @@
 import { methods } from '../helper'
+import CONTAINTERS from './module-container.json'
 
 const ALPHA_DIVERSITY = {
   id: 15,
@@ -345,4 +346,10 @@ export default [
   methods.export(/\/api\/modules\/\d+\/export\/$/, ALPHA_DIVERSITY),
   methods.destroy(/\/api\/modules\/\d+\/$/),
   methods.uploadPoster(/\/api\/modules\/\d+\/poster\/$/),
+  {
+    url: /\/api\/modules\/\d+\/containers\/$/,
+    methods: 'get',
+    timeout: 500,
+    response: () => CONTAINTERS,
+  },
 ]

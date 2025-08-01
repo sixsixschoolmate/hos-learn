@@ -6,10 +6,23 @@ import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 
-const props = defineProps<{ record: BModule; tags: BDataTag[]; api: ApiType<BModule> }>()
-const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")
+const props = defineProps<{
+  record: BModule; tags: BDataTag[]; api: ApiType<BModule>
+  getContainerList: () => Promise<BModuleContainer[]>
+}>()
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
+
+const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")
+
+const containers = ref<BModuleContainer[]>()
+watch(tabValue, async val => {
+  if (val === 'containers') {
+    if (containers.value === undefined) {
+      containers.value = await window.biosBlock(props.getContainerList)
+    }
+  }
+}, { immediate: true })
 
 const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()
@@ -42,7 +55,8 @@ const save = async () => {
       <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递。</n-text>
       <ModuleOutputEditor ref="outputRef" v-model:value="record.outputs" class="mt-4 " />
     </n-tab-pane>
-    <n-tab-pane name="images" tab="镜像管理" display-directive="show">
+    <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
+      {{ containers }}
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
       <ModuleExtraEditor ref="extraRef" :record="record" />
