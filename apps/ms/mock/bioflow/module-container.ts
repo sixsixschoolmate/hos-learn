@@ -5,4 +5,6 @@ export default [
   methods.list('/api/module-containers/', demo, {
     total: 43,
   }),
+  methods.destroy(/\/api\/module-containers\/\d+\/$/),
+  methods.export(/\/api\/module-containers\/\d+\/export\/$/, ({ pk }) => demo.find(m => m.id === pk)),
 ]

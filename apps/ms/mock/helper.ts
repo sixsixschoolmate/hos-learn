@@ -48,9 +48,11 @@ const getListPaged = <T>(demo: T[], options: GetListPagedOption<T>) => {
 
 type UrlTyle = string | RegExp
 
-const getPk = (url: string) => {
-  const m = /\/(\w+)\/(\d+)\//.exec(url)!
-  return parseInt(m[2])
+const parseUrl = (url: string) => {
+  const m = /\/(?<rtk>[-\w]+)\/(?<pk>\d+)\/((?<extra>[-\w]+)\/)?/.exec(url)!
+  const qd: any = { ...m.groups! }
+  qd.pk = parseInt(qd.pk)
+  return qd
 }
 
 export const methods = {
@@ -72,18 +74,18 @@ export const methods = {
     statusCode: 200,
     timeout: 500,
     response: ({ url, body, query, headers }) => {
-      const pk = getPk(url)
+      const { pk } = parseUrl(url)
       return { ...record, id: pk, ...body }
     },
   }),
-  destroy: (url: UrlTyle) => ({
+  destroy: (url: UrlTyle, threshold = 0) => ({
     url,
     method: 'delete',
     statusCode: 204,
     timeout: 500,
     rawResponse(req, res) {
-      const pk = getPk(req.url)
-      res.statusCode = pk < 5 ? 403 : 204
+      const { pk } = parseUrl(req.url)
+      res.statusCode = pk < threshold ? 403 : 204
       res.end()
     },
   }),
@@ -92,13 +94,15 @@ export const methods = {
     method: 'get',
     timeout: 500,
     rawResponse(req, res) {
-      const m = /\/(\w+)\/(\d+)\/export/.exec(req.url)!
-      const rtk = m[1]
-      const pk = m[2]
+      const { rtk, pk } = parseUrl(req.url)
       const filename = `${rtk}.${pk}.json`
       res.setHeader('Content-Type', 'application/json')
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
-      res.end(JSON.stringify(record))
+      if (typeof record === 'object') {
+        res.end(JSON.stringify(record))
+      } else {
+        res.end(JSON.stringify(record({ pk })))
+      }
     },
   }),
   uploadPoster: (url: UrlTyle) => ({
