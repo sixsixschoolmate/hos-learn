@@ -10,15 +10,20 @@ import PosterModal from './poster-modal.vue'
 import { batchOperateHelper } from './utils'
 
 
-const props = defineProps<{
-  api: ApiType<T>
-  records?: T[]
-  obpm: boolean
-  routeKey: string
-  operationKeys: OperationKeyType[]
-  extraColumns?: () => DataTableColumn<T>[]
-  extraOptions?: ExtraOption
-}>()
+const props = withDefaults(
+  defineProps<{
+    api: ApiType<T>
+    records?: T[]
+    obpm: boolean
+    routeKey: string
+    operationKeys: OperationKeyType[]
+    extraColumns?: () => DataTableColumn<T>[]
+    enableNameColumn?: boolean
+    extraOptions?: ExtraOption
+  }>(), {
+  enableNameColumn: true
+}
+)
 const { obpm, routeKey, api, operationKeys } = props
 const emit = defineEmits<{
   (e: "update:operation-keys", _1: OperationItem[]): void,
@@ -60,21 +65,13 @@ watch(checked, vs => emit("update:operation-keys",
 const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: enablePoster, active: activePosterRef! } })
 
 const columns = computed(() => {
-  const customs = props.extraColumns ? props.extraColumns() : []
-  const cols: DataTableColumn<T>[] = [
-    getIdColumn(),
-    nameColumn,
-    ...customs,
-    getCreatedByColumn(),
-    getCreatedAtColumn(),
-    getUpdatedByColumn(),
-    getUpdatedAtColumn(),
-  ]
-  if (showSelectionColumn.value) {
-    cols.unshift({ type: 'selection' })
-  }
-  cols.push(operColumn.value)
-  return cols
+  const columnList: DataTableColumn<T>[] = [getIdColumn()]
+  if (props.enableNameColumn) columnList.push(nameColumn)
+  columnList.push(...(props.extraColumns ? props.extraColumns() : []))
+  columnList.push(getCreatedByColumn(), getCreatedAtColumn(), getUpdatedByColumn(), getUpdatedAtColumn())
+  if (showSelectionColumn.value) columnList.unshift({ type: 'selection' })
+  columnList.push(operColumn.value)
+  return columnList
 })
 
 const exportRecords = async (pks: number[]) => {
