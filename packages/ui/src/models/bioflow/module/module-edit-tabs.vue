@@ -1,32 +1,25 @@
 <script setup lang="ts">
 import { get, pick } from 'lodash'
 import { diffObjects } from '@bios/utils/exjs'
-import { hashableTabRef } from '@bios/utils/vue'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
+import { useContainerLazyLoading } from './use'
 
-const props = defineProps<{
-  record: BModule;
+type M = BModule
+interface Props {
+  record: M;
   tags: BDataTag[];
-  api: ApiType<BModule>;
+  api: ApiType<M>;
   containerApi: ApiType<BModuleContainer>;
   getContainerList: () => Promise<BModuleContainer[]>;
-}>()
+}
+const props = defineProps<Props>()
+
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
-
-const tabValue = hashableTabRef("intro", "bios-module-edit-active-tab")
-
-const containers = ref<BModuleContainer[]>()
-watch(tabValue, async val => {
-  if (val === 'containers') {
-    if (containers.value === undefined) {
-      containers.value = await window.biosBlock(props.getContainerList)
-    }
-  }
-}, { immediate: true })
+const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
 
 const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()

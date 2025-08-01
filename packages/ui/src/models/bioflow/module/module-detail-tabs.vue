@@ -1,26 +1,18 @@
-<script setup lang="ts" generic="T extends BModule">
-import { hashableTabRef } from '@bios/utils/vue'
+<script setup lang="ts">
 import { BrMarkdownViewer } from '../../../br-components'
 import { ModuleContainerListTable } from '../module-container'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
+import { useContainerLazyLoading } from './use'
 
-
-const props = defineProps<{
-  record: T;
+type M = BModule
+interface Props {
+  record: M;
   containerApi: ApiType<BModuleContainer>;
   getContainerList: () => Promise<BModuleContainer[]>;
-}>()
-const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
-
-const containers = ref<BModuleContainer[]>()
-watch(tabValue, async val => {
-  if (val === 'containers') {
-    if (containers.value === undefined) {
-      containers.value = await window.biosBlock(props.getContainerList)
-    }
-  }
-}, { immediate: true })
+}
+const props = defineProps<Props>()
+const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
 </script>
 
 <template>
