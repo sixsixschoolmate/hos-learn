@@ -9,7 +9,6 @@ import ModelDataTable, { type ExtraOption } from './data-table.vue'
 import PosterModal from './poster-modal.vue'
 import { batchOperateHelper } from './utils'
 
-
 const props = withDefaults(
   defineProps<{
     api: ApiType<T>
@@ -18,16 +17,19 @@ const props = withDefaults(
     routeKey: string
     operationKeys: OperationKeyType[]
     extraColumns?: () => DataTableColumn<T>[]
-    enableNameColumn?: boolean
-    extraOptions?: ExtraOption
+    extraOptions?: ExtraOption<T>
   }>(), {
-  enableNameColumn: true
 }
 )
+const emit = defineEmits<{ (e: "update:operation-keys", _1: OperationItem[]): void }>()
 const { obpm, routeKey, api, operationKeys } = props
-const emit = defineEmits<{
-  (e: "update:operation-keys", _1: OperationItem[]): void,
-}>()
+
+const {
+  enableNameColumn,
+  enableOperationColumn } = Object.assign({
+    enableNameColumn: true,
+    enableOperationColumn: true
+  }, props.extraOptions ?? {})
 
 
 const records = computedRef(() => props.records)
@@ -66,11 +68,11 @@ const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: en
 
 const columns = computed(() => {
   const columnList: DataTableColumn<T>[] = [getIdColumn()]
-  if (props.enableNameColumn) columnList.push(nameColumn)
+  if (enableNameColumn) columnList.push(nameColumn)
   columnList.push(...(props.extraColumns ? props.extraColumns() : []))
   columnList.push(getCreatedByColumn(), getCreatedAtColumn(), getUpdatedByColumn(), getUpdatedAtColumn())
   if (showSelectionColumn.value) columnList.unshift({ type: 'selection' })
-  columnList.push(operColumn.value)
+  if (enableOperationColumn) columnList.push(operColumn.value)
   return columnList
 })
 

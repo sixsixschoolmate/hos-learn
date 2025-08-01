@@ -45,6 +45,8 @@ const extraColumns = (): DataTableColumn<M>[] => [
 ]
 
 const extraOptions: ModelDataTableExtraOption<M> = {
+    enableNameColumn: true,
+    enableOperationColumn: true,
     enableKeywordFilter: true,
     keywordFilterOptions: {
         template: r => r.shortname,
@@ -63,6 +65,5 @@ const operationKeys = useCachedOperationKeys("bios-module-container-list-operati
 
 <template>
     <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
-        v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :enable-name-column="false"
-        :extra-options="extraOptions" />
+        v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :extra-options="extraOptions" />
 </template>

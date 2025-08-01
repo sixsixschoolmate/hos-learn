@@ -23,7 +23,11 @@ export type ExtraOption<T> = {
   enableCreateButton?: boolean
   /** 启用数据实例导入功能 (default: true) */
   enableImportButton?: boolean
+  // 下面这几个配置本组件用不到
+  enableNameColumn?: boolean
+  enableOperationColumn?: boolean
 }
+
 type Props = {
   /** 数据实例列表总是由外部提供 */
   records: T[]
