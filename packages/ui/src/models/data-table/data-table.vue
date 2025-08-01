@@ -4,9 +4,9 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { computedRef } from '@bios/utils/vue'
 import { BrTooltip } from '../../br-components/tooltip'
-import { useTagFilter, useKeywordFilter } from './use-filters'
+import { useTagFilter, useKeywordFilter, type KeywordFilterOption } from './use-filters'
 
-export type ExtraOption = {
+export type ExtraOption<T> = {
   /** 启用数据标签搜索功能 (default: true) */
   enableTagFilter?: boolean
   /** 启用资源多选功能 (default: true) */
@@ -17,6 +17,8 @@ export type ExtraOption = {
   enableMultiDestroy?: boolean
   /** 启用文本搜索功能 (default: true) */
   enableKeywordFilter?: boolean
+  /** 启用文本搜索功能时，配置文本搜索过滤器 */
+  keywordFilterOptions?: KeywordFilterOption<T>
   /** 允许创建新的资源 (default: true) */
   enableCreateButton?: boolean
   /** 启用数据实例导入功能 (default: true) */
@@ -35,7 +37,7 @@ type Props = {
   checkedRowKeys?: number[]
   /** model: 是否显示复选框列 */
   showSelectionColumn?: boolean
-} & ExtraOption
+} & ExtraOption<T>
 
 const router = useRouter()
 const props = withDefaults(
@@ -61,7 +63,7 @@ const emit = defineEmits<{
 }>()
 
 // 标签过滤器 & 搜索过滤器
-const { updateKeyword, filterOnKeyword } = useKeywordFilter({})
+const { updateKeyword, filterOnKeyword } = useKeywordFilter(props.keywordFilterOptions)
 const { isTagFilterShown, activeTagIndex, tagOptions, filterOnTag } = useTagFilter(records)
 
 const exportRecords = () => emit('export-records', props.checkedRowKeys ?? [])
@@ -139,7 +141,8 @@ const shownRecords = computed(() => {
 
       <!-- 搜索功能 -->
       <template v-if="enableKeywordFilter">
-        <n-input clearable size="small" placeholder="搜索" @update:value="updateKeyword" />
+        <n-input clearable size="small" :placeholder="keywordFilterOptions?.placeholder ?? '搜索'"
+          @update:value="updateKeyword" />
       </template>
 
       <!-- 创建功能 -->

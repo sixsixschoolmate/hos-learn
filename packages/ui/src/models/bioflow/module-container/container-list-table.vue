@@ -4,7 +4,7 @@ import { NButton, type DataTableColumn } from 'naive-ui'
 import IError from '~icons/iwwa/delete'
 import ISuccess from '~icons/mdi/success'
 import ILoading from '~icons/eos-icons/loading'
-import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } from '../../data-table'
+import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType, type ModelDataTableExtraOption } from '../../data-table'
 import { BrTooltip } from '../../../br-components'
 
 type M = BModuleContainer
@@ -44,6 +44,15 @@ const extraColumns = (): DataTableColumn<M>[] => [
     { title: '大小', key: 'size_h', align: 'right', width: 85, resizable: true, sorter: (x: M, y: M) => x.size - y.size },
 ]
 
+const extraOptions: ModelDataTableExtraOption<M> = {
+    enableKeywordFilter: true,
+    keywordFilterOptions: {
+        template: r => r.shortname,
+        placeholder: "搜索名称",
+        ignoreCase: true
+    }
+}
+
 const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",
     props.operationKeys ?? [
         { key: "edit", checked: true },
@@ -55,5 +64,5 @@ const operationKeys = useCachedOperationKeys("bios-module-container-list-operati
 <template>
     <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
         v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :enable-name-column="false"
-        :extra-options="{}" />
+        :extra-options="extraOptions" />
 </template>

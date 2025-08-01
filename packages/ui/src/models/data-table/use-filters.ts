@@ -62,26 +62,35 @@ export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>)
   }
 }
 
+export type KeywordFilterOption<T> = {
+  template?: (_1: T) => string
+  placeholder?: string
+  /** 搜索时忽略大小写 (default: true) */
+  ignoreCase?: boolean
+}
+
 /** 搜索过滤器 */
-export const useKeywordFilter = <T = any>(options: { template?: (_: T) => string }) => {
+export const useKeywordFilter = <T = any>(options?: KeywordFilterOption<T>) => {
+  const ignoreCase = options?.ignoreCase ?? true
+
   const keyword = ref('')
   const updateKeyword = debounce((v: string) => {
     keyword.value = v
   }, 300)
 
-  const get_template_str = options.template ?? ((r: any) => r.name.toLowerCase())
-  const get_or_set_template = (r: any) => {
+  const _template = options?.template ?? ((r: any) => r.name)
+  const _case = (v: string) => (ignoreCase ? v.toLowerCase() : v)
+
+  const goc = (r: any) => {
     if (get(r, '$template') === undefined) {
-      set(r, '$template', get_template_str(r))
+      set(r, '$template', _case(_template(r)))
     }
     return get(r, '$template') as string
   }
-
   const filterOnKeyword = (seqs: T[]) => {
     if (keyword.value.trim() === '') return [...seqs]
-    const kw = keyword.value.toLowerCase()
-    return seqs.filter(x => get_or_set_template(x).includes(kw))
+    const kw = _case(keyword.value)
+    return seqs.filter(x => goc(x).includes(kw))
   }
-
   return { keyword, updateKeyword, filterOnKeyword }
 }
