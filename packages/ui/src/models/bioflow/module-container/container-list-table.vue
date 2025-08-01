@@ -11,6 +11,7 @@ type M = BModuleContainer
 
 const props = withDefaults(
     defineProps<{
+        module: BModule
         editable?: boolean
         api: ApiType<M>
         records?: M[]
@@ -65,7 +66,8 @@ const extraOptions: ModelDataTableExtraOption<M> = {
         template: r => r.shortname,
         placeholder: "搜索名称",
         ignoreCase: true
-    }
+    },
+    onCreateButtonClick: () => BIOS.open(`/${props.routeKey}/create?module=${props.module.id}`)
 }
 
 const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",

@@ -23,8 +23,13 @@ export type ExtraOption<T> = {
   enableCreateButton?: boolean
   /** 启用数据实例导入功能 (default: true) */
   enableImportButton?: boolean
+  /** 点击创建按钮触发自定义事件 */
+  onCreateButtonClick?: () => void
+
   // 下面这几个配置本组件用不到
+  /** 是否启用名称列 */
   enableNameColumn?: boolean
+  /** 是否启用操作列 */
   enableOperationColumn?: boolean
 }
 
@@ -160,7 +165,8 @@ const columns = computed(() => {
       <!-- 创建功能 -->
       <template v-if="enableCreateButton">
         <BrTooltip content="新建">
-          <n-button type="primary" size="small" class="px-1.5" @click="router.push(`/${routeKey}/create`)">
+          <n-button type="primary" size="small" class="px-1.5"
+            @click="props.onCreateButtonClick ? props.onCreateButtonClick() : router.push(`/${routeKey}/create`)">
             <i-mdi-add-bold />
           </n-button>
         </BrTooltip>

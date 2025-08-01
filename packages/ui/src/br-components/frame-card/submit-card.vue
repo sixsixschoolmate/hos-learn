@@ -11,13 +11,12 @@ withDefaults(defineProps<Props>(), {
   minWidth: '800px',
   submitText: '提交',
 })
-const emit = defineEmits(['submit', 'close'])
-const close = () => emit('close')
+const emit = defineEmits(['submit'])
 const submit = () => emit('submit')
 </script>
 
 <template>
-  <n-card closable @close="close" :style="{ width, height, minWidth }">
+  <n-card :style="{ width, height, minWidth }">
     <template #header>
       <slot name="header">{{ title }}</slot>
     </template>
