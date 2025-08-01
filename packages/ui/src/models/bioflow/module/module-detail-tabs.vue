@@ -1,11 +1,26 @@
 <script setup lang="ts" generic="T extends BModule">
 import { hashableTabRef } from '@bios/utils/vue'
 import { BrMarkdownViewer } from '../../../br-components'
+import { ModuleContainerListTable } from '../module-container'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
 
-defineProps<{ record: T }>()
+
+const props = defineProps<{
+  record: T;
+  containerApi: ApiType<BModuleContainer>;
+  getContainerList: () => Promise<BModuleContainer[]>;
+}>()
 const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
+
+const containers = ref<BModuleContainer[]>()
+watch(tabValue, async val => {
+  if (val === 'containers') {
+    if (containers.value === undefined) {
+      containers.value = await window.biosBlock(props.getContainerList)
+    }
+  }
+}, { immediate: true })
 </script>
 
 <template>
@@ -23,6 +38,9 @@ const tabValue = hashableTabRef("intro", "bios-module-detail-active-tab")
     </n-tab-pane>
     <n-tab-pane name="params" tab="分析参数">
       <ModuleAlgoParamTable :data="record.params" />
+    </n-tab-pane>
+    <n-tab-pane name="containers" tab="容器镜像">
+      <ModuleContainerListTable :api="containerApi" :records="containers" />
     </n-tab-pane>
   </n-tabs>
 </template>

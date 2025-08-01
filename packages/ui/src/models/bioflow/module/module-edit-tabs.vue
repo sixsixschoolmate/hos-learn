@@ -60,7 +60,7 @@ const save = async () => {
       <ModuleOutputEditor ref="outputRef" v-model:value="record.outputs" class="mt-4 " />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
-      <ModuleContainerListTable :api="containerApi" :records="containers" />
+      <ModuleContainerListTable editable :api="containerApi" :records="containers" />
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
       <ModuleExtraEditor ref="extraRef" :record="record" />

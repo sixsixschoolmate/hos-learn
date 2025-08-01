@@ -11,15 +11,18 @@ type M = BModuleContainer
 
 const props = withDefaults(
     defineProps<{
+        editable?: boolean
         api: ApiType<M>
         records?: M[]
         obpm?: boolean
         routeKey?: string
         operationKeys?: OperationKeyType[]
     }>(), {
+    editable: false,
     obpm: false,
     routeKey: 'module-containers'
 })
+const { editable } = props
 
 /** 每个资源的错误日志 */
 const errors = ref<SSRecord>({})
@@ -46,7 +49,10 @@ const extraColumns = (): DataTableColumn<M>[] => [
 
 const extraOptions: ModelDataTableExtraOption<M> = {
     enableNameColumn: false,
-    enableOperationColumn: true,
+    enableOperationColumn: editable,
+    enableSelectionColumn: editable,
+    enableCreateButton: editable,
+    enableImportButton: editable,
     enableKeywordFilter: true,
     keywordFilterOptions: {
         template: r => r.shortname,
