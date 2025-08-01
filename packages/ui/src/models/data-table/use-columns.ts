@@ -17,6 +17,7 @@ export const getDatetimeColumn = <T>(options: { title: string; key: string }): D
     title,
     key,
     align: 'center',
+    width: 120,
     render: (row: T) => h(BrTime, { value: getk(row) }),
     sorter: (a: T, b: T) => getk(a) - getk(b),
   }
@@ -29,7 +30,7 @@ export const getUpdatedAtColumn = <T>() => getDatetimeColumn<T>({ title: '更新
 export const getUserColumn = <T>(options: { title: string; key: string }): DataTableColumn<T> => {
   const { title, key } = options
   const getk = (r: any): { id: number; name: string } | undefined => r[key]
-  return { title, key, align: 'center', render: (row: T) => getk(row)?.name }
+  return { title, key, align: 'center', width: 80, render: (row: T) => getk(row)?.name }
 }
 
 export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'created_by' })
