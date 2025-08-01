@@ -137,3 +137,12 @@ export const useOperationButtonGroup = <T extends BaseModel>(keys: OperationKeyT
   const render = (row: T) => h(NButtonGroup, { size: 'small' }, () => items.map(d => d.render(row)))
   return { render, posterData, posterImgId }
 }
+
+/** 支持本地缓存的操作列表，会自动移除默认值中不存在的操作 */
+export const useCachedOperationKeys = (key: string, initialValue: OperationKeyType[]) => {
+  const initial = initialValue.map(v => (typeof v === 'string' ? { key: v, checked: true } : v))
+  const data = useLocalStorage(key, initial)
+  const cachedDict = Object.fromEntries(data.value.map(d => [d.key, d]))
+  data.value = initial.map(d => cachedDict[d.key] ?? d)
+  return data
+}
