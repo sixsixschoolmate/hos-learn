@@ -30,7 +30,7 @@ const extraColumns = (): DataTableColumn<T>[] => [{
     titleAlign: 'center',
     render: (row: T) => {
         const charts = uniqBy(row.bindings.map(r => r.chart), 'id')
-        const target = window.biosConf.site.defaultTarget
+        const target = BIOS.site.defaultTarget
         const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target }, x.name))
         return h('div', { class: 'fy-l' }, vnodes)
     },

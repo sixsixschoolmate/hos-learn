@@ -16,7 +16,7 @@ import IDocker from '~icons/fa6-brands/docker'
 import IProject from '~icons/arcticons/projectm'
 import type { BrMenuOption } from '@bios/ui/br'
 
-const confdata = window.biosConf.breadcrumb.confdata as Record<string, { label: string; urlpath: string }>
+const confdata = BIOS.breadcrumb.confdata as Record<string, { label: string; urlpath: string }>
 const divider = { type: 'divider', attrs: { style: { 'background-color': '#d9d2d2' } } }
 
 type MenuItem = {

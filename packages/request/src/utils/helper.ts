@@ -1,8 +1,8 @@
 import saveAs from 'file-saver'
 import type { AxiosResponse } from 'axios'
 
-/** 优先级: `window.$message` > `console.log` */
-export const $message = (window as any)['$message'] ?? {
+/** 优先级: `BIOS.$message` > `console.log` */
+export const $message = BIOS.$message ?? {
   success: console.log,
   error: console.error,
 }

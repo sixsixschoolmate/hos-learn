@@ -4,7 +4,7 @@
  * @param task 针对每个主键的异步操作，返回一个布尔值表示操作是否成功
  */
 export const batchOperateHelper = async (name: string, pks: number[], task: (pk: number) => Promise<boolean>) => {
-  const vs = await window.biosBlock(() => Promise.all(pks.map(task)))
+  const vs = await BIOS.await(() => Promise.all(pks.map(task)))
   const success = vs
     .map((v, i) => ({ v, i }))
     .filter(x => x.v)
@@ -14,10 +14,10 @@ export const batchOperateHelper = async (name: string, pks: number[], task: (pk:
     .filter(x => !x.v)
     .map(x => pks[x.i])
   if (failed.length > 0) {
-    window.$message.error(`${name}失败: ${failed.join(', ')}`)
+    BIOS.$message.error(`${name}失败: ${failed.join(', ')}`)
   }
   if (success.length > 0) {
-    window.$message.success(`${name}成功: ${success.join(', ')}`)
+    BIOS.$message.success(`${name}成功: ${success.join(', ')}`)
   }
   return { success, failed }
 }

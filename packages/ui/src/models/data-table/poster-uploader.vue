@@ -38,12 +38,12 @@ const updateLogo = async () => {
   if (isUploaded.value && fileList.value.length > 0) file = fileList.value[0].file!
   else if (!isUploaded.value && fileUrl?.value.length > 0) file = fileUrl.value
   else {
-    window.$message.error('请先上传文件')
+    BIOS.$message.error('请先上传文件')
     isUploading.value = false
     return
   }
   try {
-    const res = await window.biosBlock(() => props.upload(file))
+    const res = await BIOS.await(() => props.upload(file))
     emit("finished", { success: true, ...res })
   } catch (reason) {
     emit("finished", { success: false })

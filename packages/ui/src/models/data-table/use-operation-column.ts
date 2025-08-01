@@ -52,16 +52,16 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       items.push(config())
     } else if (key === 'export') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { confirm: r => window.biosBlock(() => api.export(r.id)) })
+      const { config } = useButton(checked, obpm, { confirm: r => BIOS.await(() => api.export(r.id)) })
       items.push(config())
     } else if (key === 'destroy') {
       const useButton = operationButtonQueryDict[key]
       const { config } = useButton(checked, obpm, {
         confirm: r => {
-          window.biosBlock(async () => {
+          BIOS.await(async () => {
             const ok = await api.destroy(r.id)
             if (ok) {
-              window.$message.success('删除成功！')
+              BIOS.$message.success('删除成功！')
               if (options.onDestroySuccess) {
                 options.onDestroySuccess(r as T)
               }

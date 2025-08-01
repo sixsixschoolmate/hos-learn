@@ -6,8 +6,8 @@ type breadcrumbConf = Record<string, { label: string; urlpath: string }>
 export type BreadcrumbItem = { title: string; route: RouteLocationRaw }
 
 const getConfData = (): breadcrumbConf => {
-  const confdata = window.biosConf.breadcrumb.confdata
-  if (!confdata) throw new Error('使用面包屑导航栏需要在应用中配置 window.biosConf.breadcrumb.confdata')
+  const confdata = BIOS.breadcrumb.confdata
+  if (!confdata) throw new Error('使用面包屑导航栏需要在应用中配置 BIOS.breadcrumb.confdata')
   return confdata
 }
 
@@ -32,7 +32,7 @@ export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
   return { loading, preset, items, title, key, setItems }
 })
 
-export const biosNavi = {
+export const BiosNaviUtils = {
   getItems: () => useBreadcrumbStore().items,
   getKey: () => useBreadcrumbStore().key,
   cancelPreset: () => {

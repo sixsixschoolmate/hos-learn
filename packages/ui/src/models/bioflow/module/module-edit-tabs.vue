@@ -36,11 +36,11 @@ const refs = { base: baseRef, params: paramRef, outputs: outputRef, extra: extra
 const save = async () => {
   const xref = get(refs, tabValue.value)
   let delta = await xref.value!.getValidatedData()
-  if (isEmpty(delta)) return window.$message.info("没有修改内容")
+  if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
   delta = diffObjects(pick(origin, Object.keys(delta)), delta)
-  if (isEmpty(delta)) return window.$message.info("没有修改内容")
+  if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
   const res = await props.api.update(record.value.id, delta)
-  window.$message.success("保存成功")
+  BIOS.$message.success("保存成功")
   Object.assign(origin, res)
   record.value = res
 }

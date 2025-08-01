@@ -5,14 +5,14 @@ import { BrSubmitCard } from '@bios/ui/br'
 
 const record = ref<any>({})
 const { data: tags } = useRequest(dataTagApi.list)
-window.biosNavi.create(moduleApi.routeKey)
+BIOS.navi.create(moduleApi.routeKey)
 
 const el = ref()
 const save = async () => {
     if (!(await el.value!.validate())) return
-    const res = await window.biosBlock(() => moduleApi.create(record.value))
-    window.$message.success("创建成功")
-    setTimeout(() => window.bios.open(`/${moduleApi.routeKey}/${res.id}/`), 500)
+    const res = await BIOS.await(() => moduleApi.create(record.value))
+    BIOS.$message.success("创建成功")
+    setTimeout(() => BIOS.open(`/${moduleApi.routeKey}/${res.id}/`), 500)
 }
 </script>
 

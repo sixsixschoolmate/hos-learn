@@ -15,7 +15,7 @@ export interface Props {
 
 const props = defineProps<Props>()
 const { user } = toRefs(props)
-const showOrgInfo: boolean | undefined = window.biosConf.ui.showOrgInfo
+const showOrgInfo: boolean | undefined = BIOS.ui.showOrgInfo
 const cardContentStyle = { width: '200px' }
 const menuOptions = computed<MenuOption[]>(() => [])
 </script>

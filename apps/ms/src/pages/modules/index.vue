@@ -2,8 +2,8 @@
 import { moduleApi } from '@/api'
 import { ModuleListTable } from '@bios/ui/models'
 
-window.biosNavi.list('modules')
-const { data: records } = useRequest(() => window.biosBlock(moduleApi.list))
+BIOS.navi.list('modules')
+const { data: records } = useRequest(() => BIOS.await(moduleApi.list))
 </script>
 
 <template>

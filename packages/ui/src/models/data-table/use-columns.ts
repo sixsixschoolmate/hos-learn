@@ -58,7 +58,7 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
     render: (row: T) => {
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
       // @ts-ignore
-      const target = window.biosConf.site.$target
+      const target = BIOS.site.$target
       const vTitle = h(
         BrTooltip,
         { content: row.description },
@@ -71,7 +71,7 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
       const defaultPoster = options.poster.default ?? '/logo.jpg'
       const src = row.poster ?? defaultPoster
       // @ts-ignore
-      const width: number = window.biosConf.ui!.posterSize ?? 28
+      const width: number = BIOS.ui!.posterSize ?? 28
       const activeRef = options.poster!.active!
       // 展示资源海报，点击将海报设为激活状态
       const vPoster = h('img', {

@@ -13,7 +13,7 @@ export const useContainerLazyLoading = (page: 'detail' | 'edit', tab: string, lo
     async val => {
       if (val === tab) {
         if (containers.value === undefined) {
-          containers.value = await window.biosBlock(load)
+          containers.value = await BIOS.await(load)
         }
       }
     },
@@ -59,7 +59,7 @@ export const useDefaultContainerColumn = (options: {
           if (containersRef.value && v) {
             const target = containersRef.value.find(d => d.id === row.id)!
             const delta = { default_container: { id: target.id } } as any
-            const res = await window.biosBlock(() => update!(delta))
+            const res = await BIOS.await(() => update!(delta))
             if (editable) {
               moduleRef!.value = res
               moduleRef!.value.default_container = target

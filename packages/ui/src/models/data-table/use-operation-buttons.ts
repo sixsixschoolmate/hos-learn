@@ -50,8 +50,7 @@ export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boo
             else {
               raiseUnless(options.routeKey, '默认跳转到详情页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到详情页时需要提供资源的 ID')
-              const target = window.biosConf.site.defaultTarget
-              window.open(`/${options.routeKey}/${row.id}`, target)
+              BIOS.open(`/${options.routeKey}/${row.id}`)
             }
           },
         },
@@ -76,8 +75,7 @@ export const useEditButton = <T extends BaseModel>(checked: boolean, obpm: boole
             else {
               raiseUnless(options.routeKey, '默认跳转到编辑页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到编辑页时需要提供资源的 ID')
-              const target = window.biosConf.site.defaultTarget
-              window.open(`/${options.routeKey}/${row.id}/edit`, target)
+              BIOS.open(`/${options.routeKey}/${row.id}/edit`)
             }
           },
         },
@@ -141,8 +139,7 @@ export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: bo
             else {
               raiseUnless(options.routeKey, '默认跳转到运行页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到运行页时需要提供资源的 ID')
-              const target = window.biosConf.site.defaultTarget
-              window.open(`/${options.routeKey}/${row.id}/running`, target)
+              BIOS.open(`/${options.routeKey}/${row.id}/running`)
             }
           },
         },
