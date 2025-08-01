@@ -30,8 +30,8 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 获取资源详情 */
-  const retrieve = async (pk: number, options?: { params?: QueryParams }) => {
-    const resp = await axios.get<T>(`${prefix}/${pk}/`, options)
+  const retrieve = async (pk: number, params?: QueryParams) => {
+    const resp = await axios.get<T>(`${prefix}/${pk}/`, { params })
     return resp.data
   }
 

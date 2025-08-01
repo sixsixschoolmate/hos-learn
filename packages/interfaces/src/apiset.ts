@@ -28,7 +28,7 @@ declare global {
     /** 一次性获取所有资源 */
     list: (params?: QueryParams) => Promise<T[]>
     /** 获取资源详情 */
-    retrieve: (pk: number, options?: { params?: QueryParams }) => Promise<T>
+    retrieve: (pk: number, params?: QueryParams) => Promise<T>
     update: (pk: number, data: Partial<T> | FormData) => Promise<T>
     create: (data: any) => Promise<T>
     /** 导出一个资源 */

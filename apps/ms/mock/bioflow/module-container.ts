@@ -7,4 +7,5 @@ export default [
   }),
   methods.destroy(/\/api\/module-containers\/\d+\/$/),
   methods.export(/\/api\/module-containers\/\d+\/export\/$/, ({ pk }) => demo.find(m => m.id === pk)),
+  methods.create('/api/module-containers/', demo[0]),
 ]
