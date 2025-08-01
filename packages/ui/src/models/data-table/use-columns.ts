@@ -17,7 +17,7 @@ export const getDatetimeColumn = <T>(options: { title: string; key: string }): D
     title,
     key,
     align: 'center',
-    width: 120,
+    ellipsis: true,
     render: (row: T) => h(BrTime, { value: getk(row) }),
     sorter: (a: T, b: T) => getk(a) - getk(b),
   }
@@ -30,7 +30,7 @@ export const getUpdatedAtColumn = <T>() => getDatetimeColumn<T>({ title: '更新
 export const getUserColumn = <T>(options: { title: string; key: string }): DataTableColumn<T> => {
   const { title, key } = options
   const getk = (r: any): { id: number; name: string } | undefined => r[key]
-  return { title, key, align: 'center', width: 80, render: (row: T) => getk(row)?.name }
+  return { title, key, align: 'center', ellipsis: true, render: (row: T) => getk(row)?.name }
 }
 
 export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'created_by' })
@@ -51,6 +51,10 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
   const column: DataTableColumn<T> = {
     title: '名称',
     key: 'name',
+    ellipsis: true,
+    resizable: true,
+    width: 150,
+    titleAlign: 'center',
     render: (row: T) => {
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
       // @ts-ignore

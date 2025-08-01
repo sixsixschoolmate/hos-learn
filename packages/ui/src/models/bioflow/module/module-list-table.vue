@@ -2,7 +2,7 @@
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
 import { h } from 'vue'
 import { uniqBy } from 'lodash'
-import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } from '../../data-table'
+import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type OperationKeyType } from '../../data-table'
 
 const props = withDefaults(
     defineProps<{
@@ -21,9 +21,13 @@ const props = withDefaults(
     routeKey: 'modules'
 })
 
-const extraColumns = () => [{
+const extraColumns = (): DataTableColumn<T>[] => [{
     title: '可视化',
     key: 'charts',
+    resizable: true,
+    width: 150,
+    ellipsis: true,
+    titleAlign: 'center',
     render: (row: T) => {
         const charts = uniqBy(row.bindings.map(r => r.chart), 'id')
         const target = window.biosConf.site.defaultTarget
