@@ -82,6 +82,14 @@ const shownRecords = computed(() => {
     seqs = filterOnKeyword(seqs)
   return seqs
 })
+
+const columns = computed(() => {
+  let _columns = [...props.columns]
+  if (!props.enableSelectionColumn) {
+    _columns = _columns.filter(d => d.type != 'selection')
+  }
+  return _columns
+})
 </script>
 
 <template>
