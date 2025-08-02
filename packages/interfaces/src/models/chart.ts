@@ -8,6 +8,7 @@ declare global {
   }
 
   interface BChart extends BaseDataModel {
+    poster: string
     script: string
     template: string
     editor: string

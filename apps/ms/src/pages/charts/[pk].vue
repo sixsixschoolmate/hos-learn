@@ -1,5 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useBlockedRetrieve } from '@bios/request/use'
+import { ModelDetailFrame, ChartDetailTabs } from '@bios/ui/models'
+import { chartApi } from '@/api'
+
+const operationKeys = ['poster', 'edit', 'export', 'destroy']
+const { record } = useBlockedRetrieve(chartApi.retrieve, 'CHART', 'detail')
+</script>
 
 <template>
-    <div>1233</div>
+  <ModelDetailFrame bc-key='CHART' v-model:record="record" :operation-keys="operationKeys" :api="chartApi">
+    <ChartDetailTabs v-if="record" :record="record" />
+  </ModelDetailFrame>
 </template>
