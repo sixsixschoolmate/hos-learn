@@ -25,6 +25,8 @@ export type ExtraOption<T> = {
   enableImportButton?: boolean
   /** 点击创建按钮触发自定义事件 */
   onCreateButtonClick?: () => void
+  /** 点击导入按钮触发自定义事件 */
+  onImportButtonClick?: () => void
 
   // 下面这几个配置本组件用不到
   /** 是否启用名称列 */
@@ -175,7 +177,8 @@ const columns = computed(() => {
       <!-- 导入实例 -->
       <template v-if="enableImportButton">
         <BrTooltip content="导入">
-          <n-button type="primary" size="small" class="px-1.5" @click="router.push(`/${routeKey}/import`)">
+          <n-button type="primary" size="small" class="px-1.5"
+            @click="props.onImportButtonClick ? props.onImportButtonClick() : router.push(`/${routeKey}/import`)">
             <i-entypo-upload />
           </n-button>
         </BrTooltip>
