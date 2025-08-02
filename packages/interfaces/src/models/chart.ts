@@ -1,7 +1,21 @@
 declare global {
-  interface BChart {
+  interface BChartFileKey {
     id: number
-    name: string
+    index: number
+    uuid: string
+    filekey: string
+    multiple: boolean
+  }
+
+  interface BChart extends BaseDataModel {
+    script: string
+    template: string
+    editor: string
+    demodata: BDemoDataItem[]
+    document: string
+    preloads: BChartPreload[]
+    components: BChartComponent[]
+    filekeys: BChartFileKey[]
   }
 }
 

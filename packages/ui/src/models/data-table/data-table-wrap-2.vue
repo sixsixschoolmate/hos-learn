@@ -42,7 +42,7 @@ const tableKeyRef = ref(1)
 const checkedRowKeys = ref<number[]>([])
 
 /** 是否显示复选框列 */
-const showSelectionColumn = useLocalStorage("bios-module-list-show-selection-column", false)
+const showSelectionColumn = useLocalStorage(`bios-module-list-show-selection-column`, false)
 
 //== 数据表列和操作按钮 ==//
 

@@ -2,6 +2,8 @@ import './data-tag'
 import './module'
 import './graph'
 import './chart'
+import './chart-preload'
+import './chart-component'
 
 declare global {
   interface BaseDataModel {
@@ -20,5 +22,13 @@ declare global {
       can_edit: boolean
       can_delete: boolean
     }
+  }
+
+  interface BDemoDataItem {
+    name: string
+    datasets: {
+      filekey: string
+      files: string[]
+    }[]
   }
 }

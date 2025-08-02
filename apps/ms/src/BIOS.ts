@@ -12,7 +12,7 @@ const data = {
       chartPreloads: { label: '可视化脚本', key: 'chart-preloads' },
       chartComponents: { label: '可视化组件', key: 'chart-components' },
       chartInputAdapters: { label: '可视化输入转换插件', key: 'chart-input-adapters' },
-      // moduleContainers: { label: '模块镜像', key: 'module-containers' },
+      moduleContainers: { label: '模块镜像', key: 'module-containers' },
       servers: { label: '分析服务器', key: 'servers' },
       serverVolumes: { label: '我的文件', key: 'server-volumes' },
       reports: { label: '任务报告模板', key: 'reports' },

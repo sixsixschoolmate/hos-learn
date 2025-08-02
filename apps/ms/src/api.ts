@@ -6,4 +6,4 @@ const axios = getAxiosInstance({
   getToken: () => 'xxxxxxxxxxx',
 })
 
-export const { moduleApi, graphApi, dataTagApi, moduleContainerApi } = getBioflowApiSet(axios)
+export const { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi } = getBioflowApiSet(axios)
