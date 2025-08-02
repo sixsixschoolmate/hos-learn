@@ -154,40 +154,13 @@ importers:
       dnd-core:
         specifier: ^16.0.1
         version: 16.0.1
-      dompurify:
-        specifier: ^3.2.6
-        version: 3.2.6
-      he:
-        specifier: ^1.2.0
-        version: 1.2.0
-      highlight.js:
-        specifier: ^11.11.1
-        version: 11.11.1
-      marked:
-        specifier: ^16.1.1
-        version: 16.1.1
-      marked-katex-extension:
-        specifier: ^5.1.5
-        version: 5.1.5(katex@0.16.22)(marked@16.1.1)
       react-dnd-html5-backend:
         specifier: ^16.0.1
         version: 16.0.1
-      vue-request:
-        specifier: ^2.0.4
-        version: 2.0.4(vue@3.5.17(typescript@5.8.3))
       vue-router:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.17(typescript@5.8.3))
-      vue3-dnd:
-        specifier: ^2.1.0
-        version: 2.1.0(vue@3.5.17(typescript@5.8.3))
     devDependencies:
-      '@types/he':
-        specifier: ^1.2.3
-        version: 1.2.3
-      '@types/marked':
-        specifier: ^6.0.0
-        version: 6.0.0
       naive-ui:
         specifier: ^2.42.0
         version: 2.42.0(vue@3.5.17(typescript@5.8.3))
@@ -609,9 +582,6 @@ packages:
   '@types/file-saver@2.0.7':
     resolution: {integrity: sha512-dNKVfHd/jk0SkR/exKGj2ggkB45MAkzvWCaqLUUgkyjITkGNzH8H+yUwr+BLJUBjZOe9w8X3wgmXhZDRg1ED6A==}
 
-  '@types/he@1.2.3':
-    resolution: {integrity: sha512-q67/qwlxblDzEDvzHhVkwc1gzVWxaNxeyHUBF4xElrvjL11O+Ytze+1fGpBHlr/H9myiBUaUXNnNPmBHxxfAcA==}
-
   '@types/katex@0.16.7':
     resolution: {integrity: sha512-HMwFiRujE5PjrgwHQ25+bsLJgowjGjm5Z8FVSf0N6PwgJrwxH0QxzHYDcKsTfV3wva0vzrpqMTJS2jXPr5BMEQ==}
 
@@ -620,10 +590,6 @@ packages:
 
   '@types/lodash@4.17.20':
     resolution: {integrity: sha512-H3MHACvFUEiujabxhaI/ImO6gUrd8oOurg7LQtS7mbwIXA/cUqWrvBsaeJ23aZEPk1TAYkurjfMbSELfoCXlGA==}
-
-  '@types/marked@6.0.0':
-    resolution: {integrity: sha512-jmjpa4BwUsmhxcfsgUit/7A9KbrC48Q0q8KvnY107ogcjGgTFDlIL3RpihNpx2Mu1hM4mdFQjoVc4O6JoGKHsA==}
-    deprecated: This is a stub types definition. marked provides its own type definitions, so you do not need this installed.
 
   '@types/mockjs@1.0.10':
     resolution: {integrity: sha512-SXgrhajHG7boLv6oU93CcmdDm0HYRiceuz6b+7z+/2lCJPTWDv0V5YiwFHT2ejE4bQqgSXQiVPQYPWv7LGsK1g==}
@@ -2033,8 +1999,6 @@ snapshots:
 
   '@types/file-saver@2.0.7': {}
 
-  '@types/he@1.2.3': {}
-
   '@types/katex@0.16.7': {}
 
   '@types/lodash-es@4.17.12':
@@ -2042,10 +2006,6 @@ snapshots:
       '@types/lodash': 4.17.20
 
   '@types/lodash@4.17.20': {}
-
-  '@types/marked@6.0.0':
-    dependencies:
-      marked: 16.1.1
 
   '@types/mockjs@1.0.10': {}
 
