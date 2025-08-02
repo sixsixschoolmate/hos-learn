@@ -4,6 +4,7 @@ import './graph'
 import './chart'
 import './chart-preload'
 import './chart-component'
+import './subtask'
 
 declare global {
   interface BaseDataModel {
