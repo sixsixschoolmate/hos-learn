@@ -3,11 +3,11 @@ import type { BiosConfType } from '@bios/ui/default-layout'
 const data = {
   breadcrumb: {
     confdata: {
-      MODULE: { label: '模块', key: 'modules', skey: 'module', ckey: 'modules' },
-      MODULE_CONTAINER: { label: '模块镜像', key: 'module-containers', skey: 'module-container', ckey: 'module-containers' },
-      CHART: { label: '可视化', key: 'charts', skey: 'chart', ckey: 'charts' },
-      CHART_PRELOAD: { label: '可视化脚本', key: 'chart-preloads', skey: 'chart-preload', ckey: 'chart-preloads' },
-      CHART_COMPONENT: { label: '可视化组件', key: 'chart-components', skey: 'chart-component', ckey: 'chart-components' },
+      MODULE: { label: '模块', skey: 'module', ckey: 'modules' },
+      MODULE_CONTAINER: { label: '模块镜像', skey: 'module-container', ckey: 'module-containers' },
+      CHART: { label: '可视化', skey: 'chart', ckey: 'charts' },
+      CHART_PRELOAD: { label: '可视化脚本', skey: 'chart-preload', ckey: 'chart-preloads' },
+      CHART_COMPONENT: { label: '可视化组件', skey: 'chart-component', ckey: 'chart-components' },
       // summary: { label: '资源统计', key: 'summary' },
       // projects: { label: '我的项目', key: 'projects' },
       // modules: { label: '模块', key: 'modules' },
