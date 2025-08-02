@@ -1,78 +1,23 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from 'vue-router'
-import { defineComponent, h, nextTick, ref } from 'vue'
-import { NConfigProvider, NGlobalStyle, NBackTop, NMessageProvider, useMessage } from 'naive-ui'
+//@ts-ignore
 import { DndProvider } from 'vue3-dnd'
+import { defineComponent, h } from 'vue'
+import { NConfigProvider, NGlobalStyle, NBackTop, NMessageProvider, useMessage } from 'naive-ui'
 import { HTML5Backend } from 'react-dnd-html5-backend'
-import { useThemeStore, BiosNaviUtils } from '@bios/ui/default-layout'
+import { useThemeStore } from '@bios/ui/default-layout'
+import { registerVueChartLoaders } from '@bios/charts/vue-charts'
 import type { BiosConfType } from './type'
+import { useBiosData } from './init'
 
-const router = useRouter()
-
-const { biosCustomData } = defineProps<{
-  biosCustomData: BiosConfType
-}>()
-
-declare global {
-  const BIOS: {
-    navi: typeof BiosNaviUtils
-    loading: Ref<boolean>
-    $message: import('naive-ui').MessageApi
-    open: (url: string | RouteLocationRaw, timeout?: boolean | number) => void
-    await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean; }) => Promise<T>
-    reload: () => void
-    getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
-  } & BiosConfType
-
-  interface Window {
-    BIOS: typeof BIOS
-  }
-}
+const { biosCustomData } = defineProps<{ biosCustomData: BiosConfType }>()
 const ApiMessage = defineComponent({
   render: () => h('div'),
-  mounted() {
-    BIOS.$message = useMessage()
-  },
+  mounted() { BIOS.$message = useMessage() },
 })
-
-const alive = ref(true)
 const themeStore = useThemeStore()
+const { alive, loading } = useBiosData(biosCustomData)
 
-biosCustomData.ui = biosCustomData.ui ?? {}
-biosCustomData.site = biosCustomData.site ?? {}
-
-window.BIOS = {
-  loading: ref(false),
-  ...biosCustomData,
-  navi: BiosNaviUtils,
-  $message: null as any,
-  reload: () => {
-    alive.value = false
-    setTimeout(() => nextTick(() => (alive.value = true)), 200)
-  },
-  open: (url, timeout?) => {
-    if (timeout === undefined) router.push(url)
-    else if (timeout === true) setTimeout(() => router.push(url), 500)
-    else if (typeof timeout === 'number') setTimeout(() => router.push(url), timeout)
-  },
-  await: async <T>(task: () => T | Promise<T>, conf?: { reload?: boolean }) => {
-    BIOS.loading.value = true
-    try {
-      const result = await task()
-      if (conf?.reload) BIOS.reload()
-      return result
-    } catch (e) {
-      throw e
-    } finally {
-      BIOS.loading.value = false
-    }
-  },
-  getBreadCrumbData: (bck: BreadCrumbKey) => {
-    return BIOS.breadcrumb.confdata[bck]
-  }
-}
-
-const loading = computed(() => BIOS.loading.value)
+registerVueChartLoaders()
 </script>
 
 <template>

@@ -82,3 +82,5 @@ export const BiosNaviUtils = {
     useBreadcrumbStore().setItems(items)
   },
 }
+
+export type BiosNaviUtilsType = typeof BiosNaviUtils

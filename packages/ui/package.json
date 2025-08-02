@@ -8,13 +8,14 @@
     "./default-layout": "./src/default-layout/index.ts"
   },
   "dependencies": {
-    "@bios/interfaces": "workspace:*",
-    "@bios/utils": "workspace:*",
-    "@bios/ui-br": "workspace:*",
     "@bios/charts": "workspace:*",
+    "@bios/interfaces": "workspace:*",
+    "@bios/ui-br": "workspace:*",
+    "@bios/utils": "workspace:*",
     "dnd-core": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
-    "vue-router": "^4.5.1"
+    "vue-router": "^4.5.1",
+    "vue3-dnd": "^2.1.0"
   },
   "devDependencies": {
     "naive-ui": "^2.42.0"
