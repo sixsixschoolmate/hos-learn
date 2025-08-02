@@ -38,7 +38,7 @@ export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者'
 export const getUpdatedByColumn = <T>() => getUserColumn<T>({ title: '更新者', key: 'updated_by' })
 
 type UseNameColumnOption<T> = {
-  routeKey: string
+  ckey: string
   /** 是否启用海报显示，默认不启用 */
   poster?: {
     enable?: boolean
@@ -59,11 +59,7 @@ export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
       // @ts-ignore
       const target = BIOS.site.$target
-      const vTitle = h(
-        BrTooltip,
-        { content: row.description },
-        { default: () => h('a', { href: `/${options.routeKey}/${row.id}`, target }, row.name) }
-      )
+      const vTitle = h(BrTooltip, { content: row.description }, { default: () => h('a', { href: `/${options.ckey}/${row.id}`, target }, row.name) })
       if (!options.poster?.enable) return vTitle
 
       //- Enable Poster -//

@@ -22,7 +22,8 @@ export type PagedResponseData<T> = {
 
 declare global {
   type ApiType<T> = {
-    routeKey: NaviKeyType
+    /** 资源在后端 URL 中的关键词，通常与 ckey 一致 */
+    routeKey: string
     getExtraUrl: (extra: string, pk?: number) => string
     /** 一次性获取所有资源 */
     list: (params?: QueryParams) => Promise<T[]>

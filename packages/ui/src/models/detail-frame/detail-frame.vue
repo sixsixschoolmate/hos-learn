@@ -5,20 +5,22 @@ import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';
 
 const props = defineProps<{
+  bcKey: BreadCrumbKey
   record?: T | undefined
   operationKeys: string[]
   api: ApiType<T>
   width?: number
 }>()
 const emit = defineEmits<{ (e: 'update:record', _1: T): void }>()
+const bc = BIOS.getBreadCrumbData(props.bcKey)
 
 const router = useRouter()
 const record = computedRef(() => props.record)
 
 const { render, posterData, posterImgId } = useOperationButtonGroup(props.operationKeys, {
-  routeKey: 'modules', obpm: false, api: props.api!,
+  ckey: 'modules', obpm: false, api: props.api!,
   // 删除成功时从路由栈上将本页面替换成资源列表页
-  onDestroySuccess: () => setTimeout(() => router.replace('/' + props.api.routeKey), 300)
+  onDestroySuccess: () => setTimeout(() => router.replace('/' + bc.ckey), 300)
 })
 
 const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: string }) => {

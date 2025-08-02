@@ -3,9 +3,9 @@ import { debounce, get, set } from 'lodash'
 import { computed, ref, type Ref } from 'vue'
 
 /** 数据标签过滤器 */
-export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>) => {
-  const isTagFilterShown = useLocalStorage('bios-module-list-show-tag-filter', true)
-  const activeTagIndex = useLocalStorage('bios-module-list-active-tag-index', 0)
+export const useTagFilter = <T extends { tags?: BDataTag[] }>(records: Ref<T[]>, skey: string) => {
+  const isTagFilterShown = useLocalStorage(`bios-${skey}-list-show-tag-filter`, true)
+  const activeTagIndex = useLocalStorage(`bios-${skey}-list-active-tag-index`, 0)
   const tagOptions = computed(() => {
     // 标签统计
     const pks: number[] = []

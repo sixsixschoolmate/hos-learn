@@ -14,7 +14,7 @@ const props = withDefaults(
     api: ApiType<T>
     records?: T[]
     obpm: boolean
-    routeKey: string
+    bcKey: BreadCrumbKey
     operationKeys: OperationKeyType[]
     extraColumns?: () => DataTableColumn<T>[]
     extraOptions?: ExtraOption<T>
@@ -22,7 +22,8 @@ const props = withDefaults(
 }
 )
 const emit = defineEmits<{ (e: "update:operation-keys", _1: OperationItem[]): void }>()
-const { obpm, routeKey, api, operationKeys } = props
+const { obpm, api, operationKeys } = props
+const bc = BIOS.getBreadCrumbData(props.bcKey)
 
 const {
   enableNameColumn,
@@ -42,7 +43,7 @@ const tableKeyRef = ref(1)
 const checkedRowKeys = ref<number[]>([])
 
 /** 是否显示复选框列 */
-const showSelectionColumn = useLocalStorage(`bios-module-list-show-selection-column`, false)
+const showSelectionColumn = useLocalStorage(`bios-${bc.skey}-list-show-selection-column`, false)
 
 //== 数据表列和操作按钮 ==//
 
@@ -50,7 +51,7 @@ const showSelectionColumn = useLocalStorage(`bios-module-list-show-selection-col
 const { column: operColumn, checked, posterData: activePosterRef, posterImgId } =
   useOperationColumn(true, operationKeys,
     {
-      obpm, routeKey, api, tableKeyRef,
+      obpm, ckey: bc.ckey, api, tableKeyRef,
       onDestroySuccess: (row: T) => {
         records.value = records.value?.filter(d => d.id !== row.id)
       }
@@ -64,7 +65,7 @@ watch(checked, vs => emit("update:operation-keys",
     return { key, checked: vs.includes(key) }
   })))
 
-const { column: nameColumn } = useNameColumn<T>({ routeKey, poster: { enable: enablePoster, active: activePosterRef! } })
+const { column: nameColumn } = useNameColumn<T>({ ckey: bc.ckey, poster: { enable: enablePoster, active: activePosterRef! } })
 
 const columns = computed(() => {
   const columnList: DataTableColumn<T>[] = [getIdColumn()]
@@ -97,7 +98,7 @@ const destroyRecords = async (pks: number[]) => {
 
 <template>
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
-    :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns" v-bind="extraOptions"
+    :table-key="tableKeyRef" :bc-key="bcKey" :records="records ?? []" :columns="columns" v-bind="extraOptions"
     @export-records="exportRecords" @destroy-records="destroyRecords">
     <template v-if="enablePoster" #poster-modal>
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"

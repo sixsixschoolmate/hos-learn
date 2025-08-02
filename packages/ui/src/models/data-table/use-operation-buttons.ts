@@ -37,7 +37,7 @@ export const usePosterButton = <T extends BaseModel>(checked: boolean, obpm: boo
   return { elementId, data, config }
 }
 
-export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { routeKey?: string; click?: (_1: T) => void }) => {
+export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -48,9 +48,9 @@ export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boo
           onClick: () => {
             if (options.click) options.click(row)
             else {
-              raiseUnless(options.routeKey, '默认跳转到详情页时需要提供资源的路由关键字')
+              raiseUnless(options.ckey, '默认跳转到详情页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到详情页时需要提供资源的 ID')
-              BIOS.open(`/${options.routeKey}/${row.id}`)
+              BIOS.open(`/${options.ckey}/${row.id}`)
             }
           },
         },
@@ -62,7 +62,7 @@ export const useDetailButton = <T extends BaseModel>(checked: boolean, obpm: boo
   return { config }
 }
 
-export const useEditButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { routeKey?: string; click?: (_1: T) => void }) => {
+export const useEditButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -73,9 +73,9 @@ export const useEditButton = <T extends BaseModel>(checked: boolean, obpm: boole
           onClick: () => {
             if (options.click) options?.click(row)
             else {
-              raiseUnless(options.routeKey, '默认跳转到编辑页时需要提供资源的路由关键字')
+              raiseUnless(options.ckey, '默认跳转到编辑页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到编辑页时需要提供资源的 ID')
-              BIOS.open(`/${options.routeKey}/${row.id}/edit`)
+              BIOS.open(`/${options.ckey}/${row.id}/edit`)
             }
           },
         },
@@ -126,7 +126,7 @@ export const useDestroyButton = <T extends BaseModel>(checked: boolean, obpm: bo
   return { config }
 }
 
-export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { routeKey?: string; click?: (_1: T) => void }) => {
+export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -137,9 +137,9 @@ export const useRunningButton = <T extends BaseModel>(checked: boolean, obpm: bo
           onClick: () => {
             if (options.click) options?.click(row)
             else {
-              raiseUnless(options.routeKey, '默认跳转到运行页时需要提供资源的路由关键字')
+              raiseUnless(options.ckey, '默认跳转到运行页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到运行页时需要提供资源的 ID')
-              BIOS.open(`/${options.routeKey}/${row.id}/running`)
+              BIOS.open(`/${options.ckey}/${row.id}/running`)
             }
           },
         },

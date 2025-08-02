@@ -4,12 +4,12 @@ import type { QueryParams, PagedResponseData } from '@bios/interfaces/apiset'
 
 /**
  * @param axios Axios 实例
- * @param rtk 资源在URL中的关键词
+ * @param routeKey 资源在URL中的关键词
  * @param getPrefix 自定义资源URL前缀，否则使用rtk的值作为前缀
  * @returns 一套请求方法集合
  */
-export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rtk: string, getPrefix?: (rtk: string) => string) {
-  const prefix = getPrefix ? getPrefix(rtk) : rtk
+export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, routeKey: string, getPrefix?: (routeKey: string) => string) {
+  const prefix = getPrefix ? getPrefix(routeKey) : routeKey
 
   /** 非标准请求可以用此方法拼接请求 URL 路径 */
   const getExtraUrl = (extra: string, pk?: number) => (pk ? `${prefix}/${pk}/${extra}/` : `${prefix}/${extra}/`)
@@ -93,8 +93,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
 
   return {
     /** 资源在URL中的关键词 */
-    rtk,
-    routeKey: rtk,
+    routeKey,
     /** 资源的URL前缀 */
     prefix,
     /** Axios 实例 */

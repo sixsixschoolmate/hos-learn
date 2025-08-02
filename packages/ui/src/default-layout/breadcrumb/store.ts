@@ -27,31 +27,31 @@ export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
 })
 
 export const BiosNaviUtils = {
-  create(rtk: NaviKeyType) {
-    const c = BIOS.breadcrumb.confdata[rtk]
-    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }, '新建']
+  create(bck: BreadCrumbKey) {
+    const bc = BIOS.breadcrumb.confdata[bck]
+    const items: BcItemType[] = [{ title: bc.label, route: `/${bc.ckey}` }, '新建']
     useBreadcrumbStore().setItems(items)
   },
-  list(rtk: NaviKeyType) {
-    const c = BIOS.breadcrumb.confdata[rtk]
-    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
+  list(bck: BreadCrumbKey) {
+    const bc = BIOS.breadcrumb.confdata[bck]
+    const items: BcItemType[] = [{ title: bc.label, route: `/${bc.ckey}` }]
     useBreadcrumbStore().setItems(items)
   },
-  detail<T extends BcModel>(rtk: NaviKeyType, obj?: T) {
-    const c = BIOS.breadcrumb.confdata[rtk]
-    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
-    if (obj) {
-      items.push(obj.name)
+  detail<T extends BcModel>(bck: BreadCrumbKey, record?: T) {
+    const bc = BIOS.breadcrumb.confdata[bck]
+    const items: BcItemType[] = [{ title: bc.label, route: `/${bc.ckey}` }]
+    if (record) {
+      items.push(record.name)
     } else {
       items.push('-', '编辑')
     }
   },
-  edit<T extends BcModel>(rtk: NaviKeyType, obj?: T, extra?: BcItemType[]) {
-    const c = BIOS.breadcrumb.confdata[rtk]
-    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
-    if (obj) {
-      items.push({ title: obj.name, route: `/${c.key}/${obj.id}` })
-      items.push(extra ? { title: '编辑', route: `/${c.key}/${obj.id}/edit` } : '编辑')
+  edit<T extends BcModel>(bck: BreadCrumbKey, record?: T, extra?: BcItemType[]) {
+    const bc = BIOS.breadcrumb.confdata[bck]
+    const items: BcItemType[] = [{ title: bc.label, route: `/${bc.ckey}` }]
+    if (record) {
+      items.push({ title: record.name, route: `/${bc.ckey}/${record.id}` })
+      items.push(extra ? { title: '编辑', route: `/${bc.ckey}/${record.id}/edit` } : '编辑')
     } else {
       items.push('-', '编辑')
     }
@@ -59,25 +59,25 @@ export const BiosNaviUtils = {
       items.push(...extra)
     }
     useBreadcrumbStore().setItems(items)
-    return obj
+    return record
   },
-  run<T extends BcModel>(rtk: NaviKeyType, obj?: T) {
-    const c = BIOS.breadcrumb.confdata[rtk]
-    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
-    if (obj) {
-      items.push({ title: obj.name, route: `/${c.key}/${obj.id}` })
+  run<T extends BcModel>(bck: BreadCrumbKey, record?: T) {
+    const bc = BIOS.breadcrumb.confdata[bck]
+    const items: BcItemType[] = [{ title: bc.label, route: `/${bc.ckey}` }]
+    if (record) {
+      items.push({ title: record.name, route: `/${bc.ckey}/${record.id}` })
       items.push('运行')
     } else {
       items.push('-', '运行')
     }
     useBreadcrumbStore().setItems(items)
-    return obj
+    return record
   },
-  setAction(rtk: NaviKeyType, action: NaviInfoType) {
-    const c = BIOS.breadcrumb.confdata[rtk]
+  setAction(bck: BreadCrumbKey, action: { label: string; key: string }) {
+    const bc = BIOS.breadcrumb.confdata[bck]
     const items: BcItemType[] = [
-      { title: c.label, route: `/${c.key}` },
-      { title: action.label, route: `/${c.key}/${action.key}` },
+      { title: bc.label, route: `/${bc.ckey}` },
+      { title: action.label, route: `/${bc.ckey}/${action.key}` },
     ]
     useBreadcrumbStore().setItems(items)
   },

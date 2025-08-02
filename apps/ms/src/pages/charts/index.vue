@@ -2,10 +2,10 @@
 import { chartApi } from '@/api'
 import { ChartListTable } from '@bios/ui/models'
 
-BIOS.navi.list('charts')
+BIOS.navi.list('CHART')
 const { data: records } = useRequest(() => BIOS.await(chartApi.list))
 </script>
 
 <template>
-    <ChartListTable :api="chartApi" :records="records" />
+  <ChartListTable :api="chartApi" :records="records" />
 </template>

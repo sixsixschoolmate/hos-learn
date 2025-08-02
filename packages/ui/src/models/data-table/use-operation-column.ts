@@ -19,7 +19,7 @@ export type OperationItem<T extends BaseModel = any> = {
 type _Option<T extends BaseModel> = {
   api: ApiType<T>
   obpm: boolean
-  routeKey: string
+  ckey: string
   /** 启用 poster 按钮后，此属性用于修改海报后刷新表格显示 */
   tableKeyRef?: Ref<number>
   /** 启用 destroy 按钮后，删除资源成功后可执行此函数 */
@@ -29,7 +29,7 @@ type _Option<T extends BaseModel> = {
 export type OperationKeyType = OperationItem | string
 
 const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], options: _Option<T>) => {
-  const { obpm, routeKey, api } = options
+  const { obpm, ckey, api } = options
   const items: Required<OperationItem<T>>[] = []
   let posterData: Ref<ModelPosterData<T>> | null = null
   let posterImgId: string | null = null
@@ -44,11 +44,11 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       items.push(config({ tableKeyRef: options.tableKeyRef }))
     } else if (key === 'detail') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { routeKey })
+      const { config } = useButton(checked, obpm, { ckey })
       items.push(config())
     } else if (key === 'edit') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { routeKey })
+      const { config } = useButton(checked, obpm, { ckey })
       items.push(config())
     } else if (key === 'export') {
       const useButton = operationButtonQueryDict[key]
@@ -72,7 +72,7 @@ const useOperationItems = <T extends BaseModel>(keys: OperationKeyType[], option
       items.push(config())
     } else if (key === 'running') {
       const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { routeKey })
+      const { config } = useButton(checked, obpm, { ckey })
       items.push(config())
     }
   }

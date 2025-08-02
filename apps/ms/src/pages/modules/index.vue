@@ -2,7 +2,7 @@
 import { moduleApi } from '@/api'
 import { ModuleListTable } from '@bios/ui/models'
 
-BIOS.navi.list('modules')
+BIOS.navi.list('MODULE')
 const { data: records } = useRequest(() => BIOS.await(moduleApi.list))
 </script>
 

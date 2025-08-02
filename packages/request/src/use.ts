@@ -9,17 +9,17 @@ export const useRoutePk = () => {
 /** 获取资源详情，请求时阻塞用户页面，自动设置导航栏 */
 export const useBlockedRetrieve = <T extends BaseModel>(
   retrieve: (_1: number) => Promise<T>,
-  rtk: NaviKeyType,
+  bck: BreadCrumbKey,
   page: 'detail' | 'edit',
   pk?: number
 ) => {
   pk = pk ?? useRoutePk()
-  if (page === 'edit') BIOS.navi.edit(rtk)
-  else BIOS.navi.detail(rtk)
+  if (page === 'edit') BIOS.navi.edit(bck)
+  else BIOS.navi.detail(bck)
   const { data: record } = useRequest(async () => {
     const res = await BIOS.await(() => retrieve(pk))
-    if (page == 'edit') BIOS.navi.edit(rtk, res)
-    else BIOS.navi.detail(rtk, res)
+    if (page == 'edit') BIOS.navi.edit(bck, res)
+    else BIOS.navi.detail(bck, res)
     return res
   })
   return { record }

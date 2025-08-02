@@ -5,7 +5,7 @@ import { BrSubmitCard } from '@bios/ui/br'
 
 const record = ref<any>({})
 const { data: tags } = useRequest(dataTagApi.list)
-BIOS.navi.create('modules')
+BIOS.navi.create('MODULE')
 
 const el = ref()
 const save = async () => {

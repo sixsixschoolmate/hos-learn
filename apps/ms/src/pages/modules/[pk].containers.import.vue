@@ -1,5 +1,5 @@
 <script lang="ts">
-const navi = (obj?: BModule) => BIOS.navi.edit('modules', obj, ['导入镜像'])
+const navi = (obj?: BModule) => BIOS.navi.edit('MODULE', obj, ['导入镜像'])
 navi()
 </script>
 

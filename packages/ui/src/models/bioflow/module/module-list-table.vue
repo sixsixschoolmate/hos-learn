@@ -12,13 +12,10 @@ const props = withDefaults(
         records?: T[]
         /** 是否启用对象权限控制 (default: false) */
         obpm?: boolean
-        /** 路由关键字 (default: 'modules') */
-        routeKey?: string
         /** 对象操作按钮配置 (默认展示 detail, edit, running, 隐藏 poster, export, destroy) */
         operationKeys?: OperationKeyType[]
     }>(), {
     obpm: false,
-    routeKey: 'modules'
 })
 
 const extraColumns = (): DataTableColumn<T>[] => [{
@@ -48,6 +45,6 @@ const operationKeys = useCachedOperationKeys("bios-module-list-operations",
 </script>
 
 <template>
-    <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
+    <ModelDataTableWrap2 bc-key="MODULE" :api="api" :records="records" :obpm="obpm"
         v-model:operation-keys="operationKeys" :extra-columns="extraColumns" />
 </template>

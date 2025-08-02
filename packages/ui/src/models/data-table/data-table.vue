@@ -41,7 +41,7 @@ type Props = {
   /** 表格列的配置 */
   columns: DataTableColumn<T>[]
   /** 数据模型的路由关键词 */
-  routeKey: string
+  bcKey: BreadCrumbKey
   /** 给 NDataTable 组件指定 key 强制刷新 */
   tableKey?: number
   /** model: 通过复选框选中的资源（ID列表） */
@@ -73,9 +73,11 @@ const emit = defineEmits<{
   (e: 'destroy-records', _1: number[]): void,
 }>()
 
+const bc = BIOS.getBreadCrumbData(props.bcKey)
+
 // 标签过滤器 & 搜索过滤器
 const { updateKeyword, filterOnKeyword } = useKeywordFilter(props.keywordFilterOptions)
-const { isTagFilterShown, activeTagIndex, tagOptions, filterOnTag } = useTagFilter(records)
+const { isTagFilterShown, activeTagIndex, tagOptions, filterOnTag } = useTagFilter(records, bc.skey)
 
 const exportRecords = () => emit('export-records', props.checkedRowKeys ?? [])
 const destroyRecords = () => emit('destroy-records', props.checkedRowKeys ?? [])
@@ -168,7 +170,7 @@ const columns = computed(() => {
       <template v-if="enableCreateButton">
         <BrTooltip content="新建">
           <n-button type="primary" size="small" class="px-1.5"
-            @click="props.onCreateButtonClick ? props.onCreateButtonClick() : router.push(`/${routeKey}/create`)">
+            @click="props.onCreateButtonClick ? props.onCreateButtonClick() : router.push(`/${bc.ckey}/create`)">
             <i-mdi-add-bold />
           </n-button>
         </BrTooltip>
@@ -178,7 +180,7 @@ const columns = computed(() => {
       <template v-if="enableImportButton">
         <BrTooltip content="导入">
           <n-button type="primary" size="small" class="px-1.5"
-            @click="props.onImportButtonClick ? props.onImportButtonClick() : router.push(`/${routeKey}/import`)">
+            @click="props.onImportButtonClick ? props.onImportButtonClick() : router.push(`/${bc.ckey}/import`)">
             <i-entypo-upload />
           </n-button>
         </BrTooltip>

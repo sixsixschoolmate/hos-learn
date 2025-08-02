@@ -16,14 +16,12 @@ const props = withDefaults(
         api: ApiType<M>
         records?: M[]
         obpm?: boolean
-        routeKey?: string
         operationKeys?: OperationKeyType[]
         /** 默认容器列 */
         defaultContainerColumn?: DataTableColumn<M>
     }>(), {
     editable: false,
     obpm: false,
-    routeKey: 'module-containers'
 })
 const { editable } = props
 
@@ -79,6 +77,6 @@ const operationKeys = useCachedOperationKeys("bios-module-container-list-operati
 </script>
 
 <template>
-    <ModelDataTableWrap2 :api="api" :records="records" :obpm="obpm" :route-key="routeKey"
+    <ModelDataTableWrap2 bc-key="MODULE_CONTAINER" :api="api" :records="records" :obpm="obpm"
         v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :extra-options="extraOptions" />
 </template>

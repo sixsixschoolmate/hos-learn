@@ -4,7 +4,7 @@ import { ModuleEditTabs } from '@bios/ui/models'
 import { moduleApi, dataTagApi, moduleContainerApi } from '@/api'
 
 const { data: tags } = useRequest(dataTagApi.list)
-const { record } = useBlockedRetrieve(moduleApi.retrieve, moduleApi.routeKey, 'edit')
+const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'edit')
 const getContainerList = () => moduleApi.getContainerList(record.value!.id)
 </script>
 

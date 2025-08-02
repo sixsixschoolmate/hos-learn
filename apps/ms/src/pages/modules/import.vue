@@ -1,5 +1,5 @@
 <script lang="ts">
-BIOS.navi.setAction('modules', { label: "导入", key: "import" })
+BIOS.navi.setAction('MODULE', { label: "导入", key: "import" })
 </script>
 
 <script setup lang="ts">
