@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { hashableTabRef } from '@bios/utils/vue'
 import { BrMarkdownViewer } from '../../../br-components'
-import ChartFileKeyTable from './chart-file-key-table.vue'
+import ChartFileKeyTable from './components/chart-file-key-table.vue'
+import ChartReferences from './components/chart-references.vue'
 
 type M = BChart
 defineProps<{ record: M; }>()
@@ -19,6 +20,9 @@ const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)
     </n-tab-pane>
     <n-tab-pane name="inputs" tab="输入接口">
       <ChartFileKeyTable :data="record.filekeys" />
+    </n-tab-pane>
+    <n-tab-pane name="references" tab="引用的资源">
+      <ChartReferences :chart="record" />
     </n-tab-pane>
   </n-tabs>
 </template>

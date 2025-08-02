@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { NCheckbox, type DataTableColumn } from 'naive-ui'
+
 defineProps<{ data: BChartFileKey[] }>()
 const columns: DataTableColumn<BChartFileKey>[] = [
   { title: '接口名称', key: 'filekey' },
