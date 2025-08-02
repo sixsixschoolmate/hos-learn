@@ -96,7 +96,6 @@ const destroyRecords = async (pks: number[]) => {
 </script>
 
 <template>
-  {{ enablePoster }}
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
     :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns" v-bind="extraOptions"
     @export-records="exportRecords" @destroy-records="destroyRecords">
