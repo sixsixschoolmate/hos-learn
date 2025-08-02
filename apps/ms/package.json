@@ -15,6 +15,7 @@
     "@bios/ui": "workspace:*",
     "@bios/ui-br": "workspace:*",
     "@bios/utils": "workspace:*",
+    "@bios/charts": "workspace:*",
     "react-dnd-html5-backend": "^16.0.1",
     "vue3-dnd": "^2.1.0"
   },

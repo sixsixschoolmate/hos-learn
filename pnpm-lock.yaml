@@ -54,6 +54,9 @@ importers:
 
   apps/ms:
     dependencies:
+      '@bios/charts':
+        specifier: workspace:*
+        version: link:../../packages/charts
       '@bios/interfaces':
         specifier: workspace:*
         version: link:../../packages/interfaces
@@ -118,6 +121,16 @@ importers:
       '@bios/ui-br':
         specifier: workspace:*
         version: link:../ui-br
+      '@bios/utils':
+        specifier: workspace:*
+        version: link:../utils
+      file-saver:
+        specifier: ^2.0.5
+        version: 2.0.5
+    devDependencies:
+      '@types/file-saver':
+        specifier: ^2.0.7
+        version: 2.0.7
 
   packages/interfaces: {}
 
@@ -172,6 +185,9 @@ importers:
       vue-router:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.17(typescript@5.8.3))
+      vue3-dnd:
+        specifier: ^2.1.0
+        version: 2.1.0(vue@3.5.17(typescript@5.8.3))
     devDependencies:
       naive-ui:
         specifier: ^2.42.0
