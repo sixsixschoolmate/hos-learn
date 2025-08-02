@@ -5,7 +5,7 @@ import IError from '~icons/iwwa/delete'
 import ISuccess from '~icons/mdi/success'
 import ILoading from '~icons/eos-icons/loading'
 import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType, type ModelDataTableExtraOption } from '../../data-table'
-import { BrTooltip } from '../../../br-components'
+import { BrTooltip } from '@bios/ui-br'
 
 type M = BModuleContainer
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { isEmpty, truncate } from 'lodash'
 import type { FormItemRule } from 'naive-ui'
-import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '../../../../br-components'
+import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '@bios/ui-br'
 
 const TRUNCATE_SIZE = 25
 const LABEL_WIDTH = 120

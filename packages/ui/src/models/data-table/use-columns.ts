@@ -3,8 +3,8 @@ import { h, type Ref } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
 import { raiseUnless } from '@bios/utils/exjs'
 import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
-import { BrTime } from '../../br-components/time'
-import { BrTooltip } from '../../br-components/tooltip'
+import { BrTime } from '@bios/ui-br'
+import { BrTooltip } from '@bios/ui-br'
 
 export const getIdColumn = <T extends { id: number }>(): DataTableColumn<T> => {
   return { title: 'ID', key: 'id', width: 60, align: 'center', sorter: (a, b) => a.id - b.id }

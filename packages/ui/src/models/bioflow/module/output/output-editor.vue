@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { BrMovableListItem } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'
-import { BrMovableListItem } from '../../../../br-components'
 
 const props = defineProps<{ value: BModuleOutput[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleOutput[]): void }>()

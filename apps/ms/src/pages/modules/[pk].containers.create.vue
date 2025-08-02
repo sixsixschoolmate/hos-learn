@@ -5,7 +5,7 @@ navi()
 
 <script setup lang="ts">
 import { useRoutePk } from '@bios/request/use';
-import { BrSubmitCard } from '@bios/ui/br';
+import { BrSubmitCard } from '@bios/ui-br';
 import { ModuleContainerEditor } from '@bios/ui/models';
 import { moduleApi, moduleContainerApi } from '@/api';
 

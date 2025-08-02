@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { pick } from 'lodash'
 import { diffObjects } from '@bios/utils/exjs'
-import { BrSugguestiveInput } from '../../../../br-components'
+import { BrSugguestiveInput } from '@bios/ui-br'
 
 const ALLOWED_FIELDS = ['fakestep']
 const props = defineProps<{ record: BModule }>()

@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends BaseDataModel">
 import type { UploadFileInfo } from 'naive-ui'
-import { BrSubmitCard } from '../../br-components'
+import { BrSubmitCard } from '@bios/ui-br'
 
 const props = defineProps<{ api: ApiType<T> }>()
 const fileList = ref<UploadFileInfo[]>([])

@@ -4,13 +4,13 @@
   "main": "src/index.ts",
   "scripts": {},
   "exports": {
-    "./br": "./src/br-components/index.ts",
     "./models": "./src/models/index.ts",
     "./default-layout": "./src/default-layout/index.ts"
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
+    "@bios/ui-br": "workspace:*",
     "dnd-core": "^16.0.1",
     "vue3-dnd": "^2.1.0",
     "react-dnd-html5-backend": "^16.0.1",

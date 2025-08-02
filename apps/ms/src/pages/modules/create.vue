@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { moduleApi, dataTagApi } from '@/api'
 import { ModuleBaseEditor } from '@bios/ui/models'
-import { BrSubmitCard } from '@bios/ui/br'
+import { BrSubmitCard } from '@bios/ui-br'
 
 const record = ref<any>({})
 const { data: tags } = useRequest(dataTagApi.list)

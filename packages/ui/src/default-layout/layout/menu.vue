@@ -5,7 +5,7 @@ import { NLayoutSider, NCard, NDivider } from 'naive-ui'
 import { useLocalStorage } from '@vueuse/core'
 
 import { px } from '@bios/utils/css'
-import { BrMenu, type BrMenuOption } from '../../br-components/menu'
+import { BrMenu, type BrMenuOption } from '@bios/ui-br'
 import { useBreadcrumbStore } from '../breadcrumb'
 import { useDefaultLayoutStore, defaultLayoutConf as DLC } from '.'
 

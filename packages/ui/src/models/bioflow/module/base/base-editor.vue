@@ -2,7 +2,7 @@
 import { pick } from 'lodash'
 import { NForm } from 'naive-ui'
 import { diffObjects } from '@bios/utils/exjs'
-import { BrSugguestiveInput } from '../../../../br-components'
+import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../../data-tag'
 
 const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', 'executor']

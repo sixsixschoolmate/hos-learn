@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { BrMarkdownViewer } from '@bios/ui-br'
 import { hashableTabRef } from '@bios/utils/vue'
-import { BrMarkdownViewer } from '../../../br-components'
 import ChartFileKeyTable from './components/chart-file-key-table.vue'
 import ChartReferences from './components/chart-references.vue'
 

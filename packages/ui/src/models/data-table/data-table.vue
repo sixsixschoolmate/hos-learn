@@ -2,8 +2,8 @@
 import { NCollapseTransition, NTag, NButton, NDivider, NDataTable, type DataTableColumn } from 'naive-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { BrTooltip } from '@bios/ui-br'
 import { computedRef } from '@bios/utils/vue'
-import { BrTooltip } from '../../br-components/tooltip'
 import { useTagFilter, useKeywordFilter, type KeywordFilterOption } from './use-filters'
 
 export type ExtraOption<T> = {

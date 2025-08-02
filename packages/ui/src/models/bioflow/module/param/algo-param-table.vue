@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DataTableColumn } from 'naive-ui'
-import { BrModalableTruncatedText } from '../../../../br-components'
+import { BrModalableTruncatedText } from '@bios/ui-br'
 
 const props = defineProps<{ data: BModuleParam[] }>()
 const params = computed(() => props.data.filter(d => !d.is_input && !d.is_output))

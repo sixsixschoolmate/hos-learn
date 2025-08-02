@@ -14,7 +14,7 @@ import IChart from '~icons/material-symbols/pie-chart'
 // import IReport from '~icons/carbon/report'
 // import IDocker from '~icons/fa6-brands/docker'
 // import IProject from '~icons/arcticons/projectm'
-import type { BrMenuOption } from '@bios/ui/br'
+import type { BrMenuOption } from '@bios/ui-br'
 
 const confdata = BIOS.breadcrumb.confdata as Record<string, BreadCrumbData>
 const divider = { type: 'divider', attrs: { style: { 'background-color': '#d9d2d2' } } }

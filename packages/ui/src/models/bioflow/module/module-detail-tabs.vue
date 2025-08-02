@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BrMarkdownViewer } from '../../../br-components'
+import { BrMarkdownViewer } from '@bios/ui-br'
 import { ModuleContainerListTable } from '../module-container'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
