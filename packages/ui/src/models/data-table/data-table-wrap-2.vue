@@ -33,7 +33,7 @@ const {
 
 
 const records = computedRef(() => props.records)
-const enablePoster = operationKeys.includes('poster')
+const enablePoster = operationKeys.map(v => typeof v === 'string' ? v : v.key).includes('poster')
 
 /** 启用 poster 按钮时，此RV用于修改海报后刷新表格的显示 */
 const tableKeyRef = ref(1)
@@ -96,6 +96,7 @@ const destroyRecords = async (pks: number[]) => {
 </script>
 
 <template>
+  {{ enablePoster }}
   <ModelDataTable v-model:checked-row-keys="checkedRowKeys" v-model:show-selection-column="showSelectionColumn"
     :table-key="tableKeyRef" :route-key="routeKey" :records="records ?? []" :columns="columns" v-bind="extraOptions"
     @export-records="exportRecords" @destroy-records="destroyRecords">
