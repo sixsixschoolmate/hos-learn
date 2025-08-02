@@ -1,0 +1,18 @@
+import { has, get } from 'lodash'
+
+export async function loadPhylocanvasGL<T = any>(path: string) {
+  const key = 'phylocanvas'
+  if (has(window, key)) return get(window, key) as T
+  try {
+    const script = document.createElement('script')
+    script.src = path
+    await new Promise((resolve, reject) => {
+      script.onload = resolve
+      script.onerror = reject
+      document.head.appendChild(script)
+    })
+  } catch (error) {
+    console.error('[loadScriptAsync] Failed to load script:', error)
+  }
+  return get(window, key) as T
+}

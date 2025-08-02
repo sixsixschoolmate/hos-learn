@@ -1,0 +1,1 @@
+export { registerVueChartLoaders } from './register'
