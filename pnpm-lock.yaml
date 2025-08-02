@@ -167,9 +167,6 @@ importers:
 
   packages/ui-br:
     dependencies:
-      '@bios/interfaces':
-        specifier: workspace:*
-        version: link:../interfaces
       '@bios/utils':
         specifier: workspace:*
         version: link:../utils
@@ -191,9 +188,6 @@ importers:
       marked-katex-extension:
         specifier: ^5.1.5
         version: 5.1.5(katex@0.16.22)(marked@16.1.1)
-      react-dnd-html5-backend:
-        specifier: ^16.0.1
-        version: 16.0.1
       vue3-dnd:
         specifier: ^2.1.0
         version: 2.1.0(vue@3.5.17(typescript@5.8.3))
