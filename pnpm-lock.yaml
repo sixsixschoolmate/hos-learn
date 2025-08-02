@@ -110,6 +110,12 @@ importers:
         specifier: ^2.0.4
         version: 2.0.4(vue@3.5.17(typescript@5.8.3))
 
+  packages/charts:
+    dependencies:
+      '@bios/ui-br':
+        specifier: workspace:*
+        version: link:../ui-br
+
   packages/interfaces: {}
 
   packages/request:

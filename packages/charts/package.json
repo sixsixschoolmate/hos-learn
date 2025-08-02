@@ -1,0 +1,9 @@
+{
+  "name": "@bios/charts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@bios/ui-br": "workspace:*"
+  }
+}
