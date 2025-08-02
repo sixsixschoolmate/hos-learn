@@ -122,4 +122,17 @@ export const methods = {
       path: 'https://ms.byoryn.cn/assets/avatar-4b4566f1.png',
     }),
   }),
+  imports: (url: UrlTyle, record: any) => ({
+    url,
+    method: 'post',
+    statusCode: 201,
+    timeout: 500,
+    response: ({ url, body, query, headers }) => {
+      return [
+        { ok: true, message: '导入成功', data: { ...record, id: 1 } },
+        { ok: false, message: '导入失败', data: { ...record, id: 2 } },
+        { ok: true, message: '导入成功', data: { ...record, id: 3 } },
+      ]
+    },
+  }),
 }

@@ -83,7 +83,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   }
 
   /** 导入资源 */
-  const importInstances = async (files: File[], params?: any) => {
+  const imports = async (files: File[], params?: any) => {
     const url = getExtraUrl('import')
     const fd = new FormData()
     files.forEach(f => fd.append('files', f))
@@ -111,6 +111,6 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
     update,
     uploadPoster,
     export: export_,
-    importInstances,
+    imports,
   } as ApiType<T>
 }

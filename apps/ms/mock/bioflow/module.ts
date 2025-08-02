@@ -353,4 +353,5 @@ export default [
     timeout: 500,
     response: () => CONTAINTERS,
   },
+  methods.imports('/api/modules/import/', [ALPHA_DIVERSITY]),
 ]

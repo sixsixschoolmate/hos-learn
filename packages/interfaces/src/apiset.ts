@@ -24,7 +24,6 @@ declare global {
   type ApiType<T> = {
     routeKey: string
     getExtraUrl: (extra: string, pk?: number) => string
-
     /** 一次性获取所有资源 */
     list: (params?: QueryParams) => Promise<T[]>
     /** 获取资源详情 */
@@ -37,5 +36,7 @@ declare global {
     destroy: (_1: number, ...args: LeftArgs) => Promise<boolean>
     /** 为指定的资源上传海报 */
     uploadPoster: (_1: number, _2: string | File, ...args: LeftArgs) => Promise<{ path: string }>
+    /** 批量导入 */
+    imports: (files: File[]) => Promise<{ ok: boolean; message: string; data: T }[]>
   }
 }
