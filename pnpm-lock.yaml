@@ -163,12 +163,18 @@ importers:
       marked-katex-extension:
         specifier: ^5.1.5
         version: 5.1.5(katex@0.16.22)(marked@16.1.1)
+      react-dnd-html5-backend:
+        specifier: ^16.0.1
+        version: 16.0.1
       vue-request:
         specifier: ^2.0.4
         version: 2.0.4(vue@3.5.17(typescript@5.8.3))
       vue-router:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.17(typescript@5.8.3))
+      vue3-dnd:
+        specifier: ^2.1.0
+        version: 2.1.0(vue@3.5.17(typescript@5.8.3))
     devDependencies:
       '@types/he':
         specifier: ^1.2.3
@@ -179,6 +185,33 @@ importers:
       naive-ui:
         specifier: ^2.42.0
         version: 2.42.0(vue@3.5.17(typescript@5.8.3))
+
+  packages/ui.br:
+    dependencies:
+      '@bios/interfaces':
+        specifier: workspace:*
+        version: link:../interfaces
+      '@bios/utils':
+        specifier: workspace:*
+        version: link:../utils
+      dnd-core:
+        specifier: ^16.0.1
+        version: 16.0.1
+      dompurify:
+        specifier: ^3.2.6
+        version: 3.2.6
+      he:
+        specifier: ^1.2.0
+        version: 1.2.0
+      highlight.js:
+        specifier: ^11.11.1
+        version: 11.11.1
+      marked:
+        specifier: ^16.1.1
+        version: 16.1.1
+      marked-katex-extension:
+        specifier: ^5.1.5
+        version: 5.1.5(katex@0.16.22)(marked@16.1.1)
       react-dnd-html5-backend:
         specifier: ^16.0.1
         version: 16.0.1

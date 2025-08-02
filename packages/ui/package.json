@@ -12,6 +12,8 @@
     "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
     "dnd-core": "^16.0.1",
+    "vue3-dnd": "^2.1.0",
+    "react-dnd-html5-backend": "^16.0.1",
     "dompurify": "^3.2.6",
     "he": "^1.2.0",
     "highlight.js": "^11.11.1",
@@ -23,8 +25,6 @@
   "devDependencies": {
     "@types/he": "^1.2.3",
     "@types/marked": "^6.0.0",
-    "naive-ui": "^2.42.0",
-    "react-dnd-html5-backend": "^16.0.1",
-    "vue3-dnd": "^2.1.0"
+    "naive-ui": "^2.42.0"
   }
 }
