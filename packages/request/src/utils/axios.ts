@@ -1,5 +1,4 @@
 import axios, { type AxiosRequestHeaders } from 'axios'
-import { $message } from './helper'
 
 export type GetAxiosInstanceOptions = {
   isLogin: () => boolean
@@ -22,7 +21,7 @@ export const getAxiosInstance = (options: GetAxiosInstanceOptions) => {
 
   // 错误消息会显示很长时间，用户可以手动关闭消息框
   const showErrorMessage = (msg: string) => {
-    $message.error(msg, { duration: 100000, closable: true })
+    BIOS.$message.error(msg, { duration: 100000, closable: true })
   }
 
   // 响应拦截
