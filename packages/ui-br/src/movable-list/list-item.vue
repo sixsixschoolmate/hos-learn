@@ -18,7 +18,6 @@ const keydown = (e: KeyboardEvent) => {
     let v2 = toNumber(orderValue.value)
     if (isNumber(v2)) {
       if (v2 < 0) v2 = 0
-      console.log(v2)
       e.preventDefault()
       e.stopPropagation()
       props.moveCard(props.index, v2)

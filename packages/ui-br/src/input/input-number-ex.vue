@@ -3,7 +3,8 @@ import { ref, watch } from 'vue'
 import { debounce } from 'lodash'
 import { NInputNumber, NSlider, type InputNumberProps } from 'naive-ui'
 
-interface Props extends Pick<InputNumberProps, 'min' | 'max' | 'step' | 'clearable'> {
+type LocalInputNumberProps = Pick<InputNumberProps, 'min' | 'max' | 'step' | 'clearable'>
+interface Props extends /* @vue-ignore */ LocalInputNumberProps {
   value?: number
   min?: number
   max?: number
