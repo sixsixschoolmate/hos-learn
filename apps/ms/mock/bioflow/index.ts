@@ -1,4 +1,6 @@
-import { default as modules } from './module'
-import { default as tags } from './tag'
+import { default as dataTags } from './data-tags'
+import { default as modules } from './modules'
+import { default as moduleContainers } from './module-containers'
+import { default as charts } from './charts'
 
-export default [...modules, ...tags]
+export default [...dataTags, ...modules, ...charts, ...moduleContainers]
