@@ -66,8 +66,8 @@ const extraOptions: ModelDataTableExtraOption<M> = {
         placeholder: "搜索名称",
         ignoreCase: true
     },
-    onCreateButtonClick: () => BIOS.open({ name: "/modules/[pk].edit.create-container", params: { pk: props.module.id } }),
-    onImportButtonClick: () => BIOS.open({ name: "/modules/[pk].edit.import-containers", params: { pk: props.module.id } }),
+    onCreateButtonClick: () => BIOS.open({ name: "/modules/[pk].containers.create", params: { pk: props.module.id } }),
+    onImportButtonClick: () => BIOS.open({ name: "/modules/[pk].containers.import", params: { pk: props.module.id } }),
 }
 
 const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",

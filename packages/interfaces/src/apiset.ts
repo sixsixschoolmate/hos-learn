@@ -22,7 +22,7 @@ export type PagedResponseData<T> = {
 
 declare global {
   type ApiType<T> = {
-    routeKey: string
+    routeKey: NaviKeyType
     getExtraUrl: (extra: string, pk?: number) => string
     /** 一次性获取所有资源 */
     list: (params?: QueryParams) => Promise<T[]>
