@@ -2,26 +2,20 @@ import type { RouteLocationRaw } from 'vue-router'
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
-type breadcrumbConf = Record<string, { label: string; urlpath: string }>
-export type BreadcrumbItem = { title: string; route: RouteLocationRaw }
-
-const getConfData = (): breadcrumbConf => {
-  const confdata = BIOS.breadcrumb.confdata
-  if (!confdata) throw new Error('使用面包屑导航栏需要在应用中配置 BIOS.breadcrumb.confdata')
-  return confdata
-}
+type BcModel = { id: number; name: string }
+export type BcItem = { title: string; route: RouteLocationRaw }
+type BcItemType = string | BcItem
 
 export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
-  const confdata = getConfData()
-
+  const confdata = BIOS.breadcrumb.confdata
   const loading = ref(false)
   // 资源详情页需要等资源详情请求完成之后才能拿到资源名称
   const preset = ref(false)
-  const items = ref<BreadcrumbItem[]>([])
+  const items = ref<BcItem[]>([])
   const title = computed(() => items.value.map(d => d.title).join(' / '))
   const key = ref('') //?
 
-  const setItems = (vals: (string | BreadcrumbItem)[]) => {
+  const setItems = (vals: BcItemType[]) => {
     items.value = vals.map(v => (typeof v === 'string' ? { title: v, route: '' } : v))
     document.title = title.value
     key.value = Object.keys(confdata).find(k => {
@@ -33,63 +27,58 @@ export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
 })
 
 export const BiosNaviUtils = {
-  getItems: () => useBreadcrumbStore().items,
-  getKey: () => useBreadcrumbStore().key,
-  cancelPreset: () => {
-    const store = useBreadcrumbStore()
-    store.preset = false
+  create(rtk: NaviKeyType) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }, '新建']
+    useBreadcrumbStore().setItems(items)
   },
-  /**
-   * 由跳转前的页面控制其导航栏，而不是由自己控制。
-   * 通过将 preset 设为 true，跳转后调用 set 时不会触发修改。
-   */
-  set(list: (string | BreadcrumbItem)[], preset = false) {
-    const store = useBreadcrumbStore()
-    if (store.preset) {
-      store.preset = false
+  list(rtk: NaviKeyType) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
+    useBreadcrumbStore().setItems(items)
+  },
+  detail<T extends BcModel>(rtk: NaviKeyType, obj?: T) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
+    if (obj) {
+      items.push(obj.name)
     } else {
-      store.preset = preset
-      store.setItems(list)
+      items.push('-', '编辑')
     }
   },
-  // v2
-  /** 资源动作页：/{resources}[/{action}] */
-  actionPage(routeKey: string, action?: string) {
-    const confdata = getConfData()
-    const d = confdata[routeKey]
-    const n1 = { title: d.label, route: '/' + d.urlpath }
-    useBreadcrumbStore().setItems(action ? [n1, action] : [d.label])
-  },
-  /** 对象列表页：/{resources} */
-  list(rtk: string) {
-    this.actionPage(rtk)
-  },
-  /** 对象新建页：/{resources}/create */
-  create(rtk: string) {
-    this.actionPage(rtk, '新建')
-  },
-  /** 对象动作页：/{resources}/{id}[/{action}] */
-  detailActionPage(routeKey: string, action: string | undefined, objName: string, objId?: number | string) {
-    const confdata = getConfData()
-    const d = confdata[routeKey]
-    const n1 = { title: d.label, route: '/' + d.urlpath }
-    if (action) {
-      const n2 = objId ? { title: objName, route: `/${d.urlpath}/${objId}` } : objName
-      useBreadcrumbStore().setItems([n1, n2, action])
+  edit<T extends BcModel>(rtk: NaviKeyType, obj?: T, extra?: BcItemType[]) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
+    if (obj) {
+      items.push({ title: obj.name, route: `/${c.key}/${obj.id}` })
+      items.push(extra ? { title: '编辑', route: `/${c.key}/${obj.id}/edit` } : '编辑')
     } else {
-      useBreadcrumbStore().setItems([n1, objName])
+      items.push('-', '编辑')
     }
+    if (extra && extra.length > 0) {
+      items.push(...extra)
+    }
+    useBreadcrumbStore().setItems(items)
+    return obj
   },
-  /** 对象详情页：/{resources}/{id} */
-  detail(rtk: string, name: string) {
-    this.detailActionPage(rtk, undefined, name)
+  run<T extends BcModel>(rtk: NaviKeyType, obj?: T) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [{ title: c.label, route: `/${c.key}` }]
+    if (obj) {
+      items.push({ title: obj.name, route: `/${c.key}/${obj.id}` })
+      items.push('运行')
+    } else {
+      items.push('-', '运行')
+    }
+    useBreadcrumbStore().setItems(items)
+    return obj
   },
-  /** 对象编辑页：/{resources}/{id}/edit */
-  edit(rtk: string, name: string, pk?: number) {
-    this.detailActionPage(rtk, '编辑', name, pk)
-  },
-  /** 对象运行页：/{resources}/{id}/start */
-  startPage(routeKey: string, objName: string, objId?: number | string) {
-    this.detailActionPage(routeKey, '运行', objName, objId)
+  setAction(rtk: NaviKeyType, action: NaviInfoType) {
+    const c = BIOS.breadcrumb.confdata[rtk]
+    const items: BcItemType[] = [
+      { title: c.label, route: `/${c.key}` },
+      { title: action.label, route: `/${c.key}/${action.key}` },
+    ]
+    useBreadcrumbStore().setItems(items)
   },
 }

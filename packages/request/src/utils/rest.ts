@@ -69,25 +69,25 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, rt
   const uploadPoster = async (pk: number, file: File | string) => {
     const fd = new FormData()
     fd.append('file', file)
-    const urlpath = getExtraUrl('poster', pk)
-    const resp = await axios.post(urlpath, fd)
+    const url = getExtraUrl('poster', pk)
+    const resp = await axios.post(url, fd)
     return resp.data as { path: string }
   }
 
   /** 导出资源 */
   const export_ = async (pk: number, params?: any) => {
-    const urlpath = getExtraUrl('export', pk)
-    const response = await axios.get<Blob>(urlpath, { params, responseType: 'blob' })
+    const url = getExtraUrl('export', pk)
+    const response = await axios.get<Blob>(url, { params, responseType: 'blob' })
     const filename = /filename="(.*)"/.exec(response.headers['content-disposition'])![1]
     saveAs(response.data, filename)
   }
 
   /** 导入资源 */
   const importInstances = async (files: File[], params?: any) => {
-    const urlpath = getExtraUrl('import')
+    const url = getExtraUrl('import')
     const fd = new FormData()
     files.forEach(f => fd.append('files', f))
-    const response = await axios.post(urlpath, fd, { params })
+    const response = await axios.post(url, fd, { params })
     return response.data as { ok: boolean; message: string; data: T }[]
   }
 

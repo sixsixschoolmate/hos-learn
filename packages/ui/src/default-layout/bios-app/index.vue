@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RouteLocationRaw } from 'vue-router'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { NConfigProvider, NGlobalStyle, NBackTop, NMessageProvider, useMessage } from 'naive-ui'
 import { DndProvider } from 'vue3-dnd'
@@ -6,13 +7,15 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 import { useThemeStore, BiosNaviUtils } from '@bios/ui/default-layout'
 import type { BiosConfType } from './type'
 
+const router = useRouter()
+
 const { biosCustomData } = defineProps<{
     biosCustomData: BiosConfType
 }>()
 
 declare global {
     const BIOS: {
-        open: (url: string | URL) => void
+        open: (url: string | RouteLocationRaw, timeout?: boolean | number) => void
         /** 调用此函数执行异步函数可触发“全局加载等待中”效果 */
         await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean; }) => Promise<T>
         /** 表“全局加载等待中”的【响应式变量】 */
@@ -50,9 +53,10 @@ window.BIOS = {
         alive.value = false
         setTimeout(() => nextTick(() => (alive.value = true)), 200)
     },
-    open: url => {
-        const target = BIOS.site.defaultTarget
-        window.open(url, target)
+    open: (url, timeout?) => {
+        if (timeout === undefined) router.push(url)
+        else if (timeout === true) setTimeout(() => router.push(url), 500)
+        else if (typeof timeout === 'number') setTimeout(() => router.push(url), timeout)
     },
     await: async <T>(task: () => T | Promise<T>, conf?: { reload?: boolean }) => {
         BIOS.loading.value = true

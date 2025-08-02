@@ -54,7 +54,6 @@ const extraColumns = () => {
     return columns
 }
 
-
 const extraOptions: ModelDataTableExtraOption<M> = {
     enableNameColumn: false,
     enableOperationColumn: editable,
@@ -67,7 +66,7 @@ const extraOptions: ModelDataTableExtraOption<M> = {
         placeholder: "搜索名称",
         ignoreCase: true
     },
-    onCreateButtonClick: () => BIOS.open(`/${props.routeKey}/create?module=${props.module.id}`)
+    onCreateButtonClick: () => BIOS.open({ name: "/modules/[pk].edit.create-container" })
 }
 
 const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",

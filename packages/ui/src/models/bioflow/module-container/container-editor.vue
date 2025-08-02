@@ -43,10 +43,12 @@ defineExpose({ validate, getValidatedData })
       <n-input :value="module?.name" disabled placeholder="loading..." />
     </n-form-item>
     <n-form-item label="镜像名称" path="repository">
-      <n-input v-model:value="record.repository" placeholder="请输入镜像名称" />
+      <n-input v-model:value="record.repository"
+        placeholder="请输入镜像名称 (例如 docker.byoryn.cn/biocontainers/alpha-diversity:250101 中的 alpha-diversity)" />
     </n-form-item>
     <n-form-item label="镜像标签" path="tag">
-      <n-input v-model:value="record.tag" placeholder="请输入镜像标签" />
+      <n-input v-model:value="record.tag"
+        placeholder="请输入镜像标签 (例如 docker.byoryn.cn/biocontainers/alpha-diversity:250101 中的 250101)" />
     </n-form-item>
     <n-form-item label="镜像源" path="source">
       <n-select v-model:value="record.source" :options="imgSourceOptions" placeholder="请选择镜像源" />

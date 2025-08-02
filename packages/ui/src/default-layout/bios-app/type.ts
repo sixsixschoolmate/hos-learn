@@ -4,7 +4,7 @@ export type BiosConfType = {
     confdata: {
       [routeKey: string]: {
         label: string
-        urlpath: string
+        key: string
       }
     }
   }

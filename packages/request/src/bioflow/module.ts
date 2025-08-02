@@ -5,14 +5,14 @@ export default (axios: AxiosInstance) => {
   return {
     ...apiSet,
     run: async (pk: number, data: any) => {
-      const urlpath = apiSet.getExtraUrl('running', pk)
-      const resp = await axios.post(urlpath, data)
+      const url = apiSet.getExtraUrl('running', pk)
+      const resp = await axios.post(url, data)
       return resp.data as BGraph
     },
     // 获取模块容器列表
     getContainerList: async (pk: number) => {
-      const urlpath = apiSet.getExtraUrl('containers', pk)
-      const resp = await axios.get(urlpath)
+      const url = apiSet.getExtraUrl('containers', pk)
+      const resp = await axios.get(url)
       return resp.data as BModuleContainer[]
     },
   }

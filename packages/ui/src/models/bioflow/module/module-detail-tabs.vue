@@ -37,7 +37,7 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
       <ModuleAlgoParamTable :data="record.params" />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="容器镜像">
-      <ModuleContainerListTable :api="containerApi" :records="containers"
+      <ModuleContainerListTable :api="containerApi" :records="containers" :module="record"
         :default-container-column="defaultContainerColumn" />
     </n-tab-pane>
   </n-tabs>

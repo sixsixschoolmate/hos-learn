@@ -12,27 +12,27 @@ import IVdplugin from '~icons/octicon/workflow-24'
 import MdiCloudOutline from '~icons/mdi/cloud-outline'
 // import IBug from '~icons/ph/bug-thin'
 import IReport from '~icons/carbon/report'
-import IDocker from '~icons/fa6-brands/docker'
+// import IDocker from '~icons/fa6-brands/docker'
 import IProject from '~icons/arcticons/projectm'
 import type { BrMenuOption } from '@bios/ui/br'
 
-const confdata = BIOS.breadcrumb.confdata as Record<string, { label: string; urlpath: string }>
+const confdata = BIOS.breadcrumb.confdata as Record<string, NaviInfoType>
 const divider = { type: 'divider', attrs: { style: { 'background-color': '#d9d2d2' } } }
 
 type MenuItem = {
-  key: string
+  key: NaviKeyType
   icon: any
   label: string
   goto: string
   children?: MenuItem[]
 }
 
-const gen = (key: string, icon: any, children?: MenuItem[]): MenuItem => {
+const gen = (key: NaviKeyType, icon: any, children?: MenuItem[]): MenuItem => {
   return {
     key,
     icon,
     label: confdata[key].label,
-    goto: `/${confdata[key].urlpath}`,
+    goto: `/${confdata[key].key}`,
     children,
   }
 }
@@ -42,19 +42,19 @@ export const dataMenuOptions = [
   divider,
   gen('projects', IProject),
   // gen('modules', IModule, [gen('moduleimages', IDocker), gen('quickmodule', IModule), gen('fileformats', IFileformat)]),
-  gen('modules', IModule, [gen('moduleimages', IDocker)]),
+  gen('modules', IModule),
   gen('pipelines', IPipeline),
-  gen('charts', IChart, [gen('chartpreloads', IChartpreload), gen('chartcomponents', IChartcomponent), gen('vdplugins', IVdplugin)]),
+  gen('charts', IChart, [gen('chartPreloads', IChartpreload), gen('chartComponents', IChartcomponent), gen('chartInputAdapters', IVdplugin)]),
   divider,
-  gen('tasks', ITask, [gen('reports', IReport)]),
+  gen('graphs', ITask, [gen('reports', IReport)]),
   divider,
-  gen('files', MdiCloudOutline),
+  gen('serverVolumes', MdiCloudOutline),
   divider,
   {
     key: 'else',
     icon: IMore,
     label: '其他',
     // children: [gen('docs', IDocker), gen('links_more', IMore)],
-    children: [gen('links_more', IMore)],
+    children: [gen('linkMore', IMore)],
   },
 ] as BrMenuOption[]
