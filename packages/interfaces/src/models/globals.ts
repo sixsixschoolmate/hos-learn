@@ -16,6 +16,7 @@ declare global {
     created_by: any
     updated_by: any
     tags: BDataTag[]
+    poster?: string
     permissions?: {
       [key: string]: boolean
       can_view: boolean
@@ -30,5 +31,13 @@ declare global {
       filekey: string
       files: string[]
     }[]
+  }
+
+  /** 资源海报的展示数据 */
+  type ModelPosterData<T> = {
+    show: boolean
+    mode: 'view' | 'edit' | null
+    src: string
+    record: T | null
   }
 }

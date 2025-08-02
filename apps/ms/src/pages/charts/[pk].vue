@@ -9,6 +9,6 @@ const { record } = useBlockedRetrieve(chartApi.retrieve, 'CHART', 'detail')
 
 <template>
   <ModelDetailFrame bc-key='CHART' v-model:record="record" :operation-keys="operationKeys" :api="chartApi">
-    <ChartDetailTabs v-if="record" :record="record" />
+    <ChartDetailTabs v-if="record" :record="record" :api="chartApi" />
   </ModelDetailFrame>
 </template>

@@ -41,3 +41,5 @@ declare global {
     imports: (files: File[]) => Promise<{ ok: boolean; message: string; data: T }[]>
   }
 }
+
+export type { ApiType }

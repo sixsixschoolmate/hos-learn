@@ -112,6 +112,9 @@ importers:
 
   packages/charts:
     dependencies:
+      '@bios/interfaces':
+        specifier: workspace:*
+        version: link:../interfaces
       '@bios/ui-br':
         specifier: workspace:*
         version: link:../ui-br
@@ -148,6 +151,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@bios/charts':
+        specifier: workspace:*
+        version: link:../charts
       '@bios/interfaces':
         specifier: workspace:*
         version: link:../interfaces

@@ -2,7 +2,6 @@
 import { h, type Ref } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
 import { raiseUnless } from '@bios/utils/exjs'
-import type { BaseModel, ModelPosterData } from '@bios/interfaces/models'
 import { BrTime } from '@bios/ui-br'
 import { BrTooltip } from '@bios/ui-br'
 
@@ -47,7 +46,7 @@ type UseNameColumnOption<T> = {
   }
 }
 
-export const useNameColumn = <T extends BaseModel>(options: UseNameColumnOption<T>) => {
+export const useNameColumn = <T extends BaseDataModel>(options: UseNameColumnOption<T>) => {
   const column: DataTableColumn<T> = {
     title: '名称',
     key: 'name',

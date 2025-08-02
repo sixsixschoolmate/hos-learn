@@ -11,6 +11,7 @@
     "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
     "@bios/ui-br": "workspace:*",
+    "@bios/charts": "workspace:*",
     "dnd-core": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
     "vue-router": "^4.5.1"

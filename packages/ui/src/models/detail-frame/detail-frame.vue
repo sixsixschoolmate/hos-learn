@@ -1,5 +1,4 @@
-<script setup lang="ts" generic="T extends BaseModel">
-import type { BaseModel } from '@bios/interfaces/models';
+<script setup lang="ts" generic="T extends BaseDataModel">
 import { formatMillisecondsEx } from '@bios/utils/date';
 import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';

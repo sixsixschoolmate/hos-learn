@@ -1,5 +1,4 @@
 import { useRoute } from 'vue-router'
-import type { BaseModel } from '@bios/interfaces/models'
 
 export const useRoutePk = () => {
   const route = useRoute()
@@ -7,7 +6,7 @@ export const useRoutePk = () => {
 }
 
 /** 获取资源详情，请求时阻塞用户页面，自动设置导航栏 */
-export const useBlockedRetrieve = <T extends BaseModel>(
+export const useBlockedRetrieve = <T extends BaseDataModel>(
   retrieve: (_1: number) => Promise<T>,
   bck: BreadCrumbKey,
   page: 'detail' | 'edit',

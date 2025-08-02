@@ -17,6 +17,7 @@ declare global {
     preloads: BChartPreload[]
     components: BChartComponent[]
     filekeys: BChartFileKey[]
+    category: 'default' | 'vue'
   }
 }
 
