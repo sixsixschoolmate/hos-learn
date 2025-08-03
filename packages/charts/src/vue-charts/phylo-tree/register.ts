@@ -1,7 +1,7 @@
 import { defineAsyncComponent } from 'vue'
 
 export const register = () => {
-  BIOS.vueChartLoaders.PhyloTree = () => defineAsyncComponent(() => import('./target-tree-ex.vue'))
+  BIOS.vueChartLoaders.PhyloTree = () => defineAsyncComponent(() => import('./target-tree.vue'))
   BIOS.vueChartTransfers.PhyloTree = (dataSetList: BDemoDataItem['datasets']) => {
     const data = {} as any
     data.getNewick = async () => dataSetList.find(ds => ds.filekey === 'newick')!.files[0]

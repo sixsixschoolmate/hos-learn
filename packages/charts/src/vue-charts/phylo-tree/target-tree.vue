@@ -1,13 +1,46 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, toRefs } from 'vue'
+import { omit } from 'lodash'
+import { computed, nextTick, ref } from 'vue'
 import { exportTreeAsPng } from './utils'
 import type { ChartBrowserOptions } from '../../chart-browsers/types'
 import type { TargetTreeOptions } from './types'
 import TargetTreeCore from './target-tree-core.vue'
 
-const props = defineProps<TargetTreeOptions & { browserOptions: ChartBrowserOptions }>()
+const props = defineProps<TargetTreeOptions & {
+  subtaskId?: number
+  browserOptions: ChartBrowserOptions
+}>()
 const emit = defineEmits(['setup', 'error'])
-const { browserOptions } = toRefs(props)
+
+const treeProps = computed(() => {
+  const data = omit(props, ['subtaskId'])
+  // 提供了子任务 ID 时，需要应用注入 bios-subtask-api 的 getOutputTextFile 方法来获取树数据
+  if (props.subtaskId) {
+    // 此组件意在只传递子任务 ID 就可以出图
+    let subtaskApi: {
+      getOutputTextFile: (pk: number, options: { relpath?: string; }) => Promise<string>
+    }
+    try {
+      subtaskApi = inject<any>('bios-subtask-api')
+    } catch (error) {
+      throw new Error('subtaskApi is not provided, please ensure you are using this component within a subtask context. (0x8c74)')
+    }
+    if (!subtaskApi || !subtaskApi.getOutputTextFile) {
+      throw new Error('subtaskApi.getOutputTextFile is not defined, please ensure the subtask API is correctly injected. (0x3a51)')
+    }
+    return {
+      ...data,
+      getNewick: () => subtaskApi.getOutputTextFile(props.subtaskId!, { relpath: 'tree.origname.nwk' }),
+      getDistdata: async () => {
+        const res = await subtaskApi.getOutputTextFile(props.subtaskId!, { relpath: 'to_target_dist.json' })
+        return JSON.parse(res)
+      },
+      getLeafInfos: async () => Promise.resolve({ metakeys: [], metadata: [] })
+    }
+  }
+  // 否则使用示例数据集
+  else return { ...data }
+})
 
 const treeRef = ref<typeof TargetTreeCore>()
 const target = ref<string>('')
@@ -39,13 +72,13 @@ defineExpose({ setSize, render })
 
 const styles = computed<StyleDataSet>(() => ({
   toolbox: {
-    top: browserOptions.value.toolboxPosition === 'inner'
-      ? 0 : `-${browserOptions.value.toolboxOuterOffset}px`
+    top: treeProps.value.browserOptions.toolboxPosition === 'inner'
+      ? 0 : `-${treeProps.value.browserOptions.toolboxOuterOffset}px`
   },
   tree: {
-    height: `${height}px`,
     display: 'flex',
-    justifyContent: browserOptions.value.chartAlign
+    height: `${height}px`,
+    justifyContent: treeProps.value.browserOptions.chartAlign
   }
 }))
 </script>
@@ -60,8 +93,9 @@ const styles = computed<StyleDataSet>(() => ({
       </n-button>
     </div>
     <TargetTreeCore ref="treeRef" :key="key.toString()" v-model:target="target"
-      :toolbox-position="browserOptions.toolboxPosition" :toolbox-outer-offset="browserOptions.toolboxOuterOffset"
-      :newick="getNewick" :distdata="getDistdata" :leaf-infos="getLeafInfos" :style="styles.tree" @ready="onSetup"
+      :toolbox-position="treeProps.browserOptions.toolboxPosition"
+      :toolbox-outer-offset="treeProps.browserOptions.toolboxOuterOffset" :newick="treeProps.getNewick"
+      :distdata="treeProps.getDistdata" :leaf-infos="treeProps.getLeafInfos" :style="styles.tree" @ready="onSetup"
       @error="onFailed" />
   </div>
 </template>
