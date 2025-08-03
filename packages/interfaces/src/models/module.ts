@@ -62,7 +62,6 @@ declare global {
     fakestep: string | null
     outputs: BModuleOutput[]
     params: BModuleParam[]
-    poster: string | null
     project: { id: number; uuid: string; name: string } | null
   }
 }
