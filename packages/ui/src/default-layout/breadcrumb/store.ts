@@ -43,8 +43,10 @@ export const BiosNaviUtils = {
     if (record) {
       items.push(record.name)
     } else {
-      items.push('-', '编辑')
+      items.push('-')
     }
+    useBreadcrumbStore().setItems(items)
+    return record
   },
   edit<T extends BcModel>(bck: BreadCrumbKey, record?: T, extra?: BcItemType[]) {
     const bc = BIOS.breadcrumb.confdata[bck]

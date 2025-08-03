@@ -5,6 +5,8 @@ import { chartApi } from '@/api'
 
 const operationKeys = ['poster', 'edit', 'export', 'destroy']
 const { record } = useBlockedRetrieve(chartApi.retrieve, 'CHART', 'detail')
+BIOS.navi.detail('CHART')
+watchOnce(record, r => BIOS.navi.detail('CHART', r))
 </script>
 
 <template>
