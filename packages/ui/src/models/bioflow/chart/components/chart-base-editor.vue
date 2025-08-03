@@ -1,0 +1,58 @@
+<script setup lang="ts">
+import { NForm } from 'naive-ui'
+import { cloneDeep, pick } from 'lodash'
+import { BrSugguestiveInput } from '@bios/ui-br'
+import { DataTagSelector } from '../../../data-tag'
+import { diffObjects } from '@bios/utils/exjs'
+
+const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags']
+
+const props = defineProps<{ record: BChart; tagOptions: BDataTag[] }>()
+const emit = defineEmits<{ (e: 'update:record', record: BChart): void }>()
+
+const origin = pick(props.record, ALLOWED_FIELDS)
+const record = ref(cloneDeep(props.record))
+watch(record, r => emit('update:record', { ...props.record, ...r }), { deep: true })
+
+const formRules = {}
+const formRef = ref<InstanceType<typeof NForm>>()
+
+const validate = async () => {
+  if (!formRef.value) return false
+  let valid = true
+  await formRef.value.validate().catch(() => valid = false)
+  return valid
+}
+const getValidatedData = async () => {
+  return (await validate()) ? diffObjects(origin, record.value) : null
+}
+defineExpose({ validate, getValidatedData })
+</script>
+
+<template>
+  <n-form ref="formRef" :model="record" :rules="formRules" label-placement="left" :label-width="130">
+    <n-form-item label="名称" path="name">
+      <BrSugguestiveInput>
+        <n-input v-model:value="record.name" placeholder="输入名称" />
+        <template #note>
+          名称仅由字母、数字、下划线_组成, 且不能以数字开头, 建议格式: MyChartName
+          <span v-if="record.category !== 'default'" class="text-red-500">
+            (警告: 此组件为非 Oviz 组件，修改组件名称可能导致图表无法正常渲染！)
+          </span>
+        </template>
+      </BrSugguestiveInput>
+    </n-form-item>
+    <n-form-item label="简要描述" path="description">
+      <n-input type="textarea" v-model:value="record.description" :autosize="{ minRows: 3, maxRows: 6 }"
+        placeholder="简单描述一下功能" />
+    </n-form-item>
+    <n-form-item label="详细文档" path="document">
+      <n-input type="textarea" v-model:value="record.document" :autosize="{ minRows: 20, maxRows: 50 }"
+        placeholder="在这里详细介绍功能" />
+    </n-form-item>
+    <n-form-item label="标签" path="tags">
+      <DataTagSelector v-model:value="record.tags" :items="tagOptions" />
+    </n-form-item>
+
+  </n-form>
+</template>
