@@ -4,22 +4,20 @@ import { BrTooltip } from "@bios/ui-br";
 import type { ChartBrowserOptions } from './types'
 import { SCENE_CONFS } from './scene'
 import { useDemoData } from './use-demo-data'
-import { getBrowserOptions } from './utils'
 </script>
 
 <script setup lang="ts">
 interface Props {
   chart: BChart
   api: ApiType<BChart>
-  options?: ChartBrowserOptions
+  options: ChartBrowserOptions
 }
 const props = defineProps<Props>()
 const emit = defineEmits<{ (e: 'setup'): void; (e: 'error'): void }>();
 
 const chart = ref(cloneDeep(props.chart))
 const isVueChart = computed(() => chart.value.category === 'vue')
-const options = getBrowserOptions(props.options)
-const sceneConf = SCENE_CONFS[options.scene]
+const sceneConf = SCENE_CONFS[props.options.scene]
 
 const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
 
@@ -32,7 +30,10 @@ const onError = () => { failed.value = true; emit('error') }
 const vueChartRef = ref()
 const vueChartComponent = isVueChart.value ? BIOS.vueChartLoaders[chart.value.name]() : undefined
 const vueChartTransfer = isVueChart.value ? BIOS.vueChartTransfers[chart.value.name] : undefined
-const vueChartProps = computed(() => ({ ...(vueChartTransfer ? vueChartTransfer(activeDemoData.value.datasets) : {}), ...options }))
+const vueChartProps = computed(() => ({
+  ...(vueChartTransfer ? vueChartTransfer(activeDemoData.value.datasets) : {}),
+  browserOptions: props.options
+}))
 
 // isShowUpateBtn
 // const showUpdateChartButton = ref(false)
@@ -51,30 +52,32 @@ const vueChartProps = computed(() => ({ ...(vueChartTransfer ? vueChartTransfer(
 // }
 const styles: StyleDataSet = {
   demoDataSelectionRow: {
-    top: options.toolboxPosition === 'inner' ? 0 : `-${options.toolboxOuterOffset}px`
+    top: props.options.toolboxPosition === 'inner' ? 0 : `-${props.options.toolboxOuterOffset}px`
   }
 }
 </script>
 
 <template>
-  <template v-if="chart.category === 'default'"></template>
-  <div v-else class="relative">
-    <!-- 示例数据集选择栏 -->
-    <div class="relative fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
-      <BrTooltip content="选择预设的示例数据集用于绘图" v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
-        <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
-      </BrTooltip>
-      <BrTooltip v-if="sceneConf.showDownloadButton" content="下载当前选择的示例数据集到本地">
-        <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
-      </BrTooltip>
-      <!-- <DataUploader :disabled="!chart.permissions?.can_edit || failed" v-if="sceneSettings.uploadDemo"
-          :filekeys="chart.filekeys" :get-files="getFiles" @success="onUpdateSuccess" /> -->
-      <!-- <n-button v-if="showUpdateChartButton" :disabled="failed" @click="updateChartDemoDataList">
-          <i-ic-outline-upload />
-          更新数据集
-        </n-button> -->
+  <div>
+    <template v-if="chart.category === 'default'"></template>
+    <div v-else class="relative">
+      <!-- 示例数据集选择栏 -->
+      <div class="relative fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
+        <BrTooltip content="选择预设的示例数据集用于绘图" v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
+          <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
+        </BrTooltip>
+        <BrTooltip v-if="sceneConf.showDownloadButton" content="下载当前选择的示例数据集到本地">
+          <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
+        </BrTooltip>
+        <!-- <DataUploader :disabled="!chart.permissions?.can_edit || failed" v-if="sceneSettings.uploadDemo"
+            :filekeys="chart.filekeys" :get-files="getFiles" @success="onUpdateSuccess" /> -->
+        <!-- <n-button v-if="showUpdateChartButton" :disabled="failed" @click="updateChartDemoDataList">
+            <i-ic-outline-upload />
+            更新数据集
+          </n-button> -->
+      </div>
+      <!-- 渲染图 -->
+      <component ref="vueChartRef" :is="vueChartComponent" v-bind="vueChartProps" @setup="onSetup" @error="onError" />
     </div>
-    <!-- 渲染图 -->
-    <component ref="vueChartRef" :is="vueChartComponent" v-bind="vueChartProps" @setup="onSetup" @error="onError" />
   </div>
 </template>

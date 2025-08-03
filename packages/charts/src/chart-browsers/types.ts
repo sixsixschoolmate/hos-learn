@@ -2,17 +2,18 @@ import type { SceneKeyType } from './scene'
 
 // ViewerOptions
 export interface ChartBrowserOptions {
+  chartAlign: 'left' | 'right' | 'center'
+
   /** 图表展示的场景 */
-  scene?: SceneKeyType
+  scene: SceneKeyType
 
   /** 示例数据集工具栏的位置。以图表盒子（上边界与“设置”按钮的上边界一致）为参考: `'inner'` 表示在盒子内，`'outer'` 表示在盒子外 */
-  toolboxPosition?: 'inner' | 'outer'
+  toolboxPosition: 'inner' | 'outer'
 
   /** 仅在 `toolboxPosition = 'outer'` 时生效, 表示工具栏上移的距离，默认为 50 (px) */
-  toolboxOuterOffset?: number
+  toolboxOuterOffset: number
 
   // jit?: boolean
   // keepSize?: boolean
   // containerId?: string
-  // chartAlign?: 'left' | 'right' | 'center'
 }

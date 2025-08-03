@@ -14,7 +14,7 @@ interface Props {
   chart: number | BChart
   retrieveParams?: SARecord
   subtaskId?: number
-  browserOptions?: ChartBrowserOptions
+  browserOptions: ChartBrowserOptions
 }
 const props = defineProps<Props>()
 // const emit = defineEmits<{
