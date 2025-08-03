@@ -1,6 +1,6 @@
-import { Ref, computed, ref, watch } from 'vue'
-import { assign, debounce, get, omit, values } from 'lodash'
-import { loadPhylocanvasGL } from './load'
+import { type Ref, computed, ref, watch } from 'vue'
+import { assign, debounce, omit, values } from 'lodash'
+import { loadPhylocanvasGL } from './loader'
 
 export const TreeTypes = {
   Circular: 'cr',
@@ -200,7 +200,7 @@ export function usePhyloTree(getNewickAsync: () => Promise<string>, options: Ref
     nodes.value = phyloTree.getGraphAfterLayout().ids
   }
 
-  const path = get(window, 'bs_phylocanvas_url') ?? '/externs/phylocanvas.gl/bundle.min.js'
+  const path = '/externs/phylocanvas.gl/bundle.min.js'
   Promise.all([loadPhylocanvasGL(path), getNewickAsync()]).then(([phylocanvas, newick]) => {
     phyloLoader = phylocanvas
     redraw({ source: newick })

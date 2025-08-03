@@ -6,11 +6,11 @@ export default SubtaskTargetTreeWrap
 
 export const registerPhyloTree = () => {
   BIOS.vueChartLoaders.PhyloTree = () => defineAsyncComponent(() => import('./subtask-target-tree-wrap.vue'))
-  BIOS.vueChartTransfers.PhyloTree = (dataset: any[]) => {
-    const props: SARecord = {}
-    props.getNewick = async () => dataset.find(item => item.filekey === 'newick').files[0]
-    props.getDistdata = async () => JSON.parse(dataset.find(item => item.filekey === 'toTargetDist').files[0])
-    props.getLeafInfos = async () => JSON.parse(dataset.find(item => item.filekey === 'leafInfos').files[0])
-    return props
+  BIOS.vueChartTransfers.PhyloTree = (dataSetList: BDemoDataItem['datasets']) => {
+    const data = {} as any
+    data.getNewick = async () => dataSetList.find(ds => ds.filekey === 'newick')!.files[0]
+    data.getDistdata = async () => JSON.parse(dataSetList.find(ds => ds.filekey === 'toTargetDist')!.files[0])
+    data.getLeafInfos = async () => JSON.parse(dataSetList.find(ds => ds.filekey === 'leafInfos')!.files[0])
+    return data
   }
 }
