@@ -4,6 +4,7 @@ import { BrTooltip } from "@bios/ui-br";
 import type { ChartBrowserOptions } from './types'
 import { SCENE_CONFS } from './scene'
 import { useDemoData } from './use-demo-data'
+import { getBrowserOptions } from './utils'
 </script>
 
 <script setup lang="ts">
@@ -19,13 +20,9 @@ const props = defineProps<Props>()
 // }>();
 
 const chart = ref(cloneDeep(props.chart))
-const options = computed(() => Object.assign({
-  scene: 'DEFAULT',
-  toolboxPosition: 'inner',
-  toolboxOuterOffset: 50,
-} as ChartBrowserOptions, props.options ?? {}))
+const options = getBrowserOptions(props.options)
+const sceneConf = SCENE_CONFS[options.scene]
 
-const sceneConf = computed(() => SCENE_CONFS[props.options?.scene ?? 'DEFAULT'])
 const { demoDataOptions, ActivedemoDataIndex, downloadActiveDemoData } = useDemoData(chart)
 
 const failed = ref(false)
@@ -57,7 +54,7 @@ const failed = ref(false)
 // }
 const styles: StyleDataSet = {
   demoDataSelectionRow: {
-    top: options.value.toolboxPosition === 'inner' ? 0 : `-${options.value.toolboxOuterOffset}px`
+    top: options.toolboxPosition === 'inner' ? 0 : `-${options.toolboxOuterOffset}px`
   }
 }
 </script>
