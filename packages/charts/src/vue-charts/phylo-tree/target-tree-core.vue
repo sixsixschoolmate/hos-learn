@@ -111,20 +111,19 @@ const shown = ref(false) // 页面初始化时会渲染整棵树，之后再按�
 const failed = ref(false) // 渲染失败
 const failedMessage = ref('')
 let totalNodes: Record<string, TreeNode>
-const resetRoot = () => {
+const resetRoot = debounce(() => {
   const targetNode = totalNodes[target.value!]
   const rootNode = getRoot(targetNode, topn.value)
   options.value.rootId = rootNode.id
   // @ts-ignore
   BIOS.$message.success(`当前展示 ${rootNode.totalLeaves} 个菌株`)
-}
+}, 200)
 
 const cancel = watch(ready, () => {
   totalNodes = clone(nodes.value!)
   const leaves = values(totalNodes).filter(d => d.isLeaf || d.styles?.isLeaf)
   topnMax.value = keys(leaves).length - 1
   if (topnMax.value < topn.value) topn.value = topnMax.value
-  // resetRoot()
   const bcr = wrapper.value!.getBoundingClientRect()
   options.value.size!.width = bcr.width
   options.value.size!.height = bcr.height === 0 ? 800 : bcr.height
