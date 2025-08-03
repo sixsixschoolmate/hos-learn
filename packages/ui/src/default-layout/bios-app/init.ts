@@ -1,20 +1,29 @@
 import type { RouteLocationRaw } from 'vue-router'
 import { BiosNaviUtils, type BiosNaviUtilsType } from '@bios/ui/default-layout'
-import { useThemeStore } from '@bios/ui/default-layout'
+// import { useThemeStore } from '@bios/ui/default-layout'
 import type { BiosConfType } from './type'
 
 declare global {
   const BIOS: {
+    /** 快速设置导航栏 */
     navi: BiosNaviUtilsType
     loading: Ref<boolean>
     $message: import('naive-ui').MessageApi
-    vueChartLoaders: Record<string, () => any>
-    vueChartTransfers: Record<string, (...args: any[]) => any>
+    /** 打开新页面，支持延时跳转 */
     open: (url: string | RouteLocationRaw, timeout?: boolean | number) => void
+    /** 等待异步任务执行完成，期间会阻塞用户页面 */
     await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean }) => Promise<T>
+    /** 重新加载当前页面 */
     reload: () => void
+    /** 获取面包屑导航配置 */
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
-    useThemeStore: typeof useThemeStore
+    // useThemeStore: typeof useThemeStore
+
+    /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
+    vueChartLoaders: Record<string, () => any>
+
+    /** 使用 Vue Chart 组件渲染示例数据时，需要声明组件如何从示例数据中提取需要的数据 */
+    vueChartTransfers: Record<string, (...args: any[]) => any>
   } & BiosConfType
 
   interface Window {
@@ -37,7 +46,7 @@ export const useBiosData = (customData: BiosConfType) => {
     $message: null as any,
     vueChartLoaders: {},
     vueChartTransfers: {},
-    useThemeStore,
+    // useThemeStore,
     reload: () => {
       alive.value = false
       setTimeout(() => nextTick(() => (alive.value = true)), 200)

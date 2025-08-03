@@ -14,29 +14,26 @@ interface Props {
   options?: ChartBrowserOptions
 }
 const props = defineProps<Props>()
-// const emit = defineEmits<{
-//   (e: 'setup'): void
-//   (e: 'error'): void
-// }>();
+const emit = defineEmits<{ (e: 'setup'): void; (e: 'error'): void }>();
 
 const chart = ref(cloneDeep(props.chart))
+const isVueChart = computed(() => chart.value.category === 'vue')
 const options = getBrowserOptions(props.options)
 const sceneConf = SCENE_CONFS[options.scene]
 
-const { demoDataOptions, ActivedemoDataIndex, downloadActiveDemoData } = useDemoData(chart)
+const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
 
 const failed = ref(false)
-// const onSetup = () => {
-//   failed.value = false
-//   emit('setup')
-// }
-// const onFailed = () => {
-//   failed.value = true
-//   emit('error')
-// }
-// const asyncComp = ref()
-// const component = props.chart.category === 'vue' ? window.bs.chartLoaders[props.chart.name]() : undefined
-// const transfer = props.chart.category === 'vue' ? window.bs.transfers[props.chart.name] : undefined
+const onSetup = () => { failed.value = false; emit('setup') }
+const onError = () => { failed.value = true; emit('error') }
+
+//- vue chart -//
+
+const vueChartRef = ref()
+const vueChartComponent = isVueChart.value ? BIOS.vueChartLoaders[chart.value.name]() : undefined
+const vueChartTransfer = isVueChart.value ? BIOS.vueChartTransfers[chart.value.name] : undefined
+const vueChartProps = computed(() => ({ ...(vueChartTransfer ? vueChartTransfer(activeDemoData.value.datasets) : {}), ...options }))
+
 // isShowUpateBtn
 // const showUpdateChartButton = ref(false)
 // const updateChartDemoDataList = async () => {
@@ -65,7 +62,7 @@ const styles: StyleDataSet = {
     <!-- 示例数据集选择栏 -->
     <div class="relative fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
       <BrTooltip content="选择预设的示例数据集用于绘图" v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
-        <n-select v-model:value="ActivedemoDataIndex" :options="demoDataOptions" class="w-200px" />
+        <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
       </BrTooltip>
       <BrTooltip v-if="sceneConf.showDownloadButton" content="下载当前选择的示例数据集到本地">
         <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
@@ -77,5 +74,7 @@ const styles: StyleDataSet = {
           更新数据集
         </n-button> -->
     </div>
+    <!-- 渲染图 -->
+    <component ref="vueChartRef" :is="vueChartComponent" v-bind="vueChartProps" @setup="onSetup" @error="onError" />
   </div>
 </template>

@@ -8,12 +8,12 @@ export const useDemoData = (chart: Ref<BChart>) => {
 
   const demoDataList = computedRef(() => chart.value.demodata, { deep: true })
   const demoDataOptions = computed(() => demoDataList.value.map((ds, idx) => ({ label: ds.name, value: idx })))
-  const ActivedemoDataIndex = useLocalStorage(`bios-chart-active-demo-dataset-${chart.value.id}`, 0)
-  const activeDemoData = computed(() => demoDataList.value[ActivedemoDataIndex.value])
+  const activedemoDataIndex = useLocalStorage(`bios-chart-active-demo-dataset-${chart.value.id}`, 0)
+  const activeDemoData = computed(() => demoDataList.value[activedemoDataIndex.value])
   watch(
     demoDataOptions,
     a => {
-      if (ActivedemoDataIndex.value >= a.length) ActivedemoDataIndex.value = 0
+      if (activedemoDataIndex.value >= a.length) activedemoDataIndex.value = 0
     },
     { immediate: true }
   )
@@ -42,8 +42,8 @@ export const useDemoData = (chart: Ref<BChart>) => {
   return {
     // chartFileKeyQueryDict,
     demoDataOptions,
-    // activeDemoData,
-    ActivedemoDataIndex,
+    activeDemoData,
+    activedemoDataIndex,
     downloadActiveDemoData,
   }
 }
