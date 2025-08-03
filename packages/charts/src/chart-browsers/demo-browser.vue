@@ -3,7 +3,7 @@ import JSZip from 'jszip';
 import saveAs from 'file-saver';
 import { computedRef } from '@bios/utils/vue';
 import { BrTooltip } from "@bios/ui-br";
-import DataUploader from './data-uploader.vue';
+// import DataUploader from './data-uploader.vue';
 import type { ChartBrowserOptions } from './types'
 import { SCENE_CONFS } from './scene'
 </script>
@@ -15,10 +15,10 @@ interface Props {
   options?: ChartBrowserOptions
 }
 const props = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'setup'): void
-  (e: 'error'): void
-}>();
+// const emit = defineEmits<{
+//   (e: 'setup'): void
+//   (e: 'error'): void
+// }>();
 
 const options = computed(() => Object.assign({
   scene: 'DEFAULT',
@@ -29,29 +29,26 @@ const options = computed(() => Object.assign({
 const sceneConf = computed(() => SCENE_CONFS[props.options?.scene ?? 'DEFAULT'])
 const failed = ref(false)
 
-const onSetup = () => {
-  failed.value = false
-  emit('setup')
-}
-const onFailed = () => {
-  failed.value = true
-  emit('error')
-}
+// const onSetup = () => {
+//   failed.value = false
+//   emit('setup')
+// }
+// const onFailed = () => {
+//   failed.value = true
+//   emit('error')
+// }
 
-const asyncComp = ref()
+// const asyncComp = ref()
 // const component = props.chart.category === 'vue' ? window.bs.chartLoaders[props.chart.name]() : undefined
 // const transfer = props.chart.category === 'vue' ? window.bs.transfers[props.chart.name] : undefined
 
-// filekeyConfigs
 const chartFileKeyQueryDict = computed(() => Object.fromEntries((props.chart.filekeys.map(d => [d.filekey, d]))))
 
-// demoList
 const demoDataList = computedRef(() => props.chart.demodata, { deep: true })
 const demoDataOptions = computed(() => demoDataList.value.map((ds, idx) => ({ label: ds.name, value: idx })))
 const ActivedemoDataIndex = useLocalStorage(`bios-chart-active-demo-dataset-${props.chart.id}`, 0)
 const activeDemoData = computed(() => demoDataList.value[ActivedemoDataIndex.value])
 watch(demoDataOptions, a => { if (ActivedemoDataIndex.value >= a.length) ActivedemoDataIndex.value = 0 }, { immediate: true })
-// exportDemoFiles
 const downloadActiveDemoData = async () => {
   if (isNil(props.chart) || isNil(activeDemoData.value)) return
   const { name, datasets } = activeDemoData.value
@@ -75,21 +72,20 @@ const downloadActiveDemoData = async () => {
 }
 
 // isShowUpateBtn
-const showUpdateChartButton = ref(false)
-const updateChartDemoDataList = async () => {
-  await BIOS.await(() => props.api.update(props.chart.id, { demodata: demoDataList.value }))
-  BIOS.$message.success('示例数据集更新成功')
-  showUpdateChartButton.value = false
-}
-const onUpdateSuccess = (item: BDemoDataItem) => {
-  demoDataList.value.push(item)
-  ActivedemoDataIndex.value = demoDataList.value.length - 1
-  showUpdateChartButton.value = true
-}
-
-const getFiles = (path: (string | { source: string; depth: number })[]) => {
-  return Promise.resolve([])
-}
+// const showUpdateChartButton = ref(false)
+// const updateChartDemoDataList = async () => {
+//   await BIOS.await(() => props.api.update(props.chart.id, { demodata: demoDataList.value }))
+//   BIOS.$message.success('示例数据集更新成功')
+//   showUpdateChartButton.value = false
+// }
+// const onUpdateSuccess = (item: BDemoDataItem) => {
+//   demoDataList.value.push(item)
+//   ActivedemoDataIndex.value = demoDataList.value.length - 1
+//   showUpdateChartButton.value = true
+// }
+// const getFiles = (path: (string | { source: string; depth: number })[]) => {
+//   return Promise.resolve([])
+// }
 
 const styles: StyleDataSet = {
   demoDataSelectionRow: {
