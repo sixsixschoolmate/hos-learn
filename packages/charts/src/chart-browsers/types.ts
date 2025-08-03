@@ -11,8 +11,8 @@ export interface ChartBrowserOptions {
   /** 仅在 `toolboxPosition = 'outer'` 时生效, 表示工具栏上移的距离，默认为 50 (px) */
   toolboxOuterOffset?: number
 
-  jit?: boolean
-  keepSize?: boolean
-  containerId?: string
-  chartAlign?: 'left' | 'right' | 'center'
+  // jit?: boolean
+  // keepSize?: boolean
+  // containerId?: string
+  // chartAlign?: 'left' | 'right' | 'center'
 }

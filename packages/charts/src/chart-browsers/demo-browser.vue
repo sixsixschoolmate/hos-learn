@@ -1,11 +1,9 @@
 <script lang="ts">
-import JSZip from 'jszip';
-import saveAs from 'file-saver';
-import { computedRef } from '@bios/utils/vue';
 import { BrTooltip } from "@bios/ui-br";
 // import DataUploader from './data-uploader.vue';
 import type { ChartBrowserOptions } from './types'
 import { SCENE_CONFS } from './scene'
+import { useDemoData } from './use-demo-data'
 </script>
 
 <script setup lang="ts">
@@ -20,6 +18,7 @@ const props = defineProps<Props>()
 //   (e: 'error'): void
 // }>();
 
+const chart = ref(cloneDeep(props.chart))
 const options = computed(() => Object.assign({
   scene: 'DEFAULT',
   toolboxPosition: 'inner',
@@ -27,8 +26,9 @@ const options = computed(() => Object.assign({
 } as ChartBrowserOptions, props.options ?? {}))
 
 const sceneConf = computed(() => SCENE_CONFS[props.options?.scene ?? 'DEFAULT'])
-const failed = ref(false)
+const { demoDataOptions, ActivedemoDataIndex, downloadActiveDemoData } = useDemoData(chart)
 
+const failed = ref(false)
 // const onSetup = () => {
 //   failed.value = false
 //   emit('setup')
@@ -37,40 +37,9 @@ const failed = ref(false)
 //   failed.value = true
 //   emit('error')
 // }
-
 // const asyncComp = ref()
 // const component = props.chart.category === 'vue' ? window.bs.chartLoaders[props.chart.name]() : undefined
 // const transfer = props.chart.category === 'vue' ? window.bs.transfers[props.chart.name] : undefined
-
-const chartFileKeyQueryDict = computed(() => Object.fromEntries((props.chart.filekeys.map(d => [d.filekey, d]))))
-
-const demoDataList = computedRef(() => props.chart.demodata, { deep: true })
-const demoDataOptions = computed(() => demoDataList.value.map((ds, idx) => ({ label: ds.name, value: idx })))
-const ActivedemoDataIndex = useLocalStorage(`bios-chart-active-demo-dataset-${props.chart.id}`, 0)
-const activeDemoData = computed(() => demoDataList.value[ActivedemoDataIndex.value])
-watch(demoDataOptions, a => { if (ActivedemoDataIndex.value >= a.length) ActivedemoDataIndex.value = 0 }, { immediate: true })
-const downloadActiveDemoData = async () => {
-  if (isNil(props.chart) || isNil(activeDemoData.value)) return
-  const { name, datasets } = activeDemoData.value
-  const prefix = `${props.chart.name.replace(/\s+/g, '_')}-${name.replace(/\s+/g, '_')}`
-  const zip = new JSZip()
-  datasets.forEach(({ filekey, files }) => {
-    if (files.length === 0) throw new Error(`${filekey} 对应的文件列表是空的`)
-    const fileKeyInfo = chartFileKeyQueryDict.value[filekey]
-    if (fileKeyInfo.multiple) {
-      files.forEach((content, index) => {
-        const filename = `${prefix}-${filekey}-${index}.txt`
-        zip.file(filename, content)
-      })
-    } else {
-      const filename = `${prefix}-${filekey}.txt`
-      zip.file(filename, files[0])
-    }
-  })
-  const content = await zip.generateAsync({ type: 'blob' })
-  saveAs(content, `${prefix}.zip`)
-}
-
 // isShowUpateBtn
 // const showUpdateChartButton = ref(false)
 // const updateChartDemoDataList = async () => {
@@ -86,7 +55,6 @@ const downloadActiveDemoData = async () => {
 // const getFiles = (path: (string | { source: string; depth: number })[]) => {
 //   return Promise.resolve([])
 // }
-
 const styles: StyleDataSet = {
   demoDataSelectionRow: {
     top: options.value.toolboxPosition === 'inner' ? 0 : `-${options.value.toolboxOuterOffset}px`
