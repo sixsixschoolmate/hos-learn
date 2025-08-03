@@ -14,6 +14,7 @@ const emit = defineEmits(['setup', 'error'])
 
 const treeProps = computed(() => {
   const data = omit(props, ['subtaskId'])
+  const __getLeafInfos__: TargetTreeOptions['getLeafInfos'] = () => Promise.resolve({ metakeys: [], metadata: [] })
   // 提供了子任务 ID 时，需要应用注入 bios-subtask-api 的 getOutputTextFile 方法来获取树数据
   if (props.subtaskId) {
     // 此组件意在只传递子任务 ID 就可以出图
@@ -30,16 +31,21 @@ const treeProps = computed(() => {
     }
     return {
       ...data,
+      // 提供子任务 ID 时覆盖默认的从示例数据集获取数据的方法
       getNewick: () => subtaskApi.getOutputTextFile(props.subtaskId!, { relpath: 'tree.origname.nwk' }),
-      getDistdata: async () => {
+      getDistData: async () => {
         const res = await subtaskApi.getOutputTextFile(props.subtaskId!, { relpath: 'to_target_dist.json' })
         return JSON.parse(res)
       },
-      getLeafInfos: async () => Promise.resolve({ metakeys: [], metadata: [] })
+      getLeafInfos: __getLeafInfos__
     }
   }
   // 否则使用示例数据集
-  else return { ...data }
+  else {
+    const res = { ...data }
+    res.getLeafInfos = __getLeafInfos__
+    return res
+  }
 })
 
 const treeRef = ref<typeof TargetTreeCore>()
@@ -94,9 +100,9 @@ const styles = computed<StyleDataSet>(() => ({
     </div>
     <TargetTreeCore ref="treeRef" :key="key.toString()" v-model:target="target"
       :toolbox-position="treeProps.browserOptions.toolboxPosition"
-      :toolbox-outer-offset="treeProps.browserOptions.toolboxOuterOffset" :newick="treeProps.getNewick"
-      :distdata="treeProps.getDistdata" :leaf-infos="treeProps.getLeafInfos" :style="styles.tree" @ready="onSetup"
-      @error="onFailed" />
+      :toolbox-outer-offset="treeProps.browserOptions.toolboxOuterOffset" :get-newick="treeProps.getNewick"
+      :get-dist-data="treeProps.getDistData" :get-leaf-infos="treeProps.getLeafInfos!" :style="styles.tree"
+      @ready="onSetup" @error="onFailed" />
   </div>
 </template>
 

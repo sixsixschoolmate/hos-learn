@@ -8,28 +8,18 @@ import { computedRef } from '@bios/utils/vue'
 
 import { useTargetPhyloTree, TreeTypes, Shapes, getAllLeaves, type TreeOptions, type TreeNode } from './use-phylocanvas'
 import { generateRandomColorsForNjTree } from './utils'
+import type { TargetTreeOptions } from './types'
 
 const asLabel = (v: string) => v.split('_').map(capitalize).join(' ')
 
-interface Props {
+const props = withDefaults(defineProps<Required<TargetTreeOptions> & {
   root?: TreeNode
   target?: string
   defaultTopn?: number
   toolboxPosition?: 'inner' | 'outer'
   toolboxOuterOffset?: number
   showEditor?: boolean
-  newick: () => Promise<string>
-  distdata: () => Promise<{
-    /** 目标菌株名称列表 */
-    targets: string[]
-    /** 每个叶节点到目标节点的距离 */
-    dist: Record<string, number[]>
-    /** 叶节点名称列表 */
-    names: string[]
-  }>
-  leafInfos?: () => Promise<{ metakeys: string[]; metadata: any[] }>
-}
-const props = withDefaults(defineProps<Props>(), {
+}>(), {
   target: '',
   defaultTopn: 10,
   toolboxPosition: 'inner',
@@ -63,7 +53,7 @@ const colorLabelOptions = ref<LVRecord[]>([])
 const colorLabelMaps = ref<any[]>([])
 
 const strainNames = ref<string[]>([])
-const getNewick = () => Promise.all([props.newick(), props.distdata(), props.leafInfos()]).then(
+const getNewick = () => Promise.all([props.getNewick(), props.getDistData(), props.getLeafInfos()]).then(
   ([newick, { targets, dist, names }, { metakeys, metadata }]) => {
     if (isEmpty(targets) && isEmpty(dist)) {
       failed.value = true
@@ -111,12 +101,15 @@ const shown = ref(false) // 页面初始化时会渲染整棵树，之后再按�
 const failed = ref(false) // 渲染失败
 const failedMessage = ref('')
 let totalNodes: Record<string, TreeNode>
-const resetRoot = debounce(() => {
+const resetRoot = debounce((emitUpdateTarget?: boolean) => {
+  console.log('resetRoot', target.value, topn.value)
   const targetNode = totalNodes[target.value!]
   const rootNode = getRoot(targetNode, topn.value)
   options.value.rootId = rootNode.id
   // @ts-ignore
   BIOS.$message.success(`当前展示 ${rootNode.totalLeaves} 个菌株`)
+  emit('change-root')
+  if (emitUpdateTarget) { emit('update:target', target.value) }
 }, 200)
 
 const cancel = watch(ready, () => {
@@ -134,17 +127,12 @@ const cancel = watch(ready, () => {
   cancel()
 })
 
-const onTopnChange = debounce(() => {
-  resetRoot()
-  emit('change-root')
-}, 400)
+const onTopnChange = debounce(() => resetRoot(), 400)
 watch(topn, onTopnChange)
 
 const onTargetChange = debounce(() => {
   options.value.selectedIds = [target.value!]
-  resetRoot()
-  emit('change-root')
-  emit('update:target', target.value)
+  resetRoot(true)
 }, 400)
 watch(target, onTargetChange)
 
