@@ -17,7 +17,7 @@ const router = useRouter()
 const record = computedRef(() => props.record)
 
 const { render, posterData, posterImgId } = useOperationButtonGroup(props.operationKeys, {
-  ckey: 'modules', obpm: false, api: props.api!,
+  ckey: bc.ckey, obpm: false, api: props.api!,
   // 删除成功时从路由栈上将本页面替换成资源列表页
   onDestroySuccess: () => setTimeout(() => router.replace('/' + bc.ckey), 300)
 })
