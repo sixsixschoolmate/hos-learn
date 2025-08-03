@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { darkTheme, lightTheme, GlobalThemeOverrides } from 'naive-ui'
+import { darkTheme, lightTheme, type GlobalThemeOverrides } from 'naive-ui'
 
 const lightThemeOverrides: GlobalThemeOverrides = {
   common: { primaryColor: '#7e72f2' },

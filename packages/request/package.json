@@ -12,11 +12,15 @@
     "@bios/interfaces": "workspace:*",
     "@bios/utils": "workspace:*",
     "axios": "^1.11.0",
-    "file-saver": "^2.0.5"
+    "file-saver": "^2.0.5",
+    "localforage": "^1.10.0",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@types/file-saver": "^2.0.7",
+    "@types/localforage": "^0.0.34",
     "@types/mockjs": "^1.0.10",
+    "@types/uuid": "^10.0.0",
     "mockjs": "^1.1.0",
     "vite-plugin-mock": "^3.0.2"
   }

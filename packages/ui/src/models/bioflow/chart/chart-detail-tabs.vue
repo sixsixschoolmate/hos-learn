@@ -10,11 +10,10 @@ defineProps<{ record: M; api: ApiType<M> }>()
 const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)
 
 const chartBrowserOptions: ChartBrowserOptions = {
-  chartAlign: 'left',
-  scene: 'chart_detail',
-  keepSize: false,
-  toolboxPosition: 'outer',
-  toolboxOuterOffset: 50,
+  toolboxPosition: 'inner'
+  // chartAlign: 'left',
+  // scene: 'CHART_DETAIL',
+  // keepSize: false,
 }
 </script>
 

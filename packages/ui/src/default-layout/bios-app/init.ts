@@ -1,5 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 import { BiosNaviUtils, type BiosNaviUtilsType } from '@bios/ui/default-layout'
+import { useThemeStore } from '@bios/ui/default-layout'
 import type { BiosConfType } from './type'
 
 declare global {
@@ -13,6 +14,7 @@ declare global {
     await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean }) => Promise<T>
     reload: () => void
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
+    useThemeStore: typeof useThemeStore
   } & BiosConfType
 
   interface Window {
@@ -35,6 +37,7 @@ export const useBiosData = (customData: BiosConfType) => {
     $message: null as any,
     vueChartLoaders: {},
     vueChartTransfers: {},
+    useThemeStore,
     reload: () => {
       alive.value = false
       setTimeout(() => nextTick(() => (alive.value = true)), 200)

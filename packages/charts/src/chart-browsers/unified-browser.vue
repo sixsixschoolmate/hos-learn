@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+/** 
+ * 为 DemoBrowser 和 TaskBrowser 提供统一的调用入口。
+ * 当指定 subtaskId 时，使用 TaskBrowser，否则使用 DemoBrowser。
+ * 通过 defineExpose 暴露 render 和 setSize 方法，供外部调用。
+ */
+import { ref, watch } from 'vue'
 import type { ApiType } from '@bios/interfaces/apiset'
 import type { ChartBrowserOptions } from './types'
 import ChartDemoBrowser from './demo-browser.vue'
@@ -12,20 +17,10 @@ interface Props {
   browserOptions?: ChartBrowserOptions
 }
 const props = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'setup', data: SARecord): void
-  (e: 'error', error: Error): void
-}>();
-
-const browserOptions = computed(() => Object.assign({
-  chartAlign: 'left',
-  keepSize: false,
-  jit: false,
-  scene: 'default',
-  toolboxPosition: 'outer',
-  toolboxOuterOffset: 50,
-}, props.browserOptions ?? {}))
-
+// const emit = defineEmits<{
+//   (e: 'setup', data: SARecord): void
+//   (e: 'error', error: Error): void
+// }>();
 
 const chart = ref<BChart>()
 
@@ -59,7 +54,7 @@ defineExpose({ render, setSize })
   <template v-if="chart">
     <template v-if="props.subtaskId"></template>
     <template v-else>
-      <ChartDemoBrowser :chart="chart" :options="browserOptions" />
+      <ChartDemoBrowser :api="api" :chart="chart" :options="browserOptions" />
     </template>
   </template>
 </template>
