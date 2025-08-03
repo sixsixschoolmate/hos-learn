@@ -18,6 +18,8 @@ import IconsResolver from 'unplugin-icons/resolver'
 import UnoCSS from 'unocss/vite'
 
 import { viteMockServe } from 'vite-plugin-mock'
+import vueDevTools from 'vite-plugin-vue-devtools'
+import { createHtmlPlugin } from 'vite-plugin-html'
 
 const VITE_DATA = '.vitedata'
 
@@ -53,6 +55,8 @@ export default defineConfig(({ mode }) => {
       AutoIcons({ autoInstall: true }),
       UnoCSS(),
       mockable ? viteMockServe({ mockPath: './mock', enable: true, logger: true }) : undefined,
+      vueDevTools(),
+      createHtmlPlugin({}),
     ],
     resolve: {
       alias: {

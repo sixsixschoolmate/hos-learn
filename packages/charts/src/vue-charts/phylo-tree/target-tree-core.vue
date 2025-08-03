@@ -23,8 +23,8 @@ const props = withDefaults(defineProps<Required<TargetTreeOptions> & {
   target: '',
   defaultTopn: 10,
   toolboxPosition: 'inner',
+  toolboxOuterOffset: 50,
   showEditor: false,
-  leafInfos: async () => ({ metakeys: [], metadata: [] }),
 })
 const emit = defineEmits(['change-root', 'update:target', 'ready', 'error'])
 
@@ -57,7 +57,7 @@ const getNewick = () => Promise.all([props.getNewick(), props.getDistData(), pro
   ([newick, { targets, dist, names }, { metakeys, metadata }]) => {
     if (isEmpty(targets) && isEmpty(dist)) {
       failed.value = true
-      failedMessage.value = `建树结果无效, newick 原始内容: ${newick}`
+      failedMessage.value = `[0xa919] 建树结果无效, newick 原始内容: ${newick}`
       emit('error')
       return ''
     }
@@ -102,11 +102,10 @@ const failed = ref(false) // 渲染失败
 const failedMessage = ref('')
 let totalNodes: Record<string, TreeNode>
 const resetRoot = debounce((emitUpdateTarget?: boolean) => {
-  console.log('resetRoot', target.value, topn.value)
+  // console.log('resetRoot', target.value, topn.value)
   const targetNode = totalNodes[target.value!]
   const rootNode = getRoot(targetNode, topn.value)
   options.value.rootId = rootNode.id
-  // @ts-ignore
   BIOS.$message.success(`当前展示 ${rootNode.totalLeaves} 个菌株`)
   emit('change-root')
   if (emitUpdateTarget) { emit('update:target', target.value) }

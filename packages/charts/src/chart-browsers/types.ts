@@ -17,3 +17,8 @@ export interface ChartBrowserOptions {
   // keepSize?: boolean
   // containerId?: string
 }
+
+export interface VueChartComponentProps {
+  browserOptions: ChartBrowserOptions
+  render: () => void
+}

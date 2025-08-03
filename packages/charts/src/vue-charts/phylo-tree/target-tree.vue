@@ -110,9 +110,9 @@ const styles = computed<StyleDataSet>(() => ({
 .toolbox {
   display: flex;
   position: absolute;
-  right: 90px;
+  right: 85px;
   gap: 8px;
-  z-index: 1000;
+  z-index: 999;
 }
 
 .info {

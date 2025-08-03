@@ -27,13 +27,14 @@ const onError = () => { failed.value = true; emit('error') }
 
 //- vue chart -//
 
-const vueChartRef = ref()
+const vueChartRef = ref<{ render: () => void }>()
 const vueChartComponent = isVueChart.value ? BIOS.vueChartLoaders[chart.value.name]() : undefined
 const vueChartTransfer = isVueChart.value ? BIOS.vueChartTransfers[chart.value.name] : undefined
 const vueChartProps = computed(() => ({
   ...(vueChartTransfer ? vueChartTransfer(activeDemoData.value.datasets) : {}),
   browserOptions: props.options
 }))
+watch(activedemoDataIndex, () => vueChartRef.value?.render()) // 示例数据集变化时重新渲染图表浏览器
 
 // isShowUpateBtn
 // const showUpdateChartButton = ref(false)
@@ -58,11 +59,13 @@ const styles: StyleDataSet = {
 </script>
 
 <template>
-  <div>
+  <div class="min-h-40px">
+    <!-- Oviz Chart -->
     <template v-if="chart.category === 'default'"></template>
+    <!-- Vue Chart -->
     <div v-else class="relative">
       <!-- 示例数据集选择栏 -->
-      <div class="relative fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
+      <div class="absolute fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
         <BrTooltip content="选择预设的示例数据集用于绘图" v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
           <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
         </BrTooltip>
