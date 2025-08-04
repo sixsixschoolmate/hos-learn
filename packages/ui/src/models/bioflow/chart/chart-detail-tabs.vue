@@ -14,7 +14,8 @@ const chartBrowserOptions: ChartBrowserOptions = {
   chartAlign: 'center',
   toolboxPosition: 'inner',
   toolboxOuterOffset: 50,
-  // keepSize: false,
+  jit: true,
+  keepSize: false,
 }
 </script>
 

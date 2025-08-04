@@ -1,6 +1,7 @@
 import 'virtual:uno.css'
 import './style.css'
 import '@bios/interfaces/globals'
+import './globals'
 
 import App from './App.vue'
 import { createApp } from 'vue'

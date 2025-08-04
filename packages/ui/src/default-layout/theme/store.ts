@@ -20,3 +20,5 @@ export const useThemeStore = defineStore('theme', () => {
 
   return { dark, theme, themeOverrides, monacoTheme, switchTheme }
 })
+
+export type ThemeStoreType = ReturnType<typeof useThemeStore>

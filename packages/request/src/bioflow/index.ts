@@ -6,7 +6,7 @@ import { default as getDataTagApiSet } from './data-tag'
 import { default as getChartApiSet } from './chart'
 import { default as getSubtaskApiSet } from './subtask'
 
-export const getBioflowApiSet = (axios: AxiosInstance) => {
+export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const moduleApi = getModuleApiSet(axios)
   const moduleContainerApi = getModuleContainerApiSet(axios)
   const graphApi = getGraphApiSet(axios)

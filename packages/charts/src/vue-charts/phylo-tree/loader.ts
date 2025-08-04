@@ -1,5 +1,6 @@
 import { has, get } from 'lodash'
 
+// TODO: replace with loadExternJsAsync
 export async function loadPhylocanvasGL<T = any>(path: string) {
   const key = 'phylocanvas'
   if (has(window, key)) return get(window, key) as T

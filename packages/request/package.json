@@ -4,6 +4,7 @@
   "main": "src/index.ts",
   "exports": {
     "./bioflow": "./src/bioflow/index.ts",
+    "./bioauth": "./src/bioauth/index.ts",
     "./mock": "./src/mock/index.ts",
     "./utils": "./src/utils/index.ts",
     "./use": "./src/use.ts"

@@ -12,10 +12,12 @@
     "@bios/interfaces": "workspace:*",
     "@bios/ui-br": "workspace:*",
     "@bios/utils": "workspace:*",
+    "d3": "^7.9.0",
     "file-saver": "^2.0.5",
     "jszip": "^3.10.1"
   },
   "devDependencies": {
+    "@types/d3": "^7.4.3",
     "@types/file-saver": "^2.0.7"
   }
 }

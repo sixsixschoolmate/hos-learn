@@ -1,0 +1,9 @@
+.n-cascader-menu .n-cascader-submenu.n-cascader-submenu--virtual {
+    width: auto;
+    max-width: 600px;
+}
+
+/* 移除 NModal 组件的警告信息 */
+.n-modal-scroll-content>div[tabindex='0'] {
+    display: none;
+}

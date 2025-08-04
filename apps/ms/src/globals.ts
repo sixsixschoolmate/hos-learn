@@ -1,0 +1,81 @@
+import type { RouteLocationRaw } from 'vue-router'
+import type { BiosNaviUtilsType, ThemeStoreType } from '@bios/ui/default-layout'
+import type { CurrentUserStoreType } from './store/user'
+
+export {}
+
+declare global {
+  type AnyType = any
+
+  type BiosCustomDataType = {
+    /** 顶部导航栏配置 */
+    breadcrumb: {
+      confdata: { [breadCrumbKey: string]: BreadCrumbData }
+    }
+    ui: {
+      /** 在用户卡片展示用户组织信息 */
+      showOrgInfo?: boolean
+      posterSize?: number
+    }
+    site: {
+      defaultTarget?: '_blank' | '_self' | '_parent' | '_top' | string
+    }
+  }
+
+  const BIOS: {
+    /** 快速设置导航栏 */
+    navi: BiosNaviUtilsType
+    loading: Ref<boolean>
+    $message: import('naive-ui').MessageApi
+    /** 打开新页面，支持延时跳转 */
+    open: (url: string | RouteLocationRaw, timeout?: boolean | number) => void
+    /** 等待异步任务执行完成，期间会阻塞用户页面 */
+    await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean }) => Promise<T>
+    /** 重新加载当前页面 */
+    reload: () => void
+    /** 获取面包屑导航配置 */
+    getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
+
+    useThemeStore: () => ThemeStoreType
+    // useUserStore: () => UserStoreType
+
+    /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
+    vueChartLoaders: Record<string, () => AnyType>
+
+    /** 一般 Vue Chart 组件会定义一些属性用来获取绘图需要的数据，此方法用来设置这些属性值 */
+    vueChartTransfers: Record<string, (...args: AnyType[]) => AnyType>
+  } & BiosCustomDataType
+
+  interface Window {
+    BIOS: typeof BIOS
+    /** 存储与Chart出图相关的数据 */
+    oviz: {
+      /** 强制重新运行 Oviz Visualizer 实例的 run() 方法 */
+      run: (v: AnyType) => void
+      $preloads: Record<string, AnyType>
+      $components: Record<string, AnyType>
+      $editors: Record<string, AnyType>
+      /** Oviz 向服务器请求绘图输入数据文件时需要 Axios 实例 */
+      // $axios?: AxiosInstance
+      // $userApi?: UserApi
+      $useCurrentUserStore: () => CurrentUserStoreType
+    }
+    // Oviz 绘图支持挂载的全局包
+    /** Oviz 包的挂载点 */
+    gon: {
+      urls: {
+        baseURL: string
+        Authorization: string
+        chosen_file_paths: string
+        chosenPathConfigs: {
+          headers?: Record<string, string | undefined>
+        }
+      }
+    }
+    Oviz: AnyType
+    lodash: AnyType
+    d3: AnyType
+  }
+
+  type SetChosenFilePathsURLType = (target: string | Record<string, { url: string } | { url: string }[]>, baseURL?: string) => void
+}

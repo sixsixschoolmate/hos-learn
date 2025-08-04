@@ -1,9 +1,16 @@
 import { getAxiosInstance } from '@bios/request/utils'
-import { getBioflowApiSet } from '@bios/request/bioflow'
+import { getBioFlowApiSet } from '@bios/request/bioflow'
+import { getBioAuthApiSet } from '@bios/request/bioauth'
 
-const axios = getAxiosInstance({
+export const axios = getAxiosInstance({
   isLogin: () => true,
   getToken: () => 'xxxxxxxxxxx',
 })
 
-export const { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi, subtaskApi } = getBioflowApiSet(axios)
+const { userApi } = getBioAuthApiSet(axios)
+const { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi, subtaskApi } = getBioFlowApiSet(axios)
+export { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi, subtaskApi, userApi }
+
+declare global {
+  type UserApi = typeof userApi
+}

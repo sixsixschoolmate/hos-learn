@@ -1,5 +1,3 @@
-import type { BiosConfType } from '@bios/ui/default-layout'
-
 const data = {
   breadcrumb: {
     confdata: {
@@ -54,4 +52,4 @@ declare global {
   }
 }
 
-export default data as BiosConfType
+export default data as BiosCustomDataType
