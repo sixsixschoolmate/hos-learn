@@ -65,8 +65,16 @@ const save = async () => {
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
       <ModuleExtraEditor ref="extraRef" :record="record" />
     </n-tab-pane>
-    <template v-if="tabValue !== 'containers'" #suffix>
-      <n-button type="primary" class="w-80px" @click="save">保存</n-button>
+    <template #suffix>
+      <div class="sx-2">
+        <template v-if="tabValue === 'params' && paramRef">
+          <n-button type="default" class="w-80px" @click="paramRef.collapseAll">全部折叠</n-button>
+          <n-button type="default" class="w-80px" @click="paramRef.expandAll">全部展开</n-button>
+        </template>
+        <template v-if="tabValue !== 'containers'">
+          <n-button type="primary" class="w-80px" @click="save">保存</n-button>
+        </template>
+      </div>
     </template>
   </n-tabs>
 </template>

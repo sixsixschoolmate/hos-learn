@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BrMovableListItem } from '@bios/ui-br'
-import { diffObjects } from '@bios/utils/exjs'
+import { diffObjects, isValidJsVariableName } from '@bios/utils/exjs'
 
 const props = defineProps<{ value: BModuleOutput[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleOutput[]): void }>()
@@ -21,11 +21,37 @@ const createItem = () => {
   items.value.push(newd)
 }
 
-const getValidatedData = () => {
-  const delta = diffObjects({ outputs: props.value }, { outputs: items.value })
-  return Promise.resolve(delta)
+const formRefs = ref<any[]>([])
+const formRules = {
+  name: {
+    required: true,
+    validator: (_: any, value: string) => {
+      if (!value) {
+        BIOS.$message.error('接口名称不能为空')
+        return false
+      }
+      if (!isValidJsVariableName(value)) {
+        BIOS.$message.error('接口名称必须是合法的变量名')
+        return false
+      }
+    },
+  },
+  value: {
+    required: true,
+    validator: (_: any, value: string) => {
+      if (!value) {
+        BIOS.$message.error('输出路径不能为空')
+        return false
+      }
+    },
+  }
 }
 
+const getValidatedData = async () => {
+  try { await Promise.all(formRefs.value.map(ff => ff.validate())) }
+  catch (e) { return Promise.reject(e) }
+  return diffObjects({ outputs: props.value }, { outputs: items.value })
+}
 defineExpose({ getValidatedData })
 </script>
 
@@ -38,15 +64,16 @@ defineExpose({ getValidatedData })
             <i-material-symbols-delete-outline-rounded />
           </n-button>
         </template>
-        <n-form :show-feedback="false" label-placement="left" class="fl-y sy-1">
+        <n-form :ref="el => formRefs[index] = el" :model="item" :rules="formRules" :show-feedback="false"
+          label-placement="left" class="fl-y sy-1">
           <div class="fx-l sx-2">
-            <n-form-item label="接口名称" path="name" :label-width="70">
+            <n-form-item label="接口名称" path="name">
               <n-input v-model:value="item.name" placeholder="" style="width: 200px;" />
             </n-form-item>
-            <n-form-item label="输出路径" path="value" :label-width="70" class="flex-1">
+            <n-form-item label="输出路径" path="value" class="flex-1">
               <n-input v-model:value="item.value" placeholder="" />
             </n-form-item>
-            <n-form-item :label="`${item.is_dir ? '是' : '非'}目录`" path="is_notfile" :label-width="60">
+            <n-form-item :label="`${item.is_dir ? '是' : '非'}目录`" path="is_notfile">
               <n-switch v-model:value="item.is_dir" />
             </n-form-item>
           </div>

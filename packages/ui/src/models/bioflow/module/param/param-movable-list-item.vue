@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { isEmpty, truncate } from 'lodash'
-import type { FormItemRule } from 'naive-ui'
+import { isValidJsVariableName } from '@bios/utils/exjs'
 import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '@bios/ui-br'
 
 const TRUNCATE_SIZE = 25
@@ -16,7 +16,14 @@ const TYPE_OPTIONS = [
   { label: '* 命名值列表（支持对参数值字符串命名的列表）', value: 'arglist' },
 ]
 
-const props = defineProps<{ index: number; value: BModuleParam }>()
+const props = defineProps<{
+  index: number;
+  value: BModuleParam;
+  /** 验证数据前需要展开表格 */
+  expandSelf: (name: string) => void
+  /** 验证数据后如果没问题需要收起表格 */
+  collapseSelf: (name: string) => void
+}>()
 const emit = defineEmits<{
   (e: "update", _1: number, _2: BModuleParam): void;
   (e: "update:value", _2: BModuleParam): void;
@@ -42,15 +49,71 @@ const updateParamType = (type: string) => {
   else param.value.default = undefined
 }
 
-const defaultValueRule: FormItemRule = {
-  required: false,
-  validator: (_rule: any, value: any) => {
-    if (isNumber.value) {
-      if (value >= param.value.props.min && value <= param.value.props.max) return true
-      else return new Error('DefaultValue must be between ' + param.value.props.min + ' and ' + param.value.props.max)
-    }
+//## 数据验证 ##//
+const formRef = ref<any>()
+const formRules = computed(() => ({
+  name: {
+    required: true,
+    validator: (_: any, value: string) => {
+      if (!value) {
+        BIOS.$message.error('参数名称不能为空')
+        return false
+      }
+      if (!isValidJsVariableName(value)) {
+        BIOS.$message.error('参数名称必须是合法的变量名')
+        return false
+      }
+    },
   },
+  default: {
+    required: false,
+    validator: (_rule: any, value: any) => {
+      if (isNil(value)) return
+      // 验证数值类型参数的默认值
+      if (isNumber.value) {
+        if (!isNil(param.value.props?.min)) {
+          if (value < param.value.props.min) {
+            BIOS.$message.error(`参数默认值不满足约束 min=${param.value.props.min}`)
+            return false
+          }
+        }
+        if (!isNil(param.value.props?.max)) {
+          if (value > param.value.props.max) {
+            BIOS.$message.error(`参数默认值不满足约束 max=${param.value.props.max}`)
+            return false
+          }
+        }
+      }
+    },
+  }
+}))
+const formKeyCounter = ref(1)
+const formKey = computed(() => `param-${param.value.uuid}-${formKeyCounter.value}`)
+const validate = async () => {
+  // 只有展开表单才能进行数据验证！
+  props.expandSelf(param.value.uuid)
+  // 新展开的表单没有 formRef，修改 NForm 的 key 以强制重新渲染表单
+  if (!formRef.value) formKeyCounter.value++
+  // DOM 渲染完成后再获取 formRef 进行验证
+  return new Promise<void>((resolve, reject) => {
+    nextTick(() => {
+      if (formRef.value) {
+        formRef.value.validate().then(() => {
+          // 参数表单验证通过时再收起来
+          props.collapseSelf(param.value.uuid)
+          resolve()
+        }).catch(() => {
+          reject()
+        })
+      } else {
+        BIOS.$message.error('表单引用未找到，请检查代码')
+        reject()
+      }
+    })
+  })
 }
+
+defineExpose({ validate })
 </script>
 
 <template>
@@ -62,7 +125,7 @@ const defaultValueRule: FormItemRule = {
     </template>
 
     <div class="flex w-full space-x-2">
-      <n-collapse-item :name="param.uuid" class="flex-grow w-full" style="flex-grow: 1">
+      <n-collapse-item :name="param.uuid" display-directive="show" class="flex-grow w-full" style="flex-grow: 1">
         <template #header>
           <div ref="collapseHeader" class="w-full bg-gray-1 pl-1 py-1 rounded-4px sx-1 items-center">
             <n-tag v-if="param.name" type="success" :bordered="false" class="w-200px">
@@ -85,9 +148,10 @@ const defaultValueRule: FormItemRule = {
             </n-tag>
           </div>
         </template>
-        <n-form :show-feedback="false" label-placement="left" class="fl-y sy-1">
+        <n-form ref="formRef" :key="formKey" :rules="formRules" :model="param" :show-feedback="false"
+          label-placement="left" class="fl-y sy-1">
 
-          <n-form-item label="参数名称" :label-width="LABEL_WIDTH">
+          <n-form-item label="参数名称" :label-width="LABEL_WIDTH" path="name">
             <n-input v-model:value="param.name" placeholder="参数名称, 例如 method, input_vcf_file, num_threads" />
           </n-form-item>
 
@@ -157,6 +221,7 @@ const defaultValueRule: FormItemRule = {
             </template>
             <n-switch v-model:value="param.required" />
           </n-form-item>
+
           <template v-if="!param.is_input && !param.is_output && param.type === 'int'">
             <n-form-item :label-width="LABEL_WIDTH">
               <template #label>多线程参数</template>
@@ -207,7 +272,7 @@ const defaultValueRule: FormItemRule = {
                 placeholder="参数长标（可选）, 例如 --input-file, --num-threads。位置参数不需要提供长标。" />
             </BrTooltip>
           </n-form-item>
-          <n-form-item label="默认值" :label-width="LABEL_WIDTH" :rule="defaultValueRule">
+          <n-form-item label="默认值" path="default" :label-width="LABEL_WIDTH">
             <BrParamInput v-model:value="param.default" :data-type="param.type" :comp-props="param.props"
               placeholder="参数默认值（可选, 当参数为输出参数时必填）" />
           </n-form-item>

@@ -39,11 +39,9 @@ const formRules = {
 }
 
 const getValidatedData = async () => {
-  console.log(formRefs)
   try { await Promise.all(formRefs.value.map(ff => ff.validate())) }
   catch (e) { return Promise.reject(e) }
-  const delta = diffObjects({ filekeys: props.value }, { filekeys: items.value })
-  return Promise.resolve(delta)
+  return diffObjects({ filekeys: props.value }, { filekeys: items.value })
 }
 defineExpose({ getValidatedData })
 </script>
