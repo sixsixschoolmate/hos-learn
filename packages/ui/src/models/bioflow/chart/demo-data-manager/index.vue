@@ -25,7 +25,7 @@ const moveItem = (fromIndex: number, toIndex: number) => {
 const removeItem = (index: number) => { items.value.splice(index, 1) }
 const createItem = () => {
   const newd = {
-    name: getRandomString(),
+    name: 'random_' + getRandomString(),
     datasets: props.chart.filekeys.map(fd => ({ filekey: fd.filekey, files: [] }))
   } as BDemoDataItem
   items.value.push(newd)
@@ -62,6 +62,25 @@ const formRules = {
 const getValidatedData = async () => {
   try { await Promise.all(formRefs.value.map(ff => ff.validate())) }
   catch (e) { return Promise.reject(e) }
+  // 自定义验证
+  const alert = (msg: string) => {
+    BIOS.$message.error(`[0xc9bb] ${msg}`, { duration: 5000, closable: true })
+    return Promise.reject()
+  }
+  for (let i = 0; i < items.value.length; i++) {
+    const ix = items.value[i];
+    for (let j = 0; j < ix.datasets.length; j++) {
+      const jx = ix.datasets[j];
+      const fd = fileKeyQueryDict.value[jx.filekey]
+      console.log(ix.name, fd.filekey, fd.required, jx.files.length)
+      if (fd.required && jx.files.length === 0) {
+        return alert(`[0xc9bb] 数据集 "${ix.name}" 的接口 "${jx.filekey}" 必须至少包含一个文件`)
+      }
+      if (!fd.multiple && jx.files.length > 1) {
+        return alert(`[0xc9bb] 数据集 "${ix.name}" 的接口 "${jx.filekey}" 只能包含一个文件`)
+      }
+    }
+  }
   return diffObjects({ demodata: props.chart.demodata }, { demodata: items.value })
 }
 defineExpose({ getValidatedData })
@@ -99,10 +118,10 @@ defineExpose({ getValidatedData })
                     </template>
                   </FileDetailButton>
                 </template>
-                <!-- <template v-if="ds.files.length === 0 || fileKeyQueryDict[ds.filekey].multiple"> -->
-                <FileDetailButton :accept="fileKeyQueryDict[ds.filekey].accept"
-                  @update="s => appendFile(index, di, s)" />
-                <!-- </template> -->
+                <template v-if="ds.files.length === 0 || fileKeyQueryDict[ds.filekey].multiple">
+                  <FileDetailButton :accept="fileKeyQueryDict[ds.filekey].accept"
+                    @update="s => appendFile(index, di, s)" />
+                </template>
               </n-form-item>
             </template>
           </n-form>

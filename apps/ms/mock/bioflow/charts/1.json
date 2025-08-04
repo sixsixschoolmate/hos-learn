@@ -74,8 +74,32 @@
     }
   ],
   "filekeys": [
-    { "id": 1, "index": 0, "uuid": "63557425-d48a-4bc7-941c-fea6b993f2ac", "filekey": "newick", "multiple": false },
-    { "id": 2, "index": 1, "uuid": "be6ae7be-f8f4-4412-ada5-c09abbf79743", "filekey": "toTargetDist", "multiple": false },
-    { "id": 3, "index": 2, "uuid": "2a265eb0-85d1-4f46-9c59-0adbb709c8a2", "filekey": "leafInfos", "multiple": false }
+    {
+      "id": 1,
+      "index": 0,
+      "uuid": "63557425-d48a-4bc7-941c-fea6b993f2ac",
+      "filekey": "newick",
+      "multiple": false,
+      "required": true,
+      "accept": ".nwk,.newick,.txt"
+    },
+    {
+      "id": 2,
+      "index": 1,
+      "uuid": "be6ae7be-f8f4-4412-ada5-c09abbf79743",
+      "filekey": "toTargetDist",
+      "multiple": false,
+      "required": true,
+      "accept": ".json,.txt"
+    },
+    {
+      "id": 3,
+      "index": 2,
+      "uuid": "2a265eb0-85d1-4f46-9c59-0adbb709c8a2",
+      "filekey": "leafInfos",
+      "multiple": false,
+      "required": false,
+      "accept": ".json,.txt"
+    }
   ]
 }
