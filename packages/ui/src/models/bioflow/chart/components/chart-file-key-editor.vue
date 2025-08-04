@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BrMovableListItem } from '@bios/ui-br'
-import { diffObjects, isValidJsVariableName } from '@bios/utils/exjs'
+import { diffObjects, isValidJsVariableName, uuidv4 } from '@bios/utils/exjs'
 
 const props = defineProps<{ value: BChartFileKey[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BChartFileKey[]): void }>()
@@ -17,7 +17,7 @@ const moveItem = (fromIndex: number, toIndex: number) => {
 }
 const removeItem = (index: number) => { items.value.splice(index, 1) }
 const createItem = () => {
-  const newd = { filekey: '', multiple: false } as BChartFileKey
+  const newd = { filekey: '', multiple: false, required: true, uuid: uuidv4() } as BChartFileKey
   items.value.push(newd)
 }
 
@@ -57,12 +57,15 @@ defineExpose({ getValidatedData })
         </template>
         <n-form :ref="el => formRefs[index] = el" :model="item" :rules="formRules" :show-feedback="false"
           label-placement="left" class="fl-y sy-1">
-          <div class="fx-l sx-2">
+          <div class="fx-l sx-4">
             <n-form-item label="接口名称" path="filekey">
-              <n-input v-model:value="item.filekey" placeholder="" style="width: 400px;" />
+              <n-input v-model:value="item.filekey" placeholder="" style="width: 300px;" />
             </n-form-item>
-            <n-form-item :label="`当前接收${item.multiple ? '多个' : '单个'}文件`" path="multiple">
+            <n-form-item :label="`应接收${item.multiple ? '多个' : '单个'}文件`" path="multiple">
               <n-switch v-model:value="item.multiple" />
+            </n-form-item>
+            <n-form-item :label="`是${item.required ? '必须' : '可选'}接口`" path="required">
+              <n-switch v-model:value="item.required" />
             </n-form-item>
           </div>
         </n-form>

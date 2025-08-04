@@ -5,6 +5,7 @@ declare global {
     uuid: string
     filekey: string
     multiple: boolean
+    required: boolean
   }
 
   interface BChart extends BaseDataModel {
