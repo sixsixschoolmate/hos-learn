@@ -20,4 +20,7 @@ import { createPinia } from 'pinia'
 const pinia = createPinia()
 app.use(pinia)
 
+import { useMonacoEditor } from '@bios/ui-br'
+useMonacoEditor(app)
+
 app.mount('#app')
