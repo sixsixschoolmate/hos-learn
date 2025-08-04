@@ -80,9 +80,13 @@ export const methods = {
     method: 'patch',
     statusCode: 200,
     timeout: 500,
-    response: ({ url, body, query, headers }) => {
-      const { pk } = parseUrl(url)
-      return { ...record, id: pk, ...body }
+    rawResponse(req, res) {
+      const { rtk, pk } = parseUrl(req.url)
+      if (typeof record === 'object') {
+        res.end(JSON.stringify(record))
+      } else {
+        res.end(JSON.stringify(record({ pk })))
+      }
     },
   }),
   create: (url: UrlTyle, record: any) => ({
