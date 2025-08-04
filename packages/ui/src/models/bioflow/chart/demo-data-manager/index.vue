@@ -7,8 +7,8 @@ import FileDetailButton from './file-detail-button.vue'
 
 const LABEL_WIDTH = 120
 
-const props = defineProps<{ chart: BChart }>()
-// const emit = defineEmits<{ (e: "update:value", _1: BChartFileKey[]): void }>()
+const props = defineProps<{ chart: BChart; showFileModal?: boolean }>()
+const emit = defineEmits<{ (e: "update:show-file-modal", _1: boolean): void }>()
 
 const items = ref(cloneDeep(props.chart.demodata))
 // watch(items, () => emit('update:value', items.value), { deep: true })
@@ -72,7 +72,6 @@ const getValidatedData = async () => {
     for (let j = 0; j < ix.datasets.length; j++) {
       const jx = ix.datasets[j];
       const fd = fileKeyQueryDict.value[jx.filekey]
-      console.log(ix.name, fd.filekey, fd.required, jx.files.length)
       if (fd.required && jx.files.length === 0) {
         return alert(`[0xc9bb] 数据集 "${ix.name}" 的接口 "${jx.filekey}" 必须至少包含一个文件`)
       }
@@ -106,8 +105,10 @@ defineExpose({ getValidatedData })
               <n-form-item :label="ds.filekey" :label-width="LABEL_WIDTH"
                 :required="fileKeyQueryDict[ds.filekey].required" class="w-full">
                 <template v-for="(f, fi) in ds.files" :key="`${index}-${di}-${fi}`">
-                  <FileDetailButton :content="f" :accept="fileKeyQueryDict[ds.filekey].accept" class="mr-1"
-                    @update="s => updateFile(index, di, fi, s)">
+                  <FileDetailButton :show-modal="showFileModal" :content="f"
+                    :accept="fileKeyQueryDict[ds.filekey].accept" class="mr-1"
+                    @update="s => updateFile(index, di, fi, s)"
+                    @update:show-modal="v => emit('update:show-file-modal', v)">
                     <template #default="{ show }">
                       <n-tag closable class="w-150px fx-b text-gray-4 cursor-pointer" @click="show"
                         @close="removeFile(index, di, fi)">

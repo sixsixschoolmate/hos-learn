@@ -1,18 +1,37 @@
 <script setup lang="ts">
 import { BrCodeEditor } from '@bios/ui-br'
 import TextFileUploader from './text-file-uploader.vue'
+import { onKeyStroke } from '@vueuse/core';
 
-const props = defineProps<{ content?: string; accept?: string }>()
+const props = defineProps<{
+  showModal?: boolean;
+  content?: string;
+  accept?: string
+}>()
 const content = ref(props.content ?? "")
 const language = computed(() => props.accept?.split(',')[0].trim().slice(1) ?? 'plaintext')
-const emit = defineEmits<{ (e: 'update', _1: string): void }>()
+const emit = defineEmits<{
+  (e: 'update', _1: string): void;
+  (e: 'update:showModal', _1: boolean): void
+}>()
 
 const shown = ref(false)
-watch(shown, (v) => { content.value = v ? (props.content ?? "") : "" })
+watch(shown, (v) => {
+  content.value = v ? (props.content ?? "") : ""
+  emit('update:showModal', v)
+})
 const show = () => { shown.value = true }
 const submit = () => { emit('update', content.value); shown.value = false; }
 const close = () => { shown.value = false }
 const load = (text: string) => { content.value = text }
+
+onKeyStroke('s', e => {
+  // 仅在文本编辑框打开时触发本组件的按键保存
+  if ((e.ctrlKey || e.metaKey) && shown.value) {
+    e.preventDefault()
+    submit()
+  }
+})
 </script>
 
 <template>

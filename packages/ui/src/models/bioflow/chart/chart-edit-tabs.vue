@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { get, pick } from 'lodash'
+import { onKeyStroke } from '@vueuse/core'
+import { BrTooltip } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
 import ChartBaseEditor from './components/chart-base-editor.vue'
 import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
 import { DemoDataManager } from './demo-data-manager'
+import ChartCoder from './coder/chart-coder.vue'
 
 const props = defineProps<{
   record: BChart;
@@ -19,7 +22,8 @@ const tabValue = hashableTabRef('intro', 'bios-chart-edit-active-tab')
 const baseRef = ref()
 const fkRef = ref()
 const demoRef = ref()
-const refs = { base: baseRef, filekeys: fkRef, demodata: demoRef }
+const coderRef = ref()
+const refs = { base: baseRef, filekeys: fkRef, demodata: demoRef, coder: coderRef }
 const save = async () => {
   const xref = get(refs, tabValue.value)
   let delta = await xref.value!.getValidatedData()
@@ -31,6 +35,15 @@ const save = async () => {
   Object.assign(origin, res)
   record.value = res
 }
+
+// DemoDataManager.FileDetailButton组件弹出文本编辑框时不触发按键保存
+const showDemoFileModal = ref(false)
+onKeyStroke('s', e => {
+  if ((e.ctrlKey || e.metaKey) && !showDemoFileModal.value) {
+    e.preventDefault()
+    save()
+  }
+})
 </script>
 
 <template>
@@ -42,14 +55,17 @@ const save = async () => {
       <ChartFileKeyEditor ref="fkRef" :value="record.filekeys" />
     </n-tab-pane>
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
-      <DemoDataManager ref="demoRef" :chart="record" />
+      <DemoDataManager ref="demoRef" :chart="record" v-model:show-file-modal="showDemoFileModal" />
     </n-tab-pane>
     <template v-if="record.category === 'default'">
-      <n-tab-pane name="code" tab="绘图代码" display-directive="show">
+      <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
+        <ChartCoder ref="coderRef" :chart="record" />
       </n-tab-pane>
     </template>
     <template v-if="tabValue !== 'containers'" #suffix>
-      <n-button type="primary" class="w-80px" @click="save">保存</n-button>
+      <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
+        <n-button type="primary" class="w-80px" @click="save">保存</n-button>
+      </BrTooltip>
     </template>
   </n-tabs>
 </template>

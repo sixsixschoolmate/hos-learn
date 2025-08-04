@@ -102,7 +102,6 @@ const failed = ref(false) // 渲染失败
 const failedMessage = ref('')
 let totalNodes: Record<string, TreeNode>
 const resetRoot = debounce((emitUpdateTarget?: boolean) => {
-  // console.log('resetRoot', target.value, topn.value)
   const targetNode = totalNodes[target.value!]
   const rootNode = getRoot(targetNode, topn.value)
   options.value.rootId = rootNode.id
