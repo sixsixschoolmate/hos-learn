@@ -44,8 +44,10 @@ const save = async () => {
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
       <DemoDataManager ref="demoRef" :chart="record" />
     </n-tab-pane>
-    <n-tab-pane name="code" tab="绘图代码" display-directive="show">
-    </n-tab-pane>
+    <template v-if="record.category === 'default'">
+      <n-tab-pane name="code" tab="绘图代码" display-directive="show">
+      </n-tab-pane>
+    </template>
     <template v-if="tabValue !== 'containers'" #suffix>
       <n-button type="primary" class="w-80px" @click="save">保存</n-button>
     </template>
