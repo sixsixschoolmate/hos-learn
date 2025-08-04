@@ -52,11 +52,11 @@ const save = async () => {
       <ModuleBaseEditor ref="baseRef" :record="record" :tag-options="tags ?? []" />
     </n-tab-pane>
     <n-tab-pane name="params" tab="参数管理" display-directive="show">
-      <ModuleParamEditor ref="paramRef" v-model:value="record.params" />
+      <ModuleParamEditor ref="paramRef" :value="record.params" />
     </n-tab-pane>
     <n-tab-pane name="outputs" tab="输出接口管理" display-directive="show">
       <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递。</n-text>
-      <ModuleOutputEditor ref="outputRef" v-model:value="record.outputs" class="mt-4 " />
+      <ModuleOutputEditor ref="outputRef" :value="record.outputs" class="mt-4 " />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
       <ModuleContainerListTable editable :api="containerApi" :records="containers" :module="record"

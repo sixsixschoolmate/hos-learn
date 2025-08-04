@@ -3,6 +3,7 @@ import { get, pick } from 'lodash'
 import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
 import ChartBaseEditor from './components/chart-base-editor.vue'
+import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
 
 const props = defineProps<{
   record: BChart;
@@ -15,7 +16,8 @@ const record = ref(cloneDeep(props.record))
 const tabValue = hashableTabRef('intro', 'bios-chart-edit-active-tab')
 
 const baseRef = ref()
-const refs = { base: baseRef }
+const fkRef = ref()
+const refs = { base: baseRef, filekeys: fkRef }
 const save = async () => {
   const xref = get(refs, tabValue.value)
   let delta = await xref.value!.getValidatedData()
@@ -32,9 +34,10 @@ const save = async () => {
 <template>
   <n-tabs v-model:value="tabValue" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
-      <ChartBaseEditor ref="baseRef" v-model:record="record" :tagOptions="props.tags" />
+      <ChartBaseEditor ref="baseRef" :record="record" :tagOptions="props.tags" />
     </n-tab-pane>
     <n-tab-pane name="filekeys" tab="输入接口" display-directive="show">
+      <ChartFileKeyEditor ref="fkRef" :value="record.filekeys" />
     </n-tab-pane>
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
     </n-tab-pane>

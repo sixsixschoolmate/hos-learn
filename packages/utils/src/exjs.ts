@@ -72,3 +72,9 @@ export const deepEqual = (a: any, b: any) => {
   // 类型不一致
   return false
 }
+
+export const isValidJsVariableName = (name: string) => {
+  // 正则表达式检查变量名是否符合 JavaScript 变量命名规则
+  const re = /^[a-zA-Z_$][0-9a-zA-Z_$]*$/
+  return re.test(name)
+}
