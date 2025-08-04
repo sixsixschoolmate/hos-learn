@@ -5,7 +5,11 @@ import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../../data-tag'
 import { diffObjects } from '@bios/utils/exjs'
 
-const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags']
+const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', "category"]
+const CATEGORY_OPTIONS = [
+  { label: 'Oviz可视化组件', value: 'default' },
+  { label: '内置可视化组件', value: 'vue' }
+]
 
 const props = defineProps<{ record: BChart; tagOptions: BDataTag[] }>()
 const emit = defineEmits<{ (e: 'update:record', record: BChart): void }>()
@@ -50,9 +54,11 @@ defineExpose({ validate, getValidatedData })
       <n-input type="textarea" v-model:value="record.document" :autosize="{ minRows: 20, maxRows: 50 }"
         placeholder="在这里详细介绍功能" />
     </n-form-item>
+    <n-form-item label="组件类型" path="category">
+      <n-select v-model:value="record.category" :options="CATEGORY_OPTIONS" placeholder="选择组件类型" />
+    </n-form-item>
     <n-form-item label="标签" path="tags">
       <DataTagSelector v-model:value="record.tags" :items="tagOptions" />
     </n-form-item>
-
   </n-form>
 </template>
