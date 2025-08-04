@@ -6,6 +6,7 @@ declare global {
     filekey: string
     multiple: boolean
     required: boolean
+    accept?: string
   }
 
   interface BChart extends BaseDataModel {

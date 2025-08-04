@@ -4,6 +4,7 @@ import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
 import ChartBaseEditor from './components/chart-base-editor.vue'
 import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
+import { DemoDataManager } from './demo-data-manager'
 
 const props = defineProps<{
   record: BChart;
@@ -17,14 +18,15 @@ const tabValue = hashableTabRef('intro', 'bios-chart-edit-active-tab')
 
 const baseRef = ref()
 const fkRef = ref()
-const refs = { base: baseRef, filekeys: fkRef }
+const demoRef = ref()
+const refs = { base: baseRef, filekeys: fkRef, demodata: demoRef }
 const save = async () => {
   const xref = get(refs, tabValue.value)
   let delta = await xref.value!.getValidatedData()
   if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
   delta = diffObjects(pick(origin, Object.keys(delta)), delta)
   if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
-  const res = await props.api.update(record.value.id, delta)
+  const res = await BIOS.await(() => props.api.update(record.value.id, delta))
   BIOS.$message.success("保存成功")
   Object.assign(origin, res)
   record.value = res
@@ -40,6 +42,7 @@ const save = async () => {
       <ChartFileKeyEditor ref="fkRef" :value="record.filekeys" />
     </n-tab-pane>
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
+      <DemoDataManager ref="demoRef" :chart="record" />
     </n-tab-pane>
     <n-tab-pane name="code" tab="绘图代码" display-directive="show">
     </n-tab-pane>

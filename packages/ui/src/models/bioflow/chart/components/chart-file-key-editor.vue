@@ -67,6 +67,9 @@ defineExpose({ getValidatedData })
             <n-form-item :label="`是${item.required ? '必须' : '可选'}接口`" path="required">
               <n-switch v-model:value="item.required" />
             </n-form-item>
+            <n-form-item label="文件格式" path="accept" class="flex-1">
+              <n-input v-model:value="item.accept" placeholder="例如: .json,.txt" class="flex-1" />
+            </n-form-item>
           </div>
         </n-form>
       </BrMovableListItem>
