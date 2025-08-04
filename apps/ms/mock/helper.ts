@@ -65,8 +65,15 @@ export const methods = {
   detail: (url: UrlTyle, record: any) => ({
     url,
     method: 'get',
-    response: () => record,
     timeout: 500,
+    rawResponse(req, res) {
+      const { rtk, pk } = parseUrl(req.url)
+      if (typeof record === 'object') {
+        res.end(JSON.stringify(record))
+      } else {
+        res.end(JSON.stringify(record({ pk })))
+      }
+    },
   }),
   update: (url: UrlTyle, record: any) => ({
     url,
