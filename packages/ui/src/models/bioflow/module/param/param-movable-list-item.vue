@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { isEmpty, truncate } from 'lodash'
-import { isValidJsVariableName } from '@bios/utils/exjs'
+import { USUAL_RULES } from '@bios/utils/form'
 import { BrMovableListItem, BrParamInput, BrTooltip, BrSubmitCard, BrLvObjectListInput } from '@bios/ui-br'
 
 const TRUNCATE_SIZE = 25
@@ -52,19 +52,7 @@ const updateParamType = (type: string) => {
 //## 数据验证 ##//
 const formRef = ref<any>()
 const formRules = computed(() => ({
-  name: {
-    required: true,
-    validator: (_: any, value: string) => {
-      if (!value) {
-        BIOS.$message.error('参数名称不能为空')
-        return false
-      }
-      if (!isValidJsVariableName(value)) {
-        BIOS.$message.error('参数名称必须是合法的变量名')
-        return false
-      }
-    },
-  },
+  name: USUAL_RULES.isaVariableString("参数名称", { notify: true }),
   default: {
     required: false,
     validator: (_rule: any, value: any) => {

@@ -73,12 +73,6 @@ export const deepEqual = (a: any, b: any) => {
   return false
 }
 
-export const isValidJsVariableName = (name: string) => {
-  // 正则表达式检查变量名是否符合 JavaScript 变量命名规则
-  const re = /^[a-zA-Z_$][0-9a-zA-Z_$]*$/
-  return re.test(name)
-}
-
 // 生成 uuid v4
 export const uuidv4 = () => {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {

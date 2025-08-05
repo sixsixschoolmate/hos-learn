@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { BrMovableListItem } from '@bios/ui-br'
-import { diffObjects, isValidJsVariableName, uuidv4 } from '@bios/utils/exjs'
+import { USUAL_RULES } from '@bios/utils/form'
+import { diffObjects, uuidv4 } from '@bios/utils/exjs'
 
 const props = defineProps<{ value: BModuleOutput[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleOutput[]): void }>()
@@ -23,19 +24,7 @@ const createItem = () => {
 
 const formRefs = ref<any[]>([])
 const formRules = {
-  name: {
-    required: true,
-    validator: (_: any, value: string) => {
-      if (!value) {
-        BIOS.$message.error('接口名称不能为空')
-        return false
-      }
-      if (!isValidJsVariableName(value)) {
-        BIOS.$message.error('接口名称必须是合法的变量名')
-        return false
-      }
-    },
-  },
+  name: USUAL_RULES.isaVariableString("名称", { notify: true }),
   value: {
     required: true,
     validator: (_: any, value: string) => {

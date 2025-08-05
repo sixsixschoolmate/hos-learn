@@ -2,7 +2,8 @@
 import { truncate } from 'lodash'
 import { BrMovableListItem, BrTooltip } from '@bios/ui-br'
 import { getRandomString } from '@bios/utils/random'
-import { diffObjects, isValidJsVariableName } from '@bios/utils/exjs'
+import { USUAL_RULES } from '@bios/utils/form'
+import { diffObjects } from '@bios/utils/exjs'
 import FileDetailButton from './file-detail-button.vue'
 
 const LABEL_WIDTH = 120
@@ -44,21 +45,8 @@ const removeFile = (dsIndex: number, fkIndex: number, fileIndex: number) => {
 
 // 数据验证
 const formRefs = ref<any[]>([])
-const formRules = {
-  name: {
-    required: true,
-    validator: (_: any, value: string) => {
-      if (!value) {
-        BIOS.$message.error('数据集名称不能为空')
-        return false
-      }
-      if (!isValidJsVariableName(value)) {
-        BIOS.$message.error('数据集名称必须是合法的变量名')
-        return false
-      }
-    },
-  }
-}
+const formRules = { name: USUAL_RULES.isaVariableString("数据集名称", { notify: true }) }
+
 const getValidatedData = async () => {
   try { await Promise.all(formRefs.value.map(ff => ff.validate())) }
   catch (e) { return Promise.reject(e) }

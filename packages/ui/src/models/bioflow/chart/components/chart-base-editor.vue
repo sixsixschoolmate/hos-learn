@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { NForm } from 'naive-ui'
 import { cloneDeep, pick } from 'lodash'
-import { diffObjects, isValidJsVariableName } from '@bios/utils/exjs'
+import { diffObjects } from '@bios/utils/exjs'
+import { USUAL_RULES } from '@bios/utils/form'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../../data-tag'
 
@@ -26,18 +27,8 @@ const vueChartOptions = Object.values(BIOS.vueChartLoaders).map(({ meta }) => ({
 
 const formRef = ref<InstanceType<typeof NForm>>()
 const formRules = {
-  name: {
-    required: true,
-    validator(_rule: unknown, value: string) {
-      if (!value) return new Error('名称不能为空')
-      if (!isValidJsVariableName(value)) return new Error('名称不合法')
-      return true
-    },
-  },
-  category: {
-    required: true,
-    message: '请选择组件类型',
-  },
+  name: USUAL_RULES.isaVariableString("名称"),
+  category: { required: true, message: '请选择组件类型' },
 }
 
 const validate = async () => {

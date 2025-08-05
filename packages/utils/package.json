@@ -9,7 +9,8 @@
     "./date": "./src/date.ts",
     "./exjs": "./src/exjs.ts",
     "./random": "./src/random.ts",
-    "./dom": "./src/dom.ts"
+    "./dom": "./src/dom.ts",
+    "./form": "./src/form.ts"
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*",
