@@ -8,12 +8,16 @@ export const useDemoData = (chart: Ref<BChart>) => {
 
   const demoDataList = computedRef(() => chart.value.demodata, { deep: true })
   const demoDataOptions = computed(() => demoDataList.value.map((ds, idx) => ({ label: ds.name, value: idx })))
-  const activedemoDataIndex = useLocalStorage(`bios-chart-active-demo-dataset-${chart.value.id}`, 0)
+  const activedemoDataIndexDict = useLocalStorage<Record<string, number>>(`bios-chart-demodata-active-index`, {})
+  const activedemoDataIndex = ref(activedemoDataIndexDict.value[chart.value.uuid] ?? 0)
+  watch(activedemoDataIndex, v => (activedemoDataIndexDict.value[chart.value.uuid] = v))
   const activeDemoData = computed(() => demoDataList.value[activedemoDataIndex.value])
   watch(
     demoDataOptions,
     a => {
-      if (activedemoDataIndex.value >= a.length) activedemoDataIndex.value = 0
+      if (activedemoDataIndex.value >= a.length) {
+        activedemoDataIndex.value = 0
+      }
     },
     { immediate: true }
   )
