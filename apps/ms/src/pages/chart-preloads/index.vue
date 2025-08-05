@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { chartApi } from '@/api'
-import { ChartListTable } from '@bios/ui/models'
+import { chartPreloadApi } from '@/api'
+import { ChartPreloadListTable } from '@bios/ui/models'
 
 BIOS.navi.list('CHART_PRELOAD')
-const { data: records } = useRequest(() => BIOS.await(chartApi.list))
+const { data: records } = useRequest(() => BIOS.await(chartPreloadApi.list))
 </script>
 
 <template>
-    <ChartListTable :api="chartApi" :records="records" />
+    <ChartPreloadListTable :api="chartPreloadApi" :records="records" />
 </template>
