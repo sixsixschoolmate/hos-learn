@@ -15,7 +15,7 @@ interface Props {
   height?: number | string
   options?: Options
 }
-const emit = defineEmits(['update:value'])
+const emit = defineEmits<{ (e: "update:value", _1: string): void }>()
 const props = withDefaults(defineProps<Props>(), {
   height: '100%',
   language: 'plaintext',
@@ -64,7 +64,6 @@ const insertText = (text: string) => {
 const updateText = () => {
   const length = textModel.value!.getLineCount().toString().length
   if (length !== lineNumberLength.value) lineNumberLength.value = length
-
   emit('update:value', text.value)
 }
 

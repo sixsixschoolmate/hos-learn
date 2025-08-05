@@ -1,7 +1,7 @@
 <script lang="ts">
 import { debounce, isEmpty } from 'lodash'
-import { ScriptAST } from './utils/ast'
 import css from '@bios/utils/css'
+import { ScriptAST } from './utils/ast'
 </script>
 
 <script setup lang="ts">
@@ -29,12 +29,6 @@ const emit = defineEmits<{
   (e: 'error', _: any): void
 }>()
 
-// const sceneDict: SRecord<SBRecord> = {
-//   default: { setting: true },
-//   edit_report: { setting: false },
-//   report: { setting: true },
-// }
-
 const { boxRef, boxStyle, boxSize, resize, setSize } = useResize()
 
 const isOvizSetup = ref(false)
@@ -49,7 +43,8 @@ const onUpdateOvizEditorConf = async () => {
   if (props.options.keepSize) setSize(w, h)
 }
 
-const render = () => {
+const _render = () => {
+  console.log("Ovizer visualized at", new Date().toLocaleTimeString())
   let script = props.data.script;
   if (isEmpty(script)) {
     script = `function visualize(callback){Oviz.visualize({el:'#${props.ovid}',data:{}})}`
@@ -84,29 +79,15 @@ const render = () => {
     { theme: themeStore.theme }
   )
 }
-
-// 防抖：只有改的够快，就不会连续触发渲染
-const debRender = debounce(render, 500)
-watch([
-  () => props.data.template,
-  () => props.data.script,
-  () => props.data.editor
-], () => {
-  if (props.options.jit) { debRender() }
-})
+// FIXME 不知道为啥会执行两次，所以这里防抖一下
+const render = debounce(_render, 100)
 
 // 切换全局主题时自动重绘图形
 const themeStore = window.oviz.$useThemeStore()
 watch(() => themeStore.theme, render)
 
-// 页面初始化时绘制一次图形
+// 外部 preRender 会重新生成本组件！
 onMounted(() => {
-  // const ovizjs = document.createElement('script')
-  // ovizjs.src = '/oviz.js/index.js'
-  // document.head.appendChild(ovizjs)
-  // const scrip2 = document.createElement('script')
-  // scrip2.src = '/oviz-components.js/main.js'
-  // document.head.appendChild(scrip2)
   nextTick(render)
   window.Oviz.event.on('data-loading-failed', () => {
     isOvizError.value = true
@@ -115,8 +96,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => { window.Oviz.event.remove('data-loading-failed') })
-
-
 
 const styles = computed<StyleDataSet>(() => ({
   toolbox: { top: `-${css.px(props.options.toolboxOuterOffset)}` },

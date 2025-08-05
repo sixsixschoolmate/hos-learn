@@ -16,44 +16,39 @@ interface Props {
   browserOptions: ChartBrowserOptions
 }
 const props = defineProps<Props>()
-// const emit = defineEmits<{
-//   (e: 'setup', data: SARecord): void
-//   (e: 'error', error: Error): void
-// }>();
 
 const chart = ref<BChart>()
-
-const setChart = (v: number | BChart) => {
+const inited = ref(false) // 传入可视化ID时需要先请求数据
+const setChart = async (v: number | BChart) => {
   if (typeof v === 'number') {
-    props.api.retrieve(v, props.retrieveParams)
-      .then(res => (chart.value = res))
-  } else chart.value = v
+    chart.value = await props.api.retrieve(v, props.retrieveParams)
+  } else {
+    chart.value = v
+  }
+  inited.value = true
 }
-
-setChart(props.chart)
 watch(() => props.chart, setChart, { immediate: true })
 
-const el = { task: ref(), demo: ref() }
-const render = () => {
-  let render: any
-  if (props.subtaskId) render = el.task.value?.render
-  else render = el.demo.value?.render
-  if (render) render()
+const taskOvizer = ref()
+const demoOvizer = ref()
+const renderAsyc = async () => {
+  const _renderAsyc = (props.subtaskId ? taskOvizer : demoOvizer).value?.renderAsyc
+  if (_renderAsyc) await _renderAsyc()
 }
 
 const setSize = (w?: number, h?: number) => {
-  if (props.subtaskId) el.task.value!.setSize(w, h)
-  else el.demo.value!.setSize(w, h)
+  const _setSize = (props.subtaskId ? taskOvizer : demoOvizer).value?.setSize
+  if (_setSize) _setSize(w, h)
 }
 
-defineExpose({ render, setSize })
+defineExpose({ renderAsyc, setSize })
 </script>
 
 <template>
-  <template v-if="chart">
+  <template v-if="chart && inited">
     <template v-if="props.subtaskId"></template>
     <template v-else>
-      <ChartDemoBrowser :api="api" :chart="chart" :options="browserOptions" />
+      <ChartDemoBrowser ref="demoOvizer" :api="api" :chart="chart" :options="browserOptions" />
     </template>
   </template>
 </template>

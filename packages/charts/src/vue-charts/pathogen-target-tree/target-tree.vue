@@ -74,9 +74,9 @@ const setSize = async (w?: number, h?: number) => {
 }
 
 const key = ref(1)
-const render = () => { key.value += 1 }
+const renderAsyc = async () => { key.value += 1 }
 
-defineExpose({ setSize, render })
+defineExpose({ setSize, renderAsyc })
 
 const styles = computed<StyleDataSet>(() => ({
   toolbox: {

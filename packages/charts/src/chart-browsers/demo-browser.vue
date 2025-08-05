@@ -2,7 +2,7 @@
 import { getRandomString } from "@bios/utils/random"
 
 type ChartComponentCommon = {
-  render: () => void;
+  renderAsyc: () => Promise<void>;
   setSize: (width?: number, height?: number) => void
 }
 </script>
@@ -22,7 +22,7 @@ const emit = defineEmits<{
   (e: 'error', _1: any): void;
 }>();
 
-const chart = ref(cloneDeep(props.chart))
+const { chart } = toRefs(props)
 const isVueChart = computed(() => chart.value.category === 'vue')
 
 const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
@@ -34,9 +34,9 @@ const onError = (_1: any) => { isChartError.value = true; emit('error', _1) }
 const vueChartRef = ref<ChartComponentCommon>()
 const ovizChartRef = ref<ChartComponentCommon>()
 const ChartRefs = { default: ovizChartRef, vue: vueChartRef }
-const render = () => {
-  const _render = ChartRefs[props.chart.category].value?.render
-  if (_render) _render()
+const renderAsyc = async () => {
+  const _renderAsync = ChartRefs[props.chart.category].value?.renderAsyc
+  if (_renderAsync) await _renderAsync()
 }
 const setSize = (w?: number, h?: number) => {
   const _setSize = ChartRefs[props.chart.category].value?.setSize
@@ -51,7 +51,7 @@ const vueChartProps = computed(() => ({
   ...(formatDemoDataset ? formatDemoDataset(activeDemoData.value.datasets) : {}),
   browserOptions: props.options
 }))
-watch(activedemoDataIndex, () => vueChartRef.value?.render()) // 示例数据集变化时重新渲染图表浏览器
+watch(activedemoDataIndex, () => vueChartRef.value?.renderAsyc()) // 示例数据集变化时重新渲染图表浏览器
 
 // 当切换测试数据集或修改测试数据集时，实时更新 chosen_file_paths
 const userStore = window.oviz.$useCurrentUserStore()
@@ -70,7 +70,7 @@ watch([activedemoDataIndex, activeDemoData], ([newIndex, _1], [oldIndex, _2]) =>
   )
   userStore.setChosenFilePathsURL(urldata, '')
   // 只在用户手动切换时渲染
-  if (!isNil(oldIndex)) nextTick(render)
+  if (!isNil(oldIndex)) nextTick(renderAsyc)
 },
   { deep: true, immediate: true }
 )
@@ -81,7 +81,7 @@ const styles: StyleDataSet = {
 
 const ovid = getRandomString(10, { chars: ['uppercase'] })
 
-defineExpose({ render, setSize })
+defineExpose({ renderAsyc, setSize })
 </script>
 
 <template>
