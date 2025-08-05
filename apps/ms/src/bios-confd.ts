@@ -52,4 +52,4 @@ declare global {
   }
 }
 
-export default data as BiosCustomDataType
+export default data as BIOSConfData

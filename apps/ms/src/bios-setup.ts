@@ -2,7 +2,7 @@ import { BiosNaviUtils } from '@bios/ui/default-layout'
 import { useThemeStore } from '@bios/ui/default-layout'
 import { useCurrentUserStore } from './store/user'
 
-export const useBiosData = (custom: BiosCustomDataType) => {
+export const useBiosSetup = (custom: BIOSConfData) => {
   const alive = ref(true)
   const loading = ref(false)
   const router = useRouter()
@@ -18,6 +18,7 @@ export const useBiosData = (custom: BiosCustomDataType) => {
     vueChartLoaders: {},
     vueChartTransfers: {},
     useThemeStore,
+    useCurrentUserStore,
     reload: () => {
       alive.value = false
       setTimeout(() => nextTick(() => (alive.value = true)), 200)

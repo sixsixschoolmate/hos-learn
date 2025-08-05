@@ -8,15 +8,15 @@ import { useThemeStore } from '@bios/ui/default-layout'
 </script>
 
 <script setup lang="ts">
-import { useBiosData } from './bios-init'
-import biosCustomData from './bios-conf'
+import { useBiosSetup } from './bios-setup'
+import biosCustomData from './bios-confd'
 
 const ApiMessage = defineComponent({
   render: () => h('div'),
   mounted() { BIOS.$message = useMessage() },
 })
 const themeStore = useThemeStore()
-const { alive, loading } = useBiosData(biosCustomData)
+const { alive, loading } = useBiosSetup(biosCustomData)
 
 registerVueChartLoaders()
 </script>

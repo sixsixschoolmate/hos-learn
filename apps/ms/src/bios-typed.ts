@@ -5,9 +5,10 @@ import type { CurrentUserStoreType } from './store/user'
 export {}
 
 declare global {
+  // 如果需要使用任意类型，请使用 AnyType
   type AnyType = any
 
-  type BiosCustomDataType = {
+  type BIOSConfData = {
     /** 顶部导航栏配置 */
     breadcrumb: {
       confdata: { [breadCrumbKey: string]: BreadCrumbData }
@@ -37,6 +38,7 @@ declare global {
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
 
     useThemeStore: () => ThemeStoreType
+    useCurrentUserStore: () => CurrentUserStoreType
     // useUserStore: () => UserStoreType
 
     /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
@@ -44,7 +46,7 @@ declare global {
 
     /** 一般 Vue Chart 组件会定义一些属性用来获取绘图需要的数据，此方法用来设置这些属性值 */
     vueChartTransfers: Record<string, (...args: AnyType[]) => AnyType>
-  } & BiosCustomDataType
+  } & BIOSConfData
 
   interface Window {
     BIOS: typeof BIOS
@@ -61,6 +63,7 @@ declare global {
       $useCurrentUserStore: () => CurrentUserStoreType
       $useThemeStore: () => ThemeStoreType
     }
+
     // Oviz 绘图支持挂载的全局包
     /** Oviz 包的挂载点 */
     gon: {
