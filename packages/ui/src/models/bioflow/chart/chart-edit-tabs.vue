@@ -17,7 +17,9 @@ const props = defineProps<{
 
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
-const tabValue = hashableTabRef('intro', 'bios-chart-edit-active-tab')
+const tabValue = hashableTabRef('base', 'bios-chart-edit-active-tab')
+if (tabValue.value === 'coder' && props.record.category === 'vue') { tabValue.reset() }
+
 
 const baseRef = ref()
 const fkRef = ref()
