@@ -4,6 +4,8 @@ import { onKeyStroke } from '@vueuse/core'
 import { BrTooltip } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
+import BaseEditor from './base-editor.vue'
+import CodeEditor from './code-editor.vue'
 
 const props = defineProps<{
   record: BChartPreload;
@@ -16,8 +18,8 @@ const record = ref(cloneDeep(props.record))
 const tabValue = hashableTabRef('base', 'bios-chart-preload-edit-active-tab')
 
 const baseRef = ref()
-const coderRef = ref()
-const refs = { base: baseRef, coder: coderRef }
+const codeRef = ref()
+const refs = { base: baseRef, code: codeRef }
 const save = async () => {
   const xref = get(refs, tabValue.value)
   let delta = await xref.value!.getValidatedData()
@@ -41,6 +43,10 @@ onKeyStroke('s', e => {
 <template>
   <n-tabs v-model:value="tabValue" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
+      <BaseEditor ref="baseRef" mode="edit" :record="record" :tag-options="tags" />
+    </n-tab-pane>
+    <n-tab-pane name="code" tab="脚本内容" display-directive="show">
+      <CodeEditor ref="codeRef" :value="record.content" />
     </n-tab-pane>
     <template #suffix>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
