@@ -10,7 +10,10 @@ const props = defineProps<TargetTreeOptions & {
   subtaskId?: number
   browserOptions: ChartBrowserOptions
 }>()
-const emit = defineEmits(['setup', 'error'])
+const emit = defineEmits<{
+  (e: 'setup', _1: any): void
+  (e: 'error', _1: any): void
+}>()
 
 const treeProps = computed(() => {
   const data = omit(props, ['subtaskId'])
@@ -54,8 +57,8 @@ const target = ref<string>('')
 const exportAsPng = () => exportTreeAsPng(treeRef)
 
 const failed = ref(false)
-const onSetup = () => { failed.value = false; emit('setup') }
-const onFailed = () => { failed.value = true; emit('error') }
+const onSetup = () => { failed.value = false; emit('setup', {}) }
+const onFailed = () => { failed.value = true; emit('error', {}) }
 
 nextTick(() => {
   const canvas = document.querySelector('canvas')

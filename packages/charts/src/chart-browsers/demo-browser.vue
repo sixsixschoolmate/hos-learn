@@ -2,7 +2,10 @@
 import { getRandomString } from "@bios/utils/random"
 import type { ChartBrowserOptions } from './types'
 
-type ChartComponentCommon = { render: () => void; setSize: (width?: number, height?: number) => void }
+type ChartComponentCommon = {
+  render: () => void;
+  setSize: (width?: number, height?: number) => void
+}
 </script>
 
 <script setup lang="ts">
@@ -10,22 +13,24 @@ import { BrTooltip } from "@bios/ui-br"
 import OvizChart from './oviz/oviz-chart.vue'
 import { useDemoData } from './use-demo-data'
 
-interface Props {
+const props = defineProps<{
   chart: BChart
   api: ApiType<BChart>
   options: ChartBrowserOptions
-}
-const props = defineProps<Props>()
-const emit = defineEmits<{ (e: 'setup'): void; (e: 'error'): void }>();
+}>()
+const emit = defineEmits<{
+  (e: 'setup', _1: any): void;
+  (e: 'error', _1: any): void;
+}>();
 
 const chart = ref(cloneDeep(props.chart))
 const isVueChart = computed(() => chart.value.category === 'vue')
 
 const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
 
-const failed = ref(false)
-const onSetup = () => { failed.value = false; emit('setup') }
-const onError = () => { failed.value = true; emit('error') }
+const isChartError = ref(false)
+const onSetup = (_1: any) => { isChartError.value = false; emit('setup', _1) }
+const onError = (_1: any) => { isChartError.value = true; emit('error', _1) }
 
 const vueChartRef = ref<ChartComponentCommon>()
 const ovizChartRef = ref<ChartComponentCommon>()
@@ -71,9 +76,7 @@ watch([activedemoDataIndex, activeDemoData], ([newIndex, _1], [oldIndex, _2]) =>
 )
 
 const styles: StyleDataSet = {
-  demoDataSelectionRow: {
-    top: props.options.toolboxPosition === 'inner' ? 0 : `-${props.options.toolboxOuterOffset}px`
-  }
+  demoDataSelectionRow: { top: props.options.toolboxPosition === 'inner' ? 0 : `-${props.options.toolboxOuterOffset}px` }
 }
 
 const ovid = getRandomString(10, { chars: ['uppercase'] })
@@ -85,7 +88,8 @@ defineExpose({ render, setSize })
   <div class="min-h-40px">
     <!-- Oviz Chart -->
     <template v-if="chart.category === 'default'">
-      <OvizChart ref="ovizChartRef" :ovid="ovid" :chart="chart" :options="props.options">
+      <OvizChart ref="ovizChartRef" :ovid="ovid" :chart="chart" :options="props.options" @setup="onSetup"
+        @error="onError">
         <template #top-left-toolbox>
           <!-- 示例数据集选择栏 -->
           <div class="absolute fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
@@ -94,7 +98,7 @@ defineExpose({ render, setSize })
               <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
             </BrTooltip>
             <BrTooltip v-if="options.showDemoDataDownloadButton" content="下载当前选择的示例数据集到本地">
-              <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
+              <n-button :disabled="isChartError" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
             </BrTooltip>
           </div>
         </template>
@@ -108,7 +112,7 @@ defineExpose({ render, setSize })
           <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
         </BrTooltip>
         <BrTooltip v-if="options.showDemoDataDownloadButton" content="下载当前选择的示例数据集到本地">
-          <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
+          <n-button :disabled="isChartError" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
         </BrTooltip>
       </div>
       <!-- 渲染图 -->

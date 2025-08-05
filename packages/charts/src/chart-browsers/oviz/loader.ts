@@ -1,5 +1,6 @@
 import { loadExternJsAsync } from '@bios/utils'
 import { getOvizComponentCode } from './jit'
+import { debounce } from 'lodash'
 
 export const loadLodashAsync = async () => {
   if (!window.lodash) {
@@ -19,7 +20,8 @@ export const loadOvizAsync = async () => {
   window.Oviz.event = window.Oviz.utils.event
 }
 
-export const prepareRenderring = async (chart: BChart) => {
+/** 在 Oviz 渲染之前执行一些准备工作 */
+export const preRender = async (chart: BChart) => {
   await Promise.all([loadOvizAsync(), loadLodashAsync(), loadD3Async()])
   const preloads = {} as Record<string, any>
   chart.preloads.map(preload => {
@@ -46,4 +48,18 @@ export const prepareRenderring = async (chart: BChart) => {
   window.oviz.$components = components
   Object.assign(window.oviz, components)
   Object.assign(window.oviz, editordefs)
+}
+
+export const usePreRender = (chart: BChart) => {
+  const running = ref<boolean>()
+  const prepared = computed(() => running.value === false)
+  const run = async () => {
+    running.value = true
+    await preRender(chart)
+    running.value = false
+  }
+  run()
+  const debouncedRun = debounce(run, 1000)
+  watch(() => chart, debouncedRun, { deep: true })
+  return { running, prepared, run }
 }

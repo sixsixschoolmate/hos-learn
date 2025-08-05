@@ -23,10 +23,11 @@ export interface Props {
   /** 图表浏览器统一选项 */
   options: ChartBrowserOptions
 }
+
 const props = defineProps<Props>()
 const emit = defineEmits<{
-  (e: 'setup', ...args: AnyType[]): void
-  (e: 'error'): void
+  (e: 'setup', _: any): void
+  (e: 'error', _: any): void
 }>()
 
 // const sceneDict: SRecord<SBRecord> = {
@@ -35,12 +36,12 @@ const emit = defineEmits<{
 //   report: { setting: true },
 // }
 
-const { boxRef, boxStyle, boxSize, resize, setSize } = useResize()
+// const { boxRef, boxStyle, boxSize, resize, setSize } = useResize()
+const { boxRef, boxStyle, resize, setSize } = useResize()
 
-const isSetup = ref(false)
-const failed = ref(false)
-
-const visible = ref(false)
+const isOvizSetup = ref(false)
+const isOvizError = ref(false)
+const isOvizEditorVisible = ref(false)
 // const editorConf = ref<OvizEditorType>()
 
 const render = () => {
@@ -69,10 +70,10 @@ const render = () => {
   const visualize = new Function(content)()
   visualize(
     async (...args: AnyType[]) => {
-      isSetup.value = true
+      isOvizSetup.value = true
       // editorConf.value = args[0]
       await resize()
-      failed.value = false
+      isOvizError.value = false
       emit('setup', args)
     },
     { theme: themeStore.theme }
@@ -103,14 +104,12 @@ onMounted(() => {
   // document.head.appendChild(scrip2)
   nextTick(render)
   window.Oviz.event.on('data-loading-failed', () => {
-    failed.value = true
-    emit('error')
+    isOvizError.value = true
+    emit('error', { type: 'data-loading-failed' })
   })
 })
 
-onBeforeUnmount(() => {
-  window.Oviz.event.remove('data-loading-failed')
-})
+onBeforeUnmount(() => { window.Oviz.event.remove('data-loading-failed') })
 
 // const update = async () => {
 //   const { w, h } = boxSize.value
@@ -136,7 +135,8 @@ defineExpose({ render, setSize })
       <div class="sx-2 mb-2">
         <slot name="top-right-toolbox"></slot>
         <!-- <n-button v-if="options.showSettingButton" type="primary" @click="visible = !visible" :disabled="isEmpty(editorConf) || failed"> -->
-        <n-button v-if="options.showSettingButton" type="primary" @click="visible = !visible" :disabled="failed">
+        <n-button v-if="options.showSettingButton" type="primary" @click="isOvizEditorVisible = !isOvizEditorVisible"
+          :disabled="isOvizError">
           <i-ci-settings class="text-1rem mr-1" />
           <span>设置</span>
         </n-button>
