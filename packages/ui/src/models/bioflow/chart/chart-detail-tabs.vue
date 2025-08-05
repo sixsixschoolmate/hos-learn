@@ -3,7 +3,7 @@ import { BrMarkdownViewer } from '@bios/ui-br'
 import { hashableTabRef } from '@bios/utils/vue'
 import ChartFileKeyTable from './components/chart-file-key-table.vue'
 import ChartReferences from './components/chart-references.vue'
-import { ChartUnifiedBrowser, type ChartBrowserOptions } from '@bios/charts/chart-browsers'
+import { ChartUnifiedBrowser } from '@bios/charts/chart-browsers'
 
 defineProps<{ record: BChart; api: ApiType<BChart> }>()
 const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)

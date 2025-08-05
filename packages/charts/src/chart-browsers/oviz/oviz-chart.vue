@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import OvizVisualizer from './oviz-visualizer.vue'
-import type { ChartBrowserOptions } from '../types'
-import { saveOvizSVG } from './utils'
-import { usePreRender } from './loader'
+import { usePreRender } from './utils/prerender'
+import { saveOvizSVG } from './utils/saver'
 
 const props = defineProps<{
   ovid: string;

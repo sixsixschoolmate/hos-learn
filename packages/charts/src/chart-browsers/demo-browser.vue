@@ -1,6 +1,5 @@
 <script lang="ts">
 import { getRandomString } from "@bios/utils/random"
-import type { ChartBrowserOptions } from './types'
 
 type ChartComponentCommon = {
   render: () => void;

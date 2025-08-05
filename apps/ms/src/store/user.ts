@@ -1,4 +1,3 @@
-import 'pinia-plugin-persist'
 import { defineStore } from 'pinia'
 import { axios, userApi } from '../api'
 
@@ -59,16 +58,10 @@ export const useCurrentUserStore = defineStore(
     }
   },
   {
-    // @ts-ignore
     persist: {
-      enabled: true,
-      strategies: [
-        {
-          key: 'bios-current-user',
-          storage: localStorage,
-          paths: ['token', 'user'],
-        },
-      ],
+      key: 'bios-current-user',
+      storage: localStorage,
+      pick: ['token', 'user'],
     },
   }
 )

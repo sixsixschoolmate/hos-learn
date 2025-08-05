@@ -8,12 +8,9 @@
     "./css": "./src/css.ts",
     "./date": "./src/date.ts",
     "./exjs": "./src/exjs.ts",
-    "./random": "./src/random.ts",
-    "./ast": "./src/ast.ts"
+    "./random": "./src/random.ts"
   },
   "dependencies": {
-    "@babel/parser": "^7.28.0",
-    "@babel/types": "^7.28.2",
     "@bios/interfaces": "workspace:*"
   },
   "scripts": {}

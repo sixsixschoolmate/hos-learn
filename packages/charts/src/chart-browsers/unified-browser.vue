@@ -6,7 +6,6 @@
  */
 import { ref, watch } from 'vue'
 import type { ApiType } from '@bios/interfaces/apiset'
-import type { ChartBrowserOptions } from './types'
 import ChartDemoBrowser from './demo-browser.vue'
 
 interface Props {

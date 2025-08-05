@@ -2,7 +2,6 @@
 import { omit } from 'lodash'
 import { computed, nextTick, ref } from 'vue'
 import { exportTreeAsPng } from './utils'
-import type { ChartBrowserOptions } from '../../chart-browsers/types'
 import type { TargetTreeOptions } from './types'
 import TargetTreeCore from './target-tree-core.vue'
 

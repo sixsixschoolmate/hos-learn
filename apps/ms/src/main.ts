@@ -2,6 +2,7 @@ import 'virtual:uno.css'
 import './style.css'
 import '@bios/interfaces/globals'
 import './bios-typed'
+import '@bios/charts'
 
 import App from './App.vue'
 import { createApp } from 'vue'
@@ -18,7 +19,9 @@ const router = createRouter({
 app.use(router)
 
 import { createPinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
 app.use(pinia)
 
 import { useMonacoEditor } from '@bios/ui-br'

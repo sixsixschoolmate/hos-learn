@@ -1,13 +1,12 @@
 <script lang="ts">
 import { debounce, isEmpty } from 'lodash'
 import { ref, watch, onMounted, nextTick, computed, onBeforeUnmount } from 'vue'
-import { px } from '@bios/utils/css'
+import css from '@bios/utils/css'
 // import OvizEditor from './editor.vue'
 // import { OvizEditorType } from './editor'
-import { useResize } from './use-resize'
+import { useResize } from './utils/resize'
+import { ScriptAST } from './utils/ast'
 // import TextEditor from './comps/TextEditor.vue'
-import { ScriptAST } from '@bios/utils/ast'
-import type { ChartBrowserOptions } from '../types'
 </script>
 
 <script setup lang="ts">
@@ -118,7 +117,7 @@ onBeforeUnmount(() => { window.Oviz.event.remove('data-loading-failed') })
 // }
 
 const styles = computed<StyleDataSet>(() => ({
-  toolbox: { top: `-${px(props.options.toolboxOuterOffset)}` },
+  toolbox: { top: `-${css.px(props.options.toolboxOuterOffset)}` },
   containerd: { justifyContent: props.options.chartAlign },
   boxref: boxStyle.value,
 }))
