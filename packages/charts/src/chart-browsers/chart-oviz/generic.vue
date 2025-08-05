@@ -109,7 +109,7 @@ const styles = computed<StyleDataSet>(() => ({
 
 // Exposed Public Methods
 // getSvgSize: () => boxSize.value,
-defineExpose({ render, setSize })
+defineExpose({ render, setSize, getOvid: () => props.ovid })
 </script>
 
 <template>

@@ -8,10 +8,13 @@
     "./css": "./src/css.ts",
     "./date": "./src/date.ts",
     "./exjs": "./src/exjs.ts",
-    "./random": "./src/random.ts"
+    "./random": "./src/random.ts",
+    "./dom": "./src/dom.ts"
   },
   "dependencies": {
-    "@bios/interfaces": "workspace:*"
+    "@bios/interfaces": "workspace:*",
+    "save-svg-as-png": "^1.4.17"
   },
-  "scripts": {}
+  "scripts": {},
+  "devDependencies": {}
 }

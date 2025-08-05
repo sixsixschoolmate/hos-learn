@@ -5,11 +5,13 @@ import BaseViewer from './generic.vue'
 import { usePreRender } from './utils/prerender'
 import { useDemoData } from '../utils/use-demo-data'
 
-const props = defineProps<{
-  ovid: string;
+const props = withDefaults(defineProps<{
   chart: BChart;
   options: ChartOptions
-}>()
+  ovid?: () => string;
+}>(), {
+  ovid: () => 'OVIZ_' + Math.random().toString(36).substring(2, 10).toUpperCase()
+})
 
 const emit = defineEmits<{
   (e: 'setup', _1: any): void
@@ -63,7 +65,7 @@ const styles = computed(() => ({
 }))
 
 const setSize = (w?: number, h?: number) => { el.value?.setSize(w, h) }
-defineExpose({ renderAsyc, setSize })
+defineExpose({ renderAsyc, setSize, getOvid: () => el.value?.getOvid() })
 </script>
 
 <template>
@@ -76,14 +78,14 @@ defineExpose({ renderAsyc, setSize })
         <BrTooltip v-if="options.showDemoDataDownloadButton" content="下载当前选择的示例数据集到本地">
           <n-button :disabled="isOvizError" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
         </BrTooltip>
+        <slot name="left-toolbox"></slot>
       </div>
-      <slot name="left-toolbox" :chart="chart"></slot>
     </div>
     <!-- 每次调用 preRender 会重新渲染和挂载 OvizVisualizer 节点 -->
     <template v-if="prepared">
-      <BaseViewer ref="el" :ovid="ovid" :data="chart" :options="options" @setup="onSetup" @error="onError">
+      <BaseViewer ref="el" :ovid="ovid()" :data="chart" :options="options" @setup="onSetup" @error="onError">
         <template #right-toolbox>
-          <slot name="right-toolbox" :chart="chart"></slot>
+          <slot name="right-toolbox"></slot>
         </template>
       </BaseViewer>
     </template>

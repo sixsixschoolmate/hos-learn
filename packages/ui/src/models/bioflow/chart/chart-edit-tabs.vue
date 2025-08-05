@@ -19,8 +19,6 @@ const props = defineProps<{
 const origin = cloneDeep(props.chart)
 const chart = ref(cloneDeep(props.chart))
 const tabValue = hashableTabRef('base', 'bios-chart-edit-active-tab')
-if (tabValue.value === 'coder' && props.chart.category === 'vue') { tabValue.reset() }
-
 
 const baseRef = ref()
 const fkRef = ref()
@@ -38,6 +36,12 @@ const save = async () => {
   Object.assign(origin, res)
   chart.value = res
 }
+
+const isSavable = computed(() => {
+  if (tabValue.value === 'containers') return false
+  if (chart.value.category === 'vue' && tabValue.value === 'coder') return false
+  return true
+})
 
 // DemoDataManager.FileDetailButton 组件弹出文本编辑框时不触发按键保存
 const showDemoFileModal = ref(false)
@@ -60,12 +64,15 @@ onKeyStroke('s', e => {
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
       <DemoDataManager ref="demoRef" :chart="chart" v-model:show-file-modal="showDemoFileModal" />
     </n-tab-pane>
-    <template v-if="chart.category === 'default'">
-      <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
-        <OvizChartCoder ref="coderRef" :chart="chart" />
-      </n-tab-pane>
-    </template>
-    <template v-if="tabValue !== 'containers'" #suffix>
+    <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
+      <template v-if="chart.category === 'default'">
+        <OvizChartCoder ref="coderRef" :chart="chart" :api="api" />
+      </template>
+      <n-alert v-else type="warning" show-icon>
+        该图表类型不支持代码编辑。
+      </n-alert>
+    </n-tab-pane>
+    <template v-if="isSavable" #suffix>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
         <n-button type="primary" class="w-80px" @click="save">保存</n-button>
       </BrTooltip>
