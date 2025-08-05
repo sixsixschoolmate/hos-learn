@@ -8,7 +8,6 @@ import ChartBaseEditor from './components/chart-base-editor.vue'
 import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
 import { DemoDataManager } from './demo-data-manager'
 import OvizChartCoder from './coder/oviz-chart-coder.vue'
-import VueChartCoder from './coder/vue-chart-coder.vue'
 
 const props = defineProps<{
   record: BChart;
@@ -60,14 +59,11 @@ onKeyStroke('s', e => {
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
       <DemoDataManager ref="demoRef" :chart="record" v-model:show-file-modal="showDemoFileModal" />
     </n-tab-pane>
-    <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
-      <template v-if="record.category === 'default'">
+    <template v-if="record.category === 'default'">
+      <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
         <OvizChartCoder ref="coderRef" :chart="record" />
-      </template>
-      <template v-else-if="record.category === 'vue'">
-        <VueChartCoder ref="coderRef" :chart="record" />
-      </template>
-    </n-tab-pane>
+      </n-tab-pane>
+    </template>
     <template v-if="tabValue !== 'containers'" #suffix>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
         <n-button type="primary" class="w-80px" @click="save">保存</n-button>
