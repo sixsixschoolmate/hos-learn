@@ -1,0 +1,3 @@
+[submodule "externs/crux"]
+	path = externs/crux
+	url = https://git.byoryn.cn/ms/crux
