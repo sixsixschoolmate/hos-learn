@@ -5,7 +5,7 @@ import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../../data-tag'
 import { diffObjects } from '@bios/utils/exjs'
 
-const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', "category"]
+const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', "category", "vchart_uuid"]
 const CATEGORY_OPTIONS = [
   { label: 'Oviz可视化组件', value: 'default' },
   { label: '内置可视化组件', value: 'vue' }
@@ -17,6 +17,12 @@ const emit = defineEmits<{ (e: 'update:record', record: BChart): void }>()
 const origin = pick(props.record, ALLOWED_FIELDS)
 const record = ref(cloneDeep(props.record))
 watch(record, r => emit('update:record', { ...props.record, ...r }), { deep: true })
+watch(() => record.value.category, () => { record.value.name = "" })
+
+const vueChartOptions = Object.values(BIOS.vueChartLoaders).map(({ meta }) => ({
+  label: `${meta.name} (${meta.uuid})`,
+  value: meta.uuid
+}))
 
 const formRules = {}
 const formRef = ref<InstanceType<typeof NForm>>()
@@ -36,14 +42,8 @@ defineExpose({ validate, getValidatedData })
 <template>
   <n-form ref="formRef" :model="record" :rules="formRules" label-placement="left" :label-width="130">
     <n-form-item label="名称" path="name">
-      <BrSugguestiveInput>
+      <BrSugguestiveInput note="名称仅由字母、数字、下划线_组成, 且不能以数字开头, 建议格式: MyChartName">
         <n-input v-model:value="record.name" placeholder="输入名称" />
-        <template #note>
-          名称仅由字母、数字、下划线_组成, 且不能以数字开头, 建议格式: MyChartName
-          <span v-if="record.category !== 'default'" class="text-red-500">
-            (警告: 此组件为非 Oviz 组件，修改组件名称可能导致图表无法正常渲染！)
-          </span>
-        </template>
       </BrSugguestiveInput>
     </n-form-item>
     <n-form-item label="简要描述" path="description">
@@ -56,6 +56,9 @@ defineExpose({ validate, getValidatedData })
     </n-form-item>
     <n-form-item label="组件类型" path="category">
       <n-select v-model:value="record.category" :options="CATEGORY_OPTIONS" placeholder="选择组件类型" />
+    </n-form-item>
+    <n-form-item v-if="record.category === 'vue'" label="内置组件" path="vchart_uuid">
+      <n-select v-model:value="record.vchart_uuid" :options="vueChartOptions" placeholder="选择内置组件" />
     </n-form-item>
     <n-form-item label="标签" path="tags">
       <DataTagSelector v-model:value="record.tags" :items="tagOptions" />

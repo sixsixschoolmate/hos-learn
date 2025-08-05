@@ -7,7 +7,7 @@
   "created_at": 1751345502360,
   "updated_at": 1751345502366,
   "name": "PhyloTree",
-  "script": "/// @component name=\"EditText\"\n\nphylocanvas.gl/target-tree",
+  "script": "",
   "template": "",
   "editor": "",
   "demodata": [
@@ -101,5 +101,6 @@
       "required": false,
       "accept": ".json,.txt"
     }
-  ]
+  ],
+  "vchart_uuid": "12e09fdc-9fba-4eef-a390-25c97e89f53a"
 }

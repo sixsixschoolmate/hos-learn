@@ -20,6 +20,7 @@ declare global {
     components: BChartComponent[]
     filekeys: BChartFileKey[]
     category: 'default' | 'vue'
+    vchart_uuid: string
   }
 }
 

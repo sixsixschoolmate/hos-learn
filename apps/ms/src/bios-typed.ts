@@ -42,10 +42,13 @@ declare global {
     // useUserStore: () => UserStoreType
 
     /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
-    vueChartLoaders: Record<string, () => AnyType>
-
-    /** 一般 Vue Chart 组件会定义一些属性用来获取绘图需要的数据，此方法用来设置这些属性值 */
-    vueChartTransfers: Record<string, (...args: AnyType[]) => AnyType>
+    vueChartLoaders: {
+      [vchart_uuid: string]: {
+        meta: { name: string; uuid: string }
+        getVueComponent: () => AnyType
+        formatDemoDataSet: (_1: BDemoDataItem['datasets']) => { [prop: string]: () => AnyType }
+      }
+    }
   } & BIOSConfData
 
   interface Window {

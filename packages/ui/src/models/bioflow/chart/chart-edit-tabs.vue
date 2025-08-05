@@ -8,6 +8,7 @@ import ChartBaseEditor from './components/chart-base-editor.vue'
 import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
 import { DemoDataManager } from './demo-data-manager'
 import OvizChartCoder from './coder/oviz-chart-coder.vue'
+import VueChartCoder from './coder/vue-chart-coder.vue'
 
 const props = defineProps<{
   record: BChart;
@@ -62,6 +63,9 @@ onKeyStroke('s', e => {
     <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
       <template v-if="record.category === 'default'">
         <OvizChartCoder ref="coderRef" :chart="record" />
+      </template>
+      <template v-else-if="record.category === 'vue'">
+        <VueChartCoder ref="coderRef" :chart="record" />
       </template>
     </n-tab-pane>
     <template v-if="tabValue !== 'containers'" #suffix>

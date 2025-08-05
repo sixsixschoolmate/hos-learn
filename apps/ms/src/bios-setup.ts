@@ -16,7 +16,6 @@ export const useBiosSetup = (custom: BIOSConfData) => {
     navi: BiosNaviUtils,
     $message: null as any,
     vueChartLoaders: {},
-    vueChartTransfers: {},
     useThemeStore,
     useCurrentUserStore,
     reload: () => {

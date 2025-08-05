@@ -44,10 +44,11 @@ const setSize = (w?: number, h?: number) => {
 }
 
 //- vue chart -//
-const vueChartComponent = isVueChart.value ? BIOS.vueChartLoaders[chart.value.name]() : undefined
-const vueChartTransfer = isVueChart.value ? BIOS.vueChartTransfers[chart.value.name] : undefined
+
+const vueChartComponent = isVueChart.value ? BIOS.vueChartLoaders[chart.value.vchart_uuid].getVueComponent() : undefined
+const formatDemoDataset = isVueChart.value ? BIOS.vueChartLoaders[chart.value.vchart_uuid].formatDemoDataSet : undefined
 const vueChartProps = computed(() => ({
-  ...(vueChartTransfer ? vueChartTransfer(activeDemoData.value.datasets) : {}),
+  ...(formatDemoDataset ? formatDemoDataset(activeDemoData.value.datasets) : {}),
   browserOptions: props.options
 }))
 watch(activedemoDataIndex, () => vueChartRef.value?.render()) // 示例数据集变化时重新渲染图表浏览器
