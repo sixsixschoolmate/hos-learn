@@ -5,7 +5,7 @@ const UUID = '12e09fdc-9fba-4eef-a390-25c97e89f53a'
 
 export const register = () => {
   BIOS.vueChartLoaders[UUID] = {
-    meta: { name: 'Pathogen Strain Tree', uuid: UUID },
+    meta: { name: 'Pathogen Target Tree', uuid: UUID },
     getVueComponent: () => defineAsyncComponent(() => import('./target-tree.vue')),
     formatDemoDataSet: (dataSetList: BDemoDataItem['datasets']) => {
       return {
