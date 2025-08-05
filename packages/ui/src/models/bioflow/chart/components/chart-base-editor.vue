@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { NForm } from 'naive-ui'
 import { cloneDeep, pick } from 'lodash'
+import { diffObjects, isValidJsVariableName } from '@bios/utils/exjs'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../../data-tag'
-import { diffObjects } from '@bios/utils/exjs'
 
 const ALLOWED_FIELDS = ['name', 'description', 'document', 'tags', "category", "vchart_uuid"]
 const CATEGORY_OPTIONS = [
@@ -24,8 +24,21 @@ const vueChartOptions = Object.values(BIOS.vueChartLoaders).map(({ meta }) => ({
   value: meta.uuid
 }))
 
-const formRules = {}
 const formRef = ref<InstanceType<typeof NForm>>()
+const formRules = {
+  name: {
+    required: true,
+    validator(_rule: unknown, value: string) {
+      if (!value) return new Error('名称不能为空')
+      if (!isValidJsVariableName(value)) return new Error('名称不合法')
+      return true
+    },
+  },
+  category: {
+    required: true,
+    message: '请选择组件类型',
+  },
+}
 
 const validate = async () => {
   if (!formRef.value) return false
