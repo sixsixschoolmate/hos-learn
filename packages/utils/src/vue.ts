@@ -62,7 +62,11 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
 
   watch(tabRef, change, { immediate: true })
 
-  return tabRef
+  const reset = () => {
+    tabRef.value = defaultValue
+  }
+  Object.defineProperty(tabRef, 'reset', { value: reset })
+  return tabRef as Ref<string> & { reset: typeof reset }
 }
 
 /** 从 URL 查询参数中提取资源主键 */
