@@ -1,9 +1,7 @@
 import type { HTMLAttributes, VNode } from 'vue'
 
-export type KeyType = string | number
-
 export type MenuOption = {
-  key: KeyType
+  key: string
   /** 展示为一条分隔线 */
   type?: 'divider'
   attrs?: HTMLAttributes

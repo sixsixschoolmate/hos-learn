@@ -1,12 +1,12 @@
 import IModule from '~icons/bx/unite'
 import IChart from '~icons/material-symbols/pie-chart'
+import IChartpreload from '~icons/akar-icons/javascript-fill'
 // import ISummary from '~icons/lets-icons/stat'
 // import IPipeline from '~icons/ph/tree-structure-thin'
 // import ITask from '~icons/arcticons/carreport'
 // import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
 // import IHelpDoc from '~icons/mdi/cast-tutorial'
 // import IChartcomponent from '~icons/fluent-mdl2/web-components'
-// import IChartpreload from '~icons/akar-icons/javascript-fill'
 // import IMore from '~icons/mingcute/more-1-line'
 // import IVdplugin from '~icons/octicon/workflow-24'
 // import MdiCloudOutline from '~icons/mdi/cloud-outline'
@@ -45,7 +45,7 @@ export const dataMenuOptions = [
   gen('MODULE', IModule),
   // gen('pipelines', IPipeline),
   gen('CHART', IChart, [
-    // gen('chartPreloads', IChartpreload),
+    gen('CHART_PRELOAD', IChartpreload),
     // gen('chartComponents', IChartcomponent),
     // gen('chartInputAdapters', IVdplugin),
   ]),

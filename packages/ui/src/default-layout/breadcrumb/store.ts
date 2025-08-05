@@ -19,6 +19,7 @@ export const useBreadcrumbStore = defineStore('site-breadcrumb', () => {
     items.value = vals.map(v => (typeof v === 'string' ? { title: v, route: '' } : v))
     document.title = title.value
     key.value = Object.keys(confdata).find(k => {
+      // FIXME 这里的判断不优雅！
       return confdata[k].label === items.value[0]?.title
     })!
   }
