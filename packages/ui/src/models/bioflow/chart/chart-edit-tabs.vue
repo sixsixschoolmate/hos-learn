@@ -11,15 +11,15 @@ import OvizChartCoder from './coder/oviz-chart-coder.vue'
 
 
 const props = defineProps<{
-  record: BChart;
+  chart: BChart;
   tags: BDataTag[];
   api: ApiType<BChart>;
 }>()
 
-const origin = cloneDeep(props.record)
-const record = ref(cloneDeep(props.record))
+const origin = cloneDeep(props.chart)
+const chart = ref(cloneDeep(props.chart))
 const tabValue = hashableTabRef('base', 'bios-chart-edit-active-tab')
-if (tabValue.value === 'coder' && props.record.category === 'vue') { tabValue.reset() }
+if (tabValue.value === 'coder' && props.chart.category === 'vue') { tabValue.reset() }
 
 
 const baseRef = ref()
@@ -33,13 +33,13 @@ const save = async () => {
   if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
   delta = diffObjects(pick(origin, Object.keys(delta)), delta)
   if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
-  const res = await BIOS.await(() => props.api.update(record.value.id, delta))
+  const res = await BIOS.await(() => props.api.update(chart.value.id, delta))
   BIOS.$message.success("保存成功")
   Object.assign(origin, res)
-  record.value = res
+  chart.value = res
 }
 
-// DemoDataManager.FileDetailButton组件弹出文本编辑框时不触发按键保存
+// DemoDataManager.FileDetailButton 组件弹出文本编辑框时不触发按键保存
 const showDemoFileModal = ref(false)
 onKeyStroke('s', e => {
   if ((e.ctrlKey || e.metaKey) && !showDemoFileModal.value) {
@@ -52,17 +52,17 @@ onKeyStroke('s', e => {
 <template>
   <n-tabs v-model:value="tabValue" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
-      <ChartBaseEditor ref="baseRef" :record="record" :tagOptions="props.tags" />
+      <ChartBaseEditor ref="baseRef" :record="chart" :tagOptions="props.tags" />
     </n-tab-pane>
     <n-tab-pane name="filekeys" tab="输入接口" display-directive="show">
-      <ChartFileKeyEditor ref="fkRef" :value="record.filekeys" />
+      <ChartFileKeyEditor ref="fkRef" :value="chart.filekeys" />
     </n-tab-pane>
     <n-tab-pane name="demodata" tab="示例数据集" display-directive="show">
-      <DemoDataManager ref="demoRef" :chart="record" v-model:show-file-modal="showDemoFileModal" />
+      <DemoDataManager ref="demoRef" :chart="chart" v-model:show-file-modal="showDemoFileModal" />
     </n-tab-pane>
-    <template v-if="record.category === 'default'">
+    <template v-if="chart.category === 'default'">
       <n-tab-pane name="coder" tab="绘图代码" display-directive="show">
-        <OvizChartCoder ref="coderRef" :chart="record" :api="api" />
+        <OvizChartCoder ref="coderRef" :chart="chart" />
       </n-tab-pane>
     </template>
     <template v-if="tabValue !== 'containers'" #suffix>

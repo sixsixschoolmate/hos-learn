@@ -1,13 +1,17 @@
 <script lang="ts">
+/** 
+ * 基于 template & script & editor 渲染可视化浏览组件（含图片导出和设置菜单）
+ */
 import { debounce, isEmpty } from 'lodash'
 import css from '@bios/utils/css'
 import { ScriptAST } from './utils/ast'
+import { saveOvizSVG } from './utils/saver'
 </script>
 
 <script setup lang="ts">
 import { ref, watch, onMounted, nextTick, computed, onBeforeUnmount } from 'vue'
-import { OvizEditor, type OvizEditorType } from '../oviz-editor'
-import OvizTextEditor from './bricks/text-editor.vue'
+import { OvizEditor, type OvizEditorType } from './editor'
+import OvizTextEditor from './text-editor.vue'
 import { useResize } from './utils/resize'
 
 export interface Props {
@@ -20,7 +24,7 @@ export interface Props {
     editor?: string
   }
   /** 图表浏览器统一选项 */
-  options: ChartBrowserOptions
+  options: ChartOptions
 }
 
 const props = defineProps<Props>()
@@ -113,7 +117,12 @@ defineExpose({ render, setSize })
     <!-- 设置按钮以及紧靠其左侧的操作按钮 -->
     <div class="oviz-toolbox" :style="styles.toolbox">
       <div class="sx-2 mb-2">
-        <slot name="top-right-toolbox"></slot>
+        <!-- 在右侧靠前添加操作按钮 -->
+        <slot name="right-toolbox"></slot>
+        <n-button type="success" :disabled="isOvizError" @click="saveOvizSVG(ovid)">
+          <i-ic-outline-download class="text-1rem mr-1" />
+          <span>SVG</span>
+        </n-button>
         <n-button v-if="options.showSettingButton" type="primary" @click="isOvizEditorShown0 = !isOvizEditorShown0"
           :disabled="isSettingButtonDisabled">
           <i-ci-settings class="text-1rem mr-1" />

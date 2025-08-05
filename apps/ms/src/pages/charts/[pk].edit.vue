@@ -4,9 +4,9 @@ import { ChartEditTabs } from '@bios/ui/models'
 import { chartApi, dataTagApi } from '@/api'
 
 const { data: tags } = useRequest(dataTagApi.list)
-const { record } = useBlockedRetrieve(chartApi.retrieve, 'CHART', 'edit')
+const { record: chart } = useBlockedRetrieve(chartApi.retrieve, 'CHART', 'edit')
 </script>
 
 <template>
-  <ChartEditTabs v-if="record" :record="record" :tags="tags ?? []" :api="chartApi" />
+  <ChartEditTabs v-if="chart" :chart="chart" :tags="tags ?? []" :api="chartApi" />
 </template>

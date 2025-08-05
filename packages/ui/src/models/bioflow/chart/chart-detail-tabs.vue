@@ -3,16 +3,15 @@ import { BrMarkdownViewer } from '@bios/ui-br'
 import { hashableTabRef } from '@bios/utils/vue'
 import ChartFileKeyTable from './components/chart-file-key-table.vue'
 import ChartReferences from './components/chart-references.vue'
-import { ChartUnifiedBrowser } from '@bios/charts/chart-browsers'
+import { DemoChart } from '@bios/charts/chart-browsers'
 
 defineProps<{ record: BChart; api: ApiType<BChart> }>()
 const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)
 
-const chartBrowserOptions: ChartBrowserOptions = {
+const chartBrowserOptions: ChartOptions = {
   chartAlign: 'center',
   toolboxPosition: 'inner',
   toolboxOuterOffset: 50,
-  jit: true,
   keepSize: false,
   showSettingButton: true,
   showDemoDataSelectionButton: true,
@@ -28,7 +27,7 @@ const chartBrowserOptions: ChartBrowserOptions = {
       <div v-else>暂无介绍文档</div>
     </n-tab-pane>
     <n-tab-pane name="chart" tab="交互式图表" display-directive="show">
-      <ChartUnifiedBrowser :api="api" :chart="record" :browser-options="chartBrowserOptions" />
+      <DemoChart :chart="record" :options="chartBrowserOptions" />
     </n-tab-pane>
     <n-tab-pane name="inputs" tab="输入接口" display-directive="show">
       <ChartFileKeyTable :data="record.filekeys" />

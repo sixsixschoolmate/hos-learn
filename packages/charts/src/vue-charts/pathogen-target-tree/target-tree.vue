@@ -7,7 +7,7 @@ import TargetTreeCore from './target-tree-core.vue'
 
 const props = defineProps<TargetTreeOptions & {
   subtaskId?: number
-  browserOptions: ChartBrowserOptions
+  browserOptions: ChartOptions
 }>()
 const emit = defineEmits<{
   (e: 'setup', _1: any): void
