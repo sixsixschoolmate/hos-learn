@@ -45,7 +45,6 @@ const isSettingButtonDisabled = computed(() => isEmpty(editorConf.value) || isOv
 const isOvizEditorShown = computed(() => isOvizEditorShown0.value && !isOvizError.value)
 const onUpdateOvizEditorConf = async () => {
   const { w, h } = boxSize.value
-  console.log(111, boxSize.value)
   await resize()
   if (props.options.keepSize) setSize(w, h)
 }
