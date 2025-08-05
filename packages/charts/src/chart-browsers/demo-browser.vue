@@ -10,7 +10,7 @@ type ChartComponentCommon = {
 <script setup lang="ts">
 import { BrTooltip } from "@bios/ui-br"
 import OvizChart from './oviz/oviz-chart.vue'
-import { useDemoData } from './use-demo-data'
+import { useDemoData } from './utils/use-demo-data'
 
 const props = defineProps<{
   chart: BChart
