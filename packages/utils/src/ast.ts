@@ -46,9 +46,12 @@ export class ScriptAST {
     return []
   }
 
-  replaceComp(): string {
-    if (this.hasComps())
-      return this.code.slice(0, this.compsNode!.start!) + 'components: window.oviz.$components' + this.code.slice(this.compsNode!.end!)
-    return this.code.slice(0, this.argumentNode.start! + 1) + 'components: window.oviz.$components,' + this.code.slice(this.argumentNode.start! + 1)
+  replaceComp(options?: { globalComponentSet?: string }): string {
+    const s = `components: ${options?.globalComponentSet ?? 'window.oviz.$components'}`
+    if (this.hasComps()) {
+      return this.code.slice(0, this.compsNode!.start!) + s + this.code.slice(this.compsNode!.end!)
+    } else {
+      return this.code.slice(0, this.argumentNode.start! + 1) + s + ',' + this.code.slice(this.argumentNode.start! + 1)
+    }
   }
 }

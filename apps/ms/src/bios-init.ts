@@ -54,6 +54,7 @@ export const useBiosData = (custom: BiosCustomDataType) => {
     $components: {},
     $editors: {},
     $useCurrentUserStore: useCurrentUserStore,
+    $useThemeStore: useThemeStore,
   }
 
   return { alive, loading }

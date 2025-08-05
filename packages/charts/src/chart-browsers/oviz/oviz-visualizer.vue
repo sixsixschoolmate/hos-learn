@@ -1,7 +1,6 @@
-<script setup lang="ts">
+<script lang="ts">
 import { debounce, isEmpty } from 'lodash'
 import { ref, watch, onMounted, nextTick, computed, onBeforeUnmount } from 'vue'
-
 import { px } from '@bios/utils/css'
 // import OvizEditor from './editor.vue'
 // import { OvizEditorType } from './editor'
@@ -9,24 +8,27 @@ import { useResize } from './use-resize'
 // import TextEditor from './comps/TextEditor.vue'
 import { ScriptAST } from '@bios/utils/ast'
 import type { ChartBrowserOptions } from '../types'
+</script>
 
-const themeStore = BIOS.useThemeStore()
-
+<script setup lang="ts">
 export interface Props {
+  /** Oviz Visualizer DOM 挂载点 */
   ovid: string
+  /** 绘图代码 */
   data: {
     template: string
     script: string
     editor?: string
   }
+  /** 图表浏览器统一选项 */
   options: ChartBrowserOptions
-  showSettingButton?: boolean
 }
 const props = defineProps<Props>()
-const options = computed(() => Object.assign({
-  showSettingButton: true
-} as ChartBrowserOptions, props.options))
-const emit = defineEmits(['setup', 'error'])
+const emit = defineEmits<{
+  (e: 'setup', ...args: AnyType[]): void
+  (e: 'error'): void
+}>()
+
 // const sceneDict: SRecord<SBRecord> = {
 //   default: { setting: true },
 //   edit_report: { setting: false },
@@ -43,12 +45,13 @@ const visible = ref(false)
 
 const render = () => {
   let script = props.data.script;
-  if (isEmpty(script)) script = `function visualize(callback){Oviz.visualize({el:'#${props.ovid}',data:{}})}`
-  else {
-    const m = /Oviz.visualize\s*\(\s*{/.exec(script)
-    if (!m) throw new Error('没有找到 Oviz.visualize 函数')
-    const t = script.slice(m.index)
-    const s = m[0]
+  if (isEmpty(script)) {
+    script = `function visualize(callback){Oviz.visualize({el:'#${props.ovid}',data:{}})}`
+  } else {
+    const res = /Oviz.visualize\s*\(\s*{/.exec(script)
+    if (!res) throw new Error('[0xde15] Oviz.visualize 函数调用未找到，无法渲染图表')
+    const t = script.slice(res.index)
+    const s = res[0]
     // visualize 有两种调用方式
     if (!/root\s*:\s*new/.test(t) && !/template\s*:/.test(t)) {
       script = script.replace(s, `${s}\ntemplate,`)
@@ -65,32 +68,30 @@ const render = () => {
   const content = `${template}\n${props.data.editor ?? ""}\n${script}\nreturn visualize`
   const visualize = new Function(content)()
   visualize(
-    async (...args: any[]) => {
+    async (...args: AnyType[]) => {
       isSetup.value = true
       // editorConf.value = args[0]
       await resize()
       failed.value = false
       emit('setup', args)
     },
-    {
-      theme: themeStore.theme,
-    }
+    { theme: themeStore.theme }
   )
 }
 
 // 防抖：只有改的够快，就不会连续触发渲染
-const debouncedRender = debounce(render, 500)
+const debRender = debounce(render, 500)
 watch([
   () => props.data.template,
   () => props.data.script,
   () => props.data.editor
 ], () => {
-  if (props.options.jit ?? true) { debouncedRender() }
+  if (props.options.jit) { debRender() }
 })
 
 // 切换全局主题时自动重绘图形
-// const themeStore = useThemeStore()
-// watch(() => themeStore.theme, render)
+const themeStore = window.oviz.$useThemeStore()
+watch(() => themeStore.theme, render)
 
 // 页面初始化时绘制一次图形
 onMounted(() => {
@@ -106,6 +107,7 @@ onMounted(() => {
     emit('error')
   })
 })
+
 onBeforeUnmount(() => {
   window.Oviz.event.remove('data-loading-failed')
 })
@@ -116,23 +118,22 @@ onBeforeUnmount(() => {
 //   if (props.options.keepSize) setSize(w, h)
 // }
 
-defineExpose({
-  getSvgSize: () => boxSize.value,
-  render,
-  setSize,
-})
-
-const styles = computed(() => ({
-  toolbox: {
-    top: `-${px(props.options.toolboxOuterOffset)}`
-  }
+const styles = computed<StyleDataSet>(() => ({
+  toolbox: { top: `-${px(props.options.toolboxOuterOffset)}` },
+  containerd: { justifyContent: props.options.chartAlign },
+  boxref: boxStyle.value,
 }))
+
+// Exposed Public Methods
+// getSvgSize: () => boxSize.value,
+defineExpose({ render, setSize })
 </script>
 
 <template>
-  <div class="relative">
-    <div :style="styles.toolbox" class="absolute top-0 right-0 flex flex-col items-end space-y-2 z-1">
-      <div class="space-x-2">
+  <div class="oviz">
+    <!-- 设置按钮以及紧靠其左侧的操作按钮 -->
+    <div class="oviz-toolbox" :style="styles.toolbox">
+      <div class="sx-2 mb-2">
         <slot name="top-right-toolbox"></slot>
         <!-- <n-button v-if="options.showSettingButton" type="primary" @click="visible = !visible" :disabled="isEmpty(editorConf) || failed"> -->
         <n-button v-if="options.showSettingButton" type="primary" @click="visible = !visible" :disabled="failed">
@@ -142,8 +143,9 @@ const styles = computed(() => ({
       </div>
       <!-- <OvizEditor :visible="visible && !failed" :config="editorConf" @update="update" /> -->
     </div>
-    <div class="flex" :style="{ overflowX: 'auto', justifyContent: options.chartAlign }">
-      <div ref="boxRef" :id="ovid" :style="boxStyle"></div>
+    <!-- 图形 -->
+    <div class="oviz-container" :style="styles.containerd">
+      <div ref="boxRef" :id="ovid" :style="styles.boxref"></div>
     </div>
     <!-- <TextEditor /> -->
   </div>
@@ -162,5 +164,22 @@ const styles = computed(() => ({
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
+}
+
+.oviz {
+  .oviz-toolbox {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 1;
+  }
+
+  .oviz-container {
+    display: flex;
+    overflow-x: auto;
+  }
 }
 </style>

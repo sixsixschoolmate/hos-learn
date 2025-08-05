@@ -5,17 +5,18 @@ import ChartFileKeyTable from './components/chart-file-key-table.vue'
 import ChartReferences from './components/chart-references.vue'
 import { ChartUnifiedBrowser, type ChartBrowserOptions } from '@bios/charts/chart-browsers'
 
-type M = BChart
-defineProps<{ record: M; api: ApiType<M> }>()
+defineProps<{ record: BChart; api: ApiType<BChart> }>()
 const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)
 
 const chartBrowserOptions: ChartBrowserOptions = {
-  scene: "DEFAULT",
   chartAlign: 'center',
   toolboxPosition: 'inner',
   toolboxOuterOffset: 50,
   jit: true,
   keepSize: false,
+  showSettingButton: true,
+  showDemoDataSelectionButton: true,
+  showDemoDataDownloadButton: true
 }
 </script>
 

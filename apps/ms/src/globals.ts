@@ -59,6 +59,7 @@ declare global {
       // $axios?: AxiosInstance
       // $userApi?: UserApi
       $useCurrentUserStore: () => CurrentUserStoreType
+      $useThemeStore: () => ThemeStoreType
     }
     // Oviz 绘图支持挂载的全局包
     /** Oviz 包的挂载点 */

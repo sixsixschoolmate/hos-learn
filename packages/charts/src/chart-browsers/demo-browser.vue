@@ -1,7 +1,6 @@
 <script lang="ts">
 import { getRandomString } from "@bios/utils/random"
 import type { ChartBrowserOptions } from './types'
-import { SCENE_CONFS } from './scene'
 
 type ChartComponentCommon = { render: () => void; setSize: (width?: number, height?: number) => void }
 </script>
@@ -21,7 +20,6 @@ const emit = defineEmits<{ (e: 'setup'): void; (e: 'error'): void }>();
 
 const chart = ref(cloneDeep(props.chart))
 const isVueChart = computed(() => chart.value.category === 'vue')
-const sceneConf = SCENE_CONFS[props.options.scene]
 
 const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
 
@@ -92,10 +90,10 @@ defineExpose({ render, setSize })
           <!-- 示例数据集选择栏 -->
           <div class="absolute fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
             <BrTooltip content="选择预设的示例数据集用于绘图"
-              v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
+              v-if="options.showDemoDataSelectionButton && demoDataOptions.length > 0">
               <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
             </BrTooltip>
-            <BrTooltip v-if="sceneConf.showDownloadButton" content="下载当前选择的示例数据集到本地">
+            <BrTooltip v-if="options.showDemoDataDownloadButton" content="下载当前选择的示例数据集到本地">
               <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
             </BrTooltip>
           </div>
@@ -106,10 +104,10 @@ defineExpose({ render, setSize })
     <div v-else class="relative">
       <!-- 示例数据集选择栏 -->
       <div class="absolute fx-l sx-2 z-999" :style="styles.demoDataSelectionRow">
-        <BrTooltip content="选择预设的示例数据集用于绘图" v-if="sceneConf.showDemoDataSelectionButton && demoDataOptions.length > 0">
+        <BrTooltip content="选择预设的示例数据集用于绘图" v-if="options.showDemoDataSelectionButton && demoDataOptions.length > 0">
           <n-select v-model:value="activedemoDataIndex" :options="demoDataOptions" class="w-200px" />
         </BrTooltip>
-        <BrTooltip v-if="sceneConf.showDownloadButton" content="下载当前选择的示例数据集到本地">
+        <BrTooltip v-if="options.showDemoDataDownloadButton" content="下载当前选择的示例数据集到本地">
           <n-button :disabled="failed" @click="downloadActiveDemoData"><i-ic-outline-download /></n-button>
         </BrTooltip>
       </div>
