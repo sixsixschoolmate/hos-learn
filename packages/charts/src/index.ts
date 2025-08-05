@@ -1,2 +1,2 @@
-import './chart-browsers/global'
+import './chart-browsers/globals'
 export {}

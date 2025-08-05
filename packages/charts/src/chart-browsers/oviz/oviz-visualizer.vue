@@ -1,15 +1,15 @@
 <script lang="ts">
 import { debounce, isEmpty } from 'lodash'
-import { ref, watch, onMounted, nextTick, computed, onBeforeUnmount } from 'vue'
-import css from '@bios/utils/css'
-// import OvizEditor from './editor.vue'
-// import { OvizEditorType } from './editor'
-import { useResize } from './utils/resize'
 import { ScriptAST } from './utils/ast'
-// import TextEditor from './comps/TextEditor.vue'
+import css from '@bios/utils/css'
 </script>
 
 <script setup lang="ts">
+import { ref, watch, onMounted, nextTick, computed, onBeforeUnmount } from 'vue'
+import { OvizEditor, type OvizEditorType } from '../oviz-editor'
+import OvizTextEditor from './bricks/text-editor.vue'
+import { useResize } from './utils/resize'
+
 export interface Props {
   /** Oviz Visualizer DOM 挂载点 */
   ovid: string
@@ -35,13 +35,20 @@ const emit = defineEmits<{
 //   report: { setting: true },
 // }
 
-// const { boxRef, boxStyle, boxSize, resize, setSize } = useResize()
-const { boxRef, boxStyle, resize, setSize } = useResize()
+const { boxRef, boxStyle, boxSize, resize, setSize } = useResize()
 
 const isOvizSetup = ref(false)
 const isOvizError = ref(false)
-const isOvizEditorVisible = ref(false)
-// const editorConf = ref<OvizEditorType>()
+const isOvizEditorShown0 = ref(false)
+const editorConf = ref<OvizEditorType>()
+const isSettingButtonDisabled = computed(() => isEmpty(editorConf.value) || isOvizError.value)
+const isOvizEditorShown = computed(() => isOvizEditorShown0.value && !isOvizError.value)
+const onUpdateOvizEditorConf = async () => {
+  const { w, h } = boxSize.value
+  console.log(111, boxSize.value)
+  await resize()
+  if (props.options.keepSize) setSize(w, h)
+}
 
 const render = () => {
   let script = props.data.script;
@@ -70,7 +77,7 @@ const render = () => {
   visualize(
     async (...args: AnyType[]) => {
       isOvizSetup.value = true
-      // editorConf.value = args[0]
+      editorConf.value = args[0]
       await resize()
       isOvizError.value = false
       emit('setup', args)
@@ -110,11 +117,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => { window.Oviz.event.remove('data-loading-failed') })
 
-// const update = async () => {
-//   const { w, h } = boxSize.value
-//   await resize()
-//   if (props.options.keepSize) setSize(w, h)
-// }
+
 
 const styles = computed<StyleDataSet>(() => ({
   toolbox: { top: `-${css.px(props.options.toolboxOuterOffset)}` },
@@ -133,20 +136,19 @@ defineExpose({ render, setSize })
     <div class="oviz-toolbox" :style="styles.toolbox">
       <div class="sx-2 mb-2">
         <slot name="top-right-toolbox"></slot>
-        <!-- <n-button v-if="options.showSettingButton" type="primary" @click="visible = !visible" :disabled="isEmpty(editorConf) || failed"> -->
-        <n-button v-if="options.showSettingButton" type="primary" @click="isOvizEditorVisible = !isOvizEditorVisible"
-          :disabled="isOvizError">
+        <n-button v-if="options.showSettingButton" type="primary" @click="isOvizEditorShown0 = !isOvizEditorShown0"
+          :disabled="isSettingButtonDisabled">
           <i-ci-settings class="text-1rem mr-1" />
           <span>设置</span>
         </n-button>
       </div>
-      <!-- <OvizEditor :visible="visible && !failed" :config="editorConf" @update="update" /> -->
+      <OvizEditor :shown="isOvizEditorShown" :config="editorConf" @update="onUpdateOvizEditorConf" />
     </div>
     <!-- 图形 -->
     <div class="oviz-container" :style="styles.containerd">
       <div ref="boxRef" :id="ovid" :style="styles.boxref"></div>
     </div>
-    <!-- <TextEditor /> -->
+    <OvizTextEditor />
   </div>
 </template>
 

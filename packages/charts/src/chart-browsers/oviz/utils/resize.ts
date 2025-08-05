@@ -2,7 +2,7 @@ import { computed, nextTick, ref } from 'vue'
 import { px } from '@bios/utils/css'
 
 export function useResize() {
-  // const theme = useThemeStore()
+  // const themeStore = window.oviz.$useThemeStore()
   const boxRef = ref<HTMLElement>()
   const boxSize = ref({ w: 0, h: 0 })
   const boxStyle = computed(() => {
@@ -10,7 +10,7 @@ export function useResize() {
       width: `${boxSize.value.w}px`,
       height: `${boxSize.value.h}px`,
     }
-    // if (theme.keepLightCanvas) {
+    // if (themeStore.keepLightCanvas) {
     //   // d.backgroundColor = theme.isLightTheme ? '#fff' : '#e1e1e1'
     //   d.backgroundColor = '#fff'
     // }
@@ -18,7 +18,6 @@ export function useResize() {
   })
 
   const resize = async () => {
-    const MAX_HEIGHT = 700
     await nextTick()
     const svg = boxRef.value?.firstChild as SVGAElement
     if (svg) {
@@ -32,12 +31,13 @@ export function useResize() {
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
 
       const parent = boxRef.value!.parentElement!
-
-      if (h < MAX_HEIGHT) {
-        parent.style.height = px(Math.ceil(h) + 20)!
-      } else {
-        parent.style.height = `${MAX_HEIGHT}px`
-      }
+      parent.style.height = px(Math.ceil(h) + 20)!
+      // const MAX_HEIGHT = 700
+      // if (h < MAX_HEIGHT) {
+      //   parent.style.height = px(Math.ceil(h) + 20)!
+      // } else {
+      //   parent.style.height = `${MAX_HEIGHT}px`
+      // }
     }
   }
 

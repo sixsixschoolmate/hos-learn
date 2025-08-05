@@ -9,6 +9,7 @@
     "./vue-charts": "./src/vue-charts/index.ts"
   },
   "dependencies": {
+    "crux": "file:../../externs/crux",
     "@bios/interfaces": "workspace:*",
     "@bios/ui-br": "workspace:*",
     "@bios/utils": "workspace:*",
