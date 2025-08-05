@@ -40,5 +40,5 @@ const save = async () => {
       </n-upload-dragger>
     </n-upload>
   </BrSubmitCard>
-  <pre>{{ errors }}</pre>
+  <pre v-if="errors.length > 0">{{ errors }}</pre>
 </template>

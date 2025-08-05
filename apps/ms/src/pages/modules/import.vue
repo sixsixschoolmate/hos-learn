@@ -1,10 +1,7 @@
-<script lang="ts">
-BIOS.navi.setAction('MODULE', { label: "导入", key: "import" })
-</script>
-
 <script setup lang="ts">
 import { ModelDataImportCard } from '@bios/ui/models'
 import { moduleApi } from '@/api'
+BIOS.navi.setAction('MODULE', { label: "导入", key: "import" })
 </script>
 
 <template>
