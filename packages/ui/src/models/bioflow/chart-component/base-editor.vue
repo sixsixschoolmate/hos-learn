@@ -35,7 +35,7 @@ defineExpose({ validate, getValidatedData })
   <n-form ref="formRef" :model="record" :rules="formRules" label-placement="left" :label-width="130">
     <n-form-item label="名称" path="name">
       <BrSugguestiveInput note="创建后不能修改! 仅由字母、数字、下划线_组成, 且不能以数字开头, 建议格式: MyCpomponent">
-        <n-input v-model:value="record.name" placeholder="输入名称" />
+        <n-input v-model:value="record.name" placeholder="输入名称" :disabled="mode === 'edit'" />
       </BrSugguestiveInput>
     </n-form-item>
     <n-form-item label="简要描述" path="description">
