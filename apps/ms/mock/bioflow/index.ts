@@ -3,5 +3,6 @@ import { default as modules } from './modules'
 import { default as moduleContainers } from './module-containers'
 import { default as charts } from './charts'
 import { default as chartPreloads } from './chart-preloads'
+import { default as chartComponents } from './chart-components'
 
-export default [...dataTags, ...modules, ...charts, ...moduleContainers, ...chartPreloads]
+export default [...dataTags, ...modules, ...charts, ...moduleContainers, ...chartPreloads, ...chartComponents]

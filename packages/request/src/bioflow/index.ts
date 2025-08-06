@@ -6,6 +6,7 @@ import { default as getSubtaskApiSet } from './subtask'
 import { default as getDataTagApiSet } from './data-tag'
 import { default as getChartApiSet } from './chart'
 import { default as getChartPreloadApiSet } from './chart-preload'
+import { default as getChartComponentApiSet } from './chart-component'
 
 export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const moduleApi = getModuleApiSet(axios)
@@ -15,5 +16,15 @@ export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const dataTagApi = getDataTagApiSet(axios)
   const chartApi = getChartApiSet(axios)
   const chartPreloadApi = getChartPreloadApiSet(axios)
-  return { moduleApi, moduleContainerApi, graphApi, subtaskApi, dataTagApi, chartApi, chartPreloadApi }
+  const chartComponentApi = getChartComponentApiSet(axios)
+  return {
+    moduleApi,
+    moduleContainerApi,
+    graphApi,
+    subtaskApi,
+    dataTagApi,
+    chartApi,
+    chartPreloadApi,
+    chartComponentApi,
+  }
 }
