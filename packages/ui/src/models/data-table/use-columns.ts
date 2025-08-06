@@ -59,7 +59,13 @@ export const useNameColumn = <T extends BaseDataModel>(options: UseNameColumnOpt
       // 显示资源名称，鼠标悬停时显示描述信息，点击跳转到资源详情页
       // @ts-ignore
       const target = BIOS.site.$target
-      const vTitle = h(BrTooltip, { content: row.description }, { default: () => h('a', { href: `/${options.ckey}/${row.id}`, target }, row.name) })
+      const vTitle = h(
+        BrTooltip,
+        { content: row.description },
+        // () => h('a', { href: `/${options.ckey}/${row.id}`, target }, row.name)
+        // () => h(NText, { onClick: () => BIOS.open(`/${options.ckey}/${row.id}`) }, () => row.name)
+        () => row.name
+      )
       if (!options.poster?.enable) return vTitle
 
       //- Enable Poster -//
