@@ -3,8 +3,8 @@ import IChart from '~icons/material-symbols/pie-chart'
 import IChartpreload from '~icons/akar-icons/javascript-fill'
 import IChartcomponent from '~icons/fluent-mdl2/web-components'
 import IChartInputAdapter from '~icons/octicon/workflow-24'
+import IPipeline from '~icons/ph/tree-structure-thin'
 // import ISummary from '~icons/lets-icons/stat'
-// import IPipeline from '~icons/ph/tree-structure-thin'
 // import ITask from '~icons/arcticons/carreport'
 // import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
 // import IHelpDoc from '~icons/mdi/cast-tutorial'
@@ -42,13 +42,9 @@ export const dataMenuOptions = [
   divider,
   // gen('projects', IProject),
   // gen('modules', IModule, [gen('moduleimages', IDocker), gen('quickmodule', IModule), gen('fileformats', IFileformat)]),
-  gen('MODULE', IModule),
-  // gen('pipelines', IPipeline),
-  gen('CHART', IChart, [
-    gen('CHART_PRELOAD', IChartpreload),
-    gen('CHART_COMPONENT', IChartcomponent),
-    gen('CHART_INPUT_ADAPTER', IChartInputAdapter),
-  ]),
+  gen('MODULE', IModule, [gen('CHART_INPUT_ADAPTER', IChartInputAdapter)]),
+  gen('CHART', IChart, [gen('CHART_PRELOAD', IChartpreload), gen('CHART_COMPONENT', IChartcomponent)]),
+  gen('PIPELINE', IPipeline),
   // divider,
   // gen('graphs', ITask, [gen('reports', IReport)]),
   // divider,
