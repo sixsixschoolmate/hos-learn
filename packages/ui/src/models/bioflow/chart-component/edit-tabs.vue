@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { DataEditTabs, type OnSaveOptions } from '../../data-edit'
+import { DataEditTabs, DataCodeEditor, type OnSaveOptions } from '../../data-edit'
 import BaseEditor from './base-editor.vue'
-// import CodeEditor from './code-editor.vue'
 
 const props = defineProps<{
   record: BChartComponent;
@@ -14,7 +13,10 @@ const record = ref(cloneDeep(props.record))
 
 const baseRef = ref()
 const codeRef = ref()
-const refs = { base: baseRef, code: codeRef }
+const scriptRef = ref()
+const templateRef = ref()
+const editorRef = ref()
+const refs = { base: baseRef, code: codeRef, script: scriptRef, template: templateRef, editor: editorRef }
 
 const onSave = async ({ tab, delta }: OnSaveOptions) => {
   const xref = get(refs, tab)
@@ -33,8 +35,14 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
       <BaseEditor ref="baseRef" mode="edit" :record="record" :tag-options="tags" />
     </n-tab-pane>
-    <n-tab-pane name="code" tab="脚本内容" display-directive="show">
-      <!-- <CodeEditor ref="codeRef" :value="record.content" /> -->
+    <n-tab-pane name="script" tab="可视化组件主类(class)" display-directive="show">
+      <DataCodeEditor ref="scriptRef" name="script" :value="record.script" />
+    </n-tab-pane>
+    <n-tab-pane name="template" tab="可视化组件模板(template)" display-directive="show">
+      <DataCodeEditor ref="templateRef" name="template" :value="record.template" language="bvt" />
+    </n-tab-pane>
+    <n-tab-pane name="editor" tab="预设交互式菜单(settings)" display-directive="show">
+      <DataCodeEditor ref="editorRef" name="editor" :value="record.editor" />
     </n-tab-pane>
   </DataEditTabs>
 </template>

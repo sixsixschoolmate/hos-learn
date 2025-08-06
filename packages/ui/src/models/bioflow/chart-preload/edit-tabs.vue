@@ -4,8 +4,8 @@ import { onKeyStroke } from '@vueuse/core'
 import { BrTooltip } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'
 import { hashableTabRef } from '@bios/utils/vue'
+import { DataCodeEditor } from '../../data-edit'
 import BaseEditor from './base-editor.vue'
-import CodeEditor from './code-editor.vue'
 
 const props = defineProps<{
   record: BChartPreload;
@@ -47,7 +47,7 @@ onKeyStroke('s', e => {
       <BaseEditor ref="baseRef" mode="edit" :record="record" :tag-options="tags" />
     </n-tab-pane>
     <n-tab-pane name="code" tab="脚本内容" display-directive="show">
-      <CodeEditor ref="codeRef" :value="record.content" />
+      <DataCodeEditor ref="codeRef" name="content" :value="record.content" />
     </n-tab-pane>
     <template #suffix>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
