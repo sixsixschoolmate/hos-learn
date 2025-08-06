@@ -41,6 +41,7 @@ onKeyStroke('s', e => {
 </script>
 
 <template>
+  <!-- TODO 使用 DataEditTabs 重构 -->
   <n-tabs v-model:value="tabValue" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
       <BaseEditor ref="baseRef" mode="edit" :record="record" :tag-options="tags" />
