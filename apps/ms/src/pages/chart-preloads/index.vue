@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { chartPreloadApi } from '@/api'
 import { ChartPreloadListTable } from '@bios/ui/models'
+import { chartPreloadApi } from '@/api'
 
 BIOS.navi.list('CHART_PRELOAD')
 const { data: records } = useRequest(() => BIOS.await(chartPreloadApi.list))
