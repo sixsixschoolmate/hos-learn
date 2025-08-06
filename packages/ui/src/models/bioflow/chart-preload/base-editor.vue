@@ -4,7 +4,7 @@ import { USUAL_RULES } from '@bios/utils/form'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { DataTagSelector } from '../../data-tag'
 
-const ALLOWED_FIELDS = ['name', 'key', 'tags']
+const ALLOWED_FIELDS = ['name', 'description', 'key', 'tags']
 
 const props = defineProps<{ record: BChartPreload; mode: "create" | "edit", tagOptions: BDataTag[] }>()
 const emit = defineEmits<{ (e: 'update:record', record: BChartPreload): void }>()
