@@ -8,8 +8,31 @@ export const axios = getAxiosInstance({
 })
 
 const { userApi } = getBioAuthApiSet(axios)
-const { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi, subtaskApi, chartPreloadApi, chartComponentApi } = getBioFlowApiSet(axios)
-export { moduleApi, graphApi, dataTagApi, moduleContainerApi, chartApi, subtaskApi, userApi, chartPreloadApi, chartComponentApi }
+const {
+  // APIs for BioFlow
+  moduleApi,
+  graphApi,
+  dataTagApi,
+  moduleContainerApi,
+  chartApi,
+  subtaskApi,
+  chartPreloadApi,
+  chartComponentApi,
+  chartInputAdapterApi,
+} = getBioFlowApiSet(axios)
+
+export {
+  moduleApi,
+  graphApi,
+  dataTagApi,
+  moduleContainerApi,
+  chartApi,
+  subtaskApi,
+  chartPreloadApi,
+  chartComponentApi,
+  chartInputAdapterApi,
+  userApi,
+}
 
 declare global {
   type UserApi = typeof userApi

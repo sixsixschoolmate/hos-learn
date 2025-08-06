@@ -7,6 +7,7 @@ import { default as getDataTagApiSet } from './data-tag'
 import { default as getChartApiSet } from './chart'
 import { default as getChartPreloadApiSet } from './chart-preload'
 import { default as getChartComponentApiSet } from './chart-component'
+import { default as chartInputAdaterApiSet } from './chart-input-adapter'
 
 export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const moduleApi = getModuleApiSet(axios)
@@ -17,6 +18,7 @@ export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const chartApi = getChartApiSet(axios)
   const chartPreloadApi = getChartPreloadApiSet(axios)
   const chartComponentApi = getChartComponentApiSet(axios)
+  const chartInputAdapterApi = chartInputAdaterApiSet(axios)
   return {
     moduleApi,
     moduleContainerApi,
@@ -26,5 +28,6 @@ export const getBioFlowApiSet = (axios: AxiosInstance) => {
     chartApi,
     chartPreloadApi,
     chartComponentApi,
+    chartInputAdapterApi,
   }
 }

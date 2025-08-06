@@ -1,10 +1,11 @@
 import './data-tag'
 import './module'
 import './graph'
+import './subtask'
 import './chart'
 import './chart-preload'
 import './chart-component'
-import './subtask'
+import './chart-input-adapter'
 
 declare global {
   interface BaseDataModel {
