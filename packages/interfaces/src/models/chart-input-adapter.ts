@@ -1,7 +1,8 @@
 declare global {
   interface BChartInputAdapter extends BaseDataModel {
-    key: string
-    content: string
+    sourcecode: string
+    sourcelang: number
+    sourcekey: string
   }
 }
 

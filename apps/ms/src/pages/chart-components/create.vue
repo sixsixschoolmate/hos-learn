@@ -12,7 +12,7 @@ const save = async () => {
   if (!(await el.value!.validate())) return
   const res = await BIOS.await(() => chartComponentApi.create(record.value))
   BIOS.$message.success("创建成功")
-  BIOS.open({ name: '/chart-components/[pk].edit', params: { pk: res.id } }, true)
+  BIOS.open({ name: '/chart-components/[pk].edit', params: { pk: res.id }, hash: '#script' }, true)
 }
 </script>
 
