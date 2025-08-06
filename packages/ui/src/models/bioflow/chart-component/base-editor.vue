@@ -14,10 +14,7 @@ const record = ref({ ...props.record })
 watch(record, r => emit('update:record', { ...props.record, ...r }), { deep: true })
 
 const formRef = ref()
-const formRules = {
-  name: USUAL_RULES.isaVariableString("名称"),
-  key: USUAL_RULES.isaVariableString("Access Key "),
-}
+const formRules = { name: USUAL_RULES.isaVariableString("名称") }
 
 const validate = async () => {
   if (!formRef.value) return false
