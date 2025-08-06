@@ -6,6 +6,7 @@ import './chart'
 import './chart-preload'
 import './chart-component'
 import './chart-input-adapter'
+import './pipeline'
 
 declare global {
   interface BaseDataModel {

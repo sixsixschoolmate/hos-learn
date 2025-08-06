@@ -1,5 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { pipelineApi } from '@/api'
+import { PipelineListTable } from '@bios/ui/models'
+
+BIOS.navi.list('PIPELINE')
+const { data: records } = useRequest(() => BIOS.await(pipelineApi.list))
+</script>
 
 <template>
-    <div>1233</div>
+  <PipelineListTable :api="pipelineApi" :records="records" />
 </template>
