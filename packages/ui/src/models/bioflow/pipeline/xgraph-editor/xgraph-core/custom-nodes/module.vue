@@ -23,6 +23,7 @@ onBeforeMount(() => {
   }
   portArr.value = nodePorts
 })
+
 const toggleNode = () => {
   if (xdata.isCollapsed) {
     portArr.value = nodePorts
@@ -62,7 +63,7 @@ const resize = xdata.isStencil ? (() => { }) : (async () => {
   })
   const minW = mainRef.value!.offsetWidth
   const minH = mainRef.value!.offsetHeight
-  xnode.resize(minW + 10, Math.max(minH + 10, 30)) // 10 为外层 div 的 padding
+  xnode.resize(minW + 50, Math.max(minH + 10, 30)) // 10 为外层 div 的 padding
 })
 onMounted(resize)
 watch(() => xdata.name, debounce(resize, 500))
