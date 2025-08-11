@@ -122,7 +122,7 @@ export default defineStore('site-file-system-websocket', () => {
           if (isStoped(id)) return
           if (data.complete) {
             // websocket.send(JSON.stringify({ action: 'check' }))
-            eventEmitter.emit('FS:upload-success', data.nodeInfo, destServer, tgrpcServerId)
+            eventEmitter.emit('filews:upload-success', data.nodeInfo, destServer, tgrpcServerId)
             websocket.close()
             delete uploadingInfo.value[id]
           } else {
@@ -149,7 +149,7 @@ export default defineStore('site-file-system-websocket', () => {
           if (uploadingFile.parts.length === chunks.length) {
             const fileNode = await userFileApi.uploadComplete(volumeId, uploadingFile.uploadId!, uploadingFile.parts)
             delete uploadingInfo.value[id]
-            eventEmitter.emit('FS:upload-success', fileNode, destServer, tgrpcServerId, volumeId)
+            eventEmitter.emit('filews:upload-success', fileNode, destServer, tgrpcServerId, volumeId)
           }
         })
       }

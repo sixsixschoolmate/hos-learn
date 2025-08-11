@@ -1,22 +1,17 @@
 import { methods } from '../../helper'
-import MODULE_1 from './1.json'
 import MODULE_CONTAINER_1 from '../module-containers/1.json'
+import DATA from './data.json'
+
+const items = Object.values(DATA).sort((a, b) => a.id - b.id)
 
 export default [
-  methods.list('/api/modules/', [MODULE_1], {
-    total: 43,
-    modfify: (row, idx) => {
-      const id = idx % 5
-      row.name = `模块${idx}`
-      row.tags = [{ id, label: `测试${id}`, value: `test${id}` }]
-      return row
-    },
-  }),
-  methods.detail(/\/api\/modules\/\d+\/$/, MODULE_1),
-  methods.update(/\/api\/modules\/\d+\/$/, MODULE_1),
-  methods.create('/api/modules/', MODULE_1),
-  methods.export(/\/api\/modules\/\d+\/export\/$/, MODULE_1),
+  methods.list('/api/modules/', items),
+  methods.detail(/\/api\/modules\/\d+\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
+  methods.update(/\/api\/modules\/\d+\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
+  methods.create('/api/modules/', items[0]),
+  methods.export(/\/api\/modules\/\d+\/export\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
   methods.destroy(/\/api\/modules\/\d+\/$/),
+  methods.imports('/api/modules/import/', [items[0]]),
   methods.uploadPoster(/\/api\/modules\/\d+\/poster\/$/),
   {
     url: /\/api\/modules\/\d+\/containers\/$/,
@@ -24,5 +19,4 @@ export default [
     timeout: 500,
     response: () => MODULE_CONTAINER_1,
   },
-  methods.imports('/api/modules/import/', [MODULE_1]),
 ]

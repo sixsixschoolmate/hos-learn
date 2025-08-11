@@ -1,35 +1,45 @@
 declare global {
   interface BPipelineStepFeed {
-    id: number
-    index: number
+    id?: number
     required: boolean
-    source: string
-    param: { id: number; name: string }
+    source: string | string[]
+    param: BModuleParam
   }
 
   interface BPipelineStepDependency {
-    id: number
-    index: number
-    prev: { id: number; name: string }
-    outkey: { id: number; name: string }
-    inkey: { id: number; name: string }
+    id?: number
+    prev: BPipelineStep
+    outkey: BModuleOutput
+    inkey: BModuleParam
+    /** 转换器类型: 0 - none; 1 - global; 2 - complex */
+    adapter_type: 0 | 1 | 2
+    /** 转换器代码 */
+    adapter_code: string
   }
 
   interface BPipelineStepComputingResource {
-    id: number
+    id?: number
     snakemake_threads: number
     snakemake_runtime: string
     snakemake_mem_mb: number
     snakemake_disk_mb: number
   }
 
+  type BPipelineStepParamItem = { name: string; value: any; $ref?: BModuleParam }
   interface BPipelineStep {
-    id: number
-    index: number
+    id?: number
+    uuid: string
+    name: string
+    description: string
     is_merge: boolean
+    params: BPipelineStepParamItem[]
     feeds: BPipelineStepFeed[]
     dependencies: BPipelineStepDependency[]
     computing_resource: BPipelineStepComputingResource
+    module: BModule
+    running_mode: number
+    running_docker_container: { id: number; name: string } | null
+    running_docker_custom_image: string | null
   }
 
   interface BPipelineComputingResource {

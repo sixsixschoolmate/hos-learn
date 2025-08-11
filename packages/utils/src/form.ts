@@ -29,4 +29,30 @@ export const USUAL_RULES = {
       },
     }
   },
+  isaVariableStringV2: (
+    label?: string,
+    options?: {
+      extra?: (_1: string) => boolean
+      notify?: boolean
+    }
+  ) => {
+    const handle = (s: string) => {
+      if (options?.notify) {
+        BIOS.$message.error(s)
+      }
+      return new Error(s)
+    }
+    return {
+      required: true,
+      validator(_rule: unknown, value: string) {
+        if (!value) return handle(`${label}不能为空`)
+        if (!isValidJsVariableName(value)) return handle(`${label}无效`)
+        return options?.extra ? options.extra(value) : true
+      },
+    }
+  },
+  notify: (message: string) => {
+    BIOS.$message.error(message)
+    return new Error(message)
+  },
 }

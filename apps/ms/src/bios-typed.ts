@@ -39,7 +39,6 @@ declare global {
 
     useThemeStore: () => ThemeStoreType
     useCurrentUserStore: () => CurrentUserStoreType
-    // useUserStore: () => UserStoreType
 
     /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
     vueChartLoaders: {

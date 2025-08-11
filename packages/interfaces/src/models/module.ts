@@ -26,6 +26,8 @@ declare global {
     is_multi_threads: boolean
     choices: string[] | null
     is_notfile: boolean
+    /** 是否支持多文件组输入（仅 `is_input=true` 时有效） */
+    is_multi_feeds: boolean
   }
 
   interface BModuleChartBinding {

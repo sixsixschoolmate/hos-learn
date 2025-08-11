@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
             'vue-router': ['useRouter', 'useRoute'],
             'vue-request': ['useRequest'],
             '@vueuse/core': ['useLocalStorage', 'watchOnce'],
-            lodash: ['cloneDeep', 'isNil', 'isEmpty', 'debounce', 'pick', 'omit', 'get'],
+            lodash: ['cloneDeep', 'isNil', 'isEmpty', 'debounce', 'pick', 'omit', 'get', 'countBy'],
           },
         ],
         eslintrc: {

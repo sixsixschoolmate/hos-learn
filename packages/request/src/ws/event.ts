@@ -23,28 +23,21 @@ export const hanldeMouseClickEvent = (options: Options) => {
   }, delay ?? 400)
 }
 
-const EVENTS = [
-  'FS:upload-success',
-  'openStepSettings',
-  'openEdgeContextMenu',
-  'closeEdgeContextMenu',
-  'openNodeContextMenu',
-  'closeNodeContextMenu',
-] as const
+const EVENTS = ['filews:upload-success'] as const
 type EventName = (typeof EVENTS)[number]
 
 class EventEmitter {
   private listeners: Record<string, Function[]> = {}
-  on(event: EventName, listener: Function) {
+  on(event: string, listener: Function) {
     if (!this.listeners[event]) this.listeners[event] = []
     this.listeners[event].push(listener)
   }
-  off(event: EventName, listener?: Function) {
+  off(event: string, listener?: Function) {
     if (!this.listeners[event]) return
     if (!listener) this.listeners[event] = []
     else this.listeners[event] = this.listeners[event].filter(l => l !== listener)
   }
-  emit(event: EventName, ...args: any[]) {
+  emit(event: string, ...args: any[]) {
     if (!this.listeners[event]) return
     this.listeners[event].forEach(listener => listener(...args))
   }

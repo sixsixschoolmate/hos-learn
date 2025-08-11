@@ -86,3 +86,11 @@ export function useRouteQueryPk(name: string) {
   }
   return data
 }
+
+export const getInject = <T>(key: string, code: string) => {
+  const res = inject(key)
+  if (res === undefined) {
+    throw new Error(`[${code}] 请使用 provide 注入 ${key}`)
+  }
+  return res as T
+}
