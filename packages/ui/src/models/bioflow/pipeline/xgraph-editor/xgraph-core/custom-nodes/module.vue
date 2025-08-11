@@ -94,7 +94,7 @@ const styles = computed(() => ({
         <div class="fx-b gap-1">
           <div style="word-wrap: break-word" class="flex-grow fx-l gap-1">
             <div class="w-10px h-10px bg-black rounded-5px cursor-pointer" @click="toggleNode"></div>
-            <div class="flex-grow">{{ xdata.step!.name }}</div>
+            <div class="flex-grow">{{ xdata.step?.name ?? xdata.name }}</div>
           </div>
           <i-ci-settings width="20px" height="20px"
             @click="() => eventEmitter.emit('node:open-step-detail-modal', { node: xnode })" />

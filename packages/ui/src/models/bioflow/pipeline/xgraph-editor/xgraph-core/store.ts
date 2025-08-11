@@ -8,9 +8,7 @@ import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
 import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
 import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
-import { PortManager } from '@antv/x6/lib/model/port'
-
-import { raise, uuidv4 } from '@bios/utils/exjs'
+import { uuidv4 } from '@bios/utils/exjs'
 import { createPortsFromModule, generateUniqueID } from './_utils'
 import { createXPort, VIRTUAL_IN_PORT, VIRTUAL_OUT_PORT } from './custom-nodes'
 import { theme, edgeUtils } from './utils'
@@ -315,7 +313,7 @@ const useX6Graph = () => {
           if (!targetMagnet || targetMagnet.getAttribute('port-group') === 'output') return false
           return true
         },
-        createEdge: () => graph.createEdge({ label: edgeUtils.getLabel(), zIndex: -1 }),
+        createEdge: () => graph.createEdge({ zIndex: -1 }),
       },
       highlighting: {
         magnetAdsorbed: { name: 'stroke', args: { attrs: { fill: '#5F95FF', stroke: '#5F95FF' } } },
@@ -376,7 +374,6 @@ const useX6Graph = () => {
 
     graph.fromJSON({ nodes, edges })
     graph.getEdges().forEach(edge => {
-      edgeUtils.setLabel(edge)
       edgeInstDict[edge.id] = edge
     })
     graph.getNodes().forEach(node => {
