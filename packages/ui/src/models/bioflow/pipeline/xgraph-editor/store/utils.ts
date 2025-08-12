@@ -104,8 +104,6 @@ export const getUniqNodeId = (graph: XGraph, rawId: string) => {
   return uniqId
 }
 
-import { VIRTUAL_IN_PORT, VIRTUAL_OUT_PORT } from '../x6graph/custom-nodes'
-
 export const gePortsForModule = (module: BModule) => {
   const inParams = module.params.filter(param => param.is_input)
   const inPorts: XPortMetadata[] = inParams.map(param => ({
@@ -122,5 +120,5 @@ export const gePortsForModule = (module: BModule) => {
     position: {},
     data: {},
   }))
-  return [VIRTUAL_OUT_PORT, VIRTUAL_IN_PORT, ...inPorts, ...outPorts]
+  return [...inPorts, ...outPorts]
 }

@@ -39,11 +39,17 @@ const stencilContainerId = uuidv4() // 拖拽库组件挂载点的ID
 const graphInstRef = shallowRef<XGraph>()
 const store = inject('x6GraphStore') as X6GraphStore
 
+
 onMounted(async () => {
   const el = document.getElementById(graphContainerId) as HTMLElement
   const graph = store.createGraph(el)
   graphInstRef.value = graph
   props.init()
+
+  const onGraphTranslate = debounce(() => {
+    // checked 画布平移时触发
+    emit('x6', { key: 'translate' })
+  }, 500)
 
   graph.on('blank:click', () => {
     // checked 点击画板空白区域时关闭所有右键菜单
@@ -52,6 +58,7 @@ onMounted(async () => {
     graphUtils.EDGE.openContextMenu.undo()
     emit('x6', { key: 'blank:click' })
   })
+  graph.on('translate', () => onGraphTranslate())
   graph.on('node:moved', ({ node }) => emit('x6', { key: 'node:moved', node }))
 
   graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
@@ -140,8 +147,9 @@ eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: XNode }) => {
 watch(detailStepShown, () => {
   if (detailStepShown.value === false) {
     const { node, step } = detailStepInfo.value!
-    store.updateNodeData(node, { name: step.name })
+    node.data.step = step
     node.data.name = step.name
+    store.redraw()
   }
 })
 
@@ -151,7 +159,6 @@ const onSubmitDetail = () => {
   detailStepShown.value = false
   const { step, node } = detailStepInfo.value!
   node.data.step = step
-  store.redraw()
 }
 </script>
 

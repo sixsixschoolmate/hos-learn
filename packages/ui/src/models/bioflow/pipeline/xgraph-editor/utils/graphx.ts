@@ -2,7 +2,6 @@ import { DagreLayout } from '@antv/layout'
 import { Graph as GraphLib } from '@antv/graphlib'
 
 import { theme } from '../x6graph/utils'
-import { VIRTUAL_IN_PORT, VIRTUAL_OUT_PORT } from '../x6graph'
 
 /** START 节点的 ID */
 export const START_NODE_ID = 'START'
@@ -12,14 +11,14 @@ export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMeta
     id: START_NODE_ID,
     shape: 'start-node',
     data: { name: '开始', isStartNode: true, children: [] },
-    ports: [VIRTUAL_OUT_PORT],
+    ports: [],
     zIndex: 10,
   }
   const nodes: XNodeMetadata[] = payload.nodes.map(md => ({
     id: md.id,
     shape: md.shape,
     data: { isStencil: false, ...md.data },
-    ports: [VIRTUAL_IN_PORT, VIRTUAL_OUT_PORT, ...md.ports],
+    ports: md.ports,
     zIndex: 5,
   }))
   nodes.unshift(START)

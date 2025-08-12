@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { BrTooltip } from '@bios/ui-br'
-import { createXPort, VIRTUAL_OUT_PORT } from './utils'
+import { createXPort } from './utils'
 
 // 此组件没有访问 xnode.data
 const xnode = (inject('getNode') as () => XNode)()
 
 const isExpanded = ref(false)
-const feedList = ref<string[]>(xnode.ports.items.map(v => v.id!).filter(v => v !== VIRTUAL_OUT_PORT.id))
+const feedList = ref<string[]>(xnode.ports.items.map(v => v.id!))
 const newFeed = ref('')
 const editingIndex = ref(-1)
 const editingFeed = ref('')

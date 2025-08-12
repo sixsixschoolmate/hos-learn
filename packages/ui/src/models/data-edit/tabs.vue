@@ -41,6 +41,7 @@ onKeyStroke('s', e => {
   <n-tabs v-model:value="tabv" type="line" animated>
     <slot></slot>
     <template #suffix>
+      <slot name="suffix" :tabKey="tabv"></slot>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
         <n-button type="primary" class="w-80px" @click="onSave">保存</n-button>
       </BrTooltip>

@@ -203,8 +203,7 @@ const useX6Graph = () => {
 
   const redraw = () => {
     const graph = graphInstRef.value!
-    const cells = [...Object.values(nodeInstDict), ...Object.values(edgeInstDict)]
-    graph.resetCells(cells)
+    graph.resetCells(graph.getCells())
   }
 
   return {

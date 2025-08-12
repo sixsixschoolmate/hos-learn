@@ -3,13 +3,11 @@ import { register } from '@antv/x6-vue-shape'
 import { default as CustomModuleNode } from './module.vue'
 import { default as CustomStartNode } from './start.vue'
 
-export { VIRTUAL_IN_PORT, VIRTUAL_OUT_PORT } from './utils'
-
 // 注册节点类型
 export const registerCustomNodes = () => {
   register({
     shape: 'module-node',
-    width: 80,
+    width: 250,
     height: 50,
     component: CustomModuleNode,
     // port默认不可见

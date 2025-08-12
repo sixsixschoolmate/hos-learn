@@ -39,5 +39,10 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
       <XGraphEditor ref="stepsRef" action="edit" :pipeline="pipeline" :modules="modules" />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="Report Templates" display-directive="show"></n-tab-pane>
+    <template #suffix="{ tabKey }">
+      <n-button v-if="tabKey === 'steps'" type="warning" class="w-80px mr-2" @click="() => stepsRef.reset()">
+        重置
+      </n-button>
+    </template>
   </DataEditTabs>
 </template>
