@@ -5,20 +5,21 @@ const isEquivalentEdge = (x: any, y: any) => x.source.cell === y.source.cell && 
 <script setup lang="ts">
 import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
+
+import { uuidv4 } from '@bios/utils/exjs'
+
 import { NodeContextMenu, EdgeContextMenu } from './context-menu'
 import { registerCustomNodes } from './custom-nodes'
-import { uuidv4 } from '@bios/utils/exjs'
+import { NodeDetailCard } from './node-details'
 import { graphUtils } from './utils'
 // import { SETTINGS } from './context-menu'
 // import StepSetting from './step-settings.vue'
-import { NodeDetailCard } from './node-details'
 
 registerCustomNodes()
 
 interface Props {
   scene: 'default' | 'running'
-  nodes: XNodeMetadata[]
-  edges: XEdgeMetadata[]
+  init: () => void
   stencil?: XStencilGroupData
 }
 
@@ -48,7 +49,7 @@ onMounted(async () => {
   const el = document.getElementById(graphContainerId) as HTMLElement
   const graph = store.createGraph(el)
   graphInstRef.value = graph
-  store.setupGraph(props)
+  props.init()
 
   graph.on('blank:click', () => {
     // checked 点击画板空白区域时关闭所有右键菜单
@@ -141,7 +142,6 @@ eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: XNode }) => {
   detailStepShown.value = !detailStepShown.value
 })
 
-watch([() => props.nodes, () => props.edges], () => graphInstRef.value && store.setupGraph(props))
 watch(() => props.stencil, v => !isEmpty(v) && store.setupStencil(stencilContainerId, v))
 watch(detailStepShown, () => {
   if (detailStepShown.value === false) {
@@ -157,10 +157,6 @@ const onSubmitDetail = () => {
   detailStepShown.value = false
   const { step, node } = detailStepInfo.value!
   node.data.step = step
-  console.log(node.data)
-  // node.setData({ ...data, name: step.name })
-  // data.name = step.name
-  // console.log(step === data.step)
   store.redraw()
 }
 </script>

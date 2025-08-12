@@ -295,13 +295,13 @@
         "is_notfile": false
       },
       {
-        "id": 9,
-        "uuid": "5cd1f299-186b-47ca-9999-3d182abf2265",
-        "index": 1,
-        "name": "clean_2p",
+        "id": 10,
+        "uuid": "12f1f6ef-97b5-4aed-a16c-545c7f146144",
+        "index": 2,
+        "name": "clean_1p",
         "description": "",
         "flag": "",
-        "long_flag": "--clean-2p",
+        "long_flag": "--clean-1p",
         "required": true,
         "default": null,
         "type": "str",
@@ -313,13 +313,13 @@
         "is_notfile": false
       },
       {
-        "id": 10,
-        "uuid": "12f1f6ef-97b5-4aed-a16c-545c7f146144",
-        "index": 2,
-        "name": "clean_1p",
+        "id": 9,
+        "uuid": "5cd1f299-186b-47ca-9999-3d182abf2265",
+        "index": 1,
+        "name": "clean_2p",
         "description": "",
         "flag": "",
-        "long_flag": "--clean-1p",
+        "long_flag": "--clean-2p",
         "required": true,
         "default": null,
         "type": "str",
@@ -2446,14 +2446,7 @@
         "is_input": false,
         "is_output": false,
         "is_multi_threads": false,
-        "choices": [
-          "bray",
-          "euclidean",
-          "jaccard",
-          "manhattan",
-          "weighted_unifrac",
-          "unweighted_unifrac"
-        ],
+        "choices": ["bray", "euclidean", "jaccard", "manhattan", "weighted_unifrac", "unweighted_unifrac"],
         "is_notfile": false
       },
       {
@@ -18969,11 +18962,7 @@
         "flag": null,
         "long_flag": "--filter1",
         "required": false,
-        "default": [
-          "j",
-          "n",
-          "k"
-        ],
+        "default": ["j", "n", "k"],
         "type": "mvlist",
         "props": {},
         "is_input": false,

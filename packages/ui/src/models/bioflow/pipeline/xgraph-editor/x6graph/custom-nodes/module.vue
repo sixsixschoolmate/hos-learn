@@ -49,6 +49,7 @@ const toggleNode = () => {
 // 节点大小自适应
 const mainRef = ref<HTMLElement>()
 const resize = xdata.isStencil ? (() => { }) : (async () => {
+
   await nextTick()
   // 防止节点无法缩小
   xnode.resize(10, 30)
@@ -61,14 +62,25 @@ const resize = xdata.isStencil ? (() => { }) : (async () => {
       stroke: '#85A5FF',
     })
   })
-  const minW = mainRef.value!.offsetWidth
-  const minH = mainRef.value!.offsetHeight
-  xnode.resize(minW + 50, Math.max(minH + 10, 30)) // 10 为外层 div 的 padding
+
+  const size = xnode.data.size
+  if (size) {
+    const { width, height } = size
+    xnode.resize(200, height)
+  } else {
+    const minW = mainRef.value!.offsetWidth
+    const minH = mainRef.value!.offsetHeight
+    const w = minW + 50
+    const h = Math.max(minH + 10, 30)
+    xnode.resize(w, h) // 10 为外层 div 的 padding
+    xnode.data.size = { width: w, height: h }
+  }
 })
 onMounted(resize)
 watch(() => xdata.name, debounce(resize, 500))
 const styles = computed(() => ({
   root: {
+    width: "200px",
     border: xdata.disabled ? '1px solid red' : '1px solid #85a5ff',
     justifyContent: 'center',
     alignItems: 'center',

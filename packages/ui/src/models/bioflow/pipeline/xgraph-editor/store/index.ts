@@ -1,0 +1,230 @@
+import { defineStore } from 'pinia'
+import { Graph as X6Graph } from '@antv/x6'
+import { Stencil } from '@antv/x6-plugin-stencil'
+import { Selection as X6PluginSelection } from '@antv/x6-plugin-selection'
+import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
+import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
+import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
+
+import { uuidv4 } from '@bios/utils/exjs'
+
+import { theme, edgeUtils } from '../x6graph/utils'
+import { fixPipelineInnerReferences, getUniqNodeId, gePortsForModule } from './utils'
+
+const usePipeline = () => {
+  const prepared = ref(false)
+  const pipeline = ref<BPipeline>()
+  const modules = ref<BModule[]>([])
+  const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
+  const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
+
+  const setup = (pipeline_: BPipeline, modules_: BModule[]) => {
+    modules.value = modules_
+    pipeline.value = fixPipelineInnerReferences(pipeline_, moduleQueryDict.value)
+    prepared.value = true
+  }
+
+  const createStep = (moduleId: number) => {
+    const steps = pipeline.value!.steps
+    const module = moduleQueryDict.value[moduleId]
+
+    let suffixIndex = 1
+    let expectedNewStepName = module.name
+    while (steps.find(step => step.name === expectedNewStepName)) {
+      expectedNewStepName = `${module.name}_${suffixIndex++}`
+    }
+
+    const feeds: BPipelineStepFeed[] = []
+    const params: BPipelineStepParamItem[] = []
+    module.params.forEach(param => {
+      if (param.is_input) {
+        feeds.push({ param, source: param.is_multi_feeds ? [] : '', required: param.required })
+      } else {
+        params.push({ name: param.name, value: param.default })
+      }
+    })
+
+    const step: BPipelineStep = {
+      uuid: uuidv4(),
+      name: expectedNewStepName,
+      description: '',
+      is_merge: false,
+      module: module,
+      params,
+      feeds,
+      dependencies: [],
+      computing_resource: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
+      running_mode: 1,
+      running_docker_container: null,
+      running_docker_custom_image: null,
+    }
+    steps.push(step)
+    return step
+  }
+
+  return {
+    prepared,
+    pipeline: pipeline as Ref<BPipeline>,
+    modules,
+    moduleOptions,
+    moduleQueryDict,
+    setup,
+    createStep,
+  }
+}
+
+const useX6Graph = () => {
+  const graphInstRef = shallowRef<X6Graph>()
+  const nodeInstDict: Record<string, XNode> = {}
+  const edgeInstDict: Record<string, XEdge> = {}
+
+  const createGraph = (container: HTMLElement) => {
+    const graph: X6Graph = new X6Graph({
+      container,
+      grid: true,
+      width: 500,
+      height: 500,
+      panning: true,
+      mousewheel: {
+        enabled: true,
+        zoomAtMousePosition: true,
+        modifiers: 'ctrl',
+        minScale: 0.5,
+        maxScale: 3,
+      },
+      connecting: {
+        snap: true,
+        allowBlank: false,
+        allowLoop: false,
+        highlight: true,
+        connector: { name: 'smooth', args: { direction: 'H' } },
+        validateConnection({ sourceMagnet, targetMagnet }) {
+          if (!sourceMagnet || sourceMagnet.getAttribute('port-group') === 'input') return false
+          if (!targetMagnet || targetMagnet.getAttribute('port-group') === 'output') return false
+          return true
+        },
+        createEdge: () => graph.createEdge({ zIndex: -1 }),
+      },
+      highlighting: {
+        magnetAdsorbed: { name: 'stroke', args: { attrs: { fill: '#5F95FF', stroke: '#5F95FF' } } },
+      },
+    })
+    graph.use(new X6PluginSelection())
+    graph.use(new X6PluginSnapline())
+    graph.use(new X6PluginKeyboard())
+    graph.use(new X6PluginClipboard())
+    graphInstRef.value = graph
+    return graph
+  }
+
+  const setupStencil = (containerId: string, data: XStencilGroupData) => {
+    const graph = graphInstRef.value!
+    const stencil = new Stencil({
+      title: '流程图',
+      target: graph,
+      stencilGraphWidth: 240,
+      stencilGraphHeight: 0,
+      collapsable: true,
+      groups: Object.keys(data).map(tag => ({ title: tag, name: tag })),
+      layoutOptions: { columns: 2, columnWidth: 90, rowHeight: 60 },
+      placeholder: '搜索节点',
+      search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
+      getDragNode: node => {
+        const uniqId = getUniqNodeId(graph, node.data.name)
+        const newNode = graph.createNode({ ...node.toJSON() })
+        updateNodeData(newNode, { name: uniqId, isStencil: false })
+        newNode.addPorts(gePortsForModule(node.data.module))
+        return newNode
+      },
+    })
+
+    document.getElementById(containerId)!.appendChild(stencil.container)
+    Object.entries(data).forEach(([key, data]) => stencil.load(data, key))
+  }
+
+  const updateNodeData = (node: XNode, data: Partial<XNodeData>) => {
+    const cachedNode = nodeInstDict[node.id]
+    if (cachedNode) {
+      Object.assign(cachedNode.data, data)
+    } else {
+      node.data = data
+      nodeInstDict[node.id] = node
+    }
+  }
+
+  const updateEdgeData = (edge: XEdge, data: Partial<XEdgeData>) => {
+    const cachedEdge = edgeInstDict[edge.id]
+    if (cachedEdge) {
+      Object.assign(cachedEdge.data, data)
+    } else {
+      edge.data = data
+      edgeInstDict[edge.id] = edge
+    }
+  }
+
+  const setEdgeDisabled = (edge: XEdge, disabled: boolean) => {
+    updateEdgeData(edge, { disabled })
+    edgeUtils.setColor(edge, disabled ? theme.edge.disabled : theme.edge.default)
+  }
+
+  const setNodeDisabled = (node: XNode, disabled: boolean) => {
+    const graph = graphInstRef.value!
+    const nd = node.data as XNodeData
+
+    if (disabled) {
+      if (nd.disabled) return
+      updateNodeData(node, { disabled: true })
+      // 禁用节点时，同时禁用相关的边
+      graph
+        .getEdges()
+        .filter(edge => {
+          const { source, target } = edge as any
+          return source.cell === node.id || target.cell === node.id
+        })
+        .forEach(edge => setEdgeDisabled(edge, true))
+    } else {
+      if (!nd.disabled) return
+      updateNodeData(node, { disabled: false })
+      graph
+        .getEdges()
+        .filter(edge => {
+          const { source, target } = edge as any
+          const srcNode = graph.getCellById(source.cell)
+          const dstNode = graph.getCellById(target.cell)
+          const srcNodeData = srcNode.data as XNodeData
+          const dstNodeData = dstNode.data as XNodeData
+          // 以当前节点为起点且终点未被禁用的边 + 以当前节点为终点且起点未被禁用的边
+          return (srcNode.id === node.id && !dstNodeData.disabled) || (dstNode.id === node.id && !srcNodeData.disabled)
+        })
+        .forEach(edge => setEdgeDisabled(edge, false))
+    }
+  }
+
+  const redraw = () => {
+    const graph = graphInstRef.value!
+    const cells = [...Object.values(nodeInstDict), ...Object.values(edgeInstDict)]
+    graph.resetCells(cells)
+  }
+
+  return {
+    graphInstRef: graphInstRef as Ref<X6Graph>,
+    nodeInstDict,
+    createGraph,
+    setupStencil,
+    updateNodeData,
+    updateEdgeData,
+    setEdgeDisabled,
+    setNodeDisabled,
+    redraw,
+  }
+}
+
+export const useX6GraphStore = defineStore('x6-graph', () => {
+  const use_pipeline = usePipeline()
+  const use_x6_graph = useX6Graph()
+  return { pipe: use_pipeline, ...use_x6_graph }
+})
+
+declare global {
+  type X6GraphStore = ReturnType<typeof useX6GraphStore>
+}

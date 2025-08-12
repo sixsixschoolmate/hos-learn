@@ -1,9 +1,5 @@
 import type { Graph, Edge, Node } from '@antv/x6'
 import { PortManager } from '@antv/x6/lib/model/port'
-import { default as XGraphCore } from './index.vue'
-
-export type XGraphCoreInst = InstanceType<typeof XGraphCore>
-export { XGraphCore }
 
 declare global {
   class XGraph extends Graph {}
@@ -35,3 +31,5 @@ declare global {
   }
   type XStencilGroupData = { [groupName: string]: XNodeMetadata[] }
 }
+
+export {}
