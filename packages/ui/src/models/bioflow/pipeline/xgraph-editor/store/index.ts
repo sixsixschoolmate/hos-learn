@@ -9,6 +9,7 @@ import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 import { uuidv4 } from '@bios/utils/exjs'
 
 import { theme, edgeUtils } from '../x6graph/utils'
+import { getStencilData } from './stencil'
 import { fixPipelineInnerReferences, getUniqNodeId, gePortsForModule } from './utils'
 
 const usePipeline = () => {
@@ -220,9 +221,13 @@ const useX6Graph = () => {
 }
 
 export const useX6GraphStore = defineStore('x6-graph', () => {
-  const use_pipeline = usePipeline()
-  const use_x6_graph = useX6Graph()
-  return { pipe: use_pipeline, ...use_x6_graph }
+  const pipe = usePipeline()
+  const x6g = useX6Graph()
+  const setupStencil = (containerId: string) => {
+    const data = getStencilData(pipe.modules.value)
+    x6g.setupStencil(containerId, data)
+  }
+  return { pipe: pipe, ...x6g, setupStencil }
 })
 
 declare global {

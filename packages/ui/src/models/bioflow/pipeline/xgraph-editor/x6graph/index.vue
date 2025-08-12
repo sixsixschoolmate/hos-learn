@@ -19,21 +19,15 @@ registerCustomNodes()
 
 interface Props {
   scene: 'default' | 'running'
+  /** 初始化画布的异步函数 */
   init: () => void
-  stencil?: XStencilGroupData
+  /** 是否启用侧边拖拽库 */
+  stencil?: boolean
 }
 
 const props = defineProps<Props>()
 const emit = defineEmits<{
-  (e: 'blank:click'): void
-  (e: 'node:click', node: XNode): void
-  (e: 'node:added', node: XNode): void
-  (e: 'node:removed', node: XNode): void
-  (e: 'node:contextmenu', node: XNode): void
-  (e: 'edge:click', edge: XEdge): void
-  (e: 'edge:connected', edge: XEdge): void
-  (e: 'edge:removed', edge: XEdge): void
-  (e: 'edge:contextmenu', edge: XEdge): void
+  (e: 'x6', payload: { key: string; node?: XNode; edge?: XEdge }): void
 }>()
 const { scene } = props
 
@@ -56,25 +50,25 @@ onMounted(async () => {
     graphUtils.NODE.openContextMenu.undo()
     graphUtils.EDGE.activate.undo(graph)
     graphUtils.EDGE.openContextMenu.undo()
-    emit('blank:click')
+    emit('x6', { key: 'blank:click' })
   })
-  graph.on('node:click', ({ node }) => emit('node:click', node))
-  graph.on('node:removed', ({ node }) => emit('node:removed', node))
-  graph.on('node:added', ({ node }) => {
-    // 画板新增节点完成后执行，由父组件新建步骤对象并添加到流程对象的步骤列表中
-    emit('node:added', node)
-  })
+  graph.on('node:moved', ({ node }) => emit('x6', { key: 'node:moved', node }))
+
+  graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
+  graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', node }))
+  // 画板新增节点完成后执行，由父组件新建步骤对象并添加到流程对象的步骤列表中
+  graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', node }))
   graph.on('node:contextmenu', ({ node, e }) => {
     graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
-    emit('node:contextmenu', node)
+    emit('x6', { key: 'node:contextmenu', node })
   })
   graph.on('edge:contextmenu', ({ edge, e }) => {
     graphUtils.EDGE.openContextMenu.do(graph, edge, { event: e, scene })
-    emit('edge:contextmenu', edge)
+    emit('x6', { key: 'edge:contextmenu', edge })
   })
   graph.on('edge:click', ({ edge }) => {
     graphUtils.EDGE.activate.do(graph, edge)
-    emit('edge:click', edge)
+    emit('x6', { key: 'edge:click', edge })
   })
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
@@ -109,7 +103,7 @@ onMounted(async () => {
         store.setEdgeDisabled(edge, true)
       }
     }
-    emit('edge:connected', edge)
+    emit('x6', { key: 'edge:connected', edge })
   })
   graph.on('edge:removed', ({ edge }) => {
     // checked 边被删除 (graph.removeEdge 被调用) 后执行
@@ -121,7 +115,7 @@ onMounted(async () => {
     const { source, target } = edge as XEdgeMetadata
     if (!source!.cell || !target!.cell) return
     // propagate to parent
-    emit('edge:removed', edge)
+    emit('x6', { key: 'edge:removed', edge })
   })
   graph.bindKey('backspace', () => {
     // checked 通过退格键移除节点或者边
@@ -130,7 +124,7 @@ onMounted(async () => {
     else if (cells[0].isNode()) graph.removeNode(cells[0].id)
     else graph.removeEdge(cells[0] as XEdge)
   })
-  store.setupStencil(stencilContainerId, props.stencil ?? {})
+  store.setupStencil(stencilContainerId)
 })
 
 const detailStepShown = ref(false)
@@ -142,7 +136,7 @@ eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: XNode }) => {
   detailStepShown.value = !detailStepShown.value
 })
 
-watch(() => props.stencil, v => !isEmpty(v) && store.setupStencil(stencilContainerId, v))
+// watch(() => props.stencil, v => !isEmpty(v) && store.setupStencil(stencilContainerId, v))
 watch(detailStepShown, () => {
   if (detailStepShown.value === false) {
     const { node, step } = detailStepInfo.value!
@@ -163,7 +157,7 @@ const onSubmitDetail = () => {
 
 <template>
   <div class="flex w-full h-full relative">
-    <div :id="stencilContainerId" class="stencil" :style="{ width: stencil ? '240px' : '0px' }"></div>
+    <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '240px' : '0px' }"></div>
     <div :id="graphContainerId" class="w-full! h-full!"></div>
     <div v-show="errors.length > 0" class="errorInfo shadow-md"
       :style="{ width: stencil ? 'calc(100% - 240px)' : '100%' }">
@@ -190,7 +184,7 @@ const onSubmitDetail = () => {
 </template>
 
 <style scoped>
-.stencil {
+.stencilcontainer {
   height: 100%;
   position: relative;
   border-right: 1px solid #dfe3e8;
