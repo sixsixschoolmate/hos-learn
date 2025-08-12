@@ -33,7 +33,7 @@ declare global {
     /** 等待异步任务执行完成，期间会阻塞用户页面 */
     await: <T>(_1: () => Promise<T>, _2?: { reload?: boolean }) => Promise<T>
     /** 重新加载当前页面 */
-    reload: () => void
+    reload: (timeout?: number) => void
     /** 获取面包屑导航配置 */
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
 

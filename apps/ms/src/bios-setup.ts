@@ -18,9 +18,20 @@ export const useBiosSetup = (custom: BIOSConfData) => {
     vueChartLoaders: {},
     useThemeStore,
     useCurrentUserStore,
-    reload: () => {
-      alive.value = false
-      setTimeout(() => nextTick(() => (alive.value = true)), 200)
+    reload: (timeout?: number) => {
+      const _reload = (resolve: () => void) => {
+        alive.value = false
+        setTimeout(() => {
+          nextTick(() => {
+            alive.value = true
+            resolve()
+          })
+        }, 200)
+      }
+      return new Promise<void>(resolve => {
+        if (timeout === undefined) _reload(resolve)
+        else setTimeout(() => _reload(resolve), timeout)
+      })
     },
     open: (url, timeout?) => {
       if (timeout === undefined) router.push(url)
