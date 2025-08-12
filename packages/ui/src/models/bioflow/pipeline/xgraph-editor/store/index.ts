@@ -26,9 +26,9 @@ const usePipeline = () => {
     prepared.value = true
   }
 
-  const createStep = (moduleId: number) => {
+  const createStep = (nodeData: XNodeData) => {
     const steps = pipeline.value!.steps
-    const module = moduleQueryDict.value[moduleId]
+    const module = moduleQueryDict.value[nodeData.module!.id]
 
     let suffixIndex = 1
     let expectedNewStepName = module.name
@@ -48,7 +48,7 @@ const usePipeline = () => {
 
     const step: BPipelineStep = {
       uuid: uuidv4(),
-      name: expectedNewStepName,
+      name: nodeData.name,
       description: '',
       is_merge: false,
       module: module,
@@ -64,6 +64,15 @@ const usePipeline = () => {
     return step
   }
 
+  const removeStep = (nodeData: XNodeData) => {
+    const step_uuid = nodeData.step!.uuid
+    pipeline.value!.steps = pipeline.value!.steps.filter(s => s.uuid !== step_uuid)
+    // 同时删除其他步骤对该步骤的依赖
+    pipeline.value!.steps.forEach(s => {
+      s.dependencies = s.dependencies.filter(d => d.prev.uuid !== step_uuid)
+    })
+  }
+
   return {
     prepared,
     pipeline: pipeline as Ref<BPipeline>,
@@ -72,6 +81,7 @@ const usePipeline = () => {
     moduleQueryDict,
     setup,
     createStep,
+    removeStep,
   }
 }
 

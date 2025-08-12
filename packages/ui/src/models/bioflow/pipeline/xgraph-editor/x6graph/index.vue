@@ -23,11 +23,12 @@ interface Props {
   init: () => void
   /** 是否启用侧边拖拽库 */
   stencil?: boolean
+  dump: () => void
 }
 
 const props = defineProps<Props>()
 const emit = defineEmits<{
-  (e: 'x6', payload: { key: string; node?: XNode; edge?: XEdge }): void
+  (e: 'x6', payload: { key: string; graph: XGraph; node?: XNode; edge?: XEdge }): void
 }>()
 const { scene } = props
 
@@ -46,35 +47,30 @@ onMounted(async () => {
   graphInstRef.value = graph
   props.init()
 
-  const onGraphTranslate = debounce(() => {
-    // checked 画布平移时触发
-    emit('x6', { key: 'translate' })
-  }, 500)
+  const dump = debounce(props.dump, 500)
 
   graph.on('blank:click', () => {
-    // checked 点击画板空白区域时关闭所有右键菜单
     graphUtils.NODE.openContextMenu.undo()
     graphUtils.EDGE.activate.undo(graph)
     graphUtils.EDGE.openContextMenu.undo()
-    emit('x6', { key: 'blank:click' })
   })
-  graph.on('translate', () => onGraphTranslate())
-  graph.on('node:moved', ({ node }) => emit('x6', { key: 'node:moved', node }))
-  graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
-  graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', node }))
+  graph.on('translate', () => dump())
+  graph.on('node:moved', () => dump())
+  // graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
+  graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', graph, node }))
   // 画板新增节点完成后执行，由父组件新建步骤对象并添加到流程对象的步骤列表中
-  // graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', node }))
+  graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', graph, node }))
   graph.on('node:contextmenu', ({ node, e }) => {
     graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
-    emit('x6', { key: 'node:contextmenu', node })
+    emit('x6', { key: 'node:contextmenu', graph, node })
   })
   graph.on('edge:contextmenu', ({ edge, e }) => {
     graphUtils.EDGE.openContextMenu.do(graph, edge, { event: e, scene })
-    emit('x6', { key: 'edge:contextmenu', edge })
+    emit('x6', { key: 'edge:contextmenu', graph, edge })
   })
   graph.on('edge:click', ({ edge }) => {
     graphUtils.EDGE.activate.do(graph, edge)
-    emit('x6', { key: 'edge:click', edge })
+    emit('x6', { key: 'edge:click', graph, edge })
   })
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
@@ -109,7 +105,7 @@ onMounted(async () => {
         store.setEdgeDisabled(edge, true)
       }
     }
-    emit('x6', { key: 'edge:connected', edge })
+    emit('x6', { key: 'edge:connected', graph, edge })
   })
   graph.on('edge:removed', ({ edge }) => {
     // checked 边被删除 (graph.removeEdge 被调用) 后执行
@@ -121,7 +117,7 @@ onMounted(async () => {
     const { source, target } = edge as XEdgeMetadata
     if (!source!.cell || !target!.cell) return
     // propagate to parent
-    emit('x6', { key: 'edge:removed', edge })
+    emit('x6', { key: 'edge:removed', graph, edge })
   })
   graph.bindKey('backspace', () => {
     // checked 通过退格键移除节点或者边
