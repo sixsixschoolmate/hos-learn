@@ -60,11 +60,10 @@ onMounted(async () => {
   })
   graph.on('translate', () => onGraphTranslate())
   graph.on('node:moved', ({ node }) => emit('x6', { key: 'node:moved', node }))
-
   graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
   graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', node }))
   // 画板新增节点完成后执行，由父组件新建步骤对象并添加到流程对象的步骤列表中
-  graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', node }))
+  // graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', node }))
   graph.on('node:contextmenu', ({ node, e }) => {
     graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
     emit('x6', { key: 'node:contextmenu', node })
@@ -164,7 +163,8 @@ const onSubmitDetail = () => {
 
 <template>
   <div class="flex w-full h-full relative">
-    <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '240px' : '0px' }"></div>
+    <!-- <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '240px' : '0px' }"></div> -->
+    <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '200px' : '0px' }"></div>
     <div :id="graphContainerId" class="w-full! h-full!"></div>
     <div v-show="errors.length > 0" class="errorInfo shadow-md"
       :style="{ width: stencil ? 'calc(100% - 240px)' : '100%' }">

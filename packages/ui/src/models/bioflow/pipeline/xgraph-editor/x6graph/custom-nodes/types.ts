@@ -7,7 +7,6 @@ declare global {
     name: string // ModuleNode
     isStartNode?: boolean // StartNode
     /** 菜单节点还是工作区节点 */
-    isStencil?: boolean // ModuleNode
     isCollapsed?: boolean // ModuleNode
     disabled?: boolean // ModuleNode
     module?: BModule // createEdge

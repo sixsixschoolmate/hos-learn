@@ -17,7 +17,7 @@ export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMeta
   const nodes: XNodeMetadata[] = payload.nodes.map(md => ({
     id: md.id,
     shape: md.shape,
-    data: { isStencil: false, ...md.data },
+    data: md.data,
     ports: md.ports,
     zIndex: 5,
   }))

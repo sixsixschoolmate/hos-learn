@@ -9,7 +9,6 @@ export const getStencilData = (modules: BModule[]) => {
       ports: [],
       data: {
         name: module.name,
-        isStencil: true,
         module,
         children: [],
       },

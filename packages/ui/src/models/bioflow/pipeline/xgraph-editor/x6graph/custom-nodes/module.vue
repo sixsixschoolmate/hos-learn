@@ -8,7 +8,7 @@ const node = (inject('getNode') as () => XNode)()
 const data = node.data as XNodeData
 
 const { resizeNode } = useResize(node)
-onMounted(() => !data.isStencil && resizeNode())
+onMounted(resizeNode)
 
 const onOpenDetailModal = () => eventEmitter.emit('node:open-step-detail-modal', { node })
 
@@ -43,30 +43,16 @@ const styles: StyleDataSet = {
 </script>
 
 <template>
-  <template v-if="data.isStencil">
-    <div class="module-node" style="border: 1px solid #85a5ff; overflow: hidden;">
-      <div ref="root">
-        <div class="fx-b gap-1">
-          <div style="word-wrap: break-word" class="flex-grow fx-l gap-1">
-            <div class="flex-grow">{{ data.name }}</div>
-          </div>
-        </div>
+  <div :style="styles.root">
+    <div :style="styles.titleContainer">
+      <div class="w-full h-full fx-b">
+        <span class="text-14px text-nowrap font-bold">
+          {{ data.step?.name ?? data.name }}
+        </span>
+        <n-button text @click="onOpenDetailModal">
+          <i-ci-settings width="20px" height="20px" />
+        </n-button>
       </div>
     </div>
-  </template>
-  <template v-else>
-    <div ref="root" :style="styles.root">
-      <!-- 标题栏 -->
-      <div :style="styles.titleContainer">
-        <div class="w-full h-full fx-b">
-          <span class="text-18px text-nowrap font-bold">
-            {{ data.step?.name ?? data.name }}
-          </span>
-          <n-button text @click="onOpenDetailModal">
-            <i-ci-settings width="20px" height="20px" />
-          </n-button>
-        </div>
-      </div>
-    </div>
-  </template>
+  </div>
 </template>

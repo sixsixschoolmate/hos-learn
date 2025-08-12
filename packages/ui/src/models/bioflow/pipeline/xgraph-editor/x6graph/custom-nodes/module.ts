@@ -1,5 +1,4 @@
-/** 计算成对端口中的最大长度 */
-const calcMaxLength = (node: XNode) => {
+export const reCalcPortRegionSize = (node: XNode) => {
   const inPortIds: string[] = []
   const outPortIds: string[] = []
   for (const port of node.ports.items) {
@@ -17,21 +16,19 @@ const calcMaxLength = (node: XNode) => {
   }
 
   const maxLen = Math.max(...inPortIds.map(id => id.length)) + Math.max(...outPortIds.map(id => id.length))
-  return { maxLen, numRows: items.length }
+  const width = maxLen * 11 * (1 - maxLen / (maxLen + 100))
+  const height = items.length * 24
+  return { width, height }
 }
 
 export const useResize = (node: XNode) => {
-  const rootRef = useTemplateRef<HTMLElement>('root')
-
-  const { maxLen, numRows } = calcMaxLength(node)
+  const { width, height } = reCalcPortRegionSize(node)
   const resizeNode = async () => {
     const ports = node.getPorts() || []
     ports.forEach(port => {
       node.setPortProp(port.id!, 'attrs/circle', { fill: '#fff', stroke: '#85A5FF' })
     })
-    const width = maxLen * 11 * (1 - maxLen / (maxLen + 100))
-    const height = numRows * 24
     node.resize(width, height)
   }
-  return { rootRef, resizeNode }
+  return { resizeNode }
 }

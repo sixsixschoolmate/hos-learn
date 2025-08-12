@@ -8,9 +8,10 @@ import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
 import { uuidv4 } from '@bios/utils/exjs'
 
+import { reCalcPortRegionSize } from '../x6graph'
 import { theme, edgeUtils } from '../x6graph/utils'
 import { getStencilData } from './stencil'
-import { fixPipelineInnerReferences, getUniqNodeId, gePortsForModule } from './utils'
+import { fixPipelineInnerReferences, getUniqNodeId, getPortsForModule } from './utils'
 
 const usePipeline = () => {
   const prepared = ref(false)
@@ -123,24 +124,36 @@ const useX6Graph = () => {
     const stencil = new Stencil({
       title: '流程图',
       target: graph,
-      stencilGraphWidth: 240,
+      stencilGraphWidth: 200, // 不生效
       stencilGraphHeight: 0,
       collapsable: true,
       groups: Object.keys(data).map(tag => ({ title: tag, name: tag })),
-      layoutOptions: { columns: 2, columnWidth: 90, rowHeight: 60 },
+      layoutOptions: { columns: 1, columnWidth: 150, rowHeight: 40 },
       placeholder: '搜索节点',
       search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
-      getDragNode: node => {
-        const uniqId = getUniqNodeId(graph, node.data.name)
-        const newNode = graph.createNode({ ...node.toJSON() })
-        updateNodeData(newNode, { name: uniqId, isStencil: false })
-        newNode.addPorts(gePortsForModule(node.data.module))
-        return newNode
+      getDragNode: stencilNode => {
+        const nodeMeta = stencilNode.toJSON().data as XNodeMetadata
+        nodeMeta.id = getUniqNodeId(graph, nodeMeta.id) // 不生效
+        nodeMeta.ports = getPortsForModule(nodeMeta.data.module!)
+        const node = graph.createNode(nodeMeta)
+        const { width, height } = reCalcPortRegionSize(node)
+        node.setSize(width, height)
+        return node
       },
     })
 
     document.getElementById(containerId)!.appendChild(stencil.container)
-    Object.entries(data).forEach(([key, data]) => stencil.load(data, key))
+    Object.entries(data).forEach(([key, items]) => {
+      const snodes = items.map(item => ({
+        id: item.id,
+        shape: 'rect',
+        width: 130,
+        height: 35,
+        label: item.data.name,
+        data: item,
+      }))
+      stencil.load(snodes, key)
+    })
   }
 
   const updateNodeData = (node: XNode, data: Partial<XNodeData>) => {

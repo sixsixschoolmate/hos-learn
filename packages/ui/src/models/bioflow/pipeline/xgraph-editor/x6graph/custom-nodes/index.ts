@@ -1,7 +1,8 @@
 import './types'
 import { register } from '@antv/x6-vue-shape'
-import { default as CustomModuleNode } from './module.vue'
-import { default as CustomStartNode } from './start.vue'
+import { default as ModuleNode } from './module.vue'
+import { default as StartNode } from './start.vue'
+export { reCalcPortRegionSize } from './module'
 
 // 注册节点类型
 export const registerCustomNodes = () => {
@@ -9,7 +10,7 @@ export const registerCustomNodes = () => {
     shape: 'module-node',
     width: 250,
     height: 50,
-    component: CustomModuleNode,
+    component: ModuleNode,
     // port默认不可见
     ports: {
       groups: {
@@ -71,7 +72,7 @@ export const registerCustomNodes = () => {
     shape: 'start-node',
     width: 120,
     height: 40,
-    component: CustomStartNode,
+    component: StartNode,
     // port默认不可见
     ports: {
       groups: {

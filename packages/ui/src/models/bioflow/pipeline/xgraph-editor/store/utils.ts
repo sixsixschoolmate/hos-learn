@@ -104,7 +104,7 @@ export const getUniqNodeId = (graph: XGraph, rawId: string) => {
   return uniqId
 }
 
-export const gePortsForModule = (module: BModule) => {
+export const getPortsForModule = (module: BModule) => {
   const inParams = module.params.filter(param => param.is_input)
   const inPorts: XPortMetadata[] = inParams.map(param => ({
     id: param.name,
