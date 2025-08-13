@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DataEditTabs, type OnSaveOptions } from '../../data-edit'
 import BaseEditor from './base-editor.vue'
-import XGraphEditor from './x6-editor/x6-editor.vue'
+import { X6Editor } from './x6-editor'
 
 
 const props = defineProps<{
@@ -36,7 +36,7 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
       <BaseEditor ref="baseRef" mode="edit" :record="pipeline" :tag-options="tags" />
     </n-tab-pane>
     <n-tab-pane name="steps" tab="Step DiGraph" display-directive="show">
-      <XGraphEditor ref="stepsRef" action="edit" :pipeline="pipeline" :modules="modules" />
+      <X6Editor ref="stepsRef" action="edit" :pipeline="pipeline" :modules="modules" />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="Report Templates" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">
