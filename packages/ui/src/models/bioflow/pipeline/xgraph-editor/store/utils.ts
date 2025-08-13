@@ -1,5 +1,5 @@
 /** 检查步骤输入参数的用户输入设置 */
-export const fixPipelineInnerReferences = (pipeline: BPipeline, moduleQd: { [id: number]: BModule }) => {
+export const fixPipelineInnerReferences = (pipeline: BPipeline, moduleQd: { [id: number]: BModule }, isDepFirst = true) => {
   const paramQds = {} as { [moduleId: number]: { [paramId: number]: BModuleParam } }
   const outputQds = {} as { [moduleId: number]: { [outputId: number]: BModuleOutput } }
   pipeline.steps.forEach(step => {
@@ -50,6 +50,13 @@ export const fixPipelineInnerReferences = (pipeline: BPipeline, moduleQd: { [id:
       dep.prev = stepQd[dep.prev.id!]
       dep.outkey = outputQds[dep.prev.module.id][dep.outkey.id!]
     })
+
+    // 仅在输入接口没有上游依赖步骤时连接到开始节点
+    // 如果某个输入端口同时存在feed和dep，则只保留dep
+    if (isDepFirst) {
+      const depCount = countBy(step.dependencies, d => d.inkey.id) // 计算输入参数存在的依赖项数目
+      step.feeds = step.feeds.filter(feed => feed.source && depCount[feed.param.id] === undefined)
+    }
   })
 
   return pipeline

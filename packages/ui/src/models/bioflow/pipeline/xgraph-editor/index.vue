@@ -3,13 +3,17 @@ import { XGraphCore } from './x6graph'
 import { getSourceDataFromPipeline } from './utils/pipeline'
 import { useX6GraphStore } from './store'
 import { useLocalX6Data } from './utils/local'
+import { parseEdge } from './utils/graphx'
 
 const store = useX6GraphStore()
 provide('x6GraphStore', store)
 // const gstore = inject('x6GraphStore') as X6GraphStore
 
-const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; }>()
-store.pipe.setup(props.pipeline, props.modules)
+const config = useLocalStorage("bios-pipeline-xgraph-config", { isDepFirst: true })
+
+type Options = {}
+const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; options?: Options }>()
+store.pipe.setup({ ...props, isDepFirst: config.value.isDepFirst })
 
 const x6 = useLocalX6Data(props.pipeline.uuid, () => store.graphInstRef)
 
@@ -34,34 +38,21 @@ const onX6Event = (payload: { key: string; graph: XGraph; node?: XNode; edge?: X
     store.pipe.removeStep(node.data)
   } else if (key === 'edge:removed') {
     // 删除边后，更新步骤对象的依赖关系
-    const edge = payload.edge!
-    const sourceNode = graph.getCellById(edge.data.sourceNodeId) as XNode
-    const targetNode = graph.getCellById(edge.data.targetNodeId) as XNode
-    const sourceStep = sourceNode.data.step! as BPipelineStep
-    const targetStep = targetNode.data.step! as BPipelineStep
+    const { sourceStep, targetStep } = parseEdge(graph, payload.edge!)
     targetStep.dependencies = targetStep.dependencies.filter(dep => {
-      return dep.prev.uuid !== sourceStep.uuid
+      return dep.prev.uuid !== sourceStep!.uuid
     })
     const steps = store.pipe.pipeline.steps
     const index = steps.findIndex(d => d.uuid === targetStep.uuid)!
     steps.splice(index, 1, targetStep)
   } else if (key === 'edge:connected') {
     // 新建边后，更新步骤对象的依赖关系
-    const edge = payload.edge!
-    const sourceNode = graph.getCellById(edge.data.sourceNodeId) as XNode
-    const targetNode = graph.getCellById(edge.data.targetNodeId) as XNode
-    const sourceStep = sourceNode.data.step! as BPipelineStep
-    const targetStep = targetNode.data.step! as BPipelineStep
-    const sourcePortId = edge.getSourcePortId()!
-    const targetPortId = edge.getTargetPortId()!
-    const targetParam = targetStep.module.params.find(d => d.name === targetPortId)!
-
-    if (targetNode.data.isFromStartNode) { }
+    const { sourceNodeData, sourceStep, targetStep, sourceOutput, targetParam } = parseEdge(graph, payload.edge!)
+    if (sourceNodeData.isStartNode) { }
     else {
-      const sourceOutput = sourceStep.module.outputs.find(d => d.name === sourcePortId)!
       targetStep.dependencies.push({
-        prev: sourceStep,
-        outkey: sourceOutput,
+        prev: sourceStep!,
+        outkey: sourceOutput!,
         inkey: targetParam,
         adapter_code: "",
         adapter_type: 1,
@@ -74,17 +65,23 @@ const onX6Event = (payload: { key: string; graph: XGraph; node?: XNode; edge?: X
   }
 }
 
+const onResetCached = () => {
+  x6.clear()
+  BIOS.reload(1)
+}
+
+const onChangeDepFirst = (val: boolean) => {
+  x6.clear()
+  store.pipe.setup({ ...props, isDepFirst: val })
+  BIOS.reload(1)
+}
+
 defineExpose({
-  reset: () => {
-    x6.clear()
-    BIOS.reload(1)
-  },
   getValidatedData: async () => {
     x6.dump()
     return { steps: store.pipe.pipeline.steps }
   }
 })
-
 </script>
 
 <template>
@@ -92,5 +89,24 @@ defineExpose({
     <template v-if="store.pipe.prepared">
       <XGraphCore scene="default" stencil :init="init" :dump="x6.dump" @x6="onX6Event" />
     </template>
+    <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
+      <n-popover>
+        <template #trigger>
+          <n-button type="warning" class="mr-2">
+            <i-ep-warn-triangle-filled />
+            重载页面
+          </n-button>
+        </template>
+        <div class="p-2 fy-l sy-2">
+          <n-button text size="large" @click="onResetCached">
+            <i-ep-warn-triangle-filled class="mr-2" />
+            <span>重置缓存, 恢复为默认状态</span>
+          </n-button>
+          <n-checkbox size="large" v-model:checked="config.isDepFirst" @update:checked="onChangeDepFirst">
+            依赖与用户输入同时存在时, 依赖优先
+          </n-checkbox>
+        </div>
+      </n-popover>
+    </Teleport>
   </div>
 </template>

@@ -19,6 +19,7 @@ const updateEdges = (
 // }
 
 const EDGE = {
+  /** 激活特定的一条边 */
   activate: {
     do: (graph: XGraph, target: XEdge) => {
       if ((target.data as XEdgeData).disabled) return // 被禁用的边不可点击

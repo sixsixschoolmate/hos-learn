@@ -74,27 +74,24 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
   // 重新循环是为了保证生成边时所有节点均已存在
   for (const step of steps) {
     const samples = sampleNames.length === 0 || step.is_merge ? [null] : sampleNames
-    const depCount = countBy(step.dependencies, d => d.inkey.id) // 计算输入参数存在的依赖项数目
     // * 添加【开始节点】到【开始步骤】的边
-    step.feeds
-      .filter(feed => feed.source && depCount[feed.param.id] === undefined) // 仅在输入接口没有上游依赖步骤时连接到开始节点
-      .forEach(feed => {
-        ;(Array.isArray(feed.source) ? feed.source : [feed.source])
-          .filter(v => v !== '')
-          .forEach(source => {
-            samples.forEach(sample => {
-              edges.push({
-                data: {
-                  sourceNodeId: START_NODE_ID,
-                  targetNodeId: join(step.name, sample),
-                  isFromStartNode: true,
-                  sourceOutput: { name: source },
-                  targetParam: feed.param,
-                },
-              })
+    step.feeds.forEach(feed => {
+      ;(Array.isArray(feed.source) ? feed.source : [feed.source])
+        .filter(v => v !== '')
+        .forEach(source => {
+          samples.forEach(sample => {
+            edges.push({
+              data: {
+                sourceNodeId: START_NODE_ID,
+                targetNodeId: join(step.name, sample),
+                isFromStartNode: true,
+                sourceOutput: { name: source },
+                targetParam: feed.param,
+              },
             })
           })
-      })
+        })
+    })
 
     // * 添加步骤间的依赖边
     step.dependencies.forEach(dep => {

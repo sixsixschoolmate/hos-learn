@@ -31,7 +31,7 @@ const styles: StyleDataSet = {
   titleContainer: {
     height: css.px(CV.TITLE_HEIGHT),
     padding: css.px(CV.TITLE_PADDING),
-    marginTop: `-${CV.TITLE_HEIGHT + 2 * CV.TITLE_PADDING + 2}px`,
+    marginTop: `-${CV.TITLE_HEIGHT + 2 * CV.TITLE_PADDING + 1}px`,
     backgroundColor: CV.BACKGROUND_COLOR,
     borderWidth: css.px(1),
     borderStyle: 'solid',

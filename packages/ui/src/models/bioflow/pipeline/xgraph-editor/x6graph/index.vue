@@ -116,7 +116,7 @@ onMounted(async () => {
     // 边的两端的节点都必须要存在，才是一个合法的边
     const { source, target } = edge as XEdgeMetadata
     if (!source!.cell || !target!.cell) return
-    // propagate to parent
+    graphUtils.EDGE.activate.undo(graph)
     emit('x6', { key: 'edge:removed', graph, edge })
   })
   graph.bindKey('backspace', () => {

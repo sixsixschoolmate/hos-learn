@@ -20,9 +20,9 @@ const usePipeline = () => {
   const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
   const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
 
-  const setup = (pipeline_: BPipeline, modules_: BModule[]) => {
-    modules.value = modules_
-    pipeline.value = fixPipelineInnerReferences(pipeline_, moduleQueryDict.value)
+  const setup = (payload: { pipeline: BPipeline; modules: BModule[]; isDepFirst?: boolean }) => {
+    modules.value = payload.modules
+    pipeline.value = fixPipelineInnerReferences(payload.pipeline, moduleQueryDict.value, payload.isDepFirst)
     prepared.value = true
   }
 

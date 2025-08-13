@@ -57,3 +57,28 @@ export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMeta
 
   return { nodes, edges }
 }
+
+export const parseEdge = (graph: XGraph, edge: XEdge) => {
+  const sourceNode = graph.getCellById(edge.data.sourceNodeId) as XNode
+  const targetNode = graph.getCellById(edge.data.targetNodeId) as XNode
+  const sourceNodeData = sourceNode.data as XNodeData
+  const targetNodeData = targetNode.data as XNodeData
+  const sourceStep = sourceNodeData.step
+  const targetStep = targetNodeData.step!
+  const sourcePortId = edge.getSourcePortId()!
+  const targetPortId = edge.getTargetPortId()!
+  const targetParam = targetStep.module.params.find(d => d.name === targetPortId)!
+  const sourceOutput = sourceStep?.module.outputs.find(d => d.name === sourcePortId)
+  return {
+    sourceNode,
+    targetNode,
+    sourceNodeData,
+    targetNodeData,
+    sourceStep,
+    targetStep,
+    sourcePortId,
+    targetPortId,
+    targetParam,
+    sourceOutput,
+  }
+}

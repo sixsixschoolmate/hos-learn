@@ -40,9 +40,9 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
     </n-tab-pane>
     <n-tab-pane name="reports" tab="Report Templates" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">
-      <n-button v-if="tabKey === 'steps'" type="warning" class="w-80px mr-2" @click="() => stepsRef.reset()">
-        重置
-      </n-button>
+      <template v-if="tabKey === 'steps'">
+        <div id="teleport-pipeline-xgraph-editor-operations"></div>
+      </template>
     </template>
   </DataEditTabs>
 </template>
