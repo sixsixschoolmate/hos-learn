@@ -8,8 +8,9 @@ import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
 import { uuidv4 } from '@bios/utils/exjs'
 
-import { reCalcPortRegionSize } from '../x6graph'
-import { theme, edgeUtils } from '../x6graph/utils'
+import { reCalcPortRegionSize } from '../x6-custom-nodes/module'
+import { theme } from '../utils/theme'
+import { setEdgeColor } from '../utils/x6-edge'
 import { getStencilData } from './stencil'
 import { fixPipelineInnerReferences, getUniqNodeId, getPortsForModule } from './utils'
 
@@ -188,7 +189,7 @@ const useX6Graph = () => {
 
   const setEdgeDisabled = (edge: XEdge, disabled: boolean) => {
     updateEdgeData(edge, { disabled })
-    edgeUtils.setColor(edge, disabled ? theme.edge.disabled : theme.edge.default)
+    setEdgeColor(edge, disabled ? theme.edge.disabled : theme.edge.default)
   }
 
   const setNodeDisabled = (node: XNode, disabled: boolean) => {

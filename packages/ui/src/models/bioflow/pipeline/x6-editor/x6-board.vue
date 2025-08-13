@@ -7,12 +7,12 @@ import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
 import { uuidv4 } from '@bios/utils/exjs'
+import { deconstructEdge } from './utils/x6-edge'
+import graphUtils from './utils/x6-graph'
+import { NodeDetailCard } from './x6-node-detail-card'
+import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
+import { registerCustomNodes } from './x6-custom-nodes'
 
-import { NodeContextMenu, EdgeContextMenu } from './context-menu'
-import { registerCustomNodes } from './custom-nodes'
-import { NodeDetailCard } from './node-details'
-import { graphUtils } from './utils'
-import { parseEdge } from '../utils/graphx'
 // import { SETTINGS } from './context-menu'
 // import StepSetting from './step-settings.vue'
 
@@ -89,7 +89,7 @@ onMounted(async () => {
       sourceNodeData, targetNodeData,
       sourceStep,
       sourceOutput, targetParam
-    } = parseEdge(graph, edge)
+    } = deconstructEdge(graph, edge)
     const data: XEdgeData = {
       sourceNodeId: sourceNode.id,
       targetNodeId: targetNode.id,

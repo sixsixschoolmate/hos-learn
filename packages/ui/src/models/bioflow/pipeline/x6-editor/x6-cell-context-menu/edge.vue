@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { eventEmitter } from '@bios/utils/event'
 import type { EdgeEmitterPayload } from './types'
-import { parseEdge } from '../../utils/graphx'
+import { deconstructEdge } from '../utils/x6-edge'
 
 const store = inject('x6GraphStore') as X6GraphStore
 
 const payloadData = shallowRef<EdgeEmitterPayload>()
-const edgeInfo = shallowRef<ReturnType<typeof parseEdge>>()
+const edgeInfo = shallowRef<ReturnType<typeof deconstructEdge>>()
 
 const edgeViewData = computed(() => {
   const d = edgeInfo.value!
@@ -96,7 +96,7 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
   payloadData.value = { ...payload }
   const { graph, event, edge } = payloadData.value
 
-  edgeInfo.value = parseEdge(graph, edge)
+  edgeInfo.value = deconstructEdge(graph, edge)
   const { edgeData: { dependency }, sourceNodeData } = edgeInfo.value
 
   adapterData.value = {

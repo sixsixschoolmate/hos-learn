@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DataEditTabs, type OnSaveOptions } from '../../data-edit'
-import XGraphEditor from './xgraph-editor/index.vue'
 import BaseEditor from './base-editor.vue'
+import XGraphEditor from './x6-editor/x6-editor.vue'
 
 
 const props = defineProps<{

@@ -1,7 +1,7 @@
 import { eventEmitter } from '@bios/utils/event'
-import type { NodeEmitterPayload, EdgeEmitterPayload } from '../context-menu/types'
 import { theme } from './theme'
-import edgeUtils from './edge'
+import { setEdgeColor } from './x6-edge'
+import type { NodeEmitterPayload, EdgeEmitterPayload } from '../x6-cell-context-menu/types'
 
 const updateEdges = (
   graph: XGraph,
@@ -12,12 +12,6 @@ const updateEdges = (
   edges.forEach(edge => callback({ edge, data: edge.data }))
 }
 
-// @unused
-// export const clearDisabled = (graph: XGraph) => {
-//   graph.getNodes().forEach(node => node.setData2({ disabled: false } as XNodeData))
-//   graph.getEdges().forEach(edge => edgeUtils.setDisabled2(edge, false))
-// }
-
 const EDGE = {
   /** 激活特定的一条边 */
   activate: {
@@ -26,14 +20,14 @@ const EDGE = {
       const color = (e: XEdge) => (e.id === target.id ? theme.edge.clicked.active : theme.edge.clicked.weak)
       updateEdges(
         graph,
-        ({ edge }) => edgeUtils.setColor(edge, color(edge)),
+        ({ edge }) => setEdgeColor(edge, color(edge)),
         ({ data }) => !data.disabled
       )
     },
     undo: (graph: XGraph) => {
       updateEdges(
         graph,
-        ({ edge }) => edgeUtils.setColor(edge),
+        ({ edge }) => setEdgeColor(edge),
         ({ data }) => !data.disabled
       )
     },

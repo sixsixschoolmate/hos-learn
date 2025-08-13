@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { XGraphCore } from './x6graph'
+import './x6-types'
+import X6Board from './x6-board.vue'
 import { getSourceDataFromPipeline } from './utils/pipeline'
 import { useX6GraphStore } from './store'
 import { useLocalX6Data } from './utils/local'
-import { parseEdge } from './utils/graphx'
+import { deconstructEdge } from './utils/x6-edge'
 
 const store = useX6GraphStore()
 provide('x6GraphStore', store)
@@ -38,7 +39,7 @@ const onX6Event = (payload: { key: string; graph: XGraph; node?: XNode; edge?: X
     store.pipe.removeStep(node.data)
   } else if (key === 'edge:removed') {
     // 删除边后，更新步骤对象的依赖关系
-    const { sourceStep, targetStep } = parseEdge(graph, payload.edge!)
+    const { sourceStep, targetStep } = deconstructEdge(graph, payload.edge!)
     targetStep.dependencies = targetStep.dependencies.filter(dep => {
       return dep.prev.uuid !== sourceStep!.uuid
     })
@@ -47,7 +48,7 @@ const onX6Event = (payload: { key: string; graph: XGraph; node?: XNode; edge?: X
     steps.splice(index, 1, targetStep)
   } else if (key === 'edge:connected') {
     // 新建边后，更新步骤对象的依赖关系
-    const { sourceNodeData, sourceStep, targetStep, sourceOutput, targetParam } = parseEdge(graph, payload.edge!)
+    const { sourceNodeData, sourceStep, targetStep, sourceOutput, targetParam } = deconstructEdge(graph, payload.edge!)
     if (sourceNodeData.isStartNode) { }
     else {
       targetStep.dependencies.push({
@@ -87,7 +88,7 @@ defineExpose({
 <template>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="store.pipe.prepared">
-      <XGraphCore scene="default" stencil :init="init" :dump="x6.dump" @x6="onX6Event" />
+      <X6Board scene="default" stencil :init="init" :dump="x6.dump" @x6="onX6Event" />
     </template>
     <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
       <n-popover>
