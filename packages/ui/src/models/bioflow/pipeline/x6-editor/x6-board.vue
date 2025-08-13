@@ -39,12 +39,12 @@ const graphContainerId = uuidv4() // 图形组件挂载点的ID
 const stencilContainerId = uuidv4() // 拖拽库组件挂载点的ID
 
 const graphInstRef = shallowRef<X6Graph>()
-const store = inject('x6GraphStore') as X6GraphStore
-
+const pipelineStore = useX6PipelineStore()
+const graphStore = useX6GraphStore()
 
 onMounted(async () => {
   const el = document.getElementById(graphContainerId) as HTMLElement
-  const graph = store.createGraph(el)
+  const graph = graphStore.createGraph(el)
   graphInstRef.value = graph
   props.init()
 
@@ -79,7 +79,7 @@ onMounted(async () => {
     // 检测是否是重复的边: 新建重复边时手动移除重复的边，此时不应该向父组件发出 edge:removed
     const numRepeated = graph.getEdges().filter(x => isEquivalentEdge(x, edge)).length
     if (numRepeated > 1) {
-      store.updateEdgeData(edge, { stopRemovedPropagation: true })
+      graphStore.updateEdgeData(edge, { stopRemovedPropagation: true })
       graph.removeEdge(edge)
       return
     }
@@ -105,13 +105,13 @@ onMounted(async () => {
         adapter_code: '',
       }
     }
-    store.updateEdgeData(edge, data)
+    graphStore.updateEdgeData(edge, data)
     if (!data.isFromStartNode) {
       if (!sourceNodeData.children?.includes(targetNode.id)) {
         sourceNode.data.children.push(targetNode.id)
       }
       if (data.disabled) {
-        store.setEdgeDisabled(edge, true)
+        graphStore.setEdgeDisabled(edge, true)
       }
     }
     emit('x6', { key: 'edge:connected', graph, edge })
@@ -135,19 +135,19 @@ onMounted(async () => {
     else if (cells[0].isNode()) graph.removeNode(cells[0].id)
     else graph.removeEdge(cells[0] as X6Edge)
   })
-  store.setupStencil(stencilContainerId)
+  graphStore.setupStencil(stencilContainerId)
 })
 
 const detailStepShown = ref(false)
 const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
 eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
-  const step = store.pipe.pipeline.steps.find(o => o.id === node.data.step.id)
+  const step = pipelineStore.findStepByID(node.data.step.id)
   if (!step) return
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
 })
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
-  const step = store.pipe.pipeline.steps.find(d => d.uuid === payload.step.uuid)
+  const step = pipelineStore.findStepByUUID(payload.step.uuid)
   if (!step) return
   const dep = payload.dependency as BPipelineStepDependency
   const dependency = step.dependencies.find(d => d.prev.uuid === dep.prev.uuid && d.outkey.uuid === dep.outkey.uuid && d.inkey.uuid === dep.inkey.uuid)
@@ -165,7 +165,7 @@ watch(detailStepShown, () => {
     const { node, step } = detailStepInfo.value!
     node.data.step = step
     node.data.name = step.name
-    store.redraw()
+    graphStore.redraw()
   }
 })
 

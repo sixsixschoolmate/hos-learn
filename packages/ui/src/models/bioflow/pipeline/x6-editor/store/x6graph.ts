@@ -6,92 +6,22 @@ import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
 import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
 import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
-import { uuidv4 } from '@bios/utils/exjs'
-
-import { reCalcPortRegionSize } from '../../x6-custom-nodes/module'
-import { theme } from '../../utils/theme'
-import { setEdgeColor } from '../../utils/x6-edge'
-import { getStencilData } from './stencil'
-import { fixPipelineInnerReferences, getUniqNodeId, getPortsForModule } from './utils'
+import { theme } from '../utils/theme'
+import { setEdgeColor } from '../utils/x6-edge'
+import { reCalcPortRegionSize } from '../x6-custom-nodes/module'
+import { getUniqNodeId, getPortsForModule } from './x6graph.utils'
 
 type StencilGroupData = { [groupName: string]: X6NodeMeta[] }
 
-const usePipeline = () => {
-  const prepared = ref(false)
-  const pipeline = ref<BPipeline>()
-  const modules = ref<BModule[]>([])
-  const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
-  const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
-
-  const setup = (payload: { pipeline: BPipeline; modules: BModule[]; isDepFirst?: boolean }) => {
-    modules.value = payload.modules
-    pipeline.value = fixPipelineInnerReferences(payload.pipeline, moduleQueryDict.value, payload.isDepFirst)
-    prepared.value = true
-  }
-
-  const createStep = (nodeData: X6NodeData) => {
-    const steps = pipeline.value!.steps
-    const module = moduleQueryDict.value[nodeData.module!.id]
-
-    let suffixIndex = 1
-    let expectedNewStepName = module.name
-    while (steps.find(step => step.name === expectedNewStepName)) {
-      expectedNewStepName = `${module.name}_${suffixIndex++}`
-    }
-
-    const feeds: BPipelineStepFeed[] = []
-    const params: BPipelineStepParamItem[] = []
-    module.params.forEach(param => {
-      if (param.is_input) {
-        feeds.push({ param, source: param.is_multi_feeds ? [] : '', required: param.required })
-      } else {
-        params.push({ name: param.name, value: param.default })
-      }
-    })
-
-    const step: X6Step = {
-      uuid: uuidv4(),
-      name: nodeData.name,
-      description: '',
-      is_merge: false,
-      module: module,
-      params,
-      feeds,
-      dependencies: [],
-      computing_resource: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
-      running_mode: 1,
-      running_docker_container: null,
-      running_docker_custom_image: null,
-    }
-    steps.push(step)
-    return step
-  }
-
-  const removeStep = (nodeData: X6NodeData) => {
-    const step_uuid = nodeData.step!.uuid
-    pipeline.value!.steps = pipeline.value!.steps.filter(s => s.uuid !== step_uuid)
-    // 同时删除其他步骤对该步骤的依赖
-    pipeline.value!.steps.forEach(s => {
-      s.dependencies = s.dependencies.filter(d => d.prev.uuid !== step_uuid)
-    })
-  }
-
-  return {
-    prepared,
-    pipeline: pipeline as Ref<BPipeline>,
-    modules,
-    moduleOptions,
-    moduleQueryDict,
-    setup,
-    createStep,
-    removeStep,
-  }
-}
-
-const useX6Graph = () => {
+const useStore = defineStore('bios-x6-graph-store', () => {
   const graphInstRef = shallowRef<X6Graph>()
   const nodeInstDict: Record<string, X6Node> = {}
   const edgeInstDict: Record<string, X6Edge> = {}
+  const stencilData = shallowRef<StencilGroupData>()
+
+  const init = (payload: { stencilData: StencilGroupData }) => {
+    stencilData.value = payload.stencilData
+  }
 
   const createGraph = (container: HTMLElement) => {
     const graph: X6Graph = new GraphCls({
@@ -132,7 +62,9 @@ const useX6Graph = () => {
     return graph
   }
 
-  const setupStencil = (containerId: string, data: StencilGroupData) => {
+  const setupStencil = (containerId: string) => {
+    if (!stencilData.value) throw new Error('请先调用 init 方法初始化 stencilData')
+
     const graph = graphInstRef.value!
     const stencil = new Stencil({
       title: '流程图',
@@ -140,7 +72,7 @@ const useX6Graph = () => {
       stencilGraphWidth: 200, // 不生效
       stencilGraphHeight: 0,
       collapsable: true,
-      groups: Object.keys(data).map(tag => ({ title: tag, name: tag })),
+      groups: Object.keys(stencilData.value).map(tag => ({ title: tag, name: tag })),
       layoutOptions: { columns: 1, columnWidth: 150, rowHeight: 40 },
       placeholder: '搜索节点',
       search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
@@ -156,7 +88,7 @@ const useX6Graph = () => {
     })
 
     document.getElementById(containerId)!.appendChild(stencil.container)
-    Object.entries(data).forEach(([key, items]) => {
+    Object.entries(stencilData.value).forEach(([key, items]) => {
       const snodes = items.map(item => ({
         id: item.id,
         shape: 'rect',
@@ -235,26 +167,22 @@ const useX6Graph = () => {
   return {
     graphInstRef: graphInstRef as Ref<X6Graph>,
     nodeInstDict,
+    init,
+    redraw,
     createGraph,
     setupStencil,
     updateNodeData,
     updateEdgeData,
     setEdgeDisabled,
     setNodeDisabled,
-    redraw,
   }
-}
-
-export const useX6GraphStore = defineStore('x6-graph', () => {
-  const pipe = usePipeline()
-  const x6g = useX6Graph()
-  const setupStencil = (containerId: string) => {
-    const data = getStencilData(pipe.modules.value)
-    x6g.setupStencil(containerId, data)
-  }
-  return { pipe: pipe, ...x6g, setupStencil }
 })
 
 declare global {
-  type X6GraphStore = ReturnType<typeof useX6GraphStore>
+  const useX6GraphStore: typeof useStore
+  interface Window {
+    useX6GraphStore: typeof useStore
+  }
 }
+
+window.useX6GraphStore = useStore

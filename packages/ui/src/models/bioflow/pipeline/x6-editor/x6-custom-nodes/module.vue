@@ -3,7 +3,6 @@ import { eventEmitter } from '@bios/utils/event'
 import css from '@bios/utils/css'
 import { useResize } from './module'
 
-// const store = inject('x6GraphStore') as X6GraphStore
 const node = (inject('getNode') as () => X6Node)()
 const data = node.data as X6NodeData
 

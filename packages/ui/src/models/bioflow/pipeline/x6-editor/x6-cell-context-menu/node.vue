@@ -6,7 +6,7 @@ import type { NodeEmitterPayload } from './types'
 const xgraph = shallowRef<X6Graph>()
 const xnode = shallowRef<X6Node>()
 const xnodeData = computed(() => xnode.value?.data as X6NodeData)
-const store = inject('x6GraphStore') as X6GraphStore
+const graphStore = useX6GraphStore()
 
 const addNodeToQueue = (queue: X6Node[], node: X6Node) => {
   queue.unshift(node)
@@ -21,7 +21,7 @@ const contextMap = {
     text: '🔒 禁用 / 🔓 启用',
     handler: () => {
       if (!xgraph.value || !xnode.value) return
-      store.setNodeDisabled(xnode.value, !xnodeData.value.disabled)
+      graphStore.setNodeDisabled(xnode.value, !xnodeData.value.disabled)
     },
   },
   multiDisable: {
@@ -30,7 +30,7 @@ const contextMap = {
       if (!xgraph.value || !xnode.value) return
       const queue: X6Node[] = []
       addNodeToQueue(queue, xnode.value)
-      queue.forEach(node => store.setNodeDisabled(node, true))
+      queue.forEach(node => graphStore.setNodeDisabled(node, true))
     },
   },
   delete: {

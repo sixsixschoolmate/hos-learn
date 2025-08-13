@@ -3,7 +3,7 @@ import { eventEmitter } from '@bios/utils/event'
 import type { EdgeEmitterPayload } from './types'
 import { unwrapX6Edge } from '../utils/x6-edge'
 
-const store = inject('x6GraphStore') as X6GraphStore
+const graphStore = useX6GraphStore()
 
 const payloadData = shallowRef<EdgeEmitterPayload>()
 const edgeInfo = shallowRef<ReturnType<typeof unwrapX6Edge>>()
@@ -51,7 +51,7 @@ const MENU_LIST = [
       const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
       const ed = edge.data as X6EdgeData
-      store.setEdgeDisabled(edge, !ed.disabled)
+      graphStore.setEdgeDisabled(edge, !ed.disabled)
     },
   },
   {
@@ -107,9 +107,6 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
   if (sourceNodeData.isStartNode) {
     menuKeys.value = menuKeys.value.filter(v => !menuQueryDict[v].disabledForStartNode)
   }
-
-  // depreplacer.value = edge.data?.depreplacer
-  // edgeInfo.value.targetStep = store.pipe.pipeline.steps.find(v => v.name === targetName)
 
   rootElRef.value.style.display = 'block'
   rootElRef.value.style.left = `${event.clientX + 10}px`

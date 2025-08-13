@@ -18,7 +18,6 @@ const { containerOptions } = useCachedModuleContainers(moduleId)
 const { formInst, formRules, validate } = useForm(stepEx)
 
 // 数据更新事件
-// const store = inject('x6GraphStore') as X6GraphStore
 const onUpdate = {
   name: (v: string) => emit('update', 'name', v, props.step.name, { redraw: true }),
   description: (v: string) => emit('update', 'description', v, props.step.description, { redraw: false }),
