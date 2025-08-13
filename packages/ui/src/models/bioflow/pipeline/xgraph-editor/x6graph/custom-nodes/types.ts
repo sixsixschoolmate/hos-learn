@@ -23,6 +23,7 @@ declare global {
   }
 
   interface XEdgeData {
+    dependency: BPipelineStepDependency
     /** 源节点 ID */
     sourceNodeId: string
     /** 目标节点 ID */

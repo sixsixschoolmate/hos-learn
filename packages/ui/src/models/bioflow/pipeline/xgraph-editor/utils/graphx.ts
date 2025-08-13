@@ -59,8 +59,9 @@ export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMeta
 }
 
 export const parseEdge = (graph: XGraph, edge: XEdge) => {
-  const sourceNode = graph.getCellById(edge.data.sourceNodeId) as XNode
-  const targetNode = graph.getCellById(edge.data.targetNodeId) as XNode
+  const edgeData = edge.getData() as XEdgeData
+  const sourceNode = graph.getCellById(edgeData.sourceNodeId) as XNode
+  const targetNode = graph.getCellById(edgeData.targetNodeId) as XNode
   const sourceNodeData = sourceNode.data as XNodeData
   const targetNodeData = targetNode.data as XNodeData
   const sourceStep = sourceNodeData.step
@@ -70,6 +71,7 @@ export const parseEdge = (graph: XGraph, edge: XEdge) => {
   const targetParam = targetStep.module.params.find(d => d.name === targetPortId)!
   const sourceOutput = sourceStep?.module.outputs.find(d => d.name === sourcePortId)
   return {
+    edgeData,
     sourceNode,
     targetNode,
     sourceNodeData,

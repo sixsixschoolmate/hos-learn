@@ -28,6 +28,7 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
     fromNode.data.children.push(toNodeId)
     const edge: XEdgeMetadata = {
       data: {
+        dependency: dep,
         sourceNodeId: fromNodeId,
         targetNodeId: toNodeId,
         sourceOutput: dep.outkey,
@@ -87,6 +88,13 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
                 isFromStartNode: true,
                 sourceOutput: { name: source },
                 targetParam: feed.param,
+                dependency: {
+                  prev: { name: START_NODE_ID } as BPipelineStep,
+                  outkey: { name: source } as BModuleOutput,
+                  inkey: feed.param,
+                  adapter_type: 1,
+                  adapter_code: '',
+                },
               },
             })
           })

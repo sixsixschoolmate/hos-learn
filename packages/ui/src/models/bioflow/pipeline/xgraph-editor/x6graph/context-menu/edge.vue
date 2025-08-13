@@ -1,100 +1,163 @@
 <script setup lang="ts">
 import { eventEmitter } from '@bios/utils/event'
-import { SETTINGS } from './utils'
 import type { EdgeEmitterPayload } from './types'
+import { parseEdge } from '../../utils/graphx'
 
-let graph: XGraph | undefined = undefined
-let edge: XEdge | undefined = undefined
+const store = inject('x6GraphStore') as X6GraphStore
 
-const edgeContextMap = {
-  depreplacers: {
-    text: '🔗 依赖',
-    handler: () => (showModal.value = true),
+const payloadData = shallowRef<EdgeEmitterPayload>()
+const edgeInfo = shallowRef<ReturnType<typeof parseEdge>>()
+
+const edgeViewData = computed(() => {
+  const d = edgeInfo.value!
+  const sourceName = d.sourceStep?.name ?? d.sourceNodeData.name
+  const sourceTags = [d.sourceOutput?.is_dir ? '目录路径' : '文件路径']
+  const targetFlag = [d.targetParam.flag, d.targetParam.long_flag].filter(v => v).join('/')
+  const targetDesc = d.targetParam.description ? `: ${d.targetParam.description}` : ''
+  return [
+    {
+      name: "输出端口",
+      key: 'output',
+      tags: sourceTags,
+      label: `${sourceName} (${d.sourceOutput?.name})`,
+      value: d.sourceOutput?.value
+    },
+    {
+      name: "输入端口",
+      key: 'input',
+      label: `${d.targetStep.name} (${d.targetParam.name})`,
+      value: `${targetFlag}${targetDesc}`
+    }
+  ]
+})
+
+const adapterData = ref({ adapter_type: 1, adapter_code: '' })
+const adapterTypeOptions = [
+  { label: '简单映射', value: 1 },
+  { label: '复杂映射', value: 2 },
+]
+
+const MENU_LIST = [
+  {
+    key: "adapter",
+    text: '🛰️ 修改输出→输入路径映射',
+    disabledForStartNode: true,
+    handler: () => (isModalShown.value = true),
   },
-  disable: {
+  {
+    key: "disable",
     text: '🔒 禁用 / 🔓 启用',
     handler: () => {
+      const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
       const ed = edge.data as XEdgeData
       store.setEdgeDisabled(edge, !ed.disabled)
     },
   },
-  delete: {
-    text: '🗑️ 删除',
+  {
+    key: "remove",
+    text: '🚫 移除此数据管道',
     handler: () => {
+      const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
       graph.removeEdge(edge)
     },
-  },
-}
+  }
+]
+const menuQueryDict = Object.fromEntries(MENU_LIST.map(item => [item.key, item]))
 
-const store = inject('x6GraphStore') as X6GraphStore
-const edgeMenu = ref<HTMLElement>()
-const showModal = ref(false)
-const step = ref<BPipelineStep>()
-const isFeed = ref(false)
-const inputParam = ref('')
-const outputKey = ref('')
-const depreplacer = ref('')
+const rootElRef = useTemplateRef<HTMLElement>('root')
+const isModalShown = ref(false)
 
-const contextmenu = ref<Array<keyof typeof edgeContextMap>>(['depreplacers', 'delete'])
-const edgeContextMenu = computed(() =>
-  contextmenu.value.map(key => ({
-    ...edgeContextMap[key],
+const menuKeys = ref(['remove', 'adapter'])
+const menuItems = computed(() =>
+  menuKeys.value.map(key => ({
+    ...menuQueryDict[key],
     handler: () => {
-      edgeContextMap[key].handler()
-      edgeMenu.value!.style.display = 'none'
+      menuQueryDict[key].handler()
+      rootElRef.value!.style.display = 'none'
     },
   }))
 )
 
-const updateDepreplacer = debounce(() => {
-  if (!edge) return
-  // edge.setData2({ depreplacer: depreplacer.value })
-  // store.updateEdgeData(edge, { depreplacer: depreplacer.value })
-}, 500)
+const updateAdapterInfo = () => {
+  isModalShown.value = false
+  eventEmitter.emit("edge:update-dependency-adapter-info", {
+    edge: payloadData.value?.edge,
+    step: edgeInfo.value?.targetStep,
+    dependency: { ...edgeInfo.value?.edgeData.dependency, ...adapterData.value },
+  })
+}
 
 // 打开边的右键菜单
 eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
-  if (!edgeMenu.value) return
-  graph = payload.graph
-  edge = payload.edge
-  const { event, scene } = payload
-  if (SETTINGS[scene]?.edgeContextMenu) contextmenu.value = SETTINGS[scene].edgeContextMenu as any
+  if (!rootElRef.value) return
 
-  depreplacer.value = edge!.data?.depreplacer
-  const sourceName = graph!.getCellById((edge!.source as any).cell)!.data.name
-  const targetName = graph!.getCellById((edge!.target as any).cell)!.data.name
-  inputParam.value = (edge!.target as any).port
-  isFeed.value = (edge!.source as any).cell === 'START'
-  if (isFeed.value) contextmenu.value = contextmenu.value.filter(v => v !== 'depreplacers')
-  outputKey.value = `${sourceName}.${(edge!.source as any).port}`
-  step.value = store.pipe.pipeline.steps.find(v => v.name === targetName)
+  payloadData.value = { ...payload }
+  const { graph, event, edge } = payloadData.value
 
-  edgeMenu.value.style.display = 'block'
-  edgeMenu.value.style.left = `${event.clientX + 10}px`
-  edgeMenu.value.style.top = `${event.clientY + 10}px`
+  edgeInfo.value = parseEdge(graph, edge)
+  const { edgeData: { dependency }, sourceNodeData } = edgeInfo.value
+
+  adapterData.value = {
+    adapter_type: dependency.adapter_type || 1,
+    adapter_code: dependency.adapter_code || '',
+  }
+
+  if (sourceNodeData.isStartNode) {
+    menuKeys.value = menuKeys.value.filter(v => !menuQueryDict[v].disabledForStartNode)
+  }
+
+  // depreplacer.value = edge.data?.depreplacer
+  // edgeInfo.value.targetStep = store.pipe.pipeline.steps.find(v => v.name === targetName)
+
+  rootElRef.value.style.display = 'block'
+  rootElRef.value.style.left = `${event.clientX + 10}px`
+  rootElRef.value.style.top = `${event.clientY + 10}px`
 })
 
 // 关闭边的右键菜单
 eventEmitter.on('xedge:close-context-menu', () => {
-  if (!edgeMenu.value) return
-  edgeMenu.value.style.display = 'none'
+  if (!rootElRef.value) return
+  rootElRef.value.style.display = 'none'
 })
 </script>
 
 <template>
-  <div ref="edgeMenu" class="fixed bg-white w-250px py-1 text-14px"
+  <div ref="root" class="fixed bg-white w-250px py-1 text-14px"
     :style="{ border: '1px solid #dcdfe3', display: 'none', lineHeight: '30px' }">
-    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in edgeContextMenu" :key="index"
+    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuItems" :key="index"
       @click="item.handler">
       {{ item.text }}
     </div>
   </div>
-  <n-modal class="w-600px" v-model:show="showModal">
-    <n-card v-if="step" :title="`${outputKey} --> ${step.name}.${inputParam}`">
-      <n-input v-model:value="depreplacer" @update:value="updateDepreplacer" />
-      <n-button class="ml-4" @click="showModal = false">关闭</n-button>
+  <n-modal v-if="edgeInfo" class="w-600px" v-model:show="isModalShown">
+    <n-card title="修改输出→输入路径映射" style="width: calc(100vw - 200px);">
+      <div class="sy-2">
+        <template v-for="vd in edgeViewData">
+          <div class="fx-l items-start sx-2">
+            <span>{{ vd.name }}:</span>
+            <div class="fy-l">
+              <div class="sx-2">
+                <n-tag type="primary">{{ vd.label }}</n-tag>
+                <template v-if="vd.tags">
+                  <n-tag v-for="tag in vd.tags">{{ tag }}</n-tag>
+                </template>
+              </div>
+              <pre class="inline m-0">{{ vd.value }}</pre>
+            </div>
+          </div>
+        </template>
+        <n-form-item label="选择映射类型">
+          <n-select v-model:value="adapterData.adapter_type" :options="adapterTypeOptions" disabled placeholder="" />
+        </n-form-item>
+        <n-form-item label="输入映射代码">
+          <n-input type="textarea" v-model:value="adapterData.adapter_code" :rows="10" placeholder="" />
+        </n-form-item>
+        <div class="w-full fx-c">
+          <n-button type="primary" @click="updateAdapterInfo">确认</n-button>
+        </div>
+      </div>
     </n-card>
   </n-modal>
 </template>

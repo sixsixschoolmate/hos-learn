@@ -12,6 +12,7 @@ import { NodeContextMenu, EdgeContextMenu } from './context-menu'
 import { registerCustomNodes } from './custom-nodes'
 import { NodeDetailCard } from './node-details'
 import { graphUtils } from './utils'
+import { parseEdge } from '../utils/graphx'
 // import { SETTINGS } from './context-menu'
 // import StepSetting from './step-settings.vue'
 
@@ -65,6 +66,7 @@ onMounted(async () => {
     emit('x6', { key: 'node:contextmenu', graph, node })
   })
   graph.on('edge:contextmenu', ({ edge, e }) => {
+    graphUtils.EDGE.activate.do(graph, edge)
     graphUtils.EDGE.openContextMenu.do(graph, edge, { event: e, scene })
     emit('x6', { key: 'edge:contextmenu', graph, edge })
   })
@@ -82,19 +84,26 @@ onMounted(async () => {
       return
     }
     // 正常创建的边
-    const { source, target } = edge as XEdgeMetadata
-    const sourceNode = graph.getCellById(source!.cell)! as XNode
-    const targetNode = graph.getCellById(target!.cell)! as XNode
-    const sourceNodeData = sourceNode.data as XNodeData
-    const targetNodeData = targetNode.data as XNodeData
-
+    const {
+      sourceNode, targetNode,
+      sourceNodeData, targetNodeData,
+      sourceStep,
+      sourceOutput, targetParam
+    } = parseEdge(graph, edge)
     const data: XEdgeData = {
       sourceNodeId: sourceNode.id,
       targetNodeId: targetNode.id,
       isFromStartNode: sourceNodeData.isStartNode,
-      sourceOutput: sourceNodeData.module?.outputs.find(x => x.name === source!.port)!,
-      targetParam: targetNodeData.module?.params.find(x => x.name === target!.port)!,
+      sourceOutput: sourceOutput!,
+      targetParam: targetParam!,
       disabled: sourceNodeData.disabled || targetNodeData.disabled,
+      dependency: {
+        prev: sourceStep!,
+        outkey: sourceOutput!,
+        inkey: targetParam!,
+        adapter_type: 1,
+        adapter_code: '',
+      }
     }
     store.updateEdgeData(edge, data)
     if (!data.isFromStartNode) {
@@ -136,6 +145,18 @@ eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: XNode }) => {
   if (!step) return
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
+})
+eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
+  const step = store.pipe.pipeline.steps.find(d => d.uuid === payload.step.uuid)
+  if (!step) return
+  const dep = payload.dependency as BPipelineStepDependency
+  const dependency = step.dependencies.find(d => d.prev.uuid === dep.prev.uuid && d.outkey.uuid === dep.outkey.uuid && d.inkey.uuid === dep.inkey.uuid)
+  if (dependency) {
+    dependency.adapter_type = dep.adapter_type
+    dependency.adapter_code = dep.adapter_code
+  } else {
+    step.dependencies.push(dep)
+  }
 })
 
 // watch(() => props.stencil, v => !isEmpty(v) && store.setupStencil(stencilContainerId, v))
