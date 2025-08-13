@@ -1,6 +1,6 @@
 import { useLocalStorage } from '@vueuse/core'
 
-export const createMarker = (graph: XGraph, id: string, x: number, y: number, color?: string) => {
+export const createMarker = (graph: X6Graph, id: string, x: number, y: number, color?: string) => {
   graph.getCellById(id)?.remove()
   graph.addNode({
     id,
@@ -13,7 +13,7 @@ export const createMarker = (graph: XGraph, id: string, x: number, y: number, co
   })
 }
 
-export const useLocalX6Data = (key: string, getGraph: () => XGraph) => {
+export const useLocalX6Data = (key: string, getGraph: () => X6Graph) => {
   const data = useLocalStorage<any>(`bios-pipeline-xgraph-x6data-${key}`, {})
   const dump = () => {
     const graph = getGraph()

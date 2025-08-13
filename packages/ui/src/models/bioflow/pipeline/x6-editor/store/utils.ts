@@ -64,30 +64,30 @@ export const fixPipelineInnerReferences = (pipeline: BPipeline, moduleQd: { [id:
 
 // validateGraph
 /** 检查图中所有节点的必需输入端口是否都已连接 */
-export const checkRequiredInputPorts = (graph: XGraph) => {
+export const checkRequiredInputPorts = (graph: X6Graph) => {
   const nodes = graph.getNodes()
   const edges = graph.getEdges()
 
-  const errors: { node: XNode; data: XNodeData; port: XPortMetadata }[] = []
+  const errors: { node: X6Node; data: X6NodeData; port: X6Port }[] = []
 
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]
-    const nodeData = node.data as XNodeData
+    const nodeData = node.data as X6NodeData
     // 跳过对于起始节点和禁用节点的检查
     if (nodeData.isStartNode || nodeData.disabled) continue
 
     const requiredInputPorts = node.getPorts().filter(v => v.group === 'input' && v.data?.required)
     for (let j = 0; j < requiredInputPorts.length; j++) {
-      const port = requiredInputPorts[j] as XPortMetadata
+      const port = requiredInputPorts[j] as X6Port
       // 尝试找到连接到该必须输入端口的有效边
       const existValidInputEdge = edges.find(edge => {
-        const edgeData = edge.data as XEdgeData
+        const edgeData = edge.data as X6EdgeData
         // 被禁用的边视为无效边
         if (edgeData?.disabled) return false
         // 目标边的到达节点和端口必须匹配
         if (edge.getTargetCellId() !== node.id || edge.getTargetPortId() !== port.id) return false
         // 目标边的起始节点不能被禁用
-        const srcNodeData = edge.getSourceCell()?.data as XNodeData
+        const srcNodeData = edge.getSourceCell()?.data as X6NodeData
         return !srcNodeData?.disabled
       })
       if (!existValidInputEdge) {
@@ -99,7 +99,7 @@ export const checkRequiredInputPorts = (graph: XGraph) => {
 }
 
 /** 计算图中节点的唯一ID */
-export const getUniqNodeId = (graph: XGraph, rawId: string) => {
+export const getUniqNodeId = (graph: X6Graph, rawId: string) => {
   let counter = 1
   let uniqId = rawId
   // 检查图中是否已存在相同名称的节点
@@ -113,14 +113,14 @@ export const getUniqNodeId = (graph: XGraph, rawId: string) => {
 
 export const getPortsForModule = (module: BModule) => {
   const inParams = module.params.filter(param => param.is_input)
-  const inPorts: XPortMetadata[] = inParams.map(param => ({
+  const inPorts: X6Port[] = inParams.map(param => ({
     id: param.name,
     group: 'input',
     attrs: { text: { text: param.name } },
     position: {},
     data: { required: param.required },
   }))
-  const outPorts: XPortMetadata[] = module.outputs.map(output => ({
+  const outPorts: X6Port[] = module.outputs.map(output => ({
     id: output.name,
     group: 'output',
     attrs: { text: { text: output.name } },

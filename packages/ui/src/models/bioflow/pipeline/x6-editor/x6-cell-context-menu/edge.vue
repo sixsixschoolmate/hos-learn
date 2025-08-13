@@ -50,7 +50,7 @@ const MENU_LIST = [
     handler: () => {
       const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
-      const ed = edge.data as XEdgeData
+      const ed = edge.data as X6EdgeData
       store.setEdgeDisabled(edge, !ed.disabled)
     },
   },

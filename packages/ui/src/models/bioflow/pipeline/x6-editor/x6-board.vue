@@ -29,7 +29,7 @@ interface Props {
 
 const props = defineProps<Props>()
 const emit = defineEmits<{
-  (e: 'x6', payload: { key: string; graph: XGraph; node?: XNode; edge?: XEdge }): void
+  (e: 'x6', payload: { key: string; graph: X6Graph; node?: X6Node; edge?: X6Edge }): void
 }>()
 const { scene } = props
 
@@ -38,7 +38,7 @@ const TeleportContainer = getTeleport()
 const graphContainerId = uuidv4() // 图形组件挂载点的ID
 const stencilContainerId = uuidv4() // 拖拽库组件挂载点的ID
 
-const graphInstRef = shallowRef<XGraph>()
+const graphInstRef = shallowRef<X6Graph>()
 const store = inject('x6GraphStore') as X6GraphStore
 
 
@@ -90,7 +90,7 @@ onMounted(async () => {
       sourceStep,
       sourceOutput, targetParam
     } = deconstructEdge(graph, edge)
-    const data: XEdgeData = {
+    const data: X6EdgeData = {
       sourceNodeId: sourceNode.id,
       targetNodeId: targetNode.id,
       isFromStartNode: sourceNodeData.isStartNode,
@@ -107,7 +107,7 @@ onMounted(async () => {
     }
     store.updateEdgeData(edge, data)
     if (!data.isFromStartNode) {
-      if (!sourceNodeData.children.includes(targetNode.id)) {
+      if (!sourceNodeData.children?.includes(targetNode.id)) {
         sourceNode.data.children.push(targetNode.id)
       }
       if (data.disabled) {
@@ -121,9 +121,9 @@ onMounted(async () => {
     // 从输入端点拉箭头出去到空白处会触发这个事件
     if (edge.data === undefined) return
     // 拉重复边时会手动移除重复的边，从而触发这个事件，使用一个标志位阻止事件向父组件冒泡
-    if ((edge.data as XEdgeData).stopRemovedPropagation) return
+    if ((edge.data as X6EdgeData).stopRemovedPropagation) return
     // 边的两端的节点都必须要存在，才是一个合法的边
-    const { source, target } = edge as XEdgeMetadata
+    const { source, target } = edge as X6EdgeMeta
     if (!source!.cell || !target!.cell) return
     graphUtils.EDGE.activate.undo(graph)
     emit('x6', { key: 'edge:removed', graph, edge })
@@ -133,14 +133,14 @@ onMounted(async () => {
     const cells = graph.getSelectedCells()
     if (cells.length === 0) console.warn('[0x06dce8ea] 退格键事件非预期出发, 未选中任何节点或边')
     else if (cells[0].isNode()) graph.removeNode(cells[0].id)
-    else graph.removeEdge(cells[0] as XEdge)
+    else graph.removeEdge(cells[0] as X6Edge)
   })
   store.setupStencil(stencilContainerId)
 })
 
 const detailStepShown = ref(false)
-const detailStepInfo = ref<{ node: XNode; step: BPipelineStep }>()
-eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: XNode }) => {
+const detailStepInfo = ref<{ node: X6Node; step: BPipelineStep }>()
+eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
   const step = store.pipe.pipeline.steps.find(o => o.id === node.data.step.id)
   if (!step) return
   detailStepInfo.value = { node, step }

@@ -5,13 +5,13 @@ const join = (stepName: string, sampleName: string | null) => (sampleName ? `${s
 
 /** 从流程步骤列表中拆解出绘图需要的节点和边 */
 export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: Record<string, BModule>, sampleNames: string[] = []) => {
-  const nodes: XNodeMetadata[] = [] // 不包含 START 节点
-  const edges: XEdgeMetadata[] = [] // 包含 START 节点出发的边
-  const nodeQdict: { [id: string]: XNodeMetadata } = {}
+  const nodes: X6NodeMeta[] = [] // 不包含 START 节点
+  const edges: X6EdgeMeta[] = [] // 包含 START 节点出发的边
+  const nodeQdict: { [id: string]: X6NodeMeta } = {}
   const stepQdict = Object.fromEntries(steps.map(x => [x.id, x]))
 
-  const createNode = (nodeId: string, step: BPipelineStep, module: BModule, ports: XPortMetadata[]) => {
-    const node: XNodeMetadata = {
+  const createNode = (nodeId: string, step: BPipelineStep, module: BModule, ports: X6Port[]) => {
+    const node: X6NodeMeta = {
       id: nodeId,
       name: nodeId,
       shape: 'module-node', // TODO 是否可以移除此属性？
@@ -26,7 +26,7 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
     const fromNode = nodeQdict[fromNodeId]
     if (fromNode.data.children === undefined) fromNode.data.children = []
     fromNode.data.children.push(toNodeId)
-    const edge: XEdgeMetadata = {
+    const edge: X6EdgeMeta = {
       data: {
         dependency: dep,
         sourceNodeId: fromNodeId,
@@ -44,7 +44,7 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
     const disableSample = sampleNames.length === 0 || step.is_merge
 
     // * 计算节点的输入输出端口
-    const ports: XPortMetadata[] = []
+    const ports: X6Port[] = []
     const iparams = module.params.filter(p => p.is_input)
     iparams.forEach(d =>
       ports.push({

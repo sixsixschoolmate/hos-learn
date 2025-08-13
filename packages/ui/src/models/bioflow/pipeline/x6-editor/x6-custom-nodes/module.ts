@@ -1,4 +1,4 @@
-export const reCalcPortRegionSize = (node: XNode) => {
+export const reCalcPortRegionSize = (node: X6Node) => {
   const inPortIds: string[] = []
   const outPortIds: string[] = []
   for (const port of node.ports.items) {
@@ -21,7 +21,7 @@ export const reCalcPortRegionSize = (node: XNode) => {
   return { width, height }
 }
 
-export const useResize = (node: XNode) => {
+export const useResize = (node: X6Node) => {
   const { width, height } = reCalcPortRegionSize(node)
   const resizeNode = async () => {
     const ports = node.getPorts() || []

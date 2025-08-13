@@ -1,11 +1,11 @@
 import { theme } from './theme'
 
-export const deconstructEdge = (graph: XGraph, edge: XEdge) => {
-  const edgeData = edge.getData() as XEdgeData
-  const sourceNode = graph.getCellById(edgeData.sourceNodeId) as XNode
-  const targetNode = graph.getCellById(edgeData.targetNodeId) as XNode
-  const sourceNodeData = sourceNode.data as XNodeData
-  const targetNodeData = targetNode.data as XNodeData
+export const deconstructEdge = (graph: X6Graph, edge: X6Edge) => {
+  const edgeData = edge.getData() as X6EdgeData
+  const sourceNode = graph.getCellById(edgeData.sourceNodeId) as X6Node
+  const targetNode = graph.getCellById(edgeData.targetNodeId) as X6Node
+  const sourceNodeData = sourceNode.data as X6NodeData
+  const targetNodeData = targetNode.data as X6NodeData
   const sourceStep = sourceNodeData.step
   const targetStep = targetNodeData.step!
   const sourcePortId = edge.getSourcePortId()!
@@ -28,7 +28,7 @@ export const deconstructEdge = (graph: XGraph, edge: XEdge) => {
 }
 
 /** 同时修改边和标签的颜色 */
-export const setEdgeColor = (edge: XEdge, fill?: string) => {
+export const setEdgeColor = (edge: X6Edge, fill?: string) => {
   const color = fill ?? theme.edge.default
   edge.setAttrs({ line: { stroke: color } })
 }

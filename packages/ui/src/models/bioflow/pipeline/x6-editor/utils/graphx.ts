@@ -6,15 +6,15 @@ import { theme } from '../utils/theme'
 /** START 节点的 ID */
 export const START_NODE_ID = 'START'
 
-export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMetadata[] }) => {
-  const START: XNodeMetadata = {
+export const layout = async (payload: { nodes: X6NodeMeta[]; edges: X6EdgeMeta[] }) => {
+  const START: X6NodeMeta = {
     id: START_NODE_ID,
     shape: 'start-node',
     data: { name: '开始', isStartNode: true, children: [] },
     ports: [],
     zIndex: 10,
   }
-  const nodes: XNodeMetadata[] = payload.nodes.map(md => ({
+  const nodes: X6NodeMeta[] = payload.nodes.map(md => ({
     id: md.id,
     shape: md.shape,
     data: md.data,
@@ -23,7 +23,7 @@ export const layout = async (payload: { nodes: XNodeMetadata[]; edges: XEdgeMeta
   }))
   nodes.unshift(START)
 
-  const edges: XEdgeMetadata[] = payload.edges.map(({ data }) => {
+  const edges: X6EdgeMeta[] = payload.edges.map(({ data }) => {
     if (data.isFromStartNode) {
       const outPort = START.ports.find(p => p.id === data.sourceOutput.name)
       if (!outPort) {

@@ -1,4 +1,4 @@
-export const createXPort = (id: string, group: 'input' | 'output', data: XPortMetadata['data']): XPortMetadata => ({
+export const createXPort = (id: string, group: 'input' | 'output', data: X6Port['data']): X6Port => ({
   id,
   group,
   attrs: { text: { text: id } },

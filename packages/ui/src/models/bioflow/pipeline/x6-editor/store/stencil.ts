@@ -1,9 +1,9 @@
 /** 计算拖拽库的选项数据 */
 export const getStencilData = (modules: BModule[]) => {
   const ALL_NAME = '所有'
-  const data: { [group: string]: XNodeMetadata[] } = { [ALL_NAME]: [] }
+  const data: { [group: string]: X6NodeMeta[] } = { [ALL_NAME]: [] }
   modules.forEach(module => {
-    const xnode: XNodeMetadata = {
+    const xnode: X6NodeMeta = {
       id: module.name,
       shape: 'module-node',
       ports: [],

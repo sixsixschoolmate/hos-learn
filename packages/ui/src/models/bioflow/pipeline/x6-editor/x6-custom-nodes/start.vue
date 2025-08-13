@@ -3,7 +3,7 @@ import { BrTooltip } from '@bios/ui-br'
 import { createXPort } from './utils'
 
 // 此组件没有访问 xnode.data
-const xnode = (inject('getNode') as () => XNode)()
+const xnode = (inject('getNode') as () => X6Node)()
 
 const isExpanded = ref(false)
 const feedList = ref<string[]>(xnode.ports.items.map(v => v.id!))

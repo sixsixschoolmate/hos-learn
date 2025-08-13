@@ -3,15 +3,15 @@ import { eventEmitter } from '@bios/utils/event'
 import { SETTINGS } from './utils'
 import type { NodeEmitterPayload } from './types'
 
-const xgraph = shallowRef<XGraph>()
-const xnode = shallowRef<XNode>()
-const xnodeData = computed(() => xnode.value?.data as XNodeData)
+const xgraph = shallowRef<X6Graph>()
+const xnode = shallowRef<X6Node>()
+const xnodeData = computed(() => xnode.value?.data as X6NodeData)
 const store = inject('x6GraphStore') as X6GraphStore
 
-const addNodeToQueue = (queue: XNode[], node: XNode) => {
+const addNodeToQueue = (queue: X6Node[], node: X6Node) => {
   queue.unshift(node)
   node.data.children.forEach((id: string) => {
-    const child = xgraph.value!.getCellById(id) as XNode
+    const child = xgraph.value!.getCellById(id) as X6Node
     child && addNodeToQueue(queue, child)
   })
 }
@@ -28,7 +28,7 @@ const contextMap = {
     text: '🔒 批量禁用',
     handler: () => {
       if (!xgraph.value || !xnode.value) return
-      const queue: XNode[] = []
+      const queue: X6Node[] = []
       addNodeToQueue(queue, xnode.value)
       queue.forEach(node => store.setNodeDisabled(node, true))
     },

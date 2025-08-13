@@ -4,5 +4,5 @@ export type ContextMenuEvent = {
   clientY: number
 }
 
-export type NodeEmitterPayload = { graph: XGraph; node: XNode; event: ContextMenuEvent; scene: string }
-export type EdgeEmitterPayload = { graph: XGraph; edge: XEdge; event: ContextMenuEvent; scene: string }
+export type NodeEmitterPayload = { graph: X6Graph; node: X6Node; event: ContextMenuEvent; scene: string }
+export type EdgeEmitterPayload = { graph: X6Graph; edge: X6Edge; event: ContextMenuEvent; scene: string }

@@ -2,17 +2,18 @@ import type { Graph, Edge, Node } from '@antv/x6'
 import { PortManager } from '@antv/x6/lib/model/port'
 
 declare global {
-  class XGraph extends Graph {}
-  class XEdge extends Edge {}
-  class XNode extends Node {}
-  interface XPort extends PortManager.Port {}
-  interface XPortData {
+  class X6Graph extends Graph {}
+  class X6Edge extends Edge {}
+  class X6Node extends Node {}
+
+  interface X6PortData {
     /** for input port */
     required?: boolean
     param?: BModuleParam
     output?: BModuleOutput
   }
-  interface XPortMetadata extends PortManager.PortMetadata {
+
+  interface X6Port extends PortManager.PortMetadata {
     id: string
     // label: string
     group: 'input' | 'output'
@@ -27,9 +28,49 @@ declare global {
       }
     }
     position?: any
-    data: XPortData
+    data: X6PortData
   }
-  type XStencilGroupData = { [groupName: string]: XNodeMetadata[] }
+
+  interface X6NodeData {
+    name: string
+    isStartNode?: boolean
+    isCollapsed?: boolean
+    disabled?: boolean
+    module?: BModule
+    step?: BPipelineStep
+    children?: string[]
+  }
+
+  interface X6NodeMeta extends Node.Metadata {
+    id: string
+    shape: 'module-node' | 'start-node'
+    ports: X6Port[]
+    data: X6NodeData
+  }
+
+  interface X6EdgeData {
+    dependency: BPipelineStepDependency
+    /** 源节点 ID */
+    sourceNodeId: string
+    /** 目标节点 ID */
+    targetNodeId: string
+    /** 是否从 START 节点出发 */
+    isFromStartNode?: boolean
+    /** 源节点输出端口对象 */
+    sourceOutput: Partial<BModuleOutput> & { name: string }
+    /** 目标节点输入参数对象 */
+    targetParam: BModuleParam
+
+    disabled?: boolean
+    stopRemovedPropagation?: boolean
+  }
+
+  interface X6EdgeMeta extends Edge.Metadata {
+    // zIndex?: number
+    source?: { cell: string; port: string }
+    target?: { cell: string; port: string }
+    data: X6EdgeData
+  }
 }
 
 export {}

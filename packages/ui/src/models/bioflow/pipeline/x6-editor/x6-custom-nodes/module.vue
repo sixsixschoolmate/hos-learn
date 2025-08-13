@@ -4,8 +4,8 @@ import css from '@bios/utils/css'
 import { useResize } from './module'
 
 // const store = inject('x6GraphStore') as X6GraphStore
-const node = (inject('getNode') as () => XNode)()
-const data = node.data as XNodeData
+const node = (inject('getNode') as () => X6Node)()
+const data = node.data as X6NodeData
 
 const { resizeNode } = useResize(node)
 onMounted(resizeNode)

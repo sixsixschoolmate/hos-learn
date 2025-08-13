@@ -27,7 +27,7 @@ const init = x6.data.value.cells
     x6.dump()
   }
 
-const onX6Event = (payload: { key: string; graph: XGraph; node?: XNode; edge?: XEdge }) => {
+const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?: X6Edge }) => {
   const { key, graph } = payload
   if (key === 'node:added') {
     // 新增节点后，创建步骤对象

@@ -4,9 +4,9 @@ import { setEdgeColor } from './x6-edge'
 import type { NodeEmitterPayload, EdgeEmitterPayload } from '../x6-cell-context-menu/types'
 
 const updateEdges = (
-  graph: XGraph,
-  callback: (_1: { edge: XEdge; data: XEdgeData }) => void,
-  filter?: (_1: { edge: XEdge; data: XEdgeData }) => boolean
+  graph: X6Graph,
+  callback: (_1: { edge: X6Edge; data: X6EdgeData }) => void,
+  filter?: (_1: { edge: X6Edge; data: X6EdgeData }) => boolean
 ) => {
   const edges = filter ? graph.getEdges().filter(edge => filter({ edge, data: edge.data })) : graph.getEdges()
   edges.forEach(edge => callback({ edge, data: edge.data }))
@@ -15,16 +15,16 @@ const updateEdges = (
 const EDGE = {
   /** 激活特定的一条边 */
   activate: {
-    do: (graph: XGraph, target: XEdge) => {
-      if ((target.data as XEdgeData).disabled) return // 被禁用的边不可点击
-      const color = (e: XEdge) => (e.id === target.id ? theme.edge.clicked.active : theme.edge.clicked.weak)
+    do: (graph: X6Graph, target: X6Edge) => {
+      if ((target.data as X6EdgeData).disabled) return // 被禁用的边不可点击
+      const color = (e: X6Edge) => (e.id === target.id ? theme.edge.clicked.active : theme.edge.clicked.weak)
       updateEdges(
         graph,
         ({ edge }) => setEdgeColor(edge, color(edge)),
         ({ data }) => !data.disabled
       )
     },
-    undo: (graph: XGraph) => {
+    undo: (graph: X6Graph) => {
       updateEdges(
         graph,
         ({ edge }) => setEdgeColor(edge),
@@ -33,7 +33,7 @@ const EDGE = {
     },
   },
   openContextMenu: {
-    do: (graph: XGraph, edge: XEdge, payload: { event: any; scene: string }) => {
+    do: (graph: X6Graph, edge: X6Edge, payload: { event: any; scene: string }) => {
       payload.event.preventDefault()
       NODE.openContextMenu.undo()
       const data = { graph, edge, ...payload } as EdgeEmitterPayload
@@ -45,8 +45,8 @@ const EDGE = {
 
 const NODE = {
   openContextMenu: {
-    do: (graph: XGraph, node: XNode, payload: { event: any; scene: string }) => {
-      if ((node.data as XNodeData).isStartNode) return
+    do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
+      if ((node.data as X6NodeData).isStartNode) return
       payload.event.preventDefault()
       EDGE.openContextMenu.undo()
       const data = { graph, node, ...payload } as NodeEmitterPayload

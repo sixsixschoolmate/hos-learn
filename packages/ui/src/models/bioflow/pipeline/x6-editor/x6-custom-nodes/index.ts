@@ -1,4 +1,3 @@
-import './types'
 import { register } from '@antv/x6-vue-shape'
 import { default as ModuleNode } from './module.vue'
 import { default as StartNode } from './start.vue'
