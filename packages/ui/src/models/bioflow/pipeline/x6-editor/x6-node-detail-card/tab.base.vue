@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { StepRunningMode, RUNNING_MODES } from './tab.base'
 import { useCachedModuleContainers } from './tab.base'
-import { useForm, type BPipelineStepEx } from './tab.base'
+import { useForm, type X6StepEx } from './tab.base'
 
-const props = defineProps<{ step: BPipelineStep }>()
+const props = defineProps<{ step: X6Step }>()
 const emit = defineEmits<{
   <T>(e: 'update', name: string, newVal: T, oldVal: T, payload: { redraw: boolean }): void
 }>()
 
-const stepEx = ref<BPipelineStepEx>(props.step) // 强引用
+const stepEx = ref<X6StepEx>(props.step) // 强引用
 
 // 模块镜像候选列表
 const moduleId = computed(() => props.step.module.id)

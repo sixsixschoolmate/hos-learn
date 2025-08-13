@@ -3,7 +3,7 @@ import _ from 'lodash';
 import BaseTab from './tab.base.vue'
 
 interface Props {
-  step: BPipelineStep
+  step: X6Step
   options?: {
     showResourcesSetting?: boolean
   }

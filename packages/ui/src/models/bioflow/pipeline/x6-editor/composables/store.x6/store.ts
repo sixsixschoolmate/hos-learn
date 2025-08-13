@@ -8,9 +8,9 @@ import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
 import { uuidv4 } from '@bios/utils/exjs'
 
-import { reCalcPortRegionSize } from '../x6-custom-nodes/module'
-import { theme } from '../utils/theme'
-import { setEdgeColor } from '../utils/x6-edge'
+import { reCalcPortRegionSize } from '../../x6-custom-nodes/module'
+import { theme } from '../../utils/theme'
+import { setEdgeColor } from '../../utils/x6-edge'
 import { getStencilData } from './stencil'
 import { fixPipelineInnerReferences, getUniqNodeId, getPortsForModule } from './utils'
 
@@ -49,7 +49,7 @@ const usePipeline = () => {
       }
     })
 
-    const step: BPipelineStep = {
+    const step: X6Step = {
       uuid: uuidv4(),
       name: nodeData.name,
       description: '',

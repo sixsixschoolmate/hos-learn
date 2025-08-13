@@ -49,11 +49,11 @@ export const useCachedModuleContainers = (moduleId: Ref<number>) => {
 
 import { USUAL_RULES } from '@bios/utils/form'
 
-export type BPipelineStepEx = BPipelineStep & {
+export type X6StepEx = X6Step & {
   running_docker_container_id?: number | null
 }
 
-export const useForm = (stepEx: Ref<BPipelineStepEx>) => {
+export const useForm = (stepEx: Ref<X6StepEx>) => {
   const formInst = ref()
   const formRules = computed(() => ({
     name: USUAL_RULES.isaVariableStringV2('步骤名称', { notify: true }),

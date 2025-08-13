@@ -1,6 +1,6 @@
 import { theme } from './theme'
 
-export const deconstructEdge = (graph: X6Graph, edge: X6Edge) => {
+export const unwrapX6Edge = (graph: X6Graph, edge: X6Edge) => {
   const edgeData = edge.getData() as X6EdgeData
   const sourceNode = graph.getCellById(edgeData.sourceNodeId) as X6Node
   const targetNode = graph.getCellById(edgeData.targetNodeId) as X6Node

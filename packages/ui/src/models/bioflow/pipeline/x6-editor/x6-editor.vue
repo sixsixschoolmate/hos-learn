@@ -2,9 +2,8 @@
 import './x6-types'
 import X6Board from './x6-board.vue'
 import { getSourceDataFromPipeline } from './utils/pipeline'
-import { useX6GraphStore } from './store'
-import { useLocalX6Data } from './utils/local'
-import { deconstructEdge } from './utils/x6-edge'
+import { useX6GraphStore, useX6LocalStorage } from './composables'
+import { unwrapX6Edge } from './utils/x6-edge'
 
 const store = useX6GraphStore()
 provide('x6GraphStore', store)
@@ -16,7 +15,7 @@ type Options = {}
 const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; options?: Options }>()
 store.pipe.setup({ ...props, isDepFirst: config.value.isDepFirst })
 
-const x6 = useLocalX6Data(props.pipeline.uuid, () => store.graphInstRef)
+const x6 = useX6LocalStorage(props.pipeline.uuid, () => store.graphInstRef)
 
 const init = x6.data.value.cells
   ? () => x6.load()
@@ -39,7 +38,7 @@ const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?:
     store.pipe.removeStep(node.data)
   } else if (key === 'edge:removed') {
     // 删除边后，更新步骤对象的依赖关系
-    const { sourceStep, targetStep } = deconstructEdge(graph, payload.edge!)
+    const { sourceStep, targetStep } = unwrapX6Edge(graph, payload.edge!)
     targetStep.dependencies = targetStep.dependencies.filter(dep => {
       return dep.prev.uuid !== sourceStep!.uuid
     })
@@ -48,7 +47,7 @@ const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?:
     steps.splice(index, 1, targetStep)
   } else if (key === 'edge:connected') {
     // 新建边后，更新步骤对象的依赖关系
-    const { sourceNodeData, sourceStep, targetStep, sourceOutput, targetParam } = deconstructEdge(graph, payload.edge!)
+    const { sourceNodeData, sourceStep, targetStep, sourceOutput, targetParam } = unwrapX6Edge(graph, payload.edge!)
     if (sourceNodeData.isStartNode) { }
     else {
       targetStep.dependencies.push({

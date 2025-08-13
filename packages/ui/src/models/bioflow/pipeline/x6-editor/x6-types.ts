@@ -2,6 +2,9 @@ import type { Graph, Edge, Node } from '@antv/x6'
 import { PortManager } from '@antv/x6/lib/model/port'
 
 declare global {
+  /** X6Board 作用域内使用 X6Step 表示一个步骤或者子任务, 禁止使用 pipeline 对象 */
+  type X6Step = BPipelineStep
+
   class X6Graph extends Graph {}
   class X6Edge extends Edge {}
   class X6Node extends Node {}
@@ -37,7 +40,7 @@ declare global {
     isCollapsed?: boolean
     disabled?: boolean
     module?: BModule
-    step?: BPipelineStep
+    step?: X6Step
     children?: string[]
   }
 

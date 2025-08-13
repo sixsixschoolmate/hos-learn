@@ -7,7 +7,7 @@ import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
 import { uuidv4 } from '@bios/utils/exjs'
-import { deconstructEdge } from './utils/x6-edge'
+import { unwrapX6Edge } from './utils/x6-edge'
 import graphUtils from './utils/x6-graph'
 import { NodeDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
@@ -89,7 +89,7 @@ onMounted(async () => {
       sourceNodeData, targetNodeData,
       sourceStep,
       sourceOutput, targetParam
-    } = deconstructEdge(graph, edge)
+    } = unwrapX6Edge(graph, edge)
     const data: X6EdgeData = {
       sourceNodeId: sourceNode.id,
       targetNodeId: targetNode.id,
@@ -139,7 +139,7 @@ onMounted(async () => {
 })
 
 const detailStepShown = ref(false)
-const detailStepInfo = ref<{ node: X6Node; step: BPipelineStep }>()
+const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
 eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
   const step = store.pipe.pipeline.steps.find(o => o.id === node.data.step.id)
   if (!step) return

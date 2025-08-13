@@ -4,13 +4,13 @@ import { layout, START_NODE_ID } from './graphx'
 const join = (stepName: string, sampleName: string | null) => (sampleName ? `${stepName}_${sampleName}` : stepName)
 
 /** 从流程步骤列表中拆解出绘图需要的节点和边 */
-export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: Record<string, BModule>, sampleNames: string[] = []) => {
+export const convertPipelineToGraphData = (steps: X6Step[], moduleQdict: Record<string, BModule>, sampleNames: string[] = []) => {
   const nodes: X6NodeMeta[] = [] // 不包含 START 节点
   const edges: X6EdgeMeta[] = [] // 包含 START 节点出发的边
   const nodeQdict: { [id: string]: X6NodeMeta } = {}
   const stepQdict = Object.fromEntries(steps.map(x => [x.id, x]))
 
-  const createNode = (nodeId: string, step: BPipelineStep, module: BModule, ports: X6Port[]) => {
+  const createNode = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]) => {
     const node: X6NodeMeta = {
       id: nodeId,
       name: nodeId,
@@ -89,7 +89,7 @@ export const convertPipelineToGraphData = (steps: BPipelineStep[], moduleQdict: 
                 sourceOutput: { name: source },
                 targetParam: feed.param,
                 dependency: {
-                  prev: { name: START_NODE_ID } as BPipelineStep,
+                  prev: { name: START_NODE_ID } as X6Step,
                   outkey: { name: source } as BModuleOutput,
                   inkey: feed.param,
                   adapter_type: 1,
