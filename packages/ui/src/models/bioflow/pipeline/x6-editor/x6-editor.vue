@@ -4,7 +4,6 @@ import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
 import { unwrapX6Edge } from './utils/x6-edge'
 
-const config = useLocalStorage("bios-pipeline-x6-graph-config", { enableCache: true })
 const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; }>()
 const pipelineUUID = props.pipeline.uuid
 
@@ -12,10 +11,10 @@ const pipelineStore = useX6PipelineStore()
 const graphStore = useX6GraphStore()
 const cache = useX6Cache({
   cachedKey: () => pipelineUUID,
-  enable: () => config.value.enableCache,
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps })
 })
+const { data: cacheData } = cache
 
 const pipeline = cache.loadPipeline(props.pipeline)
 pipelineStore.init({ pipeline, modules: props.modules })
@@ -43,11 +42,7 @@ const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?:
 }
 
 const cacheOperations = {
-  enable: (v: boolean) => {
-    if (v) cache.save()
-    else cache.clear()
-    BIOS.reload(1)
-  },
+  enable: () => BIOS.reload(1),
   reset: () => {
     cache.clear()
     BIOS.reload(1)
@@ -77,7 +72,7 @@ defineExpose({
           </n-button>
         </template>
         <div class="p-2 fy-l sy-2">
-          <n-checkbox size="large" v-model:checked="config.enableCache" @update:checked="cacheOperations.enable">
+          <n-checkbox size="large" v-model:checked="cacheData.enabled" @update:checked="cacheOperations.enable">
             启用本地缓存
           </n-checkbox>
           <n-button text size="large" @click="cacheOperations.reset">
