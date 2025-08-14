@@ -140,10 +140,13 @@ onMounted(async () => {
     graphUtils.EDGE.activate.undo(graph)
 
     // 更新数据仓中的步骤对象
-    const { sourceStep, targetStep } = unwrapX6Edge(graph, edge)
-    targetStep.dependencies = targetStep.dependencies.filter(dep => dep.prev.uuid !== sourceStep.uuid)
+    const { sourceStep, targetStep, sourcePortId } = unwrapX6Edge(graph, edge)
+    targetStep.dependencies = targetStep.dependencies.filter(dep => {
+      return !(dep.prev.uuid === sourceStep.uuid && dep.outkey.name === sourcePortId)
+    })
     const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
     pipelineStore.steps.splice(index, 1, targetStep)
+
     dump()
   })
 

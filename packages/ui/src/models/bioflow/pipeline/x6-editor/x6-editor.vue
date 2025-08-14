@@ -4,6 +4,8 @@ import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
 import { unwrapX6Edge } from './utils/x6-edge'
 
+// const toList = (v: string | string[]) => (typeof v === 'string' ? [v] : v)
+
 const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; }>()
 const pipelineUUID = props.pipeline.uuid
 
@@ -53,7 +55,25 @@ const cacheOperations = {
 defineExpose({
   getValidatedData: async () => {
     cache.save()
-    return { steps: pipelineStore.steps }
+    const steps = cloneDeep(pipelineStore.steps.filter(d => !d._is_start))
+    steps.forEach(step => {
+      // const feeds = step.feeds
+      step.feeds = []
+      step.dependencies = step.dependencies.filter(dep => {
+        if (dep.prev._is_start) {
+          const feed: BPipelineStepFeed = {
+            source: dep.outkey.name,
+            param: dep.inkey,
+            required: dep.inkey.required,
+          }
+          step.feeds.push(feed)
+          return false
+        } else {
+          return true
+        }
+      })
+    })
+    return { steps }
   }
 })
 </script>

@@ -28,7 +28,7 @@ const compress = (data: Data): any => {
   // return { ...data, graph: { cells } }
 }
 
-const decompressGraph = (graph: Data['graph'], steps: X6Step[]): Data['graph'] => {
+const decompressGraph = (graph: Data['graph'], _: X6Step[]): Data['graph'] => {
   return graph
   // const stepQd = Object.fromEntries(steps.map(d => [d.uuid, d]))
   // const cells = graph.cells.map(cell => {
