@@ -1,1 +1,1 @@
-export { default as NodeDetailCard } from './index.vue'
+export { default as NodeDetailCard } from './detail.step.vue'

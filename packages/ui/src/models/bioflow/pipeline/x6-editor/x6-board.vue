@@ -161,7 +161,7 @@ const detailStepShown = ref(false)
 const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
 eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
   const step = pipelineStore.findStepByUUID(node.data.step.uuid)
-  if (!step) return
+  if (!step) throw new Error('Step not found')
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
 })
