@@ -51,7 +51,6 @@ export const useX6Cache = (payload: Payload) => {
     data,
     /** 本地是否存在缓存 */
     hasCached: () => isEnabled() && !isEmpty(data.value),
-    setEnabled: (v: boolean) => (data.value.enabled = v),
     save,
     clear,
     loadGraph,
