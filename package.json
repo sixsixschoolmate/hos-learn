@@ -25,8 +25,9 @@
     "@vueuse/core": "^13.5.0",
     "pinia": "^3.0.3",
     "typescript": "~5.8.3",
-    "vue-router": "^4.5.1",
-    "vue": "^3.5.17"
+    "vue": "^3.5.17",
+    "vue-draggable-plus": "^0.6.0",
+    "vue-router": "^4.5.1"
   },
   "prettier": {
     "semi": false,

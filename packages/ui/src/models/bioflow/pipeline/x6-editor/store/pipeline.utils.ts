@@ -29,7 +29,7 @@ const getNodeMeta = (nodeId: string, step: X6Step, module: BModule, ports: X6Por
         shape: 'start-node',
         zIndex: 10,
         // 这里添加了一个看不见的虚拟节点占位
-        ports: [{ id: '-', group: 'input' } as X6Port, ...ports],
+        ports: [{ id: 'IN', group: 'input' } as X6Port, ...ports],
         data: {
           name: START_NODE_ID,
           step: START_STEP,

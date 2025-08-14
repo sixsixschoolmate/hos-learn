@@ -5,7 +5,8 @@ import { eventEmitter } from '@bios/utils/event'
 import { uuidv4 } from '@bios/utils/exjs'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import graphUtils from './utils/x6-graph'
-import { NodeDetailCard } from './x6-node-detail-card'
+import { createStartPortMeta } from './utils/x6-node'
+import { getDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 import { registerCustomNodes } from './x6-custom-nodes'
 
@@ -22,6 +23,7 @@ interface Props {
 
 const props = defineProps<Props>()
 const { scene } = props
+const dump = debounce(props.dump, 500)
 
 const TeleportContainer = getTeleport()
 
@@ -38,7 +40,6 @@ onMounted(async () => {
   graphInstRef.value = graph
   props.init()
 
-  const dump = debounce(props.dump, 500)
 
   graph.on('blank:click', () => {
     graphUtils.NODE.openContextMenu.undo()
@@ -157,13 +158,21 @@ onMounted(async () => {
   graphStore.setupStencil(stencilContainerId)
 })
 
+
 const detailStepShown = ref(false)
 const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
+const detailCardComp = shallowRef()
+const detailCardCompProps = shallowRef()
 eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
   const step = pipelineStore.findStepByUUID(node.data.step.uuid)
   if (!step) throw new Error('Step not found')
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
+  detailCardComp.value = getDetailCard(step._is_start)
+  detailCardCompProps.value = { step }
+  if (!step._is_start) {
+    Object.assign(detailCardCompProps.value, { showSchedulerTab: true })
+  }
 })
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
@@ -191,9 +200,20 @@ const errors = ref<{ node: string; port: string }[]>([])
 
 const onSubmitDetail = (data: Partial<X6Step>) => {
   detailStepShown.value = false
-  console.log(data)
   const { step, node } = detailStepInfo.value!
+  Object.assign(step, data)
   node.data.step = step
+  // 更新开始节点的输出端点桩
+  if (step._is_start) {
+    const outputs = step.module.outputs
+    node.ports.items = node.ports.items.filter(d => d.group != 'output')
+    if (outputs.length === 0) node.addPort({ id: 'OUT', group: "output", attrs: { circle: { r: 0 } } })
+    else if (outputs.length === 1) node.addPort(createStartPortMeta(outputs[0].name))
+    else node.addPorts(outputs.map(({ name }) => createStartPortMeta(name)))
+    graphUtils.cleanInvalidEdges(graphInstRef.value!)
+  }
+  graphStore.redraw()
+  dump()
 }
 </script>
 
@@ -218,10 +238,8 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
     <EdgeContextMenu />
     <NodeContextMenu />
     <n-modal v-if="detailStepInfo" class="w-1000px" v-model:show="detailStepShown">
-      <!-- <StepSetting v-if="detailStepInfo" :upload-list="{}" v-model:step="detailStepInfo.step" :images="images"
-        :is-manual-mode="false" :show-step-status="false" :hide-dep-setting="true"
-        :show-resources-setting="SETTINGS[scene]?.showResourcesSetting" /> -->
-      <NodeDetailCard :step="detailStepInfo.step" :options="{ showSchedulerTab: true }" @submit="onSubmitDetail" />
+      <component :is="detailCardComp" v-bind="detailCardCompProps" @submit="onSubmitDetail"
+        @close="detailStepShown = false" />
     </n-modal>
   </div>
 </template>

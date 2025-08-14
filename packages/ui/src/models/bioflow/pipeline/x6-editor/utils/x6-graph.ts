@@ -1,6 +1,6 @@
 import { eventEmitter } from '@bios/utils/event'
 import { theme } from './theme'
-import { setEdgeColor } from './x6-edge'
+import { setEdgeColor, unwrapX6Edge } from './x6-edge'
 import type { NodeEmitterPayload, EdgeEmitterPayload } from '../x6-cell-context-menu/types'
 
 const updateEdges = (
@@ -54,4 +54,16 @@ const NODE = {
   },
 }
 
-export default { updateEdges, EDGE, NODE }
+/** 清理上游输出端口不存在的边 */
+const cleanInvalidEdges = (graph: X6Graph) => {
+  const invalidEdgeIds: string[] = []
+  graph.getEdges().forEach(edge => {
+    const { sourceNode, sourcePortId } = unwrapX6Edge(graph, edge)
+    if (sourceNode.getPort(sourcePortId) === undefined) {
+      invalidEdgeIds.push(edge.id)
+    }
+  })
+  invalidEdgeIds.forEach(i => graph.removeEdge(i))
+}
+
+export default { updateEdges, cleanInvalidEdges, EDGE, NODE }

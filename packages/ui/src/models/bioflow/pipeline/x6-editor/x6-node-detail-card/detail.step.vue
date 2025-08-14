@@ -10,7 +10,10 @@ interface Props {
   }
 }
 defineProps<Props>()
-const emit = defineEmits<{ (e: 'submit', data: Partial<X6Step>): void }>()
+const emit = defineEmits<{
+  (e: 'close'): void
+  (e: 'submit', data: Partial<X6Step>): void
+}>()
 
 const baseFormInst = useTemplateRef("baseFormInst")
 const paramFormInst = useTemplateRef("paramFormInst")
@@ -28,7 +31,7 @@ const submit = async () => {
 </script>
 
 <template>
-  <n-card class="min-h-[calc(100vh-100px)]">
+  <n-card title="详情" class="min-h-[calc(100vh-100px)]" closable @close="emit('close')">
     <n-tabs default-value="base">
       <n-tab-pane name="base" tab="基本信息" display-directive="show">
         <BaseTab ref="baseFormInst" :step="step" />

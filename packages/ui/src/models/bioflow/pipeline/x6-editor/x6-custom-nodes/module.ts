@@ -16,7 +16,7 @@ export const reCalcPortRegionSize = (node: X6Node) => {
   }
 
   const maxLen = Math.max(...inPortIds.map(id => id.length)) + Math.max(...outPortIds.map(id => id.length))
-  const width = maxLen * 11 * (1 - maxLen / (maxLen + 100))
+  const width = Math.max(maxLen * 11 * (1 - maxLen / (maxLen + 100)), 150)
   const height = items.length * 24
   return { width, height }
 }
