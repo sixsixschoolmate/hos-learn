@@ -10,7 +10,6 @@ const emit = defineEmits<{
 const items = ref(props.step.module.outputs.map(({ name }) => ({ id: name, name })))
 
 const submit = () => {
-  console.log(items.value)
   const outputs = items.value.map(d => ({ name: d.name }))
   emit('submit', { module: Object.assign(props.step.module, { outputs }) })
 }

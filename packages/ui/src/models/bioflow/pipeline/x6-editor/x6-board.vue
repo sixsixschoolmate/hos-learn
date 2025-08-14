@@ -169,7 +169,7 @@ eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
   detailCardComp.value = getDetailCard(step._is_start)
-  detailCardCompProps.value = { step }
+  detailCardCompProps.value = { step, node }
   if (!step._is_start) {
     Object.assign(detailCardCompProps.value, { showSchedulerTab: true })
   }
