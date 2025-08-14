@@ -16,6 +16,7 @@ const START_STEP = {
   params: [] as BPipelineStepParamItem[],
   module: {
     id: 0,
+    uuid: uuidv4(),
     params: [] as BModuleParam[],
     outputs: [] as BModuleOutput[],
   } as BModule,

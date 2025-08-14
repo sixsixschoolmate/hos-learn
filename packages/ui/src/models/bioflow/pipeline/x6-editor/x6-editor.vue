@@ -21,7 +21,7 @@ pipelineStore.init({ pipeline, modules: props.modules })
 graphStore.init({ stencilData: pipelineStore.getStencilData() })
 
 const init = cache.hasCached()
-  ? () => cache.loadGraph()
+  ? () => cache.loadGraph(pipelineStore.steps)
   : async () => {
     const data = await pipelineStore.getGraphData()
     graphStore.graphInstRef.fromJSON(data)

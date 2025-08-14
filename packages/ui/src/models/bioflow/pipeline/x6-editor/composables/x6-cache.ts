@@ -7,31 +7,63 @@ interface Payload {
   dumpPipeline: () => Partial<BPipeline>
 }
 
+type Data = {
+  enabled: boolean
+  pipeline: Partial<BPipeline>
+  graph: { cells: any[] }
+  zoom: number
+  translate: { tx: number; ty: number }
+}
+
+const compress = (data: Data): any => {
+  return data
+  // const cells = data.graph.cells.map(cell => {
+  //   if (cell.shape === 'edge') {
+  //     cell.data.dependency.prev = cell.data.dependency.prev.uuid
+  //   } else if (!(cell.data.step as X6Step)._is_start) {
+  //     cell.data.step = cell.data.step.uuid
+  //   }
+  //   return cell
+  // })
+  // return { ...data, graph: { cells } }
+}
+
+const decompressGraph = (graph: Data['graph'], steps: X6Step[]): Data['graph'] => {
+  return graph
+  // const stepQd = Object.fromEntries(steps.map(d => [d.uuid, d]))
+  // const cells = graph.cells.map(cell => {
+  //   // if (!(cell.data.step as X6Step)?._is_start) console.log(cell)
+  //   if (cell.shape === 'edge') {
+  //     cell.data.dependency.prev = stepQd[cell.data.dependency.prev]
+  //   } else if (!(cell.data.step as X6Step)._is_start) {
+  //     cell.data.step = stepQd[cell.data.step]
+  //   }
+  //   return cell
+  // })
+  // return { cells }
+}
+
 export const useX6Cache = (payload: Payload) => {
-  const data = useLocalStorage<{
-    enabled: boolean
-    pipeline: Partial<BPipeline>
-    graph: { cells: any[] }
-    zoom: number
-    translate: { tx: number; ty: number }
-  }>(`bios-pipeline-x6-graph-${payload.cachedKey()}`, {} as any)
+  const data = useLocalStorage<Data>(`bios-pipeline-x6-graph-${payload.cachedKey()}`, {} as any)
+
   const isEnabled = () => data.value.enabled ?? true
+
   const save = () => {
     if (!isEnabled()) return
     const graph = payload.getGraphInst()
-    data.value = {
+    data.value = compress({
       enabled: isEnabled(),
       pipeline: payload.dumpPipeline(),
       graph: graph.toJSON(),
       zoom: graph.zoom(),
       translate: graph.translate(),
-    }
+    })
     return data.value
   }
 
-  const loadGraph = () => {
+  const loadGraph = (steps: X6Step[]) => {
     const graph = payload.getGraphInst()
-    graph.fromJSON(data.value.graph)
+    graph.fromJSON(decompressGraph(data.value.graph, steps))
     graph.zoomTo(data.value.zoom)
     graph.translate(data.value.translate.tx, data.value.translate.ty)
   }
