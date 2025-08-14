@@ -10,16 +10,18 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
   const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
   const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
 
-  const init = (payload: { pipeline: BPipeline; modules: BModule[]; isDepFirst?: boolean }) => {
+  const init = (payload: { pipeline: BPipeline; modules: BModule[] }) => {
     modules.value = payload.modules
-    steps.value = fixPipelineSteps(payload.pipeline.steps, moduleQueryDict.value, payload.isDepFirst)
+    steps.value = fixPipelineSteps(payload.pipeline.steps, modules.value)
     pipeline.value = payload.pipeline
     pipeline.value.steps = steps.value
     prepared.value = true
   }
 
-  const createStep = (nodeData: X6NodeData) => {
-    const module = moduleQueryDict.value[nodeData.module!.id]
+  /** 新建一个步骤，并将其添加到数据仓中 */
+  const createStep = (step_name: string, module_uuid: string) => {
+    const module = modules.value.find(module => module.uuid === module_uuid)
+    if (!module) throw new Error(`Module not found: ${module_uuid}`)
 
     let suffixIndex = 1
     let expectedNewStepName = module.name
@@ -39,7 +41,7 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
 
     const step: X6Step = {
       uuid: uuidv4(),
-      name: nodeData.name,
+      name: step_name,
       description: '',
       is_merge: false,
       module: module,
@@ -55,12 +57,12 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
     return step
   }
 
-  const removeStep = (nodeData: X6NodeData) => {
-    const step_uuid = nodeData.step!.uuid
+  /** 从数据仓中移除一个步骤 */
+  const removeStep = (step_uuid: string) => {
     steps.value = steps.value.filter(d => d.uuid !== step_uuid)
     // 同时删除其他步骤对该步骤的依赖
-    steps.value.forEach(s => {
-      s.dependencies = s.dependencies.filter(d => d.prev.uuid !== step_uuid)
+    steps.value.forEach(step => {
+      step.dependencies = step.dependencies.filter(d => d.prev.uuid !== step_uuid)
     })
   }
 
@@ -79,7 +81,7 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
     findStepIndexByUUID: (uuid: string) => steps.value.findIndex(step => step.uuid === uuid),
     findStepByName: (name: string) => steps.value.find(step => step.name === name),
     getStencilData: () => getStencilData(modules.value),
-    getGraphData: () => getSourceDataFromPipeline(steps.value, moduleQueryDict.value),
+    getGraphData: () => getSourceDataFromPipeline(steps.value),
   }
 })
 

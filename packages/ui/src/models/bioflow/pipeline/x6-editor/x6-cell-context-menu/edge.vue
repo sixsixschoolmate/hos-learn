@@ -105,7 +105,7 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
     adapter_code: dependency.adapter_code || '',
   }
 
-  if (sourceNodeData.isStartNode) {
+  if (sourceNodeData.step?._is_start) {
     menuKeys.value = fullMenuKeys.filter(v => !menuQueryDict[v].disabledForStartNode)
   } else {
     menuKeys.value = fullMenuKeys

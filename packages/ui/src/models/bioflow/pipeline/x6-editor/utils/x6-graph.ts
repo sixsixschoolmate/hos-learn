@@ -35,7 +35,6 @@ const EDGE = {
   openContextMenu: {
     do: (graph: X6Graph, edge: X6Edge, payload: { event: any; scene: string }) => {
       payload.event.preventDefault()
-      NODE.openContextMenu.undo()
       const data = { graph, edge, ...payload } as EdgeEmitterPayload
       eventEmitter.emit('xedge:open-context-menu', data)
     },
@@ -46,9 +45,8 @@ const EDGE = {
 const NODE = {
   openContextMenu: {
     do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
-      if ((node.data as X6NodeData).isStartNode) return
+      if ((node.data as X6NodeData).step?._is_start) return
       payload.event.preventDefault()
-      EDGE.openContextMenu.undo()
       const data = { graph, node, ...payload } as NodeEmitterPayload
       eventEmitter.emit('xnode:open-context-menu', data)
     },

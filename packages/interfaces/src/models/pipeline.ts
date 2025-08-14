@@ -40,6 +40,7 @@ declare global {
     running_mode: number
     running_docker_container: { id: number; name: string } | null
     running_docker_custom_image: string | null
+    _is_start?: boolean
   }
 
   interface BPipelineComputingResource {

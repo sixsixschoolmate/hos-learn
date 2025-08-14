@@ -55,28 +55,44 @@ onMounted(async () => {
     graphUtils.EDGE.activate.undo(graph)
     graphUtils.EDGE.openContextMenu.undo()
   })
+
+  // 移动画布时执行缓存
   graph.on('translate', () => dump())
+
+  // 移动节点时执行缓存
   graph.on('node:moved', () => dump())
-  // graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
-  graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', graph, node }))
+
+  // 删除节点时删除步骤并执行缓存
+  graph.on('node:removed', ({ node }) => {
+    pipelineStore.removeStep(node.data.step.uuid)
+    dump()
+  })
+
+  // 新增节点时创建步骤并执行缓存
   graph.on('node:added', ({ node }) => {
-    // 新增节点后新增步骤
-    const step = pipelineStore.createStep(node.data)
-    node.data.step = step
+    node.data.step = pipelineStore.createStep(node.data.name, node.data.module.uuid)
+    dump()
   })
+
+  // 打开节点右键菜单
   graph.on('node:contextmenu', ({ node, e }) => {
+    graphUtils.EDGE.openContextMenu.undo()
     graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
-    emit('x6', { key: 'node:contextmenu', graph, node })
   })
+
+  // 打开边的右键菜单
   graph.on('edge:contextmenu', ({ edge, e }) => {
+    graphUtils.NODE.openContextMenu.undo()
     graphUtils.EDGE.activate.do(graph, edge)
     graphUtils.EDGE.openContextMenu.do(graph, edge, { event: e, scene })
-    emit('x6', { key: 'edge:contextmenu', graph, edge })
   })
+
+  // 单击边
   graph.on('edge:click', ({ edge }) => {
     graphUtils.EDGE.activate.do(graph, edge)
-    emit('x6', { key: 'edge:click', graph, edge })
   })
+
+  // 新增边
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
     // 检测是否是重复的边: 新建重复边时手动移除重复的边，此时不应该向父组件发出 edge:removed
@@ -91,34 +107,40 @@ onMounted(async () => {
       sourceNodeId, targetNodeId,
       sourceNode, targetNode,
       sourceNodeData, targetNodeData,
-      sourceStep,
-      sourceOutput, targetParam
-    } = unwrapX6Edge(graph, edge)
+      sourceStep, targetStep,
+      sourceOutput, targetParam } = unwrapX6Edge(graph, edge)
+
+    const disabled = sourceNodeData.disabled || targetNodeData.disabled
+    const dep: BPipelineStepDependency = {
+      prev: sourceStep,
+      outkey: sourceOutput,
+      inkey: targetParam,
+      adapter_type: 1,
+      adapter_code: '',
+    }
+
     const data: X6EdgeData = {
-      sourceNodeId, targetNodeId,
-      isFromStartNode: sourceNodeData.isStartNode,
-      sourceOutput: sourceOutput!,
-      targetParam: targetParam!,
-      disabled: sourceNodeData.disabled || targetNodeData.disabled,
-      dependency: {
-        prev: sourceStep!,
-        outkey: sourceOutput!,
-        inkey: targetParam!,
-        adapter_type: 1,
-        adapter_code: '',
-      }
+      sourceNodeId,
+      targetNodeId,
+      sourceOutput: sourceOutput,
+      targetParam: targetParam,
+      disabled,
+      dependency: dep
     }
     graphStore.updateEdgeData(edge, data)
-    if (!data.isFromStartNode) {
-      if (!sourceNodeData.children?.includes(targetNode.id)) {
-        sourceNode.data.children.push(targetNode.id)
-      }
-      if (data.disabled) {
-        graphStore.setEdgeDisabled(edge, true)
-      }
+
+    if (!sourceNodeData.children?.includes(targetNode.id)) sourceNode.data.children.push(targetNode.id)
+    if (disabled) graphStore.setEdgeDisabled(edge, true)
+
+    else {
+      // 更新数据仓中的步骤对象
+      targetStep.dependencies.push(dep)
+      const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
+      pipelineStore.steps.splice(index, 1, targetStep)
     }
-    emit('x6', { key: 'edge:connected', graph, edge })
+    dump()
   })
+
   graph.on('edge:removed', ({ edge }) => {
     // checked 边被删除 (graph.removeEdge 被调用) 后执行
     // 从输入端点拉箭头出去到空白处会触发这个事件
@@ -131,6 +153,7 @@ onMounted(async () => {
     graphUtils.EDGE.activate.undo(graph)
     emit('x6', { key: 'edge:removed', graph, edge })
   })
+
   graph.bindKey('backspace', () => {
     // checked 通过退格键移除节点或者边
     const cells = graph.getSelectedCells()
@@ -138,6 +161,7 @@ onMounted(async () => {
     else if (cells[0].isNode()) graph.removeNode(cells[0].id)
     else graph.removeEdge(cells[0] as X6Edge)
   })
+
   graphStore.setupStencil(stencilContainerId)
 })
 

@@ -36,7 +36,6 @@ declare global {
 
   interface X6NodeData {
     name: string
-    isStartNode?: boolean
     isCollapsed?: boolean
     disabled?: boolean
     module?: BModule
@@ -57,8 +56,6 @@ declare global {
     sourceNodeId: string
     /** 目标节点 ID */
     targetNodeId: string
-    /** 是否从 START 节点出发 */
-    isFromStartNode?: boolean
     /** 源节点输出端口对象 */
     sourceOutput: Partial<BModuleOutput> & { name: string }
     /** 目标节点输入参数对象 */
