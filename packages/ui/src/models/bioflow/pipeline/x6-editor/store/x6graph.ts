@@ -78,9 +78,11 @@ const useStore = defineStore('bios-x6-graph-store', () => {
       search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
       getDragNode: stencilNode => {
         const nodeMeta = stencilNode.toJSON().data as X6NodeMeta
-        nodeMeta.id = getUniqNodeId(graph, nodeMeta.id) // 不生效
+        const nodeId = getUniqNodeId(graph, nodeMeta.id) // 不生效
+        nodeMeta.id = nodeId
         nodeMeta.ports = getPortsForModule(nodeMeta.data.module!)
         const node = graph.createNode(nodeMeta)
+        node.data.name = nodeId
         const { width, height } = reCalcPortRegionSize(node)
         node.setSize(width, height)
         return node

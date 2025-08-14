@@ -19,12 +19,11 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
   }
 
   const createStep = (nodeData: X6NodeData) => {
-    const steps = pipeline.value!.steps
     const module = moduleQueryDict.value[nodeData.module!.id]
 
     let suffixIndex = 1
     let expectedNewStepName = module.name
-    while (steps.find(step => step.name === expectedNewStepName)) {
+    while (steps.value.find(step => step.name === expectedNewStepName)) {
       expectedNewStepName = `${module.name}_${suffixIndex++}`
     }
 
@@ -52,15 +51,15 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
       running_docker_container: null,
       running_docker_custom_image: null,
     }
-    steps.push(step)
+    steps.value.push(step)
     return step
   }
 
   const removeStep = (nodeData: X6NodeData) => {
     const step_uuid = nodeData.step!.uuid
-    pipeline.value!.steps = pipeline.value!.steps.filter(s => s.uuid !== step_uuid)
+    steps.value = steps.value.filter(d => d.uuid !== step_uuid)
     // 同时删除其他步骤对该步骤的依赖
-    pipeline.value!.steps.forEach(s => {
+    steps.value.forEach(s => {
       s.dependencies = s.dependencies.filter(d => d.prev.uuid !== step_uuid)
     })
   }

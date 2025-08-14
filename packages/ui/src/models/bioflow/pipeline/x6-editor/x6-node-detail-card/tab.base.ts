@@ -37,35 +37,12 @@ type GetModuleContainerList = (moduleId: number) => Promise<BModuleContainer[]>
 export const useCachedModuleContainers = (moduleId: Ref<number>) => {
   const getModuleContainerList = getInject('getModuleContainerList', '0xb8ed8079') as GetModuleContainerList
   const { getContainers } = useCachedModuleContainersStore()
-  const { data: containerOptions, run } = useRequest(async () => {
-    const containers = await getContainers(moduleId.value, () => getModuleContainerList(moduleId.value))
-    return containers.map(c => ({ label: c.shortname, value: c.id }))
-  })
+  const { data: containers, run } = useRequest(() => getContainers(moduleId.value, () => getModuleContainerList(moduleId.value)))
+  const containerOptions = computed(() => containers.value?.map(c => ({ label: c.shortname, value: c.id })) ?? [])
   watch(moduleId, run)
-  return { containerOptions }
+  return { containers, containerOptions }
 }
-
-///////////////////////////////////////////////////////////////////////////////
-
-import { USUAL_RULES } from '@bios/utils/form'
 
 export type X6StepEx = X6Step & {
   running_docker_container_id?: number | null
-}
-
-export const useForm = (stepEx: Ref<X6StepEx>) => {
-  const formInst = ref()
-  const formRules = computed(() => ({
-    name: USUAL_RULES.isaVariableStringV2('步骤名称', { notify: true }),
-    $docker_image: {
-      validator() {
-        const d = stepEx.value
-        if (!d.running_docker_container_id && !d.running_docker_custom_image) {
-          return USUAL_RULES.notify('请至少选择一个Docker镜像版本或输入自定义镜像名称')
-        }
-      },
-    },
-  }))
-  const validate: () => Promise<void> = () => formInst.value?.validate()
-  return { formInst, formRules, validate }
 }

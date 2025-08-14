@@ -59,8 +59,11 @@ onMounted(async () => {
   graph.on('node:moved', () => dump())
   // graph.on('node:click', ({ node }) => emit('x6', { key: 'node:click', node }))
   graph.on('node:removed', ({ node }) => emit('x6', { key: 'node:removed', graph, node }))
-  // 画板新增节点完成后执行，由父组件新建步骤对象并添加到流程对象的步骤列表中
-  graph.on('node:added', ({ node }) => emit('x6', { key: 'node:added', graph, node }))
+  graph.on('node:added', ({ node }) => {
+    // 新增节点后新增步骤
+    const step = pipelineStore.createStep(node.data)
+    node.data.step = step
+  })
   graph.on('node:contextmenu', ({ node, e }) => {
     graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
     emit('x6', { key: 'node:contextmenu', graph, node })
@@ -141,7 +144,7 @@ onMounted(async () => {
 const detailStepShown = ref(false)
 const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
 eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
-  const step = pipelineStore.findStepByID(node.data.step.id)
+  const step = pipelineStore.findStepByUUID(node.data.step.uuid)
   if (!step) return
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
@@ -171,8 +174,9 @@ watch(detailStepShown, () => {
 
 const errors = ref<{ node: string; port: string }[]>([])
 
-const onSubmitDetail = () => {
+const onSubmitDetail = (data: Partial<X6Step>) => {
   detailStepShown.value = false
+  console.log(data)
   const { step, node } = detailStepInfo.value!
   node.data.step = step
 }
@@ -202,7 +206,7 @@ const onSubmitDetail = () => {
       <!-- <StepSetting v-if="detailStepInfo" :upload-list="{}" v-model:step="detailStepInfo.step" :images="images"
         :is-manual-mode="false" :show-step-status="false" :hide-dep-setting="true"
         :show-resources-setting="SETTINGS[scene]?.showResourcesSetting" /> -->
-      <NodeDetailCard :step="detailStepInfo.step" :options="{ showResourcesSetting: true }" @submit="onSubmitDetail" />
+      <NodeDetailCard :step="detailStepInfo.step" :options="{ showSchedulerTab: true }" @submit="onSubmitDetail" />
     </n-modal>
   </div>
 </template>

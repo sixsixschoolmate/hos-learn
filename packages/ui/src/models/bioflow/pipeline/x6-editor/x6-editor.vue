@@ -25,11 +25,7 @@ const init = cache.hasCached()
 
 const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?: X6Edge }) => {
   const { key, graph } = payload
-  if (key === 'node:added') {
-    // 新增节点后，创建步骤对象
-    const node = payload.node!
-    node.data.step = pipelineStore.createStep(node.data)
-  } else if (key === 'node:removed') {
+  if (key === 'node:removed') {
     // 删除节点后，同时删除步骤对象
     const node = payload.node!
     pipelineStore.removeStep(node.data)
