@@ -82,7 +82,7 @@ defineExpose({
           </n-checkbox>
           <n-button text size="large" @click="cacheOperations.reset">
             <i-ep-warn-triangle-filled class="mr-2" />
-            <span>重置缓存，这将恢复至默认状态！</span>
+            <span>重置缓存, 恢复至默认状态</span>
           </n-button>
         </div>
       </n-popover>
