@@ -14,7 +14,6 @@ const emit = defineEmits<{
 }>()
 
 const onUpdate = (name: string, nval: string, oval: string) => {
-  // console.log(`onUpdate: ${name}, new value: ${nval}, old value: ${oval}`);
 }
 
 const baseRef = ref()

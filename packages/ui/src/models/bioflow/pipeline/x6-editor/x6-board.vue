@@ -85,14 +85,14 @@ onMounted(async () => {
     }
     // 正常创建的边
     const {
+      sourceNodeId, targetNodeId,
       sourceNode, targetNode,
       sourceNodeData, targetNodeData,
       sourceStep,
       sourceOutput, targetParam
     } = unwrapX6Edge(graph, edge)
     const data: X6EdgeData = {
-      sourceNodeId: sourceNode.id,
-      targetNodeId: targetNode.id,
+      sourceNodeId, targetNodeId,
       isFromStartNode: sourceNodeData.isStartNode,
       sourceOutput: sourceOutput!,
       targetParam: targetParam!,

@@ -1,6 +1,7 @@
 import { DagreLayout } from '@antv/layout'
 import { Graph as GraphLib } from '@antv/graphlib'
 import { theme } from '../utils/theme'
+import { uuidv4 } from '@bios/utils/exjs'
 
 /** START 节点的 ID */
 const START_NODE_ID = 'START'
@@ -9,7 +10,11 @@ const layout = async (payload: { nodes: X6NodeMeta[]; edges: X6EdgeMeta[] }) => 
   const START: X6NodeMeta = {
     id: START_NODE_ID,
     shape: 'start-node',
-    data: { name: '开始', isStartNode: true, children: [] },
+    data: {
+      name: '开始',
+      isStartNode: true,
+      step: { uuid: uuidv4(), name: START_NODE_ID } as X6Step,
+    },
     ports: [],
     zIndex: 10,
   }

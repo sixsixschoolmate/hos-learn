@@ -69,7 +69,8 @@ const menuQueryDict = Object.fromEntries(MENU_LIST.map(item => [item.key, item])
 const rootElRef = useTemplateRef<HTMLElement>('root')
 const isModalShown = ref(false)
 
-const menuKeys = ref(['remove', 'adapter'])
+const fullMenuKeys = ['remove', 'adapter']
+const menuKeys = ref([...fullMenuKeys])
 const menuItems = computed(() =>
   menuKeys.value.map(key => ({
     ...menuQueryDict[key],
@@ -105,7 +106,9 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
   }
 
   if (sourceNodeData.isStartNode) {
-    menuKeys.value = menuKeys.value.filter(v => !menuQueryDict[v].disabledForStartNode)
+    menuKeys.value = fullMenuKeys.filter(v => !menuQueryDict[v].disabledForStartNode)
+  } else {
+    menuKeys.value = fullMenuKeys
   }
 
   rootElRef.value.style.display = 'block'
@@ -129,7 +132,7 @@ eventEmitter.on('xedge:close-context-menu', () => {
     </div>
   </div>
   <n-modal v-if="edgeInfo" class="w-600px" v-model:show="isModalShown">
-    <n-card title="修改输出→输入路径映射" style="width: calc(100vw - 200px);">
+    <n-card title="修改输出→输入路径映射" style="width: calc(100vw - 200px);" closable @close="isModalShown = false">
       <div class="sy-2">
         <template v-for="vd in edgeViewData">
           <div class="fx-l items-start sx-2">
