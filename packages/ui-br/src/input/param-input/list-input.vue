@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { debounce, isNil } from 'lodash'
 import { NSelect } from 'naive-ui'
-import SugguestiveInput from '../sugguestive-input.vue'
+import { debounce, isNil } from 'lodash'
+import { BrSugguestiveInput } from '../../text-editor'
 
 const props = defineProps<{
   value: string[]
@@ -23,8 +23,8 @@ watch(items, v => (items.value = v), { deep: true })
 </script>
 
 <template>
-  <SugguestiveInput note="多个值之间用空格分割，按下回车键确认">
+  <BrSugguestiveInput note="多个值之间用空格分割，按下回车键确认">
     <n-select :value="items" :show="false" filterable tag multiple clearable placeholder="多个值之间用空格分割，按下回车键确认"
       @update:value="onItemsChanged" />
-  </SugguestiveInput>
+  </BrSugguestiveInput>
 </template>
