@@ -7,9 +7,10 @@ const emit = defineEmits<{
   (e: 'submit', data: Partial<X6Step>): void
 }>()
 
-const items = ref(props.step.module.outputs.map(({ name }) => ({ id: name, name, editable: false })))
+const items = ref(props.step.module.outputs.map(({ name }) => ({ id: name, name })))
 
 const submit = () => {
+  console.log(items.value)
   const outputs = items.value.map(d => ({ name: d.name }))
   emit('submit', { module: Object.assign(props.step.module, { outputs }) })
 }
@@ -20,6 +21,6 @@ const submit = () => {
     <template #header-extra>
       <n-button type="primary" @click="submit">确定</n-button>
     </template>
-    <DraggablePortList v-model:value="items" class=" w-400px" />
+    <DraggablePortList v-model:value="items" can_add can_edit can_delete class="w-400px" />
   </n-card>
 </template>
