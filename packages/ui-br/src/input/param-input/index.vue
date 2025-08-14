@@ -27,7 +27,7 @@ if (props.dataType === 'choices') {
 }
 
 const compStyle = props.compStyle ?? {}
-compProps.width = compProps.width ?? '100%'
+compStyle.width = compStyle.width ?? '100%'
 
 const val = ref(props.value ?? null)
 const update = () => emit('update:value', val.value)
