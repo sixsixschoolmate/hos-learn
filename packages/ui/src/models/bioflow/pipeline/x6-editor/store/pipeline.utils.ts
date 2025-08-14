@@ -28,7 +28,8 @@ const getNodeMeta = (nodeId: string, step: X6Step, module: BModule, ports: X6Por
         name: START_NODE_ID,
         shape: 'start-node',
         zIndex: 10,
-        ports: ports,
+        // 这里添加了一个看不见的虚拟节点占位
+        ports: [{ id: '-', group: 'input' } as X6Port, ...ports],
         data: {
           name: START_NODE_ID,
           step: START_STEP,
@@ -199,7 +200,6 @@ const convertPipelineToGraphData = (steps: X6Step[], sampleNames: string[] = [])
     iparams.forEach(d =>
       ports.push({
         id: d.name,
-        // label: d.name,
         group: 'input',
         attrs: { text: { text: d.name } },
         position: {},
@@ -209,7 +209,6 @@ const convertPipelineToGraphData = (steps: X6Step[], sampleNames: string[] = [])
     module.outputs.forEach(output =>
       ports.push({
         id: output.name,
-        // label: d.name,
         group: 'output',
         attrs: { text: { text: output.name } },
         position: {},

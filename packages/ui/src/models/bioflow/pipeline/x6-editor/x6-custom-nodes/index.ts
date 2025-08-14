@@ -69,12 +69,27 @@ export const registerCustomNodes = () => {
   })
   register({
     shape: 'start-node',
-    width: 120,
-    height: 40,
+    width: 250,
+    height: 50,
     component: StartNode,
     // port默认不可见
     ports: {
       groups: {
+        input: {
+          position: 'left',
+          label: {
+            position: 'right',
+          },
+          attrs: {
+            circle: {
+              r: 0,
+              magnet: false,
+              strokeWidth: 0,
+              fill: 'transparent',
+              stroke: 'transparent',
+            },
+          },
+        },
         output: {
           position: 'right',
           attrs: {
