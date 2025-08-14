@@ -87,6 +87,7 @@ export function useRouteQueryPk(name: string) {
   return data
 }
 
+/** 提取父组件注入的工具，并且提供一个确定的错误码方便调试 */
 export const getInject = <T>(key: string, code: string) => {
   const res = inject(key)
   if (res === undefined) {
