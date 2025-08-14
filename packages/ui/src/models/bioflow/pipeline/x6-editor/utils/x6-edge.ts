@@ -38,3 +38,7 @@ export const setEdgeColor = (edge: X6Edge, fill?: string) => {
   const color = fill ?? theme.edge.default
   edge.setAttrs({ line: { stroke: color } })
 }
+
+export const isSameEdge = (x: any, y: any) => {
+  return x.source.cell === y.source.cell && x.source.port === y.source.port && x.target.cell === y.target.cell && x.target.port === y.target.port
+}

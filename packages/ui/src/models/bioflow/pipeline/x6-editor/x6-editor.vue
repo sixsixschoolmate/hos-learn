@@ -39,19 +39,6 @@ const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?:
     })
     const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
     pipelineStore.steps.splice(index, 1, targetStep)
-  } else if (key === 'edge:connected') {
-    // 新建边后，更新步骤对象的依赖关系
-    const { sourceStep, targetStep, sourceOutput, targetParam } = unwrapX6Edge(graph, payload.edge!)
-    targetStep.dependencies.push({
-      prev: sourceStep,
-      outkey: sourceOutput,
-      inkey: targetParam,
-      adapter_code: "",
-      adapter_type: 1,
-    })
-
-    const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
-    pipelineStore.steps.splice(index, 1, targetStep)
   }
 }
 

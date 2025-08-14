@@ -1,20 +1,13 @@
-<script lang="ts">
-const isEquivalentEdge = (x: any, y: any) => x.source.cell === y.source.cell && x.source.port === y.source.port && x.target.cell === y.target.cell && x.target.port === y.target.port
-</script>
-
 <script setup lang="ts">
 import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
 import { uuidv4 } from '@bios/utils/exjs'
-import { unwrapX6Edge } from './utils/x6-edge'
+import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import graphUtils from './utils/x6-graph'
 import { NodeDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 import { registerCustomNodes } from './x6-custom-nodes'
-
-// import { SETTINGS } from './context-menu'
-// import StepSetting from './step-settings.vue'
 
 registerCustomNodes()
 
@@ -28,9 +21,6 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'x6', payload: { key: string; graph: X6Graph; node?: X6Node; edge?: X6Edge }): void
-}>()
 const { scene } = props
 
 const TeleportContainer = getTeleport()
@@ -96,7 +86,7 @@ onMounted(async () => {
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
     // 检测是否是重复的边: 新建重复边时手动移除重复的边，此时不应该向父组件发出 edge:removed
-    const numRepeated = graph.getEdges().filter(x => isEquivalentEdge(x, edge)).length
+    const numRepeated = graph.getEdges().filter(x => isSameEdge(x, edge)).length
     if (numRepeated > 1) {
       graphStore.updateEdgeData(edge, { stopRemovedPropagation: true })
       graph.removeEdge(edge)
@@ -104,10 +94,8 @@ onMounted(async () => {
     }
     // 正常创建的边
     const {
-      sourceNodeId, targetNodeId,
-      sourceNode, targetNode,
-      sourceNodeData, targetNodeData,
-      sourceStep, targetStep,
+      sourceNodeId, targetNodeId, sourceNode, targetNode,
+      sourceNodeData, targetNodeData, sourceStep, targetStep,
       sourceOutput, targetParam } = unwrapX6Edge(graph, edge)
 
     const disabled = sourceNodeData.disabled || targetNodeData.disabled
@@ -132,17 +120,15 @@ onMounted(async () => {
     if (!sourceNodeData.children?.includes(targetNode.id)) sourceNode.data.children.push(targetNode.id)
     if (disabled) graphStore.setEdgeDisabled(edge, true)
 
-    else {
-      // 更新数据仓中的步骤对象
-      targetStep.dependencies.push(dep)
-      const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
-      pipelineStore.steps.splice(index, 1, targetStep)
-    }
+    // 更新数据仓中的步骤对象
+    targetStep.dependencies.push(dep)
+    const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
+    pipelineStore.steps.splice(index, 1, targetStep)
     dump()
   })
 
+  // 删除边
   graph.on('edge:removed', ({ edge }) => {
-    // checked 边被删除 (graph.removeEdge 被调用) 后执行
     // 从输入端点拉箭头出去到空白处会触发这个事件
     if (edge.data === undefined) return
     // 拉重复边时会手动移除重复的边，从而触发这个事件，使用一个标志位阻止事件向父组件冒泡
@@ -151,13 +137,19 @@ onMounted(async () => {
     const { source, target } = edge as X6EdgeMeta
     if (!source!.cell || !target!.cell) return
     graphUtils.EDGE.activate.undo(graph)
-    emit('x6', { key: 'edge:removed', graph, edge })
+
+    // 更新数据仓中的步骤对象
+    const { sourceStep, targetStep } = unwrapX6Edge(graph, edge)
+    targetStep.dependencies = targetStep.dependencies.filter(dep => dep.prev.uuid !== sourceStep.uuid)
+    const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
+    pipelineStore.steps.splice(index, 1, targetStep)
+    dump()
   })
 
   graph.bindKey('backspace', () => {
     // checked 通过退格键移除节点或者边
     const cells = graph.getSelectedCells()
-    if (cells.length === 0) console.warn('[0x06dce8ea] 退格键事件非预期出发, 未选中任何节点或边')
+    if (cells.length === 0) console.warn('[0x06dce8ea] 非预期的退格键事件, 未选中任何节点或边')
     else if (cells[0].isNode()) graph.removeNode(cells[0].id)
     else graph.removeEdge(cells[0] as X6Edge)
   })
@@ -186,7 +178,6 @@ eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   }
 })
 
-// watch(() => props.stencil, v => !isEmpty(v) && store.setupStencil(stencilContainerId, v))
 watch(detailStepShown, () => {
   if (detailStepShown.value === false) {
     const { node, step } = detailStepInfo.value!

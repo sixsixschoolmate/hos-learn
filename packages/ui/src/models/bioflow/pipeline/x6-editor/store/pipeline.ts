@@ -68,7 +68,6 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
 
   return {
     prepared,
-    pipeline: pipeline as Ref<BPipeline>,
     steps,
     modules,
     moduleOptions,
