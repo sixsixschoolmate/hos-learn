@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@bios/interfaces": "workspace:*",
+    "localforage": "^1.10.0",
     "save-svg-as-png": "^1.4.17"
   },
-  "scripts": {},
-  "devDependencies": {}
+  "scripts": {}
 }

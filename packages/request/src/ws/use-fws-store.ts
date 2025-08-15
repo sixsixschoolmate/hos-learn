@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
+import { largeStorageRef } from '@bios/utils/vue'
 //@ts-ignore
 import { v4 as uuid } from 'uuid'
 import { defineStore } from 'pinia'
@@ -7,7 +8,7 @@ import { keys } from 'lodash'
 import { saveAs } from 'file-saver'
 import { UploadFileInfo } from 'naive-ui'
 import { useWebSocket } from './use-ws'
-import { fileSplite, largeStorageRef } from './utils'
+import { fileSplite } from './utils'
 import { eventEmitter } from './event'
 import TaskScheduler from './scheduler'
 import getUserFileApi from './user-file-api'
@@ -47,7 +48,7 @@ type T_2 = {
   successedChunks: number[]
 }
 
-const downloadingFiles = largeStorageRef<Record<string, Record<string, T_2>>>({}, 'downloadingFiles', { watchOptions: { immediate: true } })
+const downloadingFiles = largeStorageRef<Record<string, Record<string, T_2>>>({}, 'downloadingFiles', { watch: { immediate: true } })
 
 export default defineStore('site-file-system-websocket', () => {
   const userStore = useUserStore()

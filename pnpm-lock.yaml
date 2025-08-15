@@ -297,6 +297,9 @@ importers:
       '@bios/interfaces':
         specifier: workspace:*
         version: link:../interfaces
+      localforage:
+        specifier: ^1.10.0
+        version: 1.10.0
       save-svg-as-png:
         specifier: ^1.4.17
         version: 1.4.17
