@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { eventEmitter } from '@bios/utils/event'
 import css from '@bios/utils/css'
-import { useResize } from './module'
+import { eventEmitter } from '@bios/utils/event'
+import { useResizeNode } from '../composables'
 
 const NODE = (inject('getNode') as () => X6Node)()
 const DATA = NODE.data as X6NodeData
 
-const { resizeNode } = useResize(NODE)
+const { resizeNode } = useResizeNode(NODE)
 onMounted(resizeNode)
 
 const onOpenDetailModal = () => eventEmitter.emit('node:open-step-detail-modal', { node: NODE })

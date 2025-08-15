@@ -1,7 +1,6 @@
 import { register } from '@antv/x6-vue-shape'
 import { default as ModuleNode } from './module.vue'
 import { default as StartNode } from './start.vue'
-export { reCalcPortRegionSize } from './module'
 
 // 注册节点类型
 export const registerCustomNodes = () => {

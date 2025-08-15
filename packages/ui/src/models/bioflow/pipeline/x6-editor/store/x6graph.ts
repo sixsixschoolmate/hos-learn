@@ -1,17 +1,8 @@
 import { defineStore } from 'pinia'
-import { Graph as GraphCls } from '@antv/x6'
-import { Stencil } from '@antv/x6-plugin-stencil'
-import { Selection as X6PluginSelection } from '@antv/x6-plugin-selection'
-import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
-import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
-import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
-
 import { theme } from '../utils/theme'
 import { setEdgeColor } from '../utils/x6-edge'
-import { reCalcPortRegionSize } from '../x6-custom-nodes/module'
-import { getUniqNodeId, getPortsForModule } from './x6graph.utils'
-
-type StencilGroupData = { [groupName: string]: X6NodeMeta[] }
+import { createX6Graph } from '../utils/x6-graph'
+import { setupGraphStencil, type StencilGroupData } from '../utils/x6-stencil'
 
 const useStore = defineStore('bios-x6-graph-store', () => {
   const graphInstRef = shallowRef<X6Graph>()
@@ -24,83 +15,14 @@ const useStore = defineStore('bios-x6-graph-store', () => {
   }
 
   const createGraph = (container: HTMLElement) => {
-    const graph: X6Graph = new GraphCls({
-      container,
-      grid: true,
-      width: 500,
-      height: 500,
-      panning: true,
-      mousewheel: {
-        enabled: true,
-        zoomAtMousePosition: true,
-        modifiers: 'ctrl',
-        minScale: 0.5,
-        maxScale: 3,
-      },
-      connecting: {
-        snap: true,
-        allowBlank: false,
-        allowLoop: false,
-        highlight: true,
-        connector: { name: 'smooth', args: { direction: 'H' } },
-        validateConnection({ sourceMagnet, targetMagnet }) {
-          if (!sourceMagnet || sourceMagnet.getAttribute('port-group') === 'input') return false
-          if (!targetMagnet || targetMagnet.getAttribute('port-group') === 'output') return false
-          return true
-        },
-        createEdge: () => graph.createEdge({ zIndex: -1 }),
-      },
-      highlighting: {
-        magnetAdsorbed: { name: 'stroke', args: { attrs: { fill: '#5F95FF', stroke: '#5F95FF' } } },
-      },
-    })
-    graph.use(new X6PluginSelection())
-    graph.use(new X6PluginSnapline())
-    graph.use(new X6PluginKeyboard())
-    graph.use(new X6PluginClipboard())
+    const graph = createX6Graph(container)
     graphInstRef.value = graph
     return graph
   }
 
   const setupStencil = (containerId: string) => {
     if (!stencilData.value) throw new Error('请先调用 init 方法初始化 stencilData')
-
-    const graph = graphInstRef.value!
-    const stencil = new Stencil({
-      title: '流程图',
-      target: graph,
-      stencilGraphWidth: 200, // 不生效
-      stencilGraphHeight: 0,
-      collapsable: true,
-      groups: Object.keys(stencilData.value).map(tag => ({ title: tag, name: tag })),
-      layoutOptions: { columns: 1, columnWidth: 150, rowHeight: 40 },
-      placeholder: '搜索节点',
-      search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
-      getDragNode: stencilNode => {
-        const nodeMeta = stencilNode.toJSON().data as X6NodeMeta
-        const nodeId = getUniqNodeId(graph, nodeMeta.id) // 不生效
-        nodeMeta.id = nodeId
-        nodeMeta.ports = getPortsForModule(nodeMeta.data.module!)
-        const node = graph.createNode(nodeMeta)
-        node.data.name = nodeId
-        const { width, height } = reCalcPortRegionSize(node)
-        node.setSize(width, height)
-        return node
-      },
-    })
-
-    document.getElementById(containerId)!.appendChild(stencil.container)
-    Object.entries(stencilData.value).forEach(([key, items]) => {
-      const snodes = items.map(item => ({
-        id: item.id,
-        shape: 'rect',
-        width: 130,
-        height: 35,
-        label: item.data.name,
-        data: item,
-      }))
-      stencil.load(snodes, key)
-    })
+    setupGraphStencil(graphInstRef.value!, stencilData.value, containerId)
   }
 
   const updateNodeData = (node: X6Node, data: Partial<X6NodeData>) => {

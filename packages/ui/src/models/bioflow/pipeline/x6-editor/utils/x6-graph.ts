@@ -1,7 +1,15 @@
+import { DagreLayout } from '@antv/layout'
+import { Graph as GraphCls } from '@antv/x6'
+import { Graph as GraphLib } from '@antv/graphlib'
+import { Selection as X6PluginSelection } from '@antv/x6-plugin-selection'
+import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
+import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
+import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
+
 import { eventEmitter } from '@bios/utils/event'
 import { theme } from './theme'
 import { setEdgeColor, unwrapX6Edge } from './x6-edge'
-import type { NodeEmitterPayload, EdgeEmitterPayload } from '../x6-cell-context-menu/types'
+import type { NodeEmitterPayload, EdgeEmitterPayload } from './event'
 
 const updateEdges = (
   graph: X6Graph,
@@ -10,6 +18,75 @@ const updateEdges = (
 ) => {
   const edges = filter ? graph.getEdges().filter(edge => filter({ edge, data: edge.data })) : graph.getEdges()
   edges.forEach(edge => callback({ edge, data: edge.data }))
+}
+
+/** 清理上游输出端口不存在的边 */
+export const cleanInvalidEdges = (graph: X6Graph) => {
+  const invalidEdgeIds: string[] = []
+  graph.getEdges().forEach(edge => {
+    const { sourceNode, sourcePortId } = unwrapX6Edge(graph, edge)
+    if (sourceNode.getPort(sourcePortId) === undefined) {
+      invalidEdgeIds.push(edge.id)
+    }
+  })
+  invalidEdgeIds.forEach(i => graph.removeEdge(i))
+}
+
+export const layoutNodesAndEdges = async (payload: { nodes: X6NodeMeta[]; edges: X6EdgeMeta[] }) => {
+  const nodes: X6NodeMeta[] = payload.nodes.map(md => ({ ...md, zIndex: 5 }))
+  const edges: X6EdgeMeta[] = payload.edges.map(({ data }) => ({
+    source: { cell: data.sourceNodeId, port: data.sourceOutput.name },
+    target: { cell: data.targetNodeId, port: data.targetParam.name },
+    attrs: { line: { stroke: data.disabled ? theme.edge.disabled : theme.edge.default } },
+    zIndex: -1,
+    data,
+  }))
+  const graphlib = new GraphLib({
+    nodes: nodes.map((n, i) => ({ id: n.id, data: { index: i, ...n.data } })),
+    edges: edges.map((e, i) => ({ id: i.toString(), data: {}, source: e.source!.cell, target: e.target!.cell })),
+  })
+  const layout = new DagreLayout({ rankdir: 'LR', nodesep: 80, ranksep: 220 } as any)
+  const position = await layout.execute(graphlib as any)
+  position.nodes.forEach(n => (nodes[n.data.index].position = { x: n.data.x, y: n.data.y }))
+  return { nodes, edges }
+}
+
+export const createX6Graph = (container: HTMLElement) => {
+  const graph: X6Graph = new GraphCls({
+    container,
+    grid: true,
+    width: 500,
+    height: 500,
+    panning: true,
+    mousewheel: {
+      enabled: true,
+      zoomAtMousePosition: true,
+      modifiers: 'ctrl',
+      minScale: 0.5,
+      maxScale: 3,
+    },
+    connecting: {
+      snap: true,
+      allowBlank: false,
+      allowLoop: false,
+      highlight: true,
+      connector: { name: 'smooth', args: { direction: 'H' } },
+      validateConnection({ sourceMagnet, targetMagnet }) {
+        if (!sourceMagnet || sourceMagnet.getAttribute('port-group') === 'input') return false
+        if (!targetMagnet || targetMagnet.getAttribute('port-group') === 'output') return false
+        return true
+      },
+      createEdge: () => graph.createEdge({ zIndex: -1 }),
+    },
+    highlighting: {
+      magnetAdsorbed: { name: 'stroke', args: { attrs: { fill: '#5F95FF', stroke: '#5F95FF' } } },
+    },
+  })
+  graph.use(new X6PluginSelection())
+  graph.use(new X6PluginSnapline())
+  graph.use(new X6PluginKeyboard())
+  graph.use(new X6PluginClipboard())
+  return graph
 }
 
 const EDGE = {
@@ -41,7 +118,6 @@ const EDGE = {
     undo: () => eventEmitter.emit('xedge:close-context-menu'),
   },
 }
-
 const NODE = {
   openContextMenu: {
     do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
@@ -53,17 +129,4 @@ const NODE = {
     undo: () => eventEmitter.emit('xnode:close-context-menu'),
   },
 }
-
-/** 清理上游输出端口不存在的边 */
-const cleanInvalidEdges = (graph: X6Graph) => {
-  const invalidEdgeIds: string[] = []
-  graph.getEdges().forEach(edge => {
-    const { sourceNode, sourcePortId } = unwrapX6Edge(graph, edge)
-    if (sourceNode.getPort(sourcePortId) === undefined) {
-      invalidEdgeIds.push(edge.id)
-    }
-  })
-  invalidEdgeIds.forEach(i => graph.removeEdge(i))
-}
-
-export default { updateEdges, cleanInvalidEdges, EDGE, NODE }
+export default { EDGE, NODE }

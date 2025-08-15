@@ -1,3 +1,53 @@
+import { uuidv4 } from '@bios/utils/exjs'
+
+/** START 节点的 ID */
+export const START_NODE_ID = 'START'
+
+/** START 节点虚拟的步骤对象 */
+export const START_STEP = {
+  _is_start: true,
+  id: 0,
+  uuid: uuidv4(),
+  name: START_NODE_ID,
+  feeds: [] as BPipelineStepFeed[],
+  dependencies: [] as BPipelineStepDependency[],
+  params: [] as BPipelineStepParamItem[],
+  module: {
+    id: 0,
+    uuid: uuidv4(),
+    params: [] as BModuleParam[],
+    outputs: [] as BModuleOutput[],
+  } as BModule,
+} as X6Step
+
+/** 构造生成 Node 实例需要的数据对象 */
+export const makeNodeMetadata = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]): X6NodeMeta => {
+  if (step._is_start)
+    return {
+      id: START_NODE_ID,
+      name: START_NODE_ID,
+      shape: 'start-node',
+      zIndex: 10,
+      // 这里添加了一个看不见的虚拟节点占位
+      ports: [{ id: 'IN', group: 'input' } as X6Port, ...ports],
+      data: {
+        name: START_NODE_ID,
+        step: START_STEP,
+        module: START_STEP.module,
+        children: [],
+      },
+    }
+  else
+    return {
+      id: nodeId,
+      name: nodeId,
+      shape: 'module-node',
+      ports,
+      data: { name: nodeId, module, step, children: [] },
+    }
+}
+
+/** 为 START 节点新建一个输出端口对象 */
 export const createStartPortMeta = (name: string) => {
   return {
     id: name,
@@ -6,4 +56,61 @@ export const createStartPortMeta = (name: string) => {
     position: {},
     data: { output: { name } },
   }
+}
+
+/** 为节点分配唯一的 ID */
+export const getUniqNodeId = (graph: X6Graph, rawId: string) => {
+  let counter = 1
+  let uniqId = rawId
+  // 检查图中是否已存在相同名称的节点
+  const exist = () => graph.getNodes().some(node => node.getData().name === uniqId)
+  while (exist()) {
+    uniqId = `${rawId}_${counter}`
+    counter++
+  }
+  return uniqId
+}
+
+/** 计算模块的输入、输出端口 */
+export const getPortsForModule = (module: BModule) => {
+  const inParams = module.params.filter(param => param.is_input)
+  const inPorts: X6Port[] = inParams.map(param => ({
+    id: param.name,
+    group: 'input',
+    attrs: { text: { text: param.name } },
+    position: {},
+    data: { required: param.required },
+  }))
+  const outPorts: X6Port[] = module.outputs.map(output => ({
+    id: output.name,
+    group: 'output',
+    attrs: { text: { text: output.name } },
+    position: {},
+    data: {},
+  }))
+  return [...inPorts, ...outPorts]
+}
+
+/** 估算节点端口区盒子的尺寸 */
+export const reCalcPortRegionSize = (node: X6Node) => {
+  const inPortIds: string[] = []
+  const outPortIds: string[] = []
+  for (const port of node.ports.items) {
+    if (port.group === 'input') inPortIds.push(port.id!)
+    else if (port.group === 'output') outPortIds.push(port.id!)
+  }
+
+  const items: [string, string][] = []
+  inPortIds.forEach((inPortId, index) => {
+    const outPortId = outPortIds[index] || ''
+    items.push([inPortId, outPortId])
+  })
+  if (outPortIds.length > inPortIds.length) {
+    outPortIds.slice(inPortIds.length).forEach(outPortId => items.push(['', outPortId]))
+  }
+
+  const maxLen = Math.max(...inPortIds.map(id => id.length)) + Math.max(...outPortIds.map(id => id.length))
+  const width = Math.max(maxLen * 11 * (1 - maxLen / (maxLen + 100)), 150)
+  const height = items.length * 24
+  return { width, height }
 }

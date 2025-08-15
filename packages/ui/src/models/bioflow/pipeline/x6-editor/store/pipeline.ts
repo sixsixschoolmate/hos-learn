@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { uuidv4 } from '@bios/utils/exjs'
-import { getSourceDataFromPipeline, fixPipelineSteps, getStencilData } from './pipeline.utils'
+import { getStencilData } from '../utils/x6-stencil'
+import { getGraphSteps, getGraphElementsFromSteps } from '../utils/step'
 
 const useStore = defineStore('bios-x6-pipeline-store', () => {
   const prepared = ref(false)
@@ -12,7 +13,7 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
 
   const init = (payload: { pipeline: BPipeline; modules: BModule[] }) => {
     modules.value = payload.modules
-    steps.value = fixPipelineSteps(payload.pipeline.steps, modules.value)
+    steps.value = getGraphSteps(payload.pipeline.steps, modules.value)
     pipeline.value = payload.pipeline
     pipeline.value.steps = steps.value
     prepared.value = true
@@ -21,34 +22,31 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
   /** 新建一个步骤，并将其添加到数据仓中 */
   const createStep = (step_name: string, module_uuid: string) => {
     const module = modules.value.find(module => module.uuid === module_uuid)
-    if (!module) throw new Error(`Module not found: ${module_uuid}`)
+    if (!module) throw new Error(`[0x5536eeda] Module not found: ${module_uuid}`)
 
-    let suffixIndex = 1
-    let expectedNewStepName = module.name
-    while (steps.value.find(step => step.name === expectedNewStepName)) {
-      expectedNewStepName = `${module.name}_${suffixIndex++}`
+    // 为步骤分配唯一的名称
+    let suffix = 1
+    let stepName = step_name
+    while (steps.value.find(step => step.name === stepName)) {
+      stepName = `${step_name}_${suffix++}`
     }
 
-    const feeds: BPipelineStepFeed[] = []
-    const params: BPipelineStepParamItem[] = []
-    module.params.forEach(param => {
-      if (param.is_input) {
-        feeds.push({ param, source: param.is_multi_feeds ? [] : '', required: param.required })
-      } else {
-        params.push({ name: param.name, value: param.default })
-      }
-    })
-
+    const params = module.params.map(param => ({ name: param.name, value: param.default }))
     const step: X6Step = {
       uuid: uuidv4(),
-      name: step_name,
+      name: stepName,
       description: '',
       is_merge: false,
       module: module,
       params,
-      feeds,
+      feeds: [],
       dependencies: [],
-      computing_resource: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
+      computing_resource: {
+        snakemake_threads: -1,
+        snakemake_runtime: '',
+        snakemake_mem_mb: -1,
+        snakemake_disk_mb: -1,
+      },
       running_mode: 1,
       running_docker_container: null,
       running_docker_custom_image: null,
@@ -80,7 +78,7 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
     findStepIndexByUUID: (uuid: string) => steps.value.findIndex(step => step.uuid === uuid),
     findStepByName: (name: string) => steps.value.find(step => step.name === name),
     getStencilData: () => getStencilData(modules.value),
-    getGraphData: () => getSourceDataFromPipeline(steps.value),
+    getGraphData: () => getGraphElementsFromSteps(steps.value),
   }
 })
 

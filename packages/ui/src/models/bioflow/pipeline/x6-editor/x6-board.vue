@@ -4,11 +4,11 @@ import { eventEmitter } from '@bios/utils/event'
 
 import { uuidv4 } from '@bios/utils/exjs'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
-import graphUtils from './utils/x6-graph'
+import graphUtils, { cleanInvalidEdges } from './utils/x6-graph'
 import { createStartPortMeta } from './utils/x6-node'
 import { getDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
-import { registerCustomNodes } from './x6-custom-nodes'
+import { registerCustomNodes } from './x6-custom-nodes/register'
 
 registerCustomNodes()
 
@@ -213,7 +213,7 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
     if (outputs.length === 0) node.addPort({ id: 'OUT', group: "output", attrs: { circle: { r: 0 } } })
     else if (outputs.length === 1) node.addPort(createStartPortMeta(outputs[0].name))
     else node.addPorts(outputs.map(({ name }) => createStartPortMeta(name)))
-    graphUtils.cleanInvalidEdges(graphInstRef.value!)
+    cleanInvalidEdges(graphInstRef.value!)
   }
   graphStore.redraw()
   dump()

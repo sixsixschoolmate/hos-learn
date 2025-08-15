@@ -2,7 +2,7 @@ declare global {
   interface BPipelineStepFeed {
     id?: number
     required: boolean
-    source: string | string[]
+    source: string
     param: BModuleParam
   }
 
