@@ -2,7 +2,6 @@
 import './setup'
 import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
-import { unwrapX6Edge } from './utils/x6-edge'
 
 // const toList = (v: string | string[]) => (typeof v === 'string' ? [v] : v)
 
@@ -30,19 +29,6 @@ const init = cache.hasCached()
     cache.save()
   }
 
-const onX6Event = (payload: { key: string; graph: X6Graph; node?: X6Node; edge?: X6Edge }) => {
-  const { key, graph } = payload
-  if (key === 'edge:removed') {
-    // 删除边后，更新步骤对象的依赖关系
-    const { sourceStep, targetStep } = unwrapX6Edge(graph, payload.edge!)
-    targetStep.dependencies = targetStep.dependencies.filter(dep => {
-      return dep.prev.uuid !== sourceStep.uuid
-    })
-    const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
-    pipelineStore.steps.splice(index, 1, targetStep)
-  }
-}
-
 const cacheOperations = {
   enable: () => BIOS.reload(1),
   reset: () => {
@@ -51,10 +37,10 @@ const cacheOperations = {
   }
 }
 
-
 defineExpose({
   getValidatedData: async () => {
     cache.save()
+    // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
     const steps = cloneDeep(pipelineStore.steps.filter(d => !d._is_start))
     steps.forEach(step => {
       // const feeds = step.feeds
@@ -81,7 +67,7 @@ defineExpose({
 <template>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="pipelineStore.prepared">
-      <X6Board scene="default" stencil :init="init" :dump="cache.save" @x6="onX6Event" />
+      <X6Board scene="default" stencil :init="init" :dump="cache.save" />
     </template>
     <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
       <n-popover>
