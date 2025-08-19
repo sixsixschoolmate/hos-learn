@@ -35,10 +35,10 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
       <BaseEditor ref="baseRef" mode="edit" :record="pipeline" :tag-options="tags" />
     </n-tab-pane>
-    <n-tab-pane name="steps" tab="Step DiGraph" display-directive="show">
+    <n-tab-pane name="steps" tab="步骤管理" display-directive="show">
       <X6Editor ref="stepsRef" action="edit" :pipeline="pipeline" :modules="modules" />
     </n-tab-pane>
-    <n-tab-pane name="reports" tab="Report Templates" display-directive="show"></n-tab-pane>
+    <n-tab-pane name="reports" tab="报告模板管理" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">
       <template v-if="tabKey === 'steps'">
         <div id="teleport-pipeline-xgraph-editor-operations"></div>
