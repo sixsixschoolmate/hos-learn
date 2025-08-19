@@ -37,11 +37,13 @@ export const useX6Cache = (payload: X6CachePayload) => {
     payload.onLoaded(lsrPayload as OnLoadedPayload)
   }
 
-  const { data, loaded } = useLargeStorageRef<LocalDataType>({}, CKEY, { onLoaded })
+  const { data, dump } = useLargeStorageRef<LocalDataType>({}, CKEY, { onLoaded })
+  watch(() => data.value.enabled, dump)
+
   const enabled = () => data.value?.enabled ?? true
 
   lsrPayload.enabled = enabled
-  lsrPayload.hasCached = () => enabled() && !isEmpty(data.value)
+  lsrPayload.hasCached = () => enabled() && !isEmpty(data.value?.graph)
   lsrPayload.loadGraph = () => {
     const { graph, zoom, translate } = data.value!
     const graphInst = payload.getGraphInst()
@@ -73,8 +75,8 @@ export const useX6Cache = (payload: X6CachePayload) => {
 
   const clear = () => {
     if (!enabled()) return
-    data.value = {} as LocalDataType
+    data.value = { enabled: true } as LocalDataType
   }
 
-  return { data, loaded, save, clear }
+  return { data, save, clear }
 }

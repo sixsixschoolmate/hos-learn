@@ -12,7 +12,7 @@ const { data, save, clear } = useX6Cache({
   getCachedKey: () => props.pipeline.uuid,
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps }),
-  onLoaded: ({ loadGraph, loadPipeline, hasCached }) => {
+  onLoaded: ({ hasCached, loadGraph, loadPipeline }) => {
     const pipeline = loadPipeline(props.pipeline)
     pipelineStore.init({ pipeline, modules: props.modules })
     graphStore.init({ stencilData: pipelineStore.getStencilData() })
@@ -60,7 +60,7 @@ defineExpose({ getValidatedData })
       <X6Board scene="default" stencil :init="init" :persist="save" />
     </template>
     <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
-      <n-popover>
+      <n-popover placement="bottom">
         <template #trigger>
           <n-button type="default" class="mr-2">
             <i-octicon-cache-24 class="mr-1" />
@@ -68,13 +68,15 @@ defineExpose({ getValidatedData })
           </n-button>
         </template>
         <div class="p-2 fy-l sy-2">
-          <n-checkbox size="large" v-model:checked="data!.enabled" @update:checked="onEnableCache">
-            启用本地缓存
+          <n-checkbox size="large" v-model:checked="data.enabled" @update:checked="onEnableCache">
+            <span>启用本地缓存</span>
           </n-checkbox>
-          <n-button text size="large" @click="onResetCache">
-            <i-ep-warn-triangle-filled class="mr-2" />
-            <span>重置缓存, 恢复至默认状态</span>
-          </n-button>
+          <template v-if="data.enabled">
+            <n-button text size="large" @click="onResetCache">
+              <i-ep-warn-triangle-filled class="mr-2" />
+              <span>重置缓存, 恢复至默认状态</span>
+            </n-button>
+          </template>
         </div>
       </n-popover>
     </Teleport>

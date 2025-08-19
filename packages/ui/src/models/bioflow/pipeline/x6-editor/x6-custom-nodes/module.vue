@@ -14,8 +14,8 @@ const onOpenDetailModal = () => eventEmitter.emit('node:open-step-detail-modal',
 const CV = {
   TITLE_PADDING: 5,
   TITLE_HEIGHT: 24,
-  BORDER_COLOR: DATA.disabled ? 'red' : '#85a5ff',
-  BACKGROUND_COLOR: DATA.step?.is_merge ? '#7ccbff' : '#fff'
+  BORDER_COLOR: DATA.disabled ? '#febcbc' : '#85a5ff',
+  BACKGROUND_COLOR: DATA.disabled ? '#febcbc' : DATA.step?.is_merge ? '#7ccbff' : '#fff'
 }
 const styles: StyleDataSet = {
   root: {

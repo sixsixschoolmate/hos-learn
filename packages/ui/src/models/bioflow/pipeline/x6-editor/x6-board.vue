@@ -49,7 +49,7 @@ onMounted(async () => {
   })
 
   // 移动画布时执行缓存
-  graph.on('translate', () => persist('translate'))
+  graph.on('translate', () => persist('graph:translate'))
 
   // 移动节点时执行缓存
   graph.on('node:moved', () => persist('node:moved'))
