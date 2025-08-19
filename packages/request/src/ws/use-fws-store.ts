@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
-import { largeStorageRef } from '@bios/utils/vue'
+import { useLargeStorageRef } from '@bios/utils/vue'
 //@ts-ignore
 import { v4 as uuid } from 'uuid'
 import { defineStore } from 'pinia'
@@ -48,7 +48,9 @@ type T_2 = {
   successedChunks: number[]
 }
 
-const downloadingFiles = largeStorageRef<Record<string, Record<string, T_2>>>({}, 'downloadingFiles', { watch: { immediate: true } })
+const { data: downloadingFiles } = useLargeStorageRef<Record<string, Record<string, T_2>>>({}, 'downloadingFiles', {
+  watch: { deep: true, immediate: true },
+})
 
 export default defineStore('site-file-system-websocket', () => {
   const userStore = useUserStore()
@@ -195,12 +197,13 @@ export default defineStore('site-file-system-websocket', () => {
 
   const startDownload = (volumeId: number, filename: string, filePath: string, fileSize: number) => {
     if (!userId.value) return
-    if (!downloadingFiles.value[userId.value]) downloadingFiles.value[userId.value] = {}
+    const fs = downloadingFiles.value!
+    if (!fs[userId.value]) fs[userId.value] = {}
     const chunkSize = 1 * MB
     const chunksLength = Math.ceil(fileSize / chunkSize)
     const id = uuid()
     downloadingIds.value.push(id)
-    downloadingFiles.value[userId.value][id] = {
+    fs[userId.value][id] = {
       volumeId,
       filename,
       filePath,
@@ -214,22 +217,23 @@ export default defineStore('site-file-system-websocket', () => {
     for (let i = 0; i < chunksLength; i++) {
       const task = () => userFileApi.downloadVolumeFile(volumeId, filePath, `bytes=${i * chunkSize}-${(i + 1) * chunkSize - 1}`)
       scheduler.addTask(task).then(data => {
-        downloadingFiles.value[userId.value!][id].chunks[i] = data as any
-        downloadingFiles.value[userId.value!][id].successedChunks.push(i)
-        const tmp = Math.round((downloadingFiles.value[userId.value!][id].successedChunks.length / chunksLength) * 10000)
-        downloadingFiles.value[userId.value!][id].progress = tmp / 100
-        if (downloadingFiles.value[userId.value!][id].successedChunks.length === chunksLength) {
-          saveAs(new Blob(downloadingFiles.value[userId.value!][id].chunks), filename)
-          downloadingFiles.value[userId.value!][id].chunks = new Array<Blob>(chunksLength)
+        fs[userId.value!][id].chunks[i] = data as any
+        fs[userId.value!][id].successedChunks.push(i)
+        const tmp = Math.round((fs[userId.value!][id].successedChunks.length / chunksLength) * 10000)
+        fs[userId.value!][id].progress = tmp / 100
+        if (fs[userId.value!][id].successedChunks.length === chunksLength) {
+          saveAs(new Blob(fs[userId.value!][id].chunks), filename)
+          fs[userId.value!][id].chunks = new Array<Blob>(chunksLength)
         }
       })
     }
   }
   const cancelDownload = (id: string) => {
+    const fs = downloadingFiles.value!
     if (downloadingIds.value.includes(id)) {
       downloadingIds.value = downloadingIds.value.filter(item => item !== id)
     }
-    userId.value && delete downloadingFiles.value[userId.value][id]
+    userId.value && delete fs[userId.value][id]
   }
   const stopDownload = (id: string) => {
     schedulerMap[id].pause()
@@ -238,22 +242,23 @@ export default defineStore('site-file-system-websocket', () => {
   const continueDownload = (id: string) => {
     if (schedulerMap[id]) schedulerMap[id].resume()
     else {
+      const fs = downloadingFiles.value!
       const chunkSize = 1 * MB
-      const { volumeId, fileSize, filename, filePath } = downloadingFiles.value[userId.value!][id]
+      const { volumeId, fileSize, filename, filePath } = fs[userId.value!][id]
       const chunksLength = Math.ceil(fileSize / chunkSize)
       const scheduler = new TaskScheduler(2)
       schedulerMap[id] = scheduler
       for (let i = 0; i < chunksLength; i++) {
-        if (downloadingFiles.value[userId.value!][id].successedChunks.includes(i)) continue
+        if (fs[userId.value!][id].successedChunks.includes(i)) continue
         const task = () => userFileApi.downloadVolumeFile(volumeId, filePath, `bytes=${i * chunkSize}-${(i + 1) * chunkSize - 1}`)
         scheduler.addTask(task).then(data => {
-          downloadingFiles.value[userId.value!][id].chunks[i] = data as any
-          downloadingFiles.value[userId.value!][id].successedChunks.push(i)
-          const tmp = Math.round((downloadingFiles.value[userId.value!][id].successedChunks.length / chunksLength) * 10000)
-          downloadingFiles.value[userId.value!][id].progress = tmp / 100
-          if (downloadingFiles.value[userId.value!][id].successedChunks.length === chunksLength) {
-            saveAs(new Blob(downloadingFiles.value[userId.value!][id].chunks), filename)
-            downloadingFiles.value[userId.value!][id].chunks = new Array<Blob>(chunksLength)
+          fs[userId.value!][id].chunks[i] = data as any
+          fs[userId.value!][id].successedChunks.push(i)
+          const tmp = Math.round((fs[userId.value!][id].successedChunks.length / chunksLength) * 10000)
+          fs[userId.value!][id].progress = tmp / 100
+          if (fs[userId.value!][id].successedChunks.length === chunksLength) {
+            saveAs(new Blob(fs[userId.value!][id].chunks), filename)
+            fs[userId.value!][id].chunks = new Array<Blob>(chunksLength)
           }
         })
       }

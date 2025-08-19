@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
-import { ref, watch, computed } from 'vue'
-import { cloneDeep, debounce } from 'lodash'
+import { ref, watch, computed, inject } from 'vue'
+import { cloneDeep, debounce, isNil } from 'lodash'
 import { useRoute, useRouter } from 'vue-router'
 import localforage from 'localforage'
 
@@ -100,7 +100,7 @@ export const getInject = <T>(key: string, code: string) => {
 type LocaRefOptions = {
   debounce?: number
   /** 在数据从本地恢复后执行的回调 */
-  onLoaded?: Function
+  onLoaded?: () => void | Promise<void>
   /** watch 监听选项 */
   watch?: {
     deep?: boolean
@@ -108,27 +108,33 @@ type LocaRefOptions = {
   }
 }
 
-const refMap = new Map<string, Ref>()
+const _LS_REF_MAPS = new Map<string, Ref>()
 
 /** 支持通过 localforage 异步存取数据的响应式变量 */
-export function largeStorageRef<T>(value: T, cacheKey: string, options?: LocaRefOptions) {
-  // 未指定缓存键是返回普通的ref响应式变量
-  if (isNil(cacheKey)) return ref(value)
-  // 缓存响应式变量的引用，避免多次定义引用相同数据的响应式变量
-  if (refMap.has(cacheKey)) return refMap.get(cacheKey) as Ref<T>
-  // 新建响应式变量
-  const data = ref<T>(value)
-  // 从本地恢复数据
-  localforage.getItem(cacheKey).then(result => {
-    if (!isNil(result)) data.value = result as T
+export const useLargeStorageRef = <T>(value: T, cacheKey: string, options?: LocaRefOptions) => {
+  const hasCachedRef = _LS_REF_MAPS.has(cacheKey)
+  const data = (hasCachedRef ? _LS_REF_MAPS.get(cacheKey) : ref(value)) as Ref<T | undefined>
+  const loaded = ref(false)
+
+  if (hasCachedRef) {
+    loaded.value = true
     if (options?.onLoaded) options.onLoaded()
-  })
-  // 将响应式变量的数据保存到本地
-  const setData = (v: T) => localforage.setItem(cacheKey, v)
-  const setDataDeb = options?.debounce && options.debounce > 0 ? debounce(setData, options.debounce) : setData
-  const watchOptions = Object.assign({ deep: true }, options?.watch)
-  watch(data, v => setDataDeb(v), watchOptions)
-  // 缓存响应式变量的引用
-  refMap.set(cacheKey, data)
-  return data
+  } else {
+    localforage.getItem<T>(cacheKey).then(res => {
+      loaded.value = true
+      data.value = isNil(res) ? value : res!
+      if (options?.onLoaded) options.onLoaded()
+    })
+  }
+
+  const _dump_ = () => {
+    localforage.setItem(cacheKey, cloneDeep(data.value))
+  }
+
+  const deb = options?.debounce ?? 0
+  const dump = deb > 0 ? debounce(_dump_, deb) : _dump_
+  watch(data, dump, options?.watch)
+
+  _LS_REF_MAPS.set(cacheKey, data)
+  return { data, loaded, dump }
 }
