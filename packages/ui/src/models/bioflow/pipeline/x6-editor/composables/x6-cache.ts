@@ -1,13 +1,27 @@
-import { useLocalStorage } from '@vueuse/core'
+import { useLargeStorageRef } from '@bios/utils/vue'
 
-interface Payload {
-  cachedKey: () => string
+const log = (message: string) => console.log(`%cX6Cache: ${message}`, 'color: green; text-size: 10px')
+
+type OnLoadedPayload = {
+  /** 是否启用本地缓存 */
+  enabled: () => boolean
+  /** 本地是否存在缓存 */
+  hasCached: () => boolean
+  /** 从本地缓存中恢复 X6 图 */
+  loadGraph: () => void
+  /** 从本地缓存中恢复流程数据 */
+  loadPipeline: (raw: BPipeline) => BPipeline
+}
+
+type X6CachePayload = {
+  getCachedKey: () => string
   getGraphInst: () => X6Graph
   /** 将流程数据缓存到本地（主要是 steps) */
   dumpPipeline: () => Partial<BPipeline>
+  onLoaded: (rd: OnLoadedPayload) => void | Promise<void>
 }
 
-type Data = {
+type LocalDataType = {
   enabled: boolean
   pipeline: Partial<BPipeline>
   graph: { cells: any[] }
@@ -15,77 +29,52 @@ type Data = {
   translate: { tx: number; ty: number }
 }
 
-const compress = (data: Data): any => {
-  return data
-  // const cells = data.graph.cells.map(cell => {
-  //   if (cell.shape === 'edge') {
-  //     cell.data.dependency.prev = cell.data.dependency.prev.uuid
-  //   } else if (!(cell.data.step as X6Step)._is_start) {
-  //     cell.data.step = cell.data.step.uuid
-  //   }
-  //   return cell
-  // })
-  // return { ...data, graph: { cells } }
-}
+export const useX6Cache = (payload: X6CachePayload) => {
+  const CKEY = `bios-pipeline-x6-graph-${payload.getCachedKey()}`
 
-const decompressGraph = (graph: Data['graph'], _: X6Step[]): Data['graph'] => {
-  return graph
-  // const stepQd = Object.fromEntries(steps.map(d => [d.uuid, d]))
-  // const cells = graph.cells.map(cell => {
-  //   // if (!(cell.data.step as X6Step)?._is_start) console.log(cell)
-  //   if (cell.shape === 'edge') {
-  //     cell.data.dependency.prev = stepQd[cell.data.dependency.prev]
-  //   } else if (!(cell.data.step as X6Step)._is_start) {
-  //     cell.data.step = stepQd[cell.data.step]
-  //   }
-  //   return cell
-  // })
-  // return { cells }
-}
+  const lsrPayload: Partial<OnLoadedPayload> = {}
+  const onLoaded = () => {
+    payload.onLoaded(lsrPayload as OnLoadedPayload)
+  }
 
-export const useX6Cache = (payload: Payload) => {
-  const data = useLocalStorage<Data>(`bios-pipeline-x6-graph-${payload.cachedKey()}`, {} as any)
+  const { data, loaded } = useLargeStorageRef<LocalDataType>({}, CKEY, { onLoaded })
+  const enabled = () => data.value?.enabled ?? true
 
-  const isEnabled = () => data.value.enabled ?? true
+  lsrPayload.enabled = enabled
+  lsrPayload.hasCached = () => enabled() && !isEmpty(data.value)
+  lsrPayload.loadGraph = () => {
+    const { graph, zoom, translate } = data.value!
+    const graphInst = payload.getGraphInst()
+    graphInst.fromJSON(graph)
+    graphInst.zoomTo(zoom)
+    graphInst.translate(translate.tx, translate.ty)
+    log('X6 Graph loaded from cache')
+  }
+  lsrPayload.loadPipeline = (raw: BPipeline): BPipeline => {
+    if (!enabled()) return raw
+    const { pipeline } = data.value!
+    const steps = isEmpty(pipeline?.steps) ? raw.steps : pipeline.steps!
+    log('Bioflow Pipeline loaded from cache')
+    return { ...raw, steps }
+  }
 
-  const save = () => {
-    if (!isEnabled()) return
+  const save = (on?: string) => {
+    if (!enabled()) return
+    log(`Saved on '${on}'`)
     const graph = payload.getGraphInst()
-    data.value = compress({
-      enabled: isEnabled(),
+    data.value = {
+      enabled: enabled(),
       pipeline: payload.dumpPipeline(),
       graph: graph.toJSON(),
       zoom: graph.zoom(),
       translate: graph.translate(),
-    })
-    return data.value
-  }
-
-  const loadGraph = (steps: X6Step[]) => {
-    const graph = payload.getGraphInst()
-    graph.fromJSON(decompressGraph(data.value.graph, steps))
-    graph.zoomTo(data.value.zoom)
-    graph.translate(data.value.translate.tx, data.value.translate.ty)
+    }
   }
 
   const clear = () => {
-    if (!isEnabled()) return
-    data.value = {} as any
+    if (!enabled()) return
+    data.value = {} as LocalDataType
   }
 
-  const loadPipeline = (raw: BPipeline): BPipeline => {
-    if (!isEnabled()) return raw
-    const steps = isEmpty(data.value.pipeline?.steps) ? raw.steps : data.value.pipeline.steps!
-    return { ...raw, steps }
-  }
-
-  return {
-    data,
-    /** 本地是否存在缓存 */
-    hasCached: () => isEnabled() && !isEmpty(data.value),
-    save,
-    clear,
-    loadGraph,
-    loadPipeline,
-  }
+  return { data, loaded, save, clear }
 }

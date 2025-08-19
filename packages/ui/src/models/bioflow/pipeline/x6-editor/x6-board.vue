@@ -18,12 +18,13 @@ interface Props {
   init: () => void
   /** 是否启用侧边拖拽库 */
   stencil?: boolean
-  dump: () => void
+  /** 数据持久化 */
+  persist: (on?: string) => void
 }
 
 const props = defineProps<Props>()
 const { scene } = props
-const dump = debounce(props.dump, 500)
+const persist = debounce(props.persist, 300)
 
 const TeleportContainer = getTeleport()
 
@@ -48,21 +49,21 @@ onMounted(async () => {
   })
 
   // 移动画布时执行缓存
-  graph.on('translate', () => dump())
+  graph.on('translate', () => persist('translate'))
 
   // 移动节点时执行缓存
-  graph.on('node:moved', () => dump())
+  graph.on('node:moved', () => persist('node:moved'))
 
   // 删除节点时删除步骤并执行缓存
   graph.on('node:removed', ({ node }) => {
     pipelineStore.removeStep(node.data.step.uuid)
-    dump()
+    persist('node:removed')
   })
 
   // 新增节点时创建步骤并执行缓存
   graph.on('node:added', ({ node }) => {
     node.data.step = pipelineStore.createStep(node.data.name, node.data.module.uuid)
-    dump()
+    persist('node:added')
   })
 
   // 打开节点右键菜单
@@ -125,7 +126,7 @@ onMounted(async () => {
     targetStep.dependencies.push(dep)
     const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
     pipelineStore.steps.splice(index, 1, targetStep)
-    dump()
+    persist('edge:added')
   })
 
   // 删除边
@@ -147,7 +148,7 @@ onMounted(async () => {
     const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
     pipelineStore.steps.splice(index, 1, targetStep)
 
-    dump()
+    persist('edge:removed')
   })
 
   graph.bindKey('backspace', () => {
@@ -216,7 +217,7 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
     cleanInvalidEdges(graphInstRef.value!)
   }
   graphStore.redraw()
-  dump()
+  persist('node:detail:submitted')
 }
 </script>
 
