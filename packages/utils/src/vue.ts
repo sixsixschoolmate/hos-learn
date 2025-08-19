@@ -111,7 +111,7 @@ type LocaRefOptions = {
 const _LS_REF_MAPS = new Map<string, Ref>()
 
 /** 支持通过 localforage 异步存取数据的响应式变量 */
-export const useLargeStorageRef = <T>(value: T, cacheKey: string, options?: LocaRefOptions) => {
+export const useLargeStorageRef = <T>(value: any, cacheKey: string, options?: LocaRefOptions) => {
   const hasCachedRef = _LS_REF_MAPS.has(cacheKey)
   const data = (hasCachedRef ? _LS_REF_MAPS.get(cacheKey) : ref(value)) as Ref<T | undefined>
   const loaded = ref(false)
