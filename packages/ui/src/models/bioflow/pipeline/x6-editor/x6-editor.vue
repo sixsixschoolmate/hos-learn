@@ -33,21 +33,12 @@ const getValidatedData = async () => {
   // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
   const steps = cloneDeep(pipelineStore.steps.filter(d => !d._is_start))
   steps.forEach(step => {
-    // const feeds = step.feeds
-    step.feeds = []
-    step.dependencies = step.dependencies.filter(dep => {
-      if (dep.prev._is_start) {
-        const feed: BPipelineStepFeed = {
-          source: dep.outkey.name,
-          param: dep.inkey,
-          required: dep.inkey.required,
-        }
-        step.feeds.push(feed)
-        return false
-      } else {
-        return true
-      }
-    })
+    step.feeds = step.dependencies.filter(dep => dep.prev._is_start).map(dep => ({
+      source: dep.outkey.name,
+      param: dep.inkey,
+      required: dep.inkey.required,
+    }))
+    step.dependencies = step.dependencies.filter(dep => !dep.prev._is_start)
   })
   return { steps }
 }
