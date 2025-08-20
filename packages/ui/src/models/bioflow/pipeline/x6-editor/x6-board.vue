@@ -240,11 +240,11 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
 
 <template>
   <div class="flex w-full h-full relative">
-    <div :id="stencilContainerId" class="stencilcontainer"
-      :style="{ width: stencil ? `${theme.stencil.width}px` : '0px' }"></div>
+    <div v-show="stencil" :id="stencilContainerId" class="stencilcontainer"
+      :style="{ width: `${theme.stencil.width}px` }"></div>
     <div :id="graphContainerId" class="w-full! h-full!"></div>
     <div v-show="errors.length > 0" class="errorInfo shadow-md"
-      :style="{ width: stencil ? 'calc(100% - 240px)' : '100%' }">
+      :style="{ width: stencil ? `calc(100% - ${theme.stencil.width}px)` : '100%' }">
       <n-scrollbar class="h-full">
         <div v-for="(error, index) in errors" :key="index" class="mb-5px">
           节点

@@ -7,6 +7,7 @@ const graphStore = useX6GraphStore()
 const pipelineStore = useX6PipelineStore()
 const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; }>()
 
+const showStencil = ref(false)
 const init = ref<() => void>()
 const { data, save, clear } = useX6Cache({
   getCachedKey: () => props.pipeline.uuid,
@@ -51,28 +52,31 @@ defineExpose({ getValidatedData })
 <template>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board scene="default" stencil :init="init" :persist="save" />
+      <X6Board scene="default" :stencil="showStencil" :init="init" :persist="save" />
     </template>
     <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
-      <n-popover placement="bottom">
-        <template #trigger>
-          <n-button type="default" class="mr-2">
-            <i-octicon-cache-24 class="mr-1" />
-            缓存选项
-          </n-button>
-        </template>
-        <div class="p-2 fy-l sy-2">
-          <n-checkbox size="large" v-model:checked="data.enabled" @update:checked="onEnableCache">
-            <span>启用本地缓存</span>
-          </n-checkbox>
-          <template v-if="data.enabled">
-            <n-button text size="large" @click="onResetCache">
-              <i-ep-warn-triangle-filled class="mr-2" />
-              <span>重置缓存, 恢复至默认状态</span>
+      <div class="fx-c sx-2 mr-2">
+        <n-button @click="showStencil = !showStencil">{{ showStencil ? '隐藏' : '显示' }}节点库</n-button>
+        <n-popover placement="bottom">
+          <template #trigger>
+            <n-button type="warning" class="mr-2">
+              <i-octicon-cache-24 class="mr-1" />
+              缓存选项
             </n-button>
           </template>
-        </div>
-      </n-popover>
+          <div class="p-2 fy-l sy-2">
+            <n-checkbox size="large" v-model:checked="data.enabled" @update:checked="onEnableCache">
+              <span>启用本地缓存</span>
+            </n-checkbox>
+            <template v-if="data.enabled">
+              <n-button text size="large" @click="onResetCache">
+                <i-ep-warn-triangle-filled class="mr-2" />
+                <span>重置缓存, 恢复至默认状态</span>
+              </n-button>
+            </template>
+          </div>
+        </n-popover>
+      </div>
     </Teleport>
   </div>
 </template>

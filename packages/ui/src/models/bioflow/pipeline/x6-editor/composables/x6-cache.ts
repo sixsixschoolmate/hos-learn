@@ -2,17 +2,6 @@ import { useLargeStorageRef } from '@bios/utils/vue'
 
 const log = (message: string) => console.log(`%cX6Cache: ${message}`, 'color: green; text-size: 10px')
 
-type OnLoadedPayload = {
-  /** 是否启用本地缓存 */
-  enabled: () => boolean
-  /** 本地是否存在缓存 */
-  hasCached: () => boolean
-  /** 从本地缓存中恢复 X6 图 */
-  loadGraph: () => void
-  /** 从本地缓存中恢复流程数据 */
-  loadPipeline: (raw: BPipeline) => BPipeline
-}
-
 type X6CachePayload = {
   getCachedKey: () => string
   getGraphInst: () => X6Graph
@@ -27,6 +16,17 @@ type LocalDataType = {
   graph: { cells: any[] }
   zoom: number
   translate: { tx: number; ty: number }
+}
+
+type OnLoadedPayload = {
+  /** 是否启用本地缓存 */
+  enabled: () => boolean
+  /** 本地是否存在缓存 */
+  hasCached: () => boolean
+  /** 从本地缓存中恢复 X6 图 */
+  loadGraph: () => void
+  /** 从本地缓存中恢复流程数据 */
+  loadPipeline: (raw: BPipeline) => BPipeline
 }
 
 export const useX6Cache = (payload: X6CachePayload) => {
