@@ -9,6 +9,7 @@ const props = withDefaults(
     dataType?: 'int' | 'float' | 'str' | 'choices' | 'arglist' | string | undefined
     compProps?: Record<string, any>
     compStyle?: Record<string, any>
+    placeholder?: string
   }>(),
   {
     dataType: 'str',
@@ -17,7 +18,7 @@ const props = withDefaults(
 const emit = defineEmits(['update:value'])
 
 const compProps = props.compProps ?? {}
-compProps.placeholder = compProps.placeholder ?? ""
+compProps.placeholder = compProps.placeholder ?? props.placeholder ?? ""
 if (props.dataType === 'choices') {
   if (!compProps?.options) {
     throw new Error('数据类型为 choices 时必须在 compProps 中提供 options 作为选择器的选项数据')
