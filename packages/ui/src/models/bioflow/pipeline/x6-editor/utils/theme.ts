@@ -24,7 +24,7 @@ type T1 = {
 }
 
 export const SETTINGS: Record<string, T1> = {
-  running: {
+  run: {
     showResourcesSetting: true,
     nodeContextMenu: ['disable', 'multiDisable', 'remove'],
     edgeContextMenu: ['disable', 'adapter', 'remove'],

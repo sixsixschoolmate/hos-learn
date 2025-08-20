@@ -13,7 +13,7 @@ import { registerCustomNodes } from './x6-custom-nodes/register'
 registerCustomNodes()
 
 interface Props {
-  scene: 'default' | 'running'
+  scene: 'edit' | 'view' | 'run'
   /** 初始化画布的异步函数 */
   init: () => void
   /** 是否启用侧边拖拽库 */

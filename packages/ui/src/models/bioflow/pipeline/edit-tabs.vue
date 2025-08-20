@@ -36,7 +36,7 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
       <BaseEditor ref="baseRef" mode="edit" :record="pipeline" :tag-options="tags" />
     </n-tab-pane>
     <n-tab-pane name="steps" tab="步骤管理" display-directive="show">
-      <X6Editor ref="stepsRef" action="edit" :pipeline="pipeline" :modules="modules" />
+      <X6Editor ref="stepsRef" scene="edit" :pipeline="pipeline" :modules="modules" />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板管理" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">

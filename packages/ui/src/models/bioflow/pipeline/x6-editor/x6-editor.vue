@@ -5,7 +5,11 @@ import { useX6Cache } from './composables'
 
 const graphStore = useX6GraphStore()
 const pipelineStore = useX6PipelineStore()
-const props = defineProps<{ pipeline: BPipeline; modules: BModule[]; }>()
+const props = defineProps<{
+  scene: 'edit' | 'view' | 'run';
+  pipeline: BPipeline;
+  modules: BModule[];
+}>()
 
 const showStencil = ref(false)
 const init = ref<() => void>()
@@ -52,7 +56,7 @@ defineExpose({ getValidatedData })
 <template>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board scene="default" :stencil="showStencil" :init="init" :persist="save" />
+      <X6Board :scene="scene" :stencil="showStencil" :init="init" :persist="save" />
     </template>
     <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
       <div class="fx-c sx-2 mr-2">
