@@ -8,7 +8,7 @@ import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
 
 import { eventEmitter } from '@bios/utils/event'
 import { theme } from './theme'
-import { setEdgeColor, unwrapX6Edge } from './x6-edge'
+import { setEdgeLine, unwrapX6Edge } from './x6-edge'
 import type { NodeEmitterPayload, EdgeEmitterPayload } from './event'
 
 const updateEdges = (
@@ -37,7 +37,7 @@ export const layoutNodesAndEdges = async (payload: { nodes: X6NodeMeta[]; edges:
   const edges: X6EdgeMeta[] = payload.edges.map(({ data }) => ({
     source: { cell: data.sourceNodeId, port: data.sourceOutput.name },
     target: { cell: data.targetNodeId, port: data.targetParam.name },
-    attrs: { line: { stroke: data.disabled ? theme.edge.disabled : theme.edge.default } },
+    attrs: { line: data.disabled ? theme.edge.disabled : theme.edge.default },
     zIndex: -1,
     data,
   }))
@@ -94,17 +94,16 @@ const EDGE = {
   activate: {
     do: (graph: X6Graph, target: X6Edge) => {
       if ((target.data as X6EdgeData).disabled) return // 被禁用的边不可点击
-      const color = (e: X6Edge) => (e.id === target.id ? theme.edge.clicked.active : theme.edge.clicked.weak)
       updateEdges(
         graph,
-        ({ edge }) => setEdgeColor(edge, color(edge)),
+        ({ edge }) => setEdgeLine(edge, edge.id === target.id ? 'clicked_active' : 'clicked_weak'),
         ({ data }) => !data.disabled
       )
     },
     undo: (graph: X6Graph) => {
       updateEdges(
         graph,
-        ({ edge }) => setEdgeColor(edge),
+        ({ edge }) => setEdgeLine(edge, 'default'),
         ({ data }) => !data.disabled
       )
     },

@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
-import { theme } from '../utils/theme'
-import { setEdgeColor } from '../utils/x6-edge'
+import { setEdgeLine } from '../utils/x6-edge'
 import { createX6Graph } from '../utils/x6-graph'
 import { setupGraphStencil, type StencilGroupData } from '../utils/x6-stencil'
 
@@ -47,7 +46,7 @@ const useStore = defineStore('bios-x6-graph-store', () => {
 
   const setEdgeDisabled = (edge: X6Edge, disabled: boolean) => {
     updateEdgeData(edge, { disabled })
-    setEdgeColor(edge, disabled ? theme.edge.disabled : theme.edge.default)
+    setEdgeLine(edge, disabled ? 'disabled' : 'default')
   }
 
   const setNodeDisabled = (node: X6Node, disabled: boolean) => {

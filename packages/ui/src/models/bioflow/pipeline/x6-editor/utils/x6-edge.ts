@@ -33,10 +33,10 @@ export const unwrapX6Edge = (graph: X6Graph, edge: X6Edge) => {
   }
 }
 
-/** 同时修改边和标签的颜色 */
-export const setEdgeColor = (edge: X6Edge, fill?: string) => {
-  const color = fill ?? theme.edge.default
-  edge.setAttrs({ line: { stroke: color } })
+/** 设置边的线条样式 */
+export const setEdgeLine = (edge: X6Edge, mode: keyof typeof theme.edge) => {
+  const line = get(theme.edge, mode)
+  edge.setAttrs({ line })
 }
 
 export const isSameEdge = (x: any, y: any) => {
