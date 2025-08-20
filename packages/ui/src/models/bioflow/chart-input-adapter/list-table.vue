@@ -10,7 +10,7 @@ const props = withDefaults(
     records?: BChartInputAdapter[]
     /** 是否启用对象权限控制 (default: false) */
     obpm?: boolean
-    /** 对象操作按钮配置 (默认展示 detail, edit, running, 隐藏 poster, export, destroy) */
+    /** 对象操作按钮配置 (默认展示 detail, edit, run, 隐藏 poster, export, destroy) */
     operationKeys?: OperationKeyType[]
   }>(), {
   obpm: false,
@@ -24,7 +24,7 @@ const operationKeys = useCachedOperationKeys("bios-chart-input-adapter-list-oper
     // { key: 'detail', checked: true },
     { key: "edit", checked: true },
     { key: "export", checked: false },
-    // { key: "running", checked: true },
+    // { key: "run", checked: true },
     { key: "destroy", checked: false },
   ])
 </script>

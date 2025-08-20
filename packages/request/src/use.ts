@@ -9,15 +9,18 @@ export const useRoutePk = () => {
 export const useBlockedRetrieve = <T extends BaseDataModel>(
   retrieve: (_1: number, _2?: any) => Promise<T>,
   bck: BreadCrumbKey,
-  page: 'detail' | 'edit',
+  page: 'detail' | 'edit' | 'run',
   pk?: number
 ) => {
   pk = pk ?? useRoutePk()
   if (page === 'edit') BIOS.navi.edit(bck)
+  else if (page === 'run') BIOS.navi.run(bck)
   else BIOS.navi.detail(bck)
+
   const { data: record } = useRequest(async () => {
     const res = await BIOS.await(() => retrieve(pk))
-    if (page == 'edit') BIOS.navi.edit(bck, res)
+    if (page === 'edit') BIOS.navi.edit(bck, res)
+    else if (page === 'run') BIOS.navi.run(bck, res)
     else BIOS.navi.detail(bck, res)
     return res
   })

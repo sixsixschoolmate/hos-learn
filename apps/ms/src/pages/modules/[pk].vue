@@ -3,7 +3,7 @@ import { useBlockedRetrieve } from '@bios/request/use'
 import { ModelDetailFrame, ModuleDetailTabs } from '@bios/ui/models'
 import { moduleApi, moduleContainerApi } from '@/api'
 
-const operationKeys = ['poster', 'edit', 'export', 'running', 'destroy']
+const operationKeys = ['poster', 'edit', 'export', 'run', 'destroy']
 const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'detail')
 const getContainerList = () => moduleApi.getContainerList(record.value!.id)
 </script>

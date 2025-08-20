@@ -138,14 +138,14 @@ export const useRunningButton = <T extends BaseDataModel>(checked: boolean, obpm
             else {
               raiseUnless(options.ckey, '默认跳转到运行页时需要提供资源的路由关键字')
               raiseUnless(row.id, '默认跳转到运行页时需要提供资源的 ID')
-              BIOS.open(`/${options.ckey}/${row.id}/running`)
+              BIOS.open(`/${options.ckey}/${row.id}/run`)
             }
           },
         },
         { default: () => [h(IRun), '运行'] }
       )
     }
-    return { label: '运行', key: 'running', checked, render }
+    return { label: '运行', key: 'run', checked, render }
   }
   return { config }
 }
@@ -156,5 +156,5 @@ export const operationButtonQueryDict = {
   edit: useEditButton,
   export: useExportButton,
   destroy: useDestroyButton,
-  running: useRunningButton,
+  run: useRunningButton,
 }

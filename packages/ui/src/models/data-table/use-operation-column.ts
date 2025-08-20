@@ -69,7 +69,7 @@ const useOperationItems = <T extends BaseDataModel>(keys: OperationKeyType[], op
         },
       })
       items.push(config())
-    } else if (key === 'running') {
+    } else if (key === 'run') {
       const useButton = operationButtonQueryDict[key]
       const { config } = useButton(checked, obpm, { ckey })
       items.push(config())
