@@ -3,13 +3,13 @@ import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
 import { uuidv4 } from '@bios/utils/exjs'
+import { theme } from './utils/theme'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import graphUtils, { cleanInvalidEdges } from './utils/x6-graph'
 import { createStartPortMeta } from './utils/x6-node'
 import { getDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 import { registerCustomNodes } from './x6-custom-nodes/register'
-
 registerCustomNodes()
 
 interface Props {
@@ -240,8 +240,8 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
 
 <template>
   <div class="flex w-full h-full relative">
-    <!-- <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '240px' : '0px' }"></div> -->
-    <div :id="stencilContainerId" class="stencilcontainer" :style="{ width: stencil ? '200px' : '0px' }"></div>
+    <div :id="stencilContainerId" class="stencilcontainer"
+      :style="{ width: stencil ? `${theme.stencil.width}px` : '0px' }"></div>
     <div :id="graphContainerId" class="w-full! h-full!"></div>
     <div v-show="errors.length > 0" class="errorInfo shadow-md"
       :style="{ width: stencil ? 'calc(100% - 240px)' : '100%' }">

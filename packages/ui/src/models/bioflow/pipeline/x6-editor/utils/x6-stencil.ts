@@ -1,4 +1,5 @@
 import { Stencil } from '@antv/x6-plugin-stencil'
+import { theme } from './theme'
 import { getUniqNodeId, getPortsForModule, reCalcPortRegionSize } from './x6-node'
 
 export type StencilGroupData = { [groupName: string]: X6NodeMeta[] }
@@ -31,15 +32,24 @@ export const getStencilData = (modules: BModule[]) => {
   return data
 }
 
+const wrapText = (text: string, lineLen: number) => {
+  const lines = []
+  for (let i = 0; i < text.length; i += lineLen) {
+    lines.push(text.slice(i, i + lineLen))
+  }
+  return lines.join('\n')
+}
+
 export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData, containerId: string) => {
+  const conf = theme.stencil
   const stencil = new Stencil({
     title: '流程图',
     target: graph,
-    stencilGraphWidth: 200, // 不生效
-    stencilGraphHeight: 0,
+    // stencilGraphWidth: 300, // 不生效
+    // stencilGraphHeight: 0,
     collapsable: true,
     groups: Object.keys(stencilData).map(tag => ({ title: tag, name: tag })),
-    layoutOptions: { columns: 1, columnWidth: 150, rowHeight: 40 },
+    layoutOptions: { columns: 1, columnWidth: conf.column.width, rowHeight: conf.row.height },
     placeholder: '搜索节点',
     search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
     // 开始拖拽时触发：返回一个节点，作为拖拽过程中显示的代理节点
@@ -67,9 +77,19 @@ export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData,
     const snodes = items.map(item => ({
       id: item.id,
       shape: 'rect',
-      width: 130,
-      height: 35,
-      label: item.data.name,
+      width: conf.rect.width,
+      height: conf.rect.height,
+      attrs: {
+        body: {
+          stroke: 'gray',
+          strokeWidth: 1,
+          rx: 4,
+        },
+        label: {
+          text: wrapText(item.data.name, conf.text.truncatedLength),
+          fontSize: conf.text.fontSize,
+        },
+      },
       data: item,
     }))
     stencil.load(snodes, key)
