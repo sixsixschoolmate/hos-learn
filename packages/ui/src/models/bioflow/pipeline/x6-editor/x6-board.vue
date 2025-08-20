@@ -56,7 +56,9 @@ onMounted(async () => {
 
   // 删除节点时删除步骤并执行缓存
   graph.on('node:removed', ({ node }) => {
+    // 删除节点前会先删边!
     pipelineStore.removeStep(node.data.step.uuid)
+    graphStore.nodeInstDict[node.id]?.remove()
     persist('node:removed')
   })
 
@@ -140,8 +142,23 @@ onMounted(async () => {
     if (!source!.cell || !target!.cell) return
     graphUtils.EDGE.activate.undo(graph)
 
+    const unwrap = () => {
+      // targetNode 不存在时，表明是删除节点时顺带删除的边
+      if (!graph.getCellById(target!.cell) && graphStore.nodeInstDict[target!.cell]) {
+        const targetNode = graphStore.nodeInstDict[target!.cell] as X6Node
+        const targetData = targetNode.data as X6NodeData
+        const targetStep = targetData.step!
+        const sourceStep = (graphStore.nodeInstDict[source!.cell].data as X6NodeData).step!
+        const sourcePortId = source!.port
+        return { sourceStep, targetStep, sourcePortId }
+      } else {
+        const { sourceStep, targetStep, sourcePortId } = unwrapX6Edge(graph, edge)
+        return { sourceStep, targetStep, sourcePortId }
+      }
+    }
+
     // 更新数据仓中的步骤对象
-    const { sourceStep, targetStep, sourcePortId } = unwrapX6Edge(graph, edge)
+    const { sourceStep, targetStep, sourcePortId } = unwrap()
     targetStep.dependencies = targetStep.dependencies.filter(dep => {
       return !(dep.prev.uuid === sourceStep.uuid && dep.outkey.name === sourcePortId)
     })

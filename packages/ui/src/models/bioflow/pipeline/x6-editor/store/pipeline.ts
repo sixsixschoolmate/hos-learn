@@ -23,18 +23,10 @@ const useStore = defineStore('bios-x6-pipeline-store', () => {
   const createStep = (step_name: string, module_uuid: string) => {
     const module = modules.value.find(module => module.uuid === module_uuid)
     if (!module) throw new Error(`[0x5536eeda] Module not found: ${module_uuid}`)
-
-    // 为步骤分配唯一的名称
-    let suffix = 1
-    let stepName = step_name
-    while (steps.value.find(step => step.name === stepName)) {
-      stepName = `${step_name}_${suffix++}`
-    }
-
     const params = module.params.map(param => ({ name: param.name, value: param.default }))
     const step: X6Step = {
       uuid: uuidv4(),
-      name: stepName,
+      name: step_name,
       description: '',
       is_merge: false,
       module: module,

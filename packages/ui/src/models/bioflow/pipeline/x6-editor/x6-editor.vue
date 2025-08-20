@@ -13,15 +13,18 @@ const { data, save, clear } = useX6Cache({
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps }),
   onLoaded: ({ hasCached, loadGraph, loadPipeline }) => {
-    const pipeline = loadPipeline(props.pipeline)
-    pipelineStore.init({ pipeline, modules: props.modules })
+    pipelineStore.init({ pipeline: loadPipeline(props.pipeline), modules: props.modules })
     graphStore.init({ stencilData: pipelineStore.getStencilData() })
-    init.value = hasCached()
-      ? () => loadGraph()
-      : async () => {
+    init.value = async () => {
+      if (hasCached()) loadGraph()
+      else {
         const graphData = await pipelineStore.getGraphData()
         graphStore.graphInstRef.fromJSON(graphData)
       }
+      graphStore.nodeInstDict = Object.fromEntries(graphStore.graphInstRef.getNodes().map(n => [n.id, n]))
+      // DEV 移除没有对应节点的步骤
+      pipelineStore.steps = pipelineStore.steps.filter(step => graphStore.nodeInstDict[step.name])
+    }
   }
 })
 

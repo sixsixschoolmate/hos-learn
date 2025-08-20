@@ -42,16 +42,23 @@ export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData,
     layoutOptions: { columns: 1, columnWidth: 150, rowHeight: 40 },
     placeholder: '搜索节点',
     search: (cell, keyword) => cell.id.toLowerCase().includes(keyword.toLowerCase()),
+    // 开始拖拽时触发：返回一个节点，作为拖拽过程中显示的代理节点
     getDragNode: stencilNode => {
       const nodeMeta = stencilNode.toJSON().data as X6NodeMeta
-      const nodeId = getUniqNodeId(graph, nodeMeta.id) // 不生效
-      nodeMeta.id = nodeId
+      // 节点的ID是全图唯一的，它同时也是步骤的唯一名称
+      const nodeId = getUniqNodeId(graph, nodeMeta.id)
       nodeMeta.ports = getPortsForModule(nodeMeta.data.module!)
       const node = graph.createNode(nodeMeta)
       node.data.name = nodeId
       const { width, height } = reCalcPortRegionSize(node)
       node.setSize(width, height)
       return node
+    },
+    // 拖拽结束时触发：返回一个节点，作为最终放置到画布上的节点
+    getDropNode: draggingNode => {
+      const nodeMeta = draggingNode.toJSON() as X6NodeMeta
+      nodeMeta.id = nodeMeta.data.name
+      return graph.createNode(nodeMeta)
     },
   })
 
