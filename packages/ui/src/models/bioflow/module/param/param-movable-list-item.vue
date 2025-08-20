@@ -212,7 +212,9 @@ defineExpose({ validate })
 
           <template v-if="!param.is_input && !param.is_output && param.type === 'int'">
             <n-form-item :label-width="LABEL_WIDTH">
-              <template #label>多线程参数</template>
+              <template #label>
+                <BrTooltip content="拥有多线程参数的模块运行时被允许占用更多资源">多线程参数</BrTooltip>
+              </template>
               <n-switch v-model:value="param.is_multi_threads" />
             </n-form-item>
           </template>
