@@ -21,7 +21,7 @@ defineExpose({ validate })
 </script>
 
 <template>
-  <n-form ref="n-form" :model="form" :rules="fromRules">
+  <n-form v-if="params.length > 0" ref="n-form" :model="form" :rules="fromRules">
     <template v-for="p in params" :key="p.name">
       <n-form-item :path="p.name">
         <template #label>
@@ -31,4 +31,5 @@ defineExpose({ validate })
       </n-form-item>
     </template>
   </n-form>
+  <n-alert v-else title="没有分析参数" type="info" :bordered="false" />
 </template>
