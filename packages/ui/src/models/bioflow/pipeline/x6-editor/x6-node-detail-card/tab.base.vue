@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { USUAL_RULES } from '@bios/utils/form'
-import { StepRunningMode, RUNNING_MODES } from './tab.base'
-import { useCachedModuleContainers } from './tab.base'
-import { type X6StepEx } from './tab.base'
+import { useCachedModuleContainers, type X6StepEx } from './tab.base'
+import { StepRunningModeSelector, StepRunningMode } from '../../step'
 
 const props = defineProps<{ step: X6Step }>()
 
@@ -50,9 +49,7 @@ defineExpose({ validate })
       <span class="ml-2">该步骤是否用于对所有样本独立结果的综合分析？即输入是所有样本的独立结果，输出是与具体样本无关的综合结果。</span>
     </n-form-item>
     <n-form-item class="mb-2" label="运行方式">
-      <n-radio-group v-model:value="stepEx.running_mode">
-        <n-radio-button v-for="mode in RUNNING_MODES" :key="mode.value" :value="mode.value" :label="mode.label" />
-      </n-radio-group>
+      <StepRunningModeSelector v-model:value="stepEx.running_mode" />
     </n-form-item>
     <n-form-item v-if="stepEx.running_mode === StepRunningMode.Docker" label="镜像版本" path="$docker_image">
       <div class="w-full fx-b gap-2">

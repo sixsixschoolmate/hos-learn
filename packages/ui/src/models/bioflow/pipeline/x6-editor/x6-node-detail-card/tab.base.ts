@@ -1,17 +1,3 @@
-export const StepRunningMode = {
-  Shell: 1,
-  Conda: 2,
-  Docker: 3,
-} as const
-
-export const RUNNING_MODES = [
-  { label: '在Docker容器中运行', value: StepRunningMode.Docker },
-  { label: '在默认Shell下运行', value: StepRunningMode.Shell },
-  // { label: '在Conda环境中运行', value: StepRunningMode.Conda },
-]
-
-///////////////////////////////////////////////////////////////////////////////
-
 import { defineStore } from 'pinia'
 
 /** 缓存模块的容器列表 */
