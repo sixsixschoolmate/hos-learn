@@ -53,3 +53,19 @@ export const formatMilliseconds = (milliseconds: number) => {
 export const formatMillisecondsEx = (num: number | null | undefined) => {
   return isNil(num) ? undefined : formatMilliseconds(num)
 }
+
+/**
+ * 将当前时间戳转换为 yyyyMMdd_HHmmss 格式的字符串
+ * 示例：20250822_142930
+ */
+export const getNowTimestampString = (): string => {
+  const now = new Date()
+  const pad = (n: number) => n.toString().padStart(2, '0')
+  const year = now.getFullYear()
+  const month = pad(now.getMonth() + 1)
+  const day = pad(now.getDate())
+  const hours = pad(now.getHours())
+  const minutes = pad(now.getMinutes())
+  const seconds = pad(now.getSeconds())
+  return `${year}${month}${day}_${hours}${minutes}${seconds}`
+}
