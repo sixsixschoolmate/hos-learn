@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { flatten } from 'lodash'
+import { getInject } from '@bios/utils/vue'
 import BaseTab from './tab.base.vue'
 import ParamsTab from './tab.params.vue'
 import PortTab from './tab.port.vue'
+
+const getModuleContainerList = getInject('getModuleContainerList', '0xb8ed8079') as (m: number) => Promise<BModuleContainer[]>
 
 interface Props {
   step: X6Step
@@ -12,6 +15,7 @@ interface Props {
   }
 }
 defineProps<Props>()
+
 const emit = defineEmits<{
   (e: 'close'): void
   (e: 'submit', _1: Partial<X6Step>): void
@@ -44,7 +48,7 @@ const submit = async () => {
   <n-card title="详情" class="min-h-[calc(100vh-100px)]" closable @close="emit('close')">
     <n-tabs v-model:value="tabname" default-value="base">
       <n-tab-pane name="base" tab="基本信息" display-directive="show">
-        <BaseTab ref="baseFormInst" :step="step" />
+        <BaseTab ref="baseFormInst" :step="step" :get-module-container-list="getModuleContainerList" />
       </n-tab-pane>
       <n-tab-pane name="param" tab="分析参数" display-directive="show">
         <ParamsTab ref="paramFormInst" :step="step" />

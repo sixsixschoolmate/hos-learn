@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { USUAL_RULES } from '@bios/utils/form'
-import { useCachedModuleContainers, type X6StepEx } from './tab.base'
-import { StepRunningModeSelector, StepRunningMode } from '../../step'
+import { StepRunningModeFormItems } from '../../step'
 
-const props = defineProps<{ step: X6Step }>()
+const props = defineProps<{ step: X6Step; getModuleContainerList: (m: number) => Promise<BModuleContainer[]> }>()
 
-const stepEx = ref<X6StepEx>(props.step) // 强引用
+const stepEx = ref<X6Step>(props.step) // 强引用
+stepEx.value.running_docker_container_id = stepEx.value.running_docker_container?.id ?? 0
+stepEx.value.running_docker_custom_image = stepEx.value.running_docker_custom_image ?? ''
 
 // 模块镜像候选列表
 const moduleId = computed(() => props.step.module.id)
-const { containers, containerOptions } = useCachedModuleContainers(moduleId)
 
 // 表单验证
 const formInst = useTemplateRef("formInst")
@@ -24,10 +24,13 @@ const formRules = computed(() => ({
     },
   },
 }))
+
 const validate = async () => {
   await formInst.value?.validate()
-  const data: Partial<X6Step> = pick(stepEx.value, ['name', 'description', 'is_merge', 'running_mode', 'running_docker_custom_image'])
-  data['running_docker_container'] = containers.value?.find(c => c.id === stepEx.value.running_docker_container_id) ?? null
+  const data: Partial<X6Step> = pick(stepEx.value, [
+    'name', 'description', 'is_merge',
+    'running_mode', 'running_docker_container', 'running_docker_custom_image'
+  ])
   return data
 }
 defineExpose({ validate })
@@ -48,15 +51,7 @@ defineExpose({ validate })
       <n-switch v-model:value="stepEx.is_merge" />
       <span class="ml-2">该步骤是否用于对所有样本独立结果的综合分析？即输入是所有样本的独立结果，输出是与具体样本无关的综合结果。</span>
     </n-form-item>
-    <n-form-item class="mb-2" label="运行方式">
-      <StepRunningModeSelector v-model:value="stepEx.running_mode" />
-    </n-form-item>
-    <n-form-item v-if="stepEx.running_mode === StepRunningMode.Docker" label="镜像版本" path="$docker_image">
-      <div class="w-full fx-b gap-2">
-        <n-select v-model:value="stepEx.running_docker_container_id" :options="containerOptions ?? []" filterable
-          placeholder="选择仓库镜像" />
-        <n-input v-model:value="stepEx.running_docker_custom_image" placeholder="或输入自定义镜像名称 (优先)" />
-      </div>
-    </n-form-item>
+    <StepRunningModeFormItems v-model:value="(stepEx as any)" :module-id="moduleId"
+      :get-module-container-list="getModuleContainerList" />
   </n-form>
 </template>
