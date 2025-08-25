@@ -20,6 +20,7 @@ const {
   chartComponentApi,
   chartInputAdapterApi,
   pipelineApi,
+  serverApi,
 } = getBioFlowApiSet(axios)
 
 export {
@@ -33,6 +34,8 @@ export {
   chartComponentApi,
   chartInputAdapterApi,
   pipelineApi,
+  serverApi,
+  // auth
   userApi,
 }
 
