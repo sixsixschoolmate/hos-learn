@@ -5,8 +5,6 @@ import { StepRunningModeFormItems } from '../../step'
 const props = defineProps<{ step: X6Step; getModuleContainerList: (m: number) => Promise<BModuleContainer[]> }>()
 
 const stepEx = ref<X6Step>(props.step) // 强引用
-stepEx.value.running_docker_container_id = stepEx.value.running_docker_container?.id ?? 0
-stepEx.value.running_docker_custom_image = stepEx.value.running_docker_custom_image ?? ''
 
 // 模块镜像候选列表
 const moduleId = computed(() => props.step.module.id)
