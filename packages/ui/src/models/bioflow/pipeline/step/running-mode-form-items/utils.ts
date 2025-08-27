@@ -1,3 +1,4 @@
+import type { FormRules } from 'naive-ui'
 import { defineStore } from 'pinia'
 
 /** 缓存模块的容器列表 */
@@ -39,4 +40,22 @@ export type RunningModeDataType = {
   running_docker_container: BModuleContainer | null
   running_docker_container_id: number | null
   running_docker_custom_image: string | null
+}
+
+// 与组件匹配的表单验证规则
+export const getStepRunningModeFormRules = (form: Ref<any>): FormRules => {
+  return {
+    running_mode: [{ required: true }],
+    $running_docker_image: [
+      {
+        required: form.value.running_mode === StepRunningMode.Docker,
+        validator() {
+          const d = form.value
+          if (!d.running_docker_container_id && !d.running_docker_custom_image) {
+            return new Error('请至少选择一个Docker镜像版本或输入自定义镜像名称')
+          }
+        },
+      },
+    ],
+  }
 }

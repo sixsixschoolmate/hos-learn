@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useCachedModuleContainers, StepRunningMode, StepRunningModeOptions, type RunningModeDataType } from './utils'
 
+const allowedKeys = ['running_mode', 'running_docker_container', 'running_docker_container_id', 'running_docker_custom_image']
+
 const initialValue: RunningModeDataType = {
   running_mode: StepRunningMode.Shell,
   running_docker_container: null,
@@ -16,40 +18,36 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ (e: "update:value", v: RunningModeDataType): void }>()
 
-const formdata = ref<RunningModeDataType>(Object.assign(initialValue, props.value))
-const rule = computed(() => ({
-  validator() {
-    const d = formdata.value
-    if (!d.running_docker_container_id && !d.running_docker_custom_image) {
-      return new Error('请至少选择一个Docker镜像版本或输入自定义镜像名称')
-    }
-  },
-}))
+const formData = ref<RunningModeDataType>(Object.assign(initialValue, props.value))
+const isDocker = computed(() => formData.value.running_mode === StepRunningMode.Docker)
 
 // 模块镜像候选列表
 const moduleId = computed(() => props.moduleId)
 const { containers, containerOptions } = useCachedModuleContainers(moduleId, props.getModuleContainerList)
 
-watch(formdata, fd => {
+watch(formData, fd => {
   const _container = containers.value?.find(c => c.id === fd.running_docker_container_id)
   fd.running_docker_container = _container ?? null
-  emit("update:value", fd)
+  emit("update:value", pick(fd, allowedKeys) as any)
 }, { deep: true })
 
 </script>
 
 <template>
-  <n-form-item label="运行方式">
-    <n-radio-group v-model:value="formdata.running_mode">
-      <n-radio-button v-for="mode in StepRunningModeOptions" :key="mode.value" :value="mode.value"
-        :label="mode.label" />
+  <n-form-item label="运行方式" required>
+    <n-radio-group v-model:value="formData.running_mode" path="running_mode">
+      <template v-for="mode in StepRunningModeOptions" :key="mode.value">
+        <n-radio-button :value="mode.value">
+          <div class="w-150px fx-c">{{ mode.label }}</div>
+        </n-radio-button>
+      </template>
     </n-radio-group>
   </n-form-item>
-  <n-form-item v-if="formdata.running_mode === StepRunningMode.Docker" label="镜像版本" :rule="rule">
+  <n-form-item v-if="isDocker" label="镜像版本（优先使用自定义镜像名称）" path="$running_docker_image" required>
     <div class="w-full fx-b gap-2">
-      <n-select v-model:value="formdata.running_docker_container_id" :options="containerOptions ?? []" filterable
+      <n-select v-model:value="formData.running_docker_container_id" :options="containerOptions ?? []" filterable
         placeholder="选择仓库镜像" />
-      <n-input v-model:value="formdata.running_docker_custom_image" placeholder="或输入自定义镜像名称 (优先)" />
+      <n-input v-model:value="formData.running_docker_custom_image" placeholder="或输入自定义镜像名称" />
     </div>
   </n-form-item>
 </template>
