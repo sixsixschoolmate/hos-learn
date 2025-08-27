@@ -1,0 +1,233 @@
+{
+  "851d59f2-fd03-4911-9ee8-c24114246278": {
+    "id": 1,
+    "computing_resource": {
+      "id": 154,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "851d59f2-fd03-4911-9ee8-c24114246278",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395054,
+    "updated_at": 1751374395056,
+    "name": "北京军科院离线服务器",
+    "registry_url": "",
+    "service_name": "北京军科院离线服务器",
+    "service_address": "",
+    "tags": []
+  },
+  "2af3381a-f904-459b-b146-2a1c5c23eceb": {
+    "id": 2,
+    "computing_resource": {
+      "id": 155,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395298,
+    "updated_at": 1751374395300,
+    "name": "苏州办公室",
+    "registry_url": "registry.byoryn.com",
+    "service_name": "苏州办公室",
+    "service_address": "",
+    "tags": []
+  },
+  "cde69ada-616c-4af3-9481-ceecc32ef517": {
+    "id": 3,
+    "computing_resource": {
+      "id": 156,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "cde69ada-616c-4af3-9481-ceecc32ef517",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395465,
+    "updated_at": 1751374395466,
+    "name": "石老师GMP平台",
+    "registry_url": "",
+    "service_name": "石老师GMP平台",
+    "service_address": "",
+    "tags": []
+  },
+  "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710": {
+    "id": 4,
+    "computing_resource": {
+      "id": 157,
+      "scheduler": 2,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "24h",
+      "snakemake_mem_mb": 4000,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710",
+    "description": "此服务器仅接受以 Docker 方式运行的分析模块，其他方式请勿使用本服务器。",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395632,
+    "updated_at": 1751374395633,
+    "name": "百人生信",
+    "registry_url": "",
+    "service_name": "百人生信",
+    "service_address": "",
+    "tags": []
+  },
+  "c7bea3d1-6d04-47e9-8936-6994ffe15dd2": {
+    "id": 5,
+    "computing_resource": {
+      "id": 158,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "c7bea3d1-6d04-47e9-8936-6994ffe15dd2",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395790,
+    "updated_at": 1751374395791,
+    "name": "百人WEB",
+    "registry_url": "",
+    "service_name": "百人WEB",
+    "service_address": "",
+    "tags": []
+  },
+  "d8b5d483-2c18-4587-bd14-23eef089bc48": {
+    "id": 6,
+    "computing_resource": {
+      "id": 159,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "d8b5d483-2c18-4587-bd14-23eef089bc48",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374395973,
+    "updated_at": 1751374395974,
+    "name": "百人生信（北大深圳医院）",
+    "registry_url": "119.147.24.197:20150",
+    "service_name": "百人生信（北大深圳医院）",
+    "service_address": "",
+    "tags": []
+  },
+  "74e00b65-708a-467f-a34b-b3d395a62cb9": {
+    "id": 7,
+    "computing_resource": {
+      "id": 160,
+      "scheduler": 1,
+      "snakemake_cores": 4,
+      "snakemake_jobs": 4,
+      "snakemake_threads": 4,
+      "snakemake_runtime": "",
+      "snakemake_mem_mb": -1,
+      "snakemake_disk_mb": -1,
+      "slurm_account": "root",
+      "slurm_partition": "normal"
+    },
+    "status": 1,
+    "uuid": "74e00b65-708a-467f-a34b-b3d395a62cb9",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374396149,
+    "updated_at": 1751374396150,
+    "name": "百人生信SLURM（测试中）",
+    "registry_url": "",
+    "service_name": "百人生信SLURM（测试中）",
+    "service_address": "",
+    "tags": []
+  }
+}

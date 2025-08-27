@@ -5,7 +5,8 @@ import { default as charts } from './charts'
 import { default as chartPreloads } from './chart-preloads'
 import { default as chartComponents } from './chart-components'
 import { default as chartInputAdapters } from './chart-input-adapters'
-import { default as pipelines } from './pipeline'
+import { default as pipelines } from './pipelines'
+import { default as servers } from './servers'
 
 export default [
   //
@@ -17,4 +18,5 @@ export default [
   ...chartComponents,
   ...chartInputAdapters,
   ...pipelines,
+  ...servers,
 ]
