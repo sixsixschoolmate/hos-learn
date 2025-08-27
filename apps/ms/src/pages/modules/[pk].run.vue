@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { useBlockedRetrieve } from '@bios/request/use'
+import { useRoutePk } from '@bios/request/use'
 import { ModuleRunningPane } from '@bios/ui/models'
-import { moduleApi } from '@/api'
+import { moduleApi, serverApi } from '@/api'
 
-const { record: module } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'run')
+const moduleId = useRoutePk()
+const fetchData = async () => {
+  BIOS.navi.run('MODULE')
+  const [module, server] = await Promise.all([
+    moduleApi.retrieve(moduleId),
+    serverApi.getCurrentServer(),
+  ])
+  BIOS.navi.run('MODULE', module)
+  return { module, server }
+}
+
+const { data } = useRequest(() => BIOS.await(fetchData))
+
 const getModuleContainerList = (pk: number) => moduleApi.getContainerList(pk)
 </script>
 
 <template>
-  <ModuleRunningPane v-if="module" :module="module" :api="moduleApi"
+  <ModuleRunningPane v-if="data" :module="data.module" :server="data.server"
     :get-module-container-list="getModuleContainerList" />
 </template>
