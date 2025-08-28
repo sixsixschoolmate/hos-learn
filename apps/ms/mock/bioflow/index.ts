@@ -7,6 +7,7 @@ import { default as chartComponents } from './chart-components'
 import { default as chartInputAdapters } from './chart-input-adapters'
 import { default as pipelines } from './pipelines'
 import { default as servers } from './servers'
+import { default as volumes } from './volumes'
 
 export default [
   //
@@ -19,4 +20,5 @@ export default [
   ...chartInputAdapters,
   ...pipelines,
   ...servers,
+  ...volumes,
 ]

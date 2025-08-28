@@ -8,6 +8,7 @@ import './chart-component'
 import './chart-input-adapter'
 import './pipeline'
 import './server'
+import './volume'
 
 declare global {
   interface BaseDataModel {

@@ -1,0 +1,377 @@
+{
+  "61141887-9963-4594-a5fe-c879970dcdb2": {
+    "id": 1,
+    "uuid": "61141887-9963-4594-a5fe-c879970dcdb2",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374397299,
+    "updated_at": 1751374397301,
+    "name": "rawfq",
+    "path": "/var/lib/tgrpc/rawfq",
+    "ignore_patterns": [],
+    "scene": 1,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "7bd6cbcc-1b39-48b1-93e7-baec9ee22d35": {
+    "id": 2,
+    "uuid": "7bd6cbcc-1b39-48b1-93e7-baec9ee22d35",
+    "description": "存储模块运行需要的额外数据库, 软件等",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374397509,
+    "updated_at": 1751374397510,
+    "name": "模块参考数据库",
+    "path": "/var/lib/tgrpc/modules",
+    "ignore_patterns": [],
+    "scene": 1,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "c1d2c1f8-9acd-41a1-ac96-115cbfb274ac": {
+    "id": 3,
+    "uuid": "c1d2c1f8-9acd-41a1-ac96-115cbfb274ac",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374397673,
+    "updated_at": 1751374397674,
+    "name": "seq",
+    "path": "/var/lib/tgrpc/seq",
+    "ignore_patterns": [],
+    "scene": 1,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "6de5e137-6add-4675-9c36-7697c93ddbd9": {
+    "id": 4,
+    "uuid": "6de5e137-6add-4675-9c36-7697c93ddbd9",
+    "description": "",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374397840,
+    "updated_at": 1751374397841,
+    "name": "任务结果",
+    "path": "/var/lib/tgrpc/graphs",
+    "ignore_patterns": [],
+    "scene": 1,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "25148dba-025c-4007-af5c-a84ab0846614": {
+    "id": 5,
+    "uuid": "25148dba-025c-4007-af5c-a84ab0846614",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 15,
+      "name": "测试"
+    },
+    "updated_by": {
+      "id": 15,
+      "name": "测试"
+    },
+    "created_at": 1751374398028,
+    "updated_at": 1751374398029,
+    "name": "Project|4_xxxxx",
+    "path": "/var/lib/tgrpc/projects/4_xxxxx",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "e44dd61c-9d65-47a3-bd5b-3e6a889ffd0c": {
+    "id": 6,
+    "uuid": "e44dd61c-9d65-47a3-bd5b-3e6a889ffd0c",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398181,
+    "updated_at": 1751374398182,
+    "name": "Project|5_qqq",
+    "path": "/var/lib/tgrpc/projects/5_qqq",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "9fbf2eac-0373-4e3e-a837-9d41e3e8cb62": {
+    "id": 7,
+    "uuid": "9fbf2eac-0373-4e3e-a837-9d41e3e8cb62",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398332,
+    "updated_at": 1751374398333,
+    "name": "项目文件管理",
+    "path": "/var/lib/tgrpc/projects/6_www",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "c646ddd4-d121-40ec-bc70-6799163efedb": {
+    "id": 8,
+    "uuid": "c646ddd4-d121-40ec-bc70-6799163efedb",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398498,
+    "updated_at": 1751374398499,
+    "name": "项目文件管理",
+    "path": "/var/lib/tgrpc/projects/7_1736414388777",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 4,
+      "name": "百人生信",
+      "uuid": "de9b272b-bc9c-4d4a-9ad6-ed7bb8164710"
+    },
+    "tags": []
+  },
+  "b0ef6f0c-ce47-410e-ab3d-d8baaa556a61": {
+    "id": 9,
+    "uuid": "b0ef6f0c-ce47-410e-ab3d-d8baaa556a61",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398656,
+    "updated_at": 1751374398657,
+    "name": "项目文件管理",
+    "path": "/home/barwe/.cache/tgrpc/projects/8_1736415516403",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "32bb4f1a-2494-43b4-ac7c-bf1d27d2a92f": {
+    "id": 10,
+    "uuid": "32bb4f1a-2494-43b4-ac7c-bf1d27d2a92f",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398815,
+    "updated_at": 1751374398816,
+    "name": "项目文件管理",
+    "path": "/home/barwe/.cache/tgrpc/projects/9_1736416058156",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "40efac92-3ffe-47ac-99b4-781fedc720aa": {
+    "id": 11,
+    "uuid": "40efac92-3ffe-47ac-99b4-781fedc720aa",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374398998,
+    "updated_at": 1751374398999,
+    "name": "项目文件管理",
+    "path": "/home/barwe/.cache/tgrpc/projects/10_1736416064444",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "47812f40-b6b1-4609-8bdc-0454d1f8716f": {
+    "id": 12,
+    "uuid": "47812f40-b6b1-4609-8bdc-0454d1f8716f",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374399218,
+    "updated_at": 1751374399219,
+    "name": "项目文件管理",
+    "path": "/home/barwe/.cache/tgrpc/projects/11_1736416092102",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "bbc4cf8e-88af-4fb8-abd3-8a789785e753": {
+    "id": 13,
+    "uuid": "bbc4cf8e-88af-4fb8-abd3-8a789785e753",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374399436,
+    "updated_at": 1751374399437,
+    "name": "项目文件管理",
+    "path": "/home/barwe/Data2T/Projects/Biosmart/tgrpc/${TGRPC_DATA}/projects/12_1736416796399",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "e2fa86fc-ad6d-4b1a-bd80-977eb710e6ca": {
+    "id": 14,
+    "uuid": "e2fa86fc-ad6d-4b1a-bd80-977eb710e6ca",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374399607,
+    "updated_at": 1751374399608,
+    "name": "项目文件管理",
+    "path": "/home/barwe/Data2T/Projects/Biosmart/tgrpc/${TGRPC_DATA}/projects/13_1736416823221",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  },
+  "174444b2-b772-448a-ac14-62c851728f24": {
+    "id": 15,
+    "uuid": "174444b2-b772-448a-ac14-62c851728f24",
+    "description": "Auto generated project data volume.",
+    "created_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "updated_by": {
+      "id": 1,
+      "name": "管理员"
+    },
+    "created_at": 1751374399756,
+    "updated_at": 1751374399757,
+    "name": "项目文件管理",
+    "path": "/home/barwe/.cache/tgrpc/projects/14_1736417471756",
+    "ignore_patterns": [],
+    "scene": 3,
+    "server": {
+      "id": 2,
+      "name": "苏州办公室",
+      "uuid": "2af3381a-f904-459b-b146-2a1c5c23eceb"
+    },
+    "tags": []
+  }
+}

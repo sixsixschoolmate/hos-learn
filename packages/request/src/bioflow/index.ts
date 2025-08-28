@@ -10,6 +10,7 @@ import { default as getChartComponentApiSet } from './chart-component'
 import { default as getChartInputAdaterApiSet } from './chart-input-adapter'
 import { default as getPipelineApiSet } from './pipeline'
 import { default as getServerApiSet } from './server'
+import { default as getVolumeApiSet } from './volume'
 
 export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const moduleApi = getModuleApiSet(axios)
@@ -23,6 +24,8 @@ export const getBioFlowApiSet = (axios: AxiosInstance) => {
   const chartInputAdapterApi = getChartInputAdaterApiSet(axios)
   const pipelineApi = getPipelineApiSet(axios)
   const serverApi = getServerApiSet(axios)
+  const volumeApi = getVolumeApiSet(axios)
+
   return {
     moduleApi,
     moduleContainerApi,
@@ -35,5 +38,6 @@ export const getBioFlowApiSet = (axios: AxiosInstance) => {
     chartInputAdapterApi,
     pipelineApi,
     serverApi,
+    volumeApi,
   }
 }
