@@ -93,13 +93,13 @@ const onSubmit = async () => {
     </n-form>
     <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
     <n-form-item label="输入文件">
-      <n-card embedded content-style="padding:8px">
+      <n-card embedded content-style="padding:16px">
         <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
           v-model:value="formData.input_files" :tree-options="treeOptions" />
       </n-card>
     </n-form-item>
     <n-form-item label="分析参数">
-      <n-card embedded content-style="padding:8px">
+      <n-card embedded content-style="padding:16px">
         <ModuleAlgoParamForm ref="paramFormInst" :data="module.params.filter(d => !d.is_input)" include-output-params />
       </n-card>
     </n-form-item>
