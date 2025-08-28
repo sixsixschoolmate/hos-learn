@@ -12,7 +12,6 @@ const { formInst, formData, formRules, isSlurm, coreStep, memStep, diskStep } = 
 const showSchedulerDetail = useStorage('bios-show-scheduler-detail', false)
 
 const update = debounce(() => {
-  console.log(123)
   const fd = cloneDeep(formData.value)
   // 模块任务的唯一子任务的线程数就是其任务图的核心数
   fd.snakemake_jobs = 1

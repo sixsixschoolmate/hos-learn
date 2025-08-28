@@ -2,15 +2,18 @@
 import type { FormInst } from 'naive-ui'
 
 import { BrSubmitButton } from '@bios/ui-br'
+import type { BrUploadedFileOrList, BrFileTreeSelectProps } from '@bios/ui-br'
 import { USUAL_RULES } from '@bios/utils/form'
 import { getNowTimestampString } from '@bios/utils/date'
 
-import { StepRunningModeFormItems, StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
+import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
+import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
 import { ModuleSchedulerForm } from '../../server'
 
 interface Props {
   module: BModule
   server: BServer
+  treeOptions: BrFileTreeSelectProps
   /** 获取模块容器列表 */
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
 }
@@ -19,6 +22,7 @@ const props = defineProps<Props>()
 
 const formData = ref<{
   name: string;
+  input_files: { [param: string]: BrUploadedFileOrList };
   computing_resources: Partial<BPipelineComputingResource & BPipelineStepComputingResource>
 } & RunningModeDataType>({
   name: `${props.module.name}_${getNowTimestampString()}`,
@@ -26,7 +30,8 @@ const formData = ref<{
   running_docker_container: null,
   running_docker_container_id: null,
   running_docker_custom_image: null,
-  computing_resources: {}
+  computing_resources: {},
+  input_files: {},
 })
 const formInst = ref<FormInst>()
 const fromRules = {
@@ -37,6 +42,8 @@ const fromRules = {
 const refreshTaskName = () => {
   formData.value.name = `${props.module.name}_${getNowTimestampString()}`
 }
+
+const fileInputFormComp = ref()
 
 const onSubmit = async () => {
   try { await formInst.value?.validate() }
@@ -54,8 +61,11 @@ const onSubmit = async () => {
       delete fd.running_docker_custom_image
     }
   }
+  // 输入文件
+  const inputFiles = await fileInputFormComp.value.getValidatedData()
+  fd.input_files = inputFiles
 
-  console.log(fd.computing_resources)
+  console.log(fd.input_files)
 }
 </script>
 
@@ -76,6 +86,12 @@ const onSubmit = async () => {
         :get-module-container-list="getModuleContainerList" @update:value="data => Object.assign(formData, data)" />
     </n-form>
     <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
+    <n-form-item label="输入文件">
+      <n-card embedded content-style="padding:8px">
+        <StepFileInputForm ref="fileInputFormComp" :params="module.params.filter(d => d.is_input)"
+          v-model:value="formData.input_files" :tree-options="treeOptions" />
+      </n-card>
+    </n-form-item>
     <BrSubmitButton show-divider @click="onSubmit" />
   </div>
 </template>
