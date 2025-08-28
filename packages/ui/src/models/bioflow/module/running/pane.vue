@@ -9,6 +9,7 @@ import { getNowTimestampString } from '@bios/utils/date'
 import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
 import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
 import { ModuleSchedulerForm } from '../../server'
+import { ModuleAlgoParamForm } from '../param'
 
 interface Props {
   module: BModule
@@ -22,6 +23,7 @@ const props = defineProps<Props>()
 
 const formData = ref<{
   name: string;
+  params: Record<string, any>;
   input_files: { [param: string]: BrUploadedFileOrList };
   computing_resources: Partial<BPipelineComputingResource & BPipelineStepComputingResource>
 } & RunningModeDataType>({
@@ -32,6 +34,7 @@ const formData = ref<{
   running_docker_custom_image: null,
   computing_resources: {},
   input_files: {},
+  params: {},
 })
 const formInst = ref<FormInst>()
 const fromRules = {
@@ -43,7 +46,8 @@ const refreshTaskName = () => {
   formData.value.name = `${props.module.name}_${getNowTimestampString()}`
 }
 
-const fileInputFormComp = ref()
+const inputFormInst = ref()
+const paramFormInst = ref()
 
 const onSubmit = async () => {
   try { await formInst.value?.validate() }
@@ -62,10 +66,12 @@ const onSubmit = async () => {
     }
   }
   // 输入文件
-  const inputFiles = await fileInputFormComp.value.getValidatedData()
+  const inputFiles = await inputFormInst.value.getValidatedData()
   fd.input_files = inputFiles
+  // 分析参数
+  fd.params = await paramFormInst.value?.validate()
 
-  console.log(fd.input_files)
+  console.log(fd)
 }
 </script>
 
@@ -88,8 +94,13 @@ const onSubmit = async () => {
     <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
     <n-form-item label="输入文件">
       <n-card embedded content-style="padding:8px">
-        <StepFileInputForm ref="fileInputFormComp" :params="module.params.filter(d => d.is_input)"
+        <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
           v-model:value="formData.input_files" :tree-options="treeOptions" />
+      </n-card>
+    </n-form-item>
+    <n-form-item label="分析参数">
+      <n-card embedded content-style="padding:8px">
+        <ModuleAlgoParamForm ref="paramFormInst" :data="module.params.filter(d => !d.is_input)" include-output-params />
       </n-card>
     </n-form-item>
     <BrSubmitButton show-divider @click="onSubmit" />
