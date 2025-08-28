@@ -1,5 +1,6 @@
 import { methods } from '../../helper'
 import DATA from './data.json'
+import VOLUMES from '../volumes/data.json'
 
 const items = Object.values(DATA).sort((a, b) => a.id - b.id)
 
@@ -16,6 +17,17 @@ export default [
     method: 'get',
     statusCode: 200,
     timeout: 500,
-    response: () => items[0],
+    response: () => items.find(d => d.id === 4),
+  },
+  {
+    url: /\/api\/servers\/\d+\/volumes\/$/,
+    method: 'get',
+    timeout: 500,
+    statusCode: 200,
+    rawResponse(req, res) {
+      const { pk } = methods.parseUrl(req.url)
+      const volumes = Object.values(VOLUMES).filter(d => d.server.id === pk)
+      res.end(JSON.stringify(volumes))
+    },
   },
 ]

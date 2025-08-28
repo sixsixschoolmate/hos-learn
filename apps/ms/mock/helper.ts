@@ -56,6 +56,7 @@ const parseUrl = (url: string) => {
 }
 
 export const methods = {
+  parseUrl,
   list: <T>(url: UrlTyle, demo: T[], options?: GetListOption<T>) => ({
     url,
     method: 'get',
