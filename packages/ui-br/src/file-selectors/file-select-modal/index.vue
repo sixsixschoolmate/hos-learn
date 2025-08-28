@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import { BrTooltip } from '../../tooltip'
 import { BrFileSelect, type UploadedFile } from '../file-select'
 
