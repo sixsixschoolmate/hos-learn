@@ -10,6 +10,7 @@ import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
 import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
 import { ModuleSchedulerForm } from '../../server'
 import { ModuleAlgoParamForm } from '../param'
+import { useStorage } from '@vueuse/core'
 
 interface Props {
   module: BModule
@@ -48,11 +49,23 @@ const refreshTaskName = () => {
 
 const inputFormInst = ref()
 const paramFormInst = ref()
+const showInputCard = useStorage('bios-module-running-show-input-card', true)
+const showParamCard = useStorage('bios-module-running-show-param-card', true)
 
 const onSubmit = async () => {
-  try { await formInst.value?.validate() }
-  catch (error) { return }
   let fd: Partial<typeof formData.value> = cloneDeep(formData.value)
+  try {
+    await formInst.value?.validate()
+    // 输入文件
+    const inputFiles = await inputFormInst.value.getValidatedData()
+    fd.input_files = inputFiles
+    // 分析参数
+    fd.params = await paramFormInst.value?.validate()
+  }
+  catch (error) {
+    BIOS.$message.error("请检查输入文件或分析参数")
+    return
+  }
   // 运行模式
   delete fd.running_docker_container_id
   if (fd.running_mode === StepRunningMode.Shell) {
@@ -65,12 +78,6 @@ const onSubmit = async () => {
       delete fd.running_docker_custom_image
     }
   }
-  // 输入文件
-  const inputFiles = await inputFormInst.value.getValidatedData()
-  fd.input_files = inputFiles
-  // 分析参数
-  fd.params = await paramFormInst.value?.validate()
-
   console.log(fd)
 }
 </script>
@@ -93,15 +100,32 @@ const onSubmit = async () => {
     </n-form>
     <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
     <n-form-item label="输入文件">
-      <n-card embedded content-style="padding:16px">
-        <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
-          v-model:value="formData.input_files" :tree-options="treeOptions" />
-      </n-card>
+      <template #label>
+        <span>输入文件</span>
+        (<n-button text @click="showInputCard = !showInputCard">
+          <n-text type="primary">{{ showInputCard ? "收起" : "展开" }}</n-text>
+        </n-button>)
+      </template>
+      <n-collapse-transition :show="showInputCard">
+        <n-card embedded content-style="padding:16px">
+          <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
+            v-model:value="formData.input_files" :tree-options="treeOptions" />
+        </n-card>
+      </n-collapse-transition>
     </n-form-item>
     <n-form-item label="分析参数">
-      <n-card embedded content-style="padding:16px">
-        <ModuleAlgoParamForm ref="paramFormInst" :data="module.params.filter(d => !d.is_input)" include-output-params />
-      </n-card>
+      <template #label>
+        <span>分析参数</span>
+        (<n-button text @click="showParamCard = !showParamCard">
+          <n-text type="primary">{{ showParamCard ? "收起" : "展开" }}</n-text>
+        </n-button>)
+      </template>
+      <n-collapse-transition :show="showParamCard">
+        <n-card embedded content-style="padding:16px">
+          <ModuleAlgoParamForm ref="paramFormInst" :data="module.params.filter(d => !d.is_input)"
+            include-output-params />
+        </n-card>
+      </n-collapse-transition>
     </n-form-item>
     <BrSubmitButton show-divider @click="onSubmit" />
   </div>
