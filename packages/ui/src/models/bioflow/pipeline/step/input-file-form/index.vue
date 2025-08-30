@@ -24,7 +24,6 @@ const formRules = Object.fromEntries(props.params.map(p => [p.name, {
 }]))
 const formInst = ref()
 
-
 const getValidatedData = async () => {
   await formInst.value?.validate()
   return formData.value

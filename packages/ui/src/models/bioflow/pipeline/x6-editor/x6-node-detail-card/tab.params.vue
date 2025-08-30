@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ModuleAlgoParamForm } from '../../../module'
 defineProps<{ step: BPipelineStep }>()
-const formInst = useTemplateRef("formInst")
+const formInst = ref()
 const validate = async () => ({ params: await formInst.value?.validate() })
 defineExpose({ validate })
 </script>
 
 <template>
-  <ModuleAlgoParamForm ref="formInst" :data="step.module.params" />
+  <ModuleAlgoParamForm ref="formInst" :params="step.module.params" />
 </template>

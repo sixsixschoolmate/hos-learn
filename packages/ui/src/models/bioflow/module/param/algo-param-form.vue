@@ -3,17 +3,22 @@ import { BrParamInput } from '@bios/ui-br'
 import { ModuleParamLabel } from '../../module'
 
 const props = defineProps<{
-  data: BModuleParam[];
+  value?: Record<string, any>
+  params: BModuleParam[];
   includeOutputParams?: boolean
 }>()
+const emit = defineEmits<{
+  (e: "update:value", value: Record<string, any>): void
+}>()
 const params = computed(() => {
-  let pars = props.data.filter(d => !d.is_input)
+  let pars = props.params.filter(d => !d.is_input)
   if (props.includeOutputParams) return pars
   return pars.filter(d => !d.is_output)
 })
+const defaultValues = computed(() => Object.fromEntries(params.value.map(p => [p.name, p.default])))
 
-const form = ref<{ [key: string]: any }>({})
-watch(params, ds => ds.forEach(d => { form.value[d.name] = d.default }), { immediate: true })
+const formData = ref<{ [key: string]: any }>({ ...defaultValues.value, ...props.value })
+watch(formData, () => { emit("update:value", { ...formData.value }) }, { deep: true })
 
 const fromRules = computed(() => Object.fromEntries(params.value.map(p => {
   return [p.name, { required: p.required, message: `分析参数 ${p.name} 是必须的` }]
@@ -22,19 +27,19 @@ const fromRules = computed(() => Object.fromEntries(params.value.map(p => {
 const formInst = ref()
 const validate = async () => {
   await formInst.value?.validate()
-  return { ...form.value }
+  return { ...formData.value }
 }
 defineExpose({ validate })
 </script>
 
 <template>
-  <n-form v-if="params.length > 0" ref="formInst" :model="form" :rules="fromRules">
+  <n-form v-if="params.length > 0" ref="formInst" :model="formData" :rules="fromRules">
     <template v-for="p in params" :key="p.name">
       <n-form-item :path="p.name">
         <template #label>
           <ModuleParamLabel :param="p" />
         </template>
-        <BrParamInput v-model:value="form[p.name]" :data-type="p.type" :comp-props="p.props" />
+        <BrParamInput v-model:value="formData[p.name]" :data-type="p.type" :comp-props="p.props" />
       </n-form-item>
     </template>
   </n-form>
