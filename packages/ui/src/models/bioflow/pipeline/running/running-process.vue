@@ -4,11 +4,20 @@ import { COMPONENTS } from './process-sections'
 
 interface Props {
   pipeline: BPipeline
+  modules: BModule[]
 }
-// const props = 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const { options, confs } = useProcessData(COMPONENTS)
+const compProps = {
+  pipeline: props.pipeline,
+  modules: props.modules
+}
+
+const procData = ref({
+  steps: [] as BPipelineStep[]
+})
+watch(procData, d => console.log(d), { deep: true })
 
 const currentStepCode = ref<number>(PROCESS_CODE.STEPS)
 
@@ -49,7 +58,7 @@ const styles: StyleDataSet = {
     <div :style="styles.componentContainer" class=" bg-gray-50">
       <template v-for="conf in confs" :key="conf.code">
         <component v-show="conf.isActive(currentStepCode)" :is="conf.component" :ref="conf.setInst"
-          class="w-full h-full" />
+          v-model:value="procData" v-bind="compProps" class="w-full h-full" />
       </template>
     </div>
   </div>

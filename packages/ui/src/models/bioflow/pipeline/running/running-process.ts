@@ -20,7 +20,7 @@ export const PROCESS_CONFS: { [code in VT]: { title: string; description: string
 }
 
 type StepConf = {
-  code: VT
+  code: number
   component: any
   isActive: (code: number) => boolean
   getInst: () => any
