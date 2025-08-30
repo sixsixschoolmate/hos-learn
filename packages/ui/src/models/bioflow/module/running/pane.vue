@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import type { FormInst } from 'naive-ui'
+import { useStorage } from '@vueuse/core'
 
 import { BrSubmitButton } from '@bios/ui-br'
 import type { BrUploadedFileOrList, BrFileTreeSelectProps } from '@bios/ui-br'
-import { USUAL_RULES } from '@bios/utils/form'
 import { getNowTimestampString } from '@bios/utils/date'
+import { USUAL_RULES } from '@bios/utils/form'
+import { viewJSONDataInNewTab } from '@bios/utils'
 
 import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
 import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
 import { ModuleSchedulerForm } from '../../server'
 import { ModuleAlgoParamForm } from '../param'
-import { useStorage } from '@vueuse/core'
+import { DevOptionCard, type DevOptionData } from '../../chore'
 
 interface Props {
   module: BModule
@@ -27,6 +29,7 @@ const formData = ref<{
   params: Record<string, any>;
   input_files: { [param: string]: BrUploadedFileOrList };
   computing_resources: Partial<BPipelineComputingResource & BPipelineStepComputingResource>
+  dev_options?: DevOptionData;
 } & RunningModeDataType>({
   name: `${props.module.name}_${getNowTimestampString()}`,
   running_mode: StepRunningMode.Shell,
@@ -36,6 +39,11 @@ const formData = ref<{
   computing_resources: {},
   input_files: {},
   params: {},
+  dev_options: {
+    print_only: false,
+    submit: true,
+    submit_but_not_exec: false
+  },
 })
 const formInst = ref<FormInst>()
 const fromRules = {
@@ -51,22 +59,25 @@ const inputFormInst = ref()
 const paramFormInst = ref()
 const showInputCard = useStorage('bios-module-running-show-input-card', true)
 const showParamCard = useStorage('bios-module-running-show-param-card', true)
+const isDevMode = useStorage('bios-module-running-enabled-dev-mode', false)
+
+
 
 const onSubmit = async () => {
+
+  // 验证请求参数
   let fd: Partial<typeof formData.value> = cloneDeep(formData.value)
   try {
     await formInst.value?.validate()
-    // 输入文件
-    const inputFiles = await inputFormInst.value.getValidatedData()
-    fd.input_files = inputFiles
-    // 分析参数
+    fd.input_files = await inputFormInst.value.getValidatedData()
     fd.params = await paramFormInst.value?.validate()
   }
   catch (error) {
     BIOS.$message.error("请检查输入文件或分析参数")
     return
   }
-  // 运行模式
+
+  // 处理运行模式和镜像参数
   delete fd.running_docker_container_id
   if (fd.running_mode === StepRunningMode.Shell) {
     delete fd.running_docker_container
@@ -78,12 +89,19 @@ const onSubmit = async () => {
       delete fd.running_docker_custom_image
     }
   }
-  console.log(fd)
+
+  // 检查调试选项
+  if (fd.dev_options?.print_only) {
+    viewJSONDataInNewTab(fd)
+  }
 }
 </script>
 
 <template>
-  <div>
+  <div class="w-full">
+    <div class="w-full fx-r">
+      <n-checkbox v-model:checked="isDevMode">调试选项</n-checkbox>
+    </div>
     <n-form ref="formInst" :rules="fromRules" :model="formData">
       <n-form-item label="任务名称" path="name">
         <n-input v-model:value="formData.name" placeholder="">
@@ -99,13 +117,14 @@ const onSubmit = async () => {
         :get-module-container-list="getModuleContainerList" @update:value="data => Object.assign(formData, data)" />
     </n-form>
     <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
-    <n-form-item label="输入文件">
+    <n-form-item label="输入文件" class="form-item">
       <template #label>
         <span>输入文件</span>
         (<n-button text @click="showInputCard = !showInputCard">
           <n-text type="primary">{{ showInputCard ? "收起" : "展开" }}</n-text>
         </n-button>)
       </template>
+      <div></div>
       <n-collapse-transition :show="showInputCard">
         <n-card embedded content-style="padding:16px">
           <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
@@ -113,7 +132,7 @@ const onSubmit = async () => {
         </n-card>
       </n-collapse-transition>
     </n-form-item>
-    <n-form-item label="分析参数">
+    <n-form-item label="分析参数" class="form-item">
       <template #label>
         <span>分析参数</span>
         (<n-button text @click="showParamCard = !showParamCard">
@@ -127,6 +146,15 @@ const onSubmit = async () => {
         </n-card>
       </n-collapse-transition>
     </n-form-item>
+    <n-form-item v-if="isDevMode" label="调试选项">
+      <DevOptionCard v-model:value="formData.dev_options!" />
+    </n-form-item>
     <BrSubmitButton show-divider @click="onSubmit" />
   </div>
 </template>
+
+<style scoped>
+.form-item :deep(.n-form-item-blank) {
+  min-height: 0 !important;
+}
+</style>

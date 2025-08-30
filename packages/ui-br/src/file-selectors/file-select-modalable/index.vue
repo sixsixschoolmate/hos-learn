@@ -22,10 +22,8 @@ const viewedTargetFiles = computed(() => {
 
 const display = (item: UploadedFile) => {
   if (typeof item === 'string') {
-    console.log(item)
     if (item.includes(":")) {
       let [volName, _, relpath] = item.split(":", 3)
-      // const _volumeId = parseInt(volId)
       const pathParts = relpath.split('/')
       const filename = pathParts[pathParts.length - 1]
       return { tooltip: `数据卷文件: ${volName}:${relpath}`, label: filename }
