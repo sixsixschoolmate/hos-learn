@@ -19,6 +19,11 @@ const update = debounce(() => {
   emit('update:value', filterOnScene('module', fd))
 }, 500)
 watch(formData, update, { deep: true, immediate: true })
+
+const getResources = () => filterOnScene("module", formData.value)
+const getGraphResources = () => filterOnScene('graph', formData.value)
+const getSubtaskResources = () => filterOnScene('subtask', formData.value)
+defineExpose({ getResources, getGraphResources, getSubtaskResources })
 </script>
 
 <template>

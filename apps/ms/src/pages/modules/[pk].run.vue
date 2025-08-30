@@ -18,7 +18,7 @@ const fetchData = async () => {
   return { module, server, volumes, treeOptions }
 }
 
-const { data } = useRequest(() => BIOS.await(fetchData))
+const { data: dataRepo } = useRequest(() => BIOS.await(fetchData))
 
 const getModuleContainerList = (pk: number) => moduleApi.getContainerList(pk)
 
@@ -35,9 +35,13 @@ const getTreeOptions = (volumes: BVolume[]) => {
   }
   return treeOptions
 }
+
+const onSubmit = (data: any) => {
+  console.log(data)
+}
 </script>
 
 <template>
-  <ModuleRunningPane v-if="data" :module="data.module" :server="data.server"
-    :get-module-container-list="getModuleContainerList" :tree-options="data.treeOptions" />
+  <ModuleRunningPane v-if="dataRepo" :module="dataRepo.module" :server="dataRepo.server"
+    :get-module-container-list="getModuleContainerList" :tree-options="dataRepo.treeOptions" @submit="onSubmit" />
 </template>

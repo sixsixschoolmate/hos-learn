@@ -22,14 +22,14 @@ interface Props {
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
 }
 const props = defineProps<Props>()
-
+const emit = defineEmits<{ (e: "submit", _1: any): void }>()
 
 const formData = ref<{
   name: string;
   params: Record<string, any>;
   input_files: { [param: string]: BrUploadedFileOrList };
   computing_resources: Partial<BPipelineComputingResource & BPipelineStepComputingResource>
-  dev_options?: DevOptionData;
+  dev_options: DevOptionData;
 } & RunningModeDataType>({
   name: `${props.module.name}_${getNowTimestampString()}`,
   running_mode: StepRunningMode.Shell,
@@ -45,7 +45,7 @@ const formData = ref<{
     submit_but_not_exec: false
   },
 })
-const formInst = ref<FormInst>()
+const baseFormInst = ref<FormInst>()
 const fromRules = {
   name: USUAL_RULES.isaVariableStringV2(),
   ...getStepRunningModeFormRules(formData),
@@ -57,19 +57,17 @@ const refreshTaskName = () => {
 
 const inputFormInst = ref()
 const paramFormInst = ref()
+const schedulerFormInst = ref()
 const showInputCard = useStorage('bios-module-running-show-input-card', true)
 const showParamCard = useStorage('bios-module-running-show-param-card', true)
 const isDevMode = useStorage('bios-module-running-enabled-dev-mode', false)
 
-
-
 const onSubmit = async () => {
-
   // 验证请求参数
   let fd: Partial<typeof formData.value> = cloneDeep(formData.value)
   try {
-    await formInst.value?.validate()
-    fd.input_files = await inputFormInst.value.getValidatedData()
+    await baseFormInst.value?.validate()
+    fd.input_files = await inputFormInst.value?.getValidatedData()
     fd.params = await paramFormInst.value?.validate()
   }
   catch (error) {
@@ -90,10 +88,29 @@ const onSubmit = async () => {
     }
   }
 
-  // 检查调试选项
-  if (fd.dev_options?.print_only) {
-    viewJSONDataInNewTab(fd)
+  // 请求参数转换
+  const reqdata = {
+    name: fd.name,
+    params: fd.params,
+    files: fd.input_files,
+    // resources: fd.computing_resources,
+    resources: {
+      graph: schedulerFormInst.value.getGraphResources(),
+      subtask: schedulerFormInst.value.getSubtaskResources(),
+    },
+    dev_options: fd.dev_options as Partial<DevOptionData>
   }
+
+  // 检查调试选项
+  if (reqdata.dev_options) {
+    const qd = reqdata.dev_options
+    if (qd.print_only) {
+      viewJSONDataInNewTab(reqdata)
+      return
+    }
+    reqdata.dev_options = omit(qd, ['print_only'])
+  }
+  emit('submit', reqdata)
 }
 </script>
 
@@ -102,7 +119,7 @@ const onSubmit = async () => {
     <div class="w-full fx-r">
       <n-checkbox v-model:checked="isDevMode">调试选项</n-checkbox>
     </div>
-    <n-form ref="formInst" :rules="fromRules" :model="formData">
+    <n-form ref="baseFormInst" :rules="fromRules" :model="formData">
       <n-form-item label="任务名称" path="name">
         <n-input v-model:value="formData.name" placeholder="">
           <template #suffix>
@@ -116,7 +133,7 @@ const onSubmit = async () => {
       <StepRunningModeFormItems :value="formData" :module-id="module.id"
         :get-module-container-list="getModuleContainerList" @update:value="data => Object.assign(formData, data)" />
     </n-form>
-    <ModuleSchedulerForm v-model:value="formData.computing_resources" scene="module" />
+    <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.computing_resources" scene="module" />
     <n-form-item label="输入文件" class="form-item">
       <template #label>
         <span>输入文件</span>
