@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BrFileTreeSelectProps } from '@bios/ui-br'
 import { useRoutePk } from '@bios/request/use'
-import { ModuleRunningPane } from '@bios/ui/models'
+import { ModuleRunningPane, type ModuleRunningData } from '@bios/ui/models'
 import { moduleApi, serverApi, volumeApi } from '@/api'
 
 const moduleId = useRoutePk()
@@ -36,7 +36,7 @@ const getTreeOptions = (volumes: BVolume[]) => {
   return treeOptions
 }
 
-const onSubmit = async (payload: any) => {
+const onSubmit = async (payload: ModuleRunningData) => {
   const graph = await moduleApi.run(dataRepo.value!.module.id, payload)
   BIOS.$message.success(`任务提交成功: ${graph.id} ${graph.name}`)
   if (!payload.dev_enabled) BIOS.open(`/graphs/${graph.id}`, 300)

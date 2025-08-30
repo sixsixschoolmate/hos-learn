@@ -2,7 +2,7 @@
 import type { FormInst } from 'naive-ui'
 import { useStorage } from '@vueuse/core'
 
-import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
+import { BrSubmitButton, BrSugguestiveInput, BrCollapseTransition } from '@bios/ui-br'
 import type { BrUploadedFileOrList, BrFileTreeSelectProps } from '@bios/ui-br'
 import { getNowTimestampString } from '@bios/utils/date'
 import { USUAL_RULES } from '@bios/utils/form'
@@ -14,6 +14,8 @@ import { ModuleSchedulerForm } from '../../server'
 import { ModuleAlgoParamForm } from '../param'
 import { DevOptionCard, type DevOptionData } from '../../chore'
 
+import type { ModuleRunningData } from './typing'
+
 interface Props {
   module: BModule
   server: BServer
@@ -22,7 +24,7 @@ interface Props {
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
 }
 const props = defineProps<Props>()
-const emit = defineEmits<{ (e: "submit", _1: any): void }>()
+const emit = defineEmits<{ (e: "submit", _1: ModuleRunningData): void }>()
 
 const formData = ref<{
   name: string;
@@ -63,17 +65,17 @@ const showParamCard = useStorage('bios-module-running-show-param-card', true)
 const isDevMode = useStorage('bios-module-running-enabled-dev-mode', false)
 
 const onSubmit = async () => {
+  let fd: Partial<typeof formData.value> = { ...formData.value }
+
   // 验证请求参数
-  let fd: Partial<typeof formData.value> = cloneDeep(formData.value)
-  try {
-    await baseFormInst.value?.validate()
-    fd.input_files = await inputFormInst.value?.getValidatedData()
-    fd.params = await paramFormInst.value?.validate()
-  }
-  catch (error) {
-    BIOS.$message.error("请检查输入文件或分析参数")
-    return
-  }
+  let hasError = false
+  try { await baseFormInst.value?.validate(); }
+  catch (_) { hasError = true; }
+  try { fd.input_files = await inputFormInst.value?.getValidatedData(); }
+  catch (_) { showInputCard.value = true; hasError = true; }
+  try { fd.params = await paramFormInst.value?.validate(); }
+  catch (_) { showParamCard.value = true; hasError = true; }
+  if (hasError) return
 
   // 处理运行模式和镜像参数
   delete fd.running_docker_container_id
@@ -89,28 +91,26 @@ const onSubmit = async () => {
   }
 
   // 请求参数转换
-  const reqdata = {
-    name: fd.name,
-    params: fd.params,
-    files: fd.input_files,
-    // resources: fd.computing_resources,
+  const reqdata: ModuleRunningData = {
+    name: fd.name!,
+    params: fd.params!,
+    files: fd.input_files!,
     resources: {
       graph: schedulerFormInst.value.getGraphResources(),
       subtask: schedulerFormInst.value.getSubtaskResources(),
     },
     dev_enabled: isDevMode.value,
-    dev_options: fd.dev_options as Partial<DevOptionData>
+    dev_options: fd.dev_options!
   }
 
   // 检查调试选项
   if (reqdata.dev_enabled) {
     refreshTaskName() // 调试模式下提交任务总是刷新任务名称
-    const qd = reqdata.dev_options
+    const qd = reqdata.dev_options!
     if (qd.print_only) {
       viewJSONDataInNewTab(reqdata)
       return
     }
-    reqdata.dev_options = omit(qd, ['print_only'])
   }
   emit('submit', reqdata)
 }
@@ -144,12 +144,12 @@ const onSubmit = async () => {
         </n-button>)
       </template>
       <div></div>
-      <n-collapse-transition :show="showInputCard">
+      <BrCollapseTransition :show="showInputCard">
         <n-card embedded content-style="padding:16px">
           <StepFileInputForm ref="inputFormInst" :params="module.params.filter(d => d.is_input)"
             v-model:value="formData.input_files" :tree-options="treeOptions" />
         </n-card>
-      </n-collapse-transition>
+      </BrCollapseTransition>
     </n-form-item>
     <n-form-item label="分析参数" class="form-item">
       <template #label>
@@ -158,12 +158,12 @@ const onSubmit = async () => {
           <n-text type="primary">{{ showParamCard ? "收起" : "展开" }}</n-text>
         </n-button>)
       </template>
-      <n-collapse-transition :show="showParamCard">
+      <BrCollapseTransition :show="showParamCard">
         <n-card embedded content-style="padding:16px">
-          <ModuleAlgoParamForm ref="paramFormInst" :data="module.params.filter(d => !d.is_input)"
-            include-output-params />
+          <ModuleAlgoParamForm ref="paramFormInst" v-model:value="formData.params"
+            :params="module.params.filter(d => !d.is_input)" include-output-params />
         </n-card>
-      </n-collapse-transition>
+      </BrCollapseTransition>
     </n-form-item>
     <n-form-item v-if="isDevMode" label="调试选项">
       <BrSugguestiveInput note="启用调试功能后，提交任务总是会停留在当前页面并自动刷新任务名称">
