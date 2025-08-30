@@ -15,30 +15,22 @@ watch(data, () => emit('update:value', data.value), { deep: true })
 </script>
 
 <template>
-  <n-card>
-    <n-form :show-feedback="false">
-
-      <n-form-item label="仅在浏览器中打印详细的提交参数">
-        <n-switch v-model:value="data.print_only" />
-      </n-form-item>
-
-      <n-form-item>
-        <template #label>
-          <span :style="{ color: data.print_only ? '#ccc' : undefined }">
-            提交任务到分析服务器
-          </span>
-        </template>
-        <n-switch v-model:value="data.submit" :disabled="data.print_only" />
-      </n-form-item>
-
-      <n-form-item>
-        <template #label>
-          <span :style="{ color: data.print_only || !data.submit ? '#ccc' : undefined }">
-            提交任务到分析服务器后不立即执行
-          </span>
-        </template>
-        <n-switch v-model:value="data.submit_but_not_exec" :disabled="data.print_only || !data.submit" />
-      </n-form-item>
-    </n-form>
+  <n-card embedded content-style="padding: 12px;">
+    <div class="sy-2">
+      <div class="fx-l sx-2">
+        <n-switch v-model:value="data.print_only" size="small" />
+        <n-text>仅在浏览器中打印详细的提交参数</n-text>
+      </div>
+      <template v-if="!data.print_only">
+        <div class="fx-l sx-2">
+          <n-switch v-model:value="data.submit" size="small" />
+          <n-text>提交任务到分析服务器</n-text>
+        </div>
+        <div class="fx-l sx-2" v-if="data.submit">
+          <n-switch v-model:value="data.submit_but_not_exec" size="small" />
+          <n-text>提交任务到分析服务器后不立即执行</n-text>
+        </div>
+      </template>
+    </div>
   </n-card>
 </template>

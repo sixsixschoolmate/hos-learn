@@ -2,7 +2,7 @@
 import type { FormInst } from 'naive-ui'
 import { useStorage } from '@vueuse/core'
 
-import { BrSubmitButton } from '@bios/ui-br'
+import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
 import type { BrUploadedFileOrList, BrFileTreeSelectProps } from '@bios/ui-br'
 import { getNowTimestampString } from '@bios/utils/date'
 import { USUAL_RULES } from '@bios/utils/form'
@@ -98,11 +98,13 @@ const onSubmit = async () => {
       graph: schedulerFormInst.value.getGraphResources(),
       subtask: schedulerFormInst.value.getSubtaskResources(),
     },
+    dev_enabled: isDevMode.value,
     dev_options: fd.dev_options as Partial<DevOptionData>
   }
 
   // 检查调试选项
-  if (reqdata.dev_options) {
+  if (reqdata.dev_enabled) {
+    refreshTaskName() // 调试模式下提交任务总是刷新任务名称
     const qd = reqdata.dev_options
     if (qd.print_only) {
       viewJSONDataInNewTab(reqdata)
@@ -164,7 +166,9 @@ const onSubmit = async () => {
       </n-collapse-transition>
     </n-form-item>
     <n-form-item v-if="isDevMode" label="调试选项">
-      <DevOptionCard v-model:value="formData.dev_options!" />
+      <BrSugguestiveInput note="启用调试功能后，提交任务总是会停留在当前页面并自动刷新任务名称">
+        <DevOptionCard v-model:value="formData.dev_options!" />
+      </BrSugguestiveInput>
     </n-form-item>
     <BrSubmitButton show-divider @click="onSubmit" />
   </div>

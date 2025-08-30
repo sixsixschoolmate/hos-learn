@@ -19,4 +19,10 @@ export default [
     timeout: 500,
     response: () => MODULE_CONTAINER_1,
   },
+  {
+    url: /\/api\/modules\/\d+\/running\/$/,
+    methods: 'post',
+    timeout: 500,
+    response: () => ({ id: 1, name: 'test' }),
+  },
 ]

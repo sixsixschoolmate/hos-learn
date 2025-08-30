@@ -36,8 +36,10 @@ const getTreeOptions = (volumes: BVolume[]) => {
   return treeOptions
 }
 
-const onSubmit = (data: any) => {
-  console.log(data)
+const onSubmit = async (payload: any) => {
+  const graph = await moduleApi.run(dataRepo.value!.module.id, payload)
+  BIOS.$message.success(`任务提交成功: ${graph.id} ${graph.name}`)
+  if (!payload.dev_enabled) BIOS.open(`/graphs/${graph.id}`, 300)
 }
 </script>
 
