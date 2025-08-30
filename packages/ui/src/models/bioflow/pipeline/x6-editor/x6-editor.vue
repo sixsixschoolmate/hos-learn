@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const showStencil = ref(false)
 const init = ref<() => void>()
-const { data, save, clear } = useX6Cache({
+const { data, save, clear } = useX6Cache(props.scene, {
   getCachedKey: () => props.pipeline.uuid,
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps }),

@@ -29,8 +29,8 @@ type OnLoadedPayload = {
   loadPipeline: (raw: BPipeline) => BPipeline
 }
 
-export const useX6Cache = (payload: X6CachePayload) => {
-  const CKEY = `bios-pipeline-x6-graph-${payload.getCachedKey()}`
+export const useX6Cache = (scene: string, payload: X6CachePayload) => {
+  const CKEY = `bios-pipeline-x6-${scene}-${payload.getCachedKey()}`
 
   const lsrPayload: Partial<OnLoadedPayload> = {}
   const onLoaded = () => {
