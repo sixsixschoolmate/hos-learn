@@ -78,3 +78,16 @@ defineExpose({
   <vue-monaco-editor v-model:value="text" :theme="theme" :language="language" :options="options" :style="style"
     @mount="onEditorMounted" @update:value="updateText" />
 </template>
+
+<style scoped>
+.line-number {
+  display: inline-block;
+  min-width: 3ch;
+  /* 至少能容纳3位数 */
+  text-align: right;
+  font-family: monospace;
+  padding-right: 8px;
+  /* 与代码内容留间距 */
+  user-select: none;
+}
+</style>
