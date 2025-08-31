@@ -1,4 +1,4 @@
-import { START_STEP, makeNodeMetadata } from './x6-node'
+import { makeNodeMetadata, getStartStep } from './x6-node'
 import { layoutNodesAndEdges } from './x6-graph'
 
 /** 连接步骤名称和样本名称形成子任务名称 */
@@ -11,7 +11,7 @@ export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
   const _result = steps.find(d => d._is_start)
   const useLocalData = !!_result
   if (useLocalData) moduleQd[_result.module.id] = _result.module
-  const StartStep = _result ?? START_STEP
+  const StartStep = _result ?? getStartStep()
 
   // 1. 将 step.module 和 step.params 替换成引用;
   // 2. 计算各个模块的 param 和 output 的引用;

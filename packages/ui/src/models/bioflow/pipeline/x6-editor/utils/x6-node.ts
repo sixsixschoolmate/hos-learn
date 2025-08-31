@@ -1,43 +1,45 @@
 import { uuidv4 } from '@bios/utils/exjs'
 
-/** START 节点的 ID */
-export const START_NODE_ID = 'START'
-
-/** START 节点虚拟的步骤对象 */
-export const START_STEP = {
-  _is_start: true,
-  id: 0,
-  uuid: uuidv4(),
-  name: START_NODE_ID,
-  feeds: [] as BPipelineStepFeed[],
-  dependencies: [] as BPipelineStepDependency[],
-  params: [] as BPipelineStepParamItem[],
-  module: {
+let _CachedStartStep: X6Step | null = null
+export const getStartStep = () => {
+  if (_CachedStartStep) return _CachedStartStep
+  _CachedStartStep = {
+    _is_start: true,
     id: 0,
     uuid: uuidv4(),
-    params: [] as BModuleParam[],
-    outputs: [] as BModuleOutput[],
-  } as BModule,
-} as X6Step
+    name: 'START',
+    feeds: [] as BPipelineStepFeed[],
+    dependencies: [] as BPipelineStepDependency[],
+    params: [] as BPipelineStepParamItem[],
+    module: {
+      id: 0,
+      uuid: uuidv4(),
+      params: [] as BModuleParam[],
+      outputs: [] as BModuleOutput[],
+    } as BModule,
+  } as X6Step
+  return _CachedStartStep
+}
 
 /** 构造生成 Node 实例需要的数据对象 */
 export const makeNodeMetadata = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]): X6NodeMeta => {
-  if (step._is_start)
+  if (step._is_start) {
+    const startStep = getStartStep()
     return {
-      id: START_NODE_ID,
-      name: START_NODE_ID,
+      id: startStep.name,
+      name: startStep.name,
       shape: 'start-node',
       zIndex: 10,
       // 这里添加了一个看不见的虚拟节点占位
       ports: [{ id: 'IN', group: 'input' } as X6Port, ...ports],
       data: {
-        name: START_NODE_ID,
-        step: START_STEP,
-        module: START_STEP.module,
+        name: startStep.name,
+        step: startStep,
+        module: startStep.module,
         children: [],
       },
     }
-  else
+  } else
     return {
       id: nodeId,
       name: nodeId,
