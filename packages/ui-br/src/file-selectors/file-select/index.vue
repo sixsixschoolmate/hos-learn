@@ -145,7 +145,7 @@ const onSubmit = () => {
     </template>
 
     <template v-if="inputable">
-      <p>或者
+      <p>
         <br-info-text tooltip="当以容器方式启动 TGRPC 服务时，此路径指的是容器内部文件系统的路径，而非主系统中的文件路径">
           <n-text type="info">直接输入文件路径 <i-material-symbols-light-help-outline /></n-text>
         </br-info-text>
@@ -155,7 +155,7 @@ const onSubmit = () => {
     </template>
 
     <template v-if="selectable && treeOptions">
-      <p>也可以 <n-text type="info">选择云盘或者数据卷文件</n-text></p>
+      <p><n-text type="info">选择云盘或者数据卷文件</n-text></p>
       <BrFileTreeSelect :key="KEY.toString()" v-model:value="selectedList" v-bind="treeOptions" :multiple="multiple"
         placeholder="选择文件路径" />
     </template>
