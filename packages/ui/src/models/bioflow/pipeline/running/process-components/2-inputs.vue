@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
+import { useDevMode } from '@bios/utils/vue'
 import { isValidJsVariableName } from '@bios/utils/form'
 
 import type { FileRow, FeedInfo, BrFileTreeSelectProps } from './input-views'
@@ -10,7 +11,7 @@ interface Props { value: VT; feeds: FeedInfo[]; volumeTreeOptions?: BrFileTreeSe
 const props = defineProps<Props>()
 const emit = defineEmits<{ (e: 'update:value', v: VT): void }>()
 
-const files = ref<FileRow[]>(props.feeds.filter(f => f.type === 'merge').map(f => ({
+const files = ref<FileRow[]>(props.value.files ?? props.feeds.filter(f => f.type === 'merge').map(f => ({
   Repeat: K_MERGE, Feed: f.name, FilePath: K_PLACEHOLDER
 })))
 const editMode = useLocalStorage("bios-pipeline-run-input-mode", "ui")
@@ -36,12 +37,15 @@ const createNewSample = () => {
   newSampleName.value = ''
 }
 
+const { isDevMode } = useDevMode()
 const validate = async () => {
-  // validate
-  for (const row of files.value) {
-    const txt = JSON.stringify(row)
-    if (txt.includes(K_PLACEHOLDER)) {
-      return Promise.reject(`${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径！`)
+  // validate: 开发模式下不验证路径是否有效
+  if (!isDevMode.value) {
+    for (const row of files.value) {
+      const txt = JSON.stringify(row)
+      if (txt.includes(K_PLACEHOLDER)) {
+        return Promise.reject(`${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径！`)
+      }
     }
   }
   // emit

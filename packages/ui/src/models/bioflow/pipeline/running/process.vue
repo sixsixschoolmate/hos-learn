@@ -20,16 +20,49 @@ const compProps: NRecord<any> = {
     feeds: [
       { name: "fq1", type: "repeat" },
       { name: "fq2", type: "repeat" },
-      { name: "ref", type: "merge" },
+      { name: "tree_ref", type: "merge" },
+      { name: "tree_db", type: "merge" },
     ],
     volumeTreeOptions: props.volumeTreeOptions
   }
 }
 
 const procData = ref({
-  steps: [] as BPipelineStep[]
+  steps: [] as BPipelineStep[],
+  files: [
+    {
+      "Repeat": "#merge",
+      "Feed": "tree_ref",
+      "FilePath": "________"
+    },
+    {
+      "Repeat": "#merge",
+      "Feed": "tree_db",
+      "FilePath": "________"
+    },
+    {
+      "Repeat": "aaa",
+      "Feed": "fq1",
+      "FilePath": "________"
+    },
+    {
+      "Repeat": "aaa",
+      "Feed": "fq2",
+      "FilePath": "________"
+    },
+    {
+      "Repeat": "bbb",
+      "Feed": "fq1",
+      "FilePath": "________"
+    },
+    {
+      "Repeat": "bbb",
+      "Feed": "fq2",
+      "FilePath": "________"
+    }
+  ]
 })
-// watch(procData, d => console.log(d), { deep: true })
+watch(procData, d => console.log(d), { deep: true })
 
 const currentStepCode = ref<number>(PROCESS_CODE.STEPS)
 
