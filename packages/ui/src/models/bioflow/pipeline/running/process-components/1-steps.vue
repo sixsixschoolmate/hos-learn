@@ -22,7 +22,6 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <div id="teleport-pipeline-xgraph-editor-operations" class="fixed right-0 z-100"></div>
-    <X6Editor ref="inst" scene="run" :pipeline="pipeline" :modules="modules" />
+    <X6Editor ref="inst" scene="run" :pipeline="pipeline" :modules="modules" uid="RunningSteps" />
   </div>
 </template>

@@ -44,7 +44,7 @@ const validate = async () => {
     for (const row of files.value) {
       const txt = JSON.stringify(row)
       if (txt.includes(K_PLACEHOLDER)) {
-        return Promise.reject(`${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径！`)
+        return Promise.reject(`步骤 2 未就绪: ${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径！`)
       }
     }
   }
