@@ -2,11 +2,11 @@
 import { useElementSize } from '@vueuse/core'
 import { isValidJsVariableName } from '@bios/utils/form'
 
-import type { FileRow, FeedInfo } from './input-views'
+import type { FileRow, FeedInfo, BrFileTreeSelectProps } from './input-views'
 import { UiView, CsvView, JsonView, K_MERGE, K_PLACEHOLDER } from './input-views'
 
 type VT = { files: FileRow[] }
-interface Props { value: VT; feeds: FeedInfo[] }
+interface Props { value: VT; feeds: FeedInfo[]; volumeTreeOptions?: BrFileTreeSelectProps }
 const props = defineProps<Props>()
 const emit = defineEmits<{ (e: 'update:value', v: VT): void }>()
 
@@ -15,7 +15,10 @@ const files = ref<FileRow[]>(props.feeds.filter(f => f.type === 'merge').map(f =
 })))
 const editMode = useLocalStorage("bios-pipeline-run-input-mode", "ui")
 const editComponents: SARecord = { ui: UiView, csv: CsvView, json: JsonView }
-const editComponentExtraProps = ref<any>({ csv: { tsv: false } })
+const editComponentExtraProps = ref<any>({
+  ui: { volumeTreeOptions: props.volumeTreeOptions },
+  csv: { tsv: false }
+})
 
 const containerInst = ref()
 const { height: height } = useElementSize(containerInst)

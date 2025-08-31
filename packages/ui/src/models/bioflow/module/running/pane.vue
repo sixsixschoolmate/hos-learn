@@ -18,7 +18,6 @@ import type { ModuleRunningData } from './typing'
 
 interface Props {
   module: BModule
-  server: BServer
   treeOptions: BrFileTreeSelectProps
   /** 获取模块容器列表 */
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>

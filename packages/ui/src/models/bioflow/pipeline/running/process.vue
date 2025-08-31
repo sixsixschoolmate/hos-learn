@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { BrFileTreeSelectProps } from '@bios/ui-br'
 import { PROCESS_COMPONENTS } from './process-components'
 import { PROCESS_CODE, useProcessData } from './process'
 
 interface Props {
   pipeline: BPipeline
   modules: BModule[]
+  volumeTreeOptions?: BrFileTreeSelectProps
 }
 const props = defineProps<Props>()
 
@@ -19,7 +21,8 @@ const compProps: NRecord<any> = {
       { name: "fq1", type: "repeat" },
       { name: "fq2", type: "repeat" },
       { name: "ref", type: "merge" },
-    ]
+    ],
+    volumeTreeOptions: props.volumeTreeOptions
   }
 }
 

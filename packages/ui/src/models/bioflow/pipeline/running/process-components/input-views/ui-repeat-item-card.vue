@@ -2,9 +2,13 @@
 import { BrEditableText, BrModalableFileSelect } from '@bios/ui-br'
 import { isValidJsVariableName } from '@bios/utils/form'
 import { useUiItemData, K_MERGE } from './utils'
-import type { FileRowGroup } from './typing'
+import type { FileRowGroup, BrFileTreeSelectProps } from './typing'
 
-const props = defineProps<{ value: FileRowGroup }>()
+const props = defineProps<{
+  value: FileRowGroup;
+  /** 启用服务器数据卷路径选择功能 */
+  volumeTreeOptions?: BrFileTreeSelectProps
+}>()
 const emit = defineEmits<{ (e: 'update:value', value: FileRowGroup): void }>()
 
 const { data, emittedData, emittedDataHash, loadData, repeat, feeds } = useUiItemData(props)
@@ -45,7 +49,8 @@ const isRemovable = (payload: any) => {
           <td>{{ feed }}</td>
           <td>
             <!-- 手动更新数据确保文件列表至少包含一个文件项 -->
-            <BrModalableFileSelect v-model:value="data[feed]" multiple inputable :removable="isRemovable" />
+            <BrModalableFileSelect v-model:value="data[feed]" multiple inputable :selectable="!!volumeTreeOptions"
+              :tree-options="volumeTreeOptions" :removable="isRemovable" />
           </td>
         </tr>
       </tbody>
