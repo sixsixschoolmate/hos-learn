@@ -2,18 +2,30 @@
 import './setup'
 import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
+import createX6PipelineStore from './store/pipeline'
+import createX6GraphStore from './store/x6graph'
 
-const graphStore = useX6GraphStore()
-const pipelineStore = useX6PipelineStore()
 const props = defineProps<{
   scene: 'edit' | 'view' | 'run';
   pipeline: BPipeline;
   modules: BModule[];
+  /** 每个 X6Editor 组件都需要分配一个唯一的 UID */
+  uid: string;
+  /** 禁用操作按钮列表容器挂载点。需要将按钮列表挂载到外部节点时请启用此选项禁用默认的挂载点。 */
+  disableOperationContainer?: boolean;
 }>()
+
+const useX6GraphStore = createX6GraphStore(`${props.uid}-x6graph`)
+provide("useX6GraphStore", useX6GraphStore)
+const graphStore = useX6GraphStore()
+
+const useX6PipelineStore = createX6PipelineStore(`${props.uid}-x6pipeline`)
+provide("useX6PipelineStore", useX6PipelineStore)
+const pipelineStore = useX6PipelineStore()
 
 const showStencil = ref(false)
 const init = ref<() => void>()
-const { data, save, clear } = useX6Cache(props.scene, {
+const { data, save, clear } = useX6Cache(props.uid, {
   getCachedKey: () => props.pipeline.uuid,
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps }),
@@ -54,11 +66,12 @@ defineExpose({ getValidatedData })
 </script>
 
 <template>
+  <div v-if="!disableOperationContainer" :id="`${uid}-OperationContainer`" class="fixed right-0 z-100"></div>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board :scene="scene" :stencil="showStencil" :init="init" :persist="save" />
+      <X6Board :uid="uid" :scene="scene" :stencil="showStencil" :init="init" :persist="save" />
     </template>
-    <Teleport to="#teleport-pipeline-xgraph-editor-operations" defer>
+    <Teleport :to="`#${uid}-OperationContainer`" defer>
       <div class="fx-c sx-2 mr-2">
         <n-button @click="showStencil = !showStencil">{{ showStencil ? '隐藏' : '显示' }}节点库</n-button>
         <n-popover placement="bottom">

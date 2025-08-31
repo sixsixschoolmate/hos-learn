@@ -6,6 +6,7 @@ import type { NodeEmitterPayload } from '../utils/event'
 const xgraph = shallowRef<X6Graph>()
 const xnode = shallowRef<X6Node>()
 const xnodeData = computed(() => xnode.value?.data as X6NodeData)
+const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
 const graphStore = useX6GraphStore()
 
 const addNodeToQueue = (queue: X6Node[], node: X6Node) => {

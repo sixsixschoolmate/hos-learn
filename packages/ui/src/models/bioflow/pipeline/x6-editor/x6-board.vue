@@ -2,7 +2,6 @@
 import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
-import { uuidv4 } from '@bios/utils/exjs'
 import { theme } from './utils/theme'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import graphUtils, { cleanInvalidEdges } from './utils/x6-graph'
@@ -13,6 +12,7 @@ import { registerCustomNodes } from './x6-custom-nodes/register'
 registerCustomNodes()
 
 interface Props {
+  uid: string
   scene: 'edit' | 'view' | 'run'
   /** 初始化画布的异步函数 */
   init: () => void
@@ -23,15 +23,17 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { scene } = props
+const { uid: UID, scene } = props
 const persist = debounce(props.persist, 300)
 
 const TeleportContainer = getTeleport()
 
-const graphContainerId = uuidv4() // 图形组件挂载点的ID
-const stencilContainerId = uuidv4() // 拖拽库组件挂载点的ID
+const graphContainerId = `${UID}-GraphContainer` // 图形组件挂载点的ID
+const stencilContainerId = `${UID}-StencilContainer` // 拖拽库组件挂载点的ID
 
 const graphInstRef = shallowRef<X6Graph>()
+const useX6PipelineStore = inject("useX6PipelineStore") as UseX6PipelineStoreFn
+const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
 const pipelineStore = useX6PipelineStore()
 const graphStore = useX6GraphStore()
 

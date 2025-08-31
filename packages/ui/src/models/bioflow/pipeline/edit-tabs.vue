@@ -13,6 +13,7 @@ const props = defineProps<{
 
 const origin = cloneDeep(props.pipeline)
 const pipeline = ref(cloneDeep(props.pipeline))
+const UID = 'PipelineSteps'
 
 const baseRef = ref()
 const stepsRef = ref()
@@ -36,11 +37,12 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
       <BaseEditor ref="baseRef" mode="edit" :record="pipeline" :tag-options="tags" />
     </n-tab-pane>
     <n-tab-pane name="steps" tab="步骤管理" display-directive="show">
-      <X6Editor ref="stepsRef" scene="edit" :pipeline="pipeline" :modules="modules" />
+      <X6Editor ref="stepsRef" scene="edit" :pipeline="pipeline" :modules="modules" :uid="UID"
+        disable-operation-container />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板管理" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">
-      <div v-show="tabKey === 'steps'" id="teleport-pipeline-xgraph-editor-operations"></div>
+      <div v-show="tabKey === 'steps'" :id="`${UID}-OperationContainer`"></div>
     </template>
   </DataEditTabs>
 </template>
