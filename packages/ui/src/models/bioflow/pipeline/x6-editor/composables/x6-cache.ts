@@ -63,10 +63,19 @@ export const useX6Cache = (uid: string, payload: X6CachePayload) => {
     if (!enabled()) return
     log(uid, `Saved on '${on}'`)
     const graph = payload.getGraphInst()
+    const { cells } = graph.toJSON()
     data.value = {
       enabled: enabled(),
       steps: payload.dumpSteps(),
-      graph: graph.toJSON(),
+      graph: {
+        cells: cells.map(cell => {
+          if (cell.shape?.endsWith('-node')) {
+            const exks = Object.keys(cell.data).filter(k => k.startsWith('$$'))
+            cell.data = omit(cell.data, exks)
+          }
+          return cell
+        }),
+      },
       zoom: graph.zoom(),
       translate: graph.translate(),
     }

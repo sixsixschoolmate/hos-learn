@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { EventEmitter } from '@bios/utils/event'
+
 import './setup'
 import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
@@ -19,8 +21,11 @@ const controlOptions = Object.assign({
   disableCache: false,
   disableStencil: false,
 } as X6ControlOption, props.controlOptions)
-
 provide("x6ControlOptions", controlOptions)
+
+const eventEmitter = new EventEmitter()
+const getEventEmitter = () => eventEmitter
+provide("x6EventEmitter", eventEmitter)
 
 const useX6GraphStore = createX6GraphStore(`${props.uid}-x6graph`)
 provide("useX6GraphStore", useX6GraphStore)
@@ -46,6 +51,12 @@ const { data, save, clear } = useX6Cache(props.uid, {
         const graphData = await pipelineStore.getGraphData()
         graphStore.graphInstRef.fromJSON(graphData)
       }
+
+      // 节点组件收不到事件收发器，这里直接绑定到节点的数据上
+      graphStore.graphInstRef.getNodes().forEach(node => {
+        node.data.$$getEventEmitter = getEventEmitter
+      })
+
       graphStore.nodeInstDict = Object.fromEntries(graphStore.graphInstRef.getNodes().map(n => [n.id, n]))
       // DEV 移除没有对应节点的步骤
       pipelineStore.steps = pipelineStore.steps.filter(step => graphStore.nodeInstDict[step.name])

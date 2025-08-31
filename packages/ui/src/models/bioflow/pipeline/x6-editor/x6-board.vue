@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { eventEmitter } from '@bios/utils/event'
+import type { EventEmitter } from '@bios/utils/event'
 
 import { theme } from './utils/theme'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
-import graphUtils, { cleanInvalidEdges } from './utils/x6-graph'
+import { cleanInvalidEdges, useEdgeUtil, useNodeUtil } from './utils/x6-graph'
 import { createStartPortMeta } from './utils/x6-node'
 import { getDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
-import { registerCustomNodes } from './x6-custom-nodes/register'
-registerCustomNodes()
 
 interface Props {
   uid: string
@@ -25,6 +23,7 @@ const props = defineProps<Props>()
 const { uid: UID, scene } = props
 const persist = debounce(props.persist, 300)
 const controlOptions = inject('x6ControlOptions') as X6ControlOption
+const eventEmitter = inject('x6EventEmitter') as EventEmitter
 
 const graphContainerId = `${UID}-GraphContainer` // 图形组件挂载点的ID
 const stencilContainerId = `${UID}-StencilContainer` // 拖拽库组件挂载点的ID
@@ -35,6 +34,9 @@ const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
 const pipelineStore = useX6PipelineStore()
 const graphStore = useX6GraphStore()
 
+const edgeUtil = useEdgeUtil()
+const nodeUtil = useNodeUtil()
+
 onMounted(async () => {
   const el = document.getElementById(graphContainerId) as HTMLElement
   const graph = graphStore.createGraph(el)
@@ -43,9 +45,9 @@ onMounted(async () => {
 
 
   graph.on('blank:click', () => {
-    graphUtils.NODE.openContextMenu.undo()
-    graphUtils.EDGE.activate.undo(graph)
-    graphUtils.EDGE.openContextMenu.undo()
+    nodeUtil.openContextMenu.undo()
+    edgeUtil.activate.undo(graph)
+    edgeUtil.openContextMenu.undo()
   })
 
   // 移动画布时执行缓存
@@ -70,20 +72,20 @@ onMounted(async () => {
 
   // 打开节点右键菜单
   graph.on('node:contextmenu', ({ node, e }) => {
-    graphUtils.EDGE.openContextMenu.undo()
-    graphUtils.NODE.openContextMenu.do(graph, node, { event: e, scene })
+    edgeUtil.openContextMenu.undo()
+    nodeUtil.openContextMenu.do(graph, node, { event: e, scene })
   })
 
   // 打开边的右键菜单
   graph.on('edge:contextmenu', ({ edge, e }) => {
-    graphUtils.NODE.openContextMenu.undo()
-    graphUtils.EDGE.activate.do(graph, edge)
-    graphUtils.EDGE.openContextMenu.do(graph, edge, { event: e, scene })
+    nodeUtil.openContextMenu.undo()
+    edgeUtil.activate.do(graph, edge)
+    edgeUtil.openContextMenu.do(graph, edge, { event: e, scene })
   })
 
   // 单击边
   graph.on('edge:click', ({ edge }) => {
-    graphUtils.EDGE.activate.do(graph, edge)
+    edgeUtil.activate.do(graph, edge)
   })
 
   // 新增边
@@ -140,7 +142,7 @@ onMounted(async () => {
     // 边的两端的节点都必须要存在，才是一个合法的边
     const { source, target } = edge as X6EdgeMeta
     if (!source!.cell || !target!.cell) return
-    graphUtils.EDGE.activate.undo(graph)
+    edgeUtil.activate.undo(graph)
 
     const unwrap = () => {
       // targetNode 不存在时，表明是删除节点时顺带删除的边

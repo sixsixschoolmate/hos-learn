@@ -5,8 +5,8 @@ import { Selection as X6PluginSelection } from '@antv/x6-plugin-selection'
 import { Snapline as X6PluginSnapline } from '@antv/x6-plugin-snapline'
 import { Keyboard as X6PluginKeyboard } from '@antv/x6-plugin-keyboard'
 import { Clipboard as X6PluginClipboard } from '@antv/x6-plugin-clipboard'
+import type { EventEmitter } from '@bios/utils/event'
 
-import { eventEmitter } from '@bios/utils/event'
 import { theme } from './theme'
 import { setEdgeLine, unwrapX6Edge } from './x6-edge'
 import type { NodeEmitterPayload, EdgeEmitterPayload } from './event'
@@ -89,43 +89,49 @@ export const createX6Graph = (container: HTMLElement) => {
   return graph
 }
 
-const EDGE = {
-  /** 激活特定的一条边 */
-  activate: {
-    do: (graph: X6Graph, target: X6Edge) => {
-      if ((target.data as X6EdgeData).disabled) return // 被禁用的边不可点击
-      updateEdges(
-        graph,
-        ({ edge }) => setEdgeLine(edge, edge.id === target.id ? 'clicked_active' : 'clicked_weak'),
-        ({ data }) => !data.disabled
-      )
+export const useEdgeUtil = () => {
+  const eventEmitter = inject('x6EventEmitter') as EventEmitter
+  return {
+    /** 激活特定的一条边 */
+    activate: {
+      do: (graph: X6Graph, target: X6Edge) => {
+        if ((target.data as X6EdgeData).disabled) return // 被禁用的边不可点击
+        updateEdges(
+          graph,
+          ({ edge }) => setEdgeLine(edge, edge.id === target.id ? 'clicked_active' : 'clicked_weak'),
+          ({ data }) => !data.disabled
+        )
+      },
+      undo: (graph: X6Graph) => {
+        updateEdges(
+          graph,
+          ({ edge }) => setEdgeLine(edge, 'default'),
+          ({ data }) => !data.disabled
+        )
+      },
     },
-    undo: (graph: X6Graph) => {
-      updateEdges(
-        graph,
-        ({ edge }) => setEdgeLine(edge, 'default'),
-        ({ data }) => !data.disabled
-      )
+    openContextMenu: {
+      do: (graph: X6Graph, edge: X6Edge, payload: { event: any; scene: string }) => {
+        payload.event.preventDefault()
+        const data = { graph, edge, ...payload } as EdgeEmitterPayload
+        eventEmitter.emit('xedge:open-context-menu', data)
+      },
+      undo: () => eventEmitter.emit('xedge:close-context-menu'),
     },
-  },
-  openContextMenu: {
-    do: (graph: X6Graph, edge: X6Edge, payload: { event: any; scene: string }) => {
-      payload.event.preventDefault()
-      const data = { graph, edge, ...payload } as EdgeEmitterPayload
-      eventEmitter.emit('xedge:open-context-menu', data)
-    },
-    undo: () => eventEmitter.emit('xedge:close-context-menu'),
-  },
+  }
 }
-const NODE = {
-  openContextMenu: {
-    do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
-      if ((node.data as X6NodeData).step?._is_start) return
-      payload.event.preventDefault()
-      const data = { graph, node, ...payload } as NodeEmitterPayload
-      eventEmitter.emit('xnode:open-context-menu', data)
+
+export const useNodeUtil = () => {
+  const eventEmitter = inject('x6EventEmitter') as EventEmitter
+  return {
+    openContextMenu: {
+      do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
+        if ((node.data as X6NodeData).step?._is_start) return
+        payload.event.preventDefault()
+        const data = { graph, node, ...payload } as NodeEmitterPayload
+        eventEmitter.emit('xnode:open-context-menu', data)
+      },
+      undo: () => eventEmitter.emit('xnode:close-context-menu'),
     },
-    undo: () => eventEmitter.emit('xnode:close-context-menu'),
-  },
+  }
 }
-export default { EDGE, NODE }

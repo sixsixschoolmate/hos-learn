@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { eventEmitter } from '@bios/utils/event'
-import { unwrapX6Edge } from '../utils/x6-edge'
+import type { EventEmitter } from '@bios/utils/event'
 import type { EdgeEmitterPayload } from '../utils/event'
+import { unwrapX6Edge } from '../utils/x6-edge'
 
+const eventEmitter = inject('x6EventEmitter') as EventEmitter
 const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
 const graphStore = useX6GraphStore()
 

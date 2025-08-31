@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { eventEmitter } from '@bios/utils/event'
-import { SETTINGS } from '../utils/theme'
+import type { EventEmitter } from '@bios/utils/event'
 import type { NodeEmitterPayload } from '../utils/event'
+import { SETTINGS } from '../utils/theme'
+
+const eventEmitter = inject('x6EventEmitter') as EventEmitter
 
 const xgraph = shallowRef<X6Graph>()
 const xnode = shallowRef<X6Node>()

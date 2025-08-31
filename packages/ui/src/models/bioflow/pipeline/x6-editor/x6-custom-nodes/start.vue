@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import css from '@bios/utils/css'
-import { eventEmitter } from '@bios/utils/event'
 import { useResizeNode } from '../composables'
 
 const NODE = (inject('getNode') as () => X6Node)()
+const getX6EventEmitter = NODE.data.$$getEventEmitter
 
 const { resizeNode } = useResizeNode(NODE)
 onMounted(resizeNode)
 
-const onOpenDetailModal = () => eventEmitter.emit('node:open-step-detail-modal', { node: NODE })
+const onOpenDetailModal = () => getX6EventEmitter().emit('node:open-step-detail-modal', { node: NODE })
 
 const CV = {
   TITLE_PADDING: 5,

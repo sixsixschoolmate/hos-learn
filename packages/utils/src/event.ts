@@ -23,7 +23,7 @@ export const hanldeMouseClickEvent = (options: Options) => {
   }, delay ?? 400)
 }
 
-class EventEmitter {
+export class EventEmitter {
   private listeners: Record<string, Function[]> = {}
   on(event: string, listener: Function) {
     if (!this.listeners[event]) this.listeners[event] = []
