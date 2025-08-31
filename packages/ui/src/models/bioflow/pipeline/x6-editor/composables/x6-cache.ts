@@ -3,7 +3,6 @@ import { useLargeStorageRef } from '@bios/utils/vue'
 const log = (uid: string, message: string) => console.log(`%c[${uid}] X6Cache: ${message}`, 'color: green; text-size: 10px')
 
 type X6CachePayload = {
-  getCachedKey: () => string
   getGraphInst: () => X6Graph
   /** 将流程数据缓存到本地（主要是 steps) */
   dumpPipeline: () => Partial<BPipeline>
@@ -30,7 +29,7 @@ type OnLoadedPayload = {
 }
 
 export const useX6Cache = (uid: string, payload: X6CachePayload) => {
-  const CKEY = `x6-${uid}-${payload.getCachedKey()}`
+  const CKEY = `x6-${uid}`
 
   const lsrPayload: Partial<OnLoadedPayload> = {}
   const onLoaded = () => {

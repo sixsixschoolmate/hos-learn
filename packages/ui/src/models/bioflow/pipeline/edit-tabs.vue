@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const origin = cloneDeep(props.pipeline)
 const pipeline = ref(cloneDeep(props.pipeline))
-const UID = 'PipelineSteps'
+const UID = 'PipelineSteps-' + props.pipeline.uuid
 
 const baseRef = ref()
 const stepsRef = ref()

@@ -1,9 +1,7 @@
 import { uuidv4 } from '@bios/utils/exjs'
 
-let _CachedStartStep: X6Step | null = null
 export const getStartStep = () => {
-  if (_CachedStartStep) return _CachedStartStep
-  _CachedStartStep = {
+  return {
     _is_start: true,
     id: 0,
     uuid: uuidv4(),
@@ -18,7 +16,6 @@ export const getStartStep = () => {
       outputs: [] as BModuleOutput[],
     } as BModule,
   } as X6Step
-  return _CachedStartStep
 }
 
 /** 构造生成 Node 实例需要的数据对象 */

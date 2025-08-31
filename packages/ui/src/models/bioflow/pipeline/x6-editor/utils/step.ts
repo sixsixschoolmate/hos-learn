@@ -22,6 +22,7 @@ export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
   })
 
   const stepQd = Object.fromEntries(steps.map(step => [step.name, step]))
+  stepQd[StartStep.name] = StartStep
 
   steps.forEach(step => {
     // 将依赖项替换成引用

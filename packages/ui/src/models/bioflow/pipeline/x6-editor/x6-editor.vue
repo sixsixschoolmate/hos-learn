@@ -26,7 +26,6 @@ const pipelineStore = useX6PipelineStore()
 const showStencil = ref(false)
 const init = ref<() => void>()
 const { data, save, clear } = useX6Cache(props.uid, {
-  getCachedKey: () => props.pipeline.uuid,
   getGraphInst: () => graphStore.graphInstRef,
   dumpPipeline: () => ({ steps: pipelineStore.steps }),
   onLoaded: ({ hasCached, loadGraph, loadPipeline }) => {
