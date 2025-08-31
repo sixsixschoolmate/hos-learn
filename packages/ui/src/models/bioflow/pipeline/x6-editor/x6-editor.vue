@@ -7,7 +7,7 @@ import createX6GraphStore from './store/x6graph'
 
 const props = defineProps<{
   scene: 'edit' | 'view' | 'run';
-  pipeline: BPipeline;
+  steps: X6Step[];
   modules: BModule[];
   /** 每个 X6Editor 组件都需要分配一个唯一的 UID */
   uid: string;
@@ -27,9 +27,9 @@ const showStencil = ref(false)
 const init = ref<() => void>()
 const { data, save, clear } = useX6Cache(props.uid, {
   getGraphInst: () => graphStore.graphInstRef,
-  dumpPipeline: () => ({ steps: pipelineStore.steps }),
-  onLoaded: ({ hasCached, loadGraph, loadPipeline }) => {
-    pipelineStore.init({ pipeline: loadPipeline(props.pipeline), modules: props.modules })
+  dumpSteps: () => pipelineStore.steps,
+  onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
+    pipelineStore.init({ steps: loadSteps(props.steps), modules: props.modules })
     graphStore.init({ stencilData: pipelineStore.getStencilData() })
     init.value = async () => {
       if (hasCached()) loadGraph()

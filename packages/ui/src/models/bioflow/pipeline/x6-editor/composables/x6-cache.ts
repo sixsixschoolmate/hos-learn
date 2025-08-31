@@ -5,13 +5,13 @@ const log = (uid: string, message: string) => console.log(`%c[${uid}] X6Cache: $
 type X6CachePayload = {
   getGraphInst: () => X6Graph
   /** 将流程数据缓存到本地（主要是 steps) */
-  dumpPipeline: () => Partial<BPipeline>
+  dumpSteps: () => X6Step[]
   onLoaded: (rd: OnLoadedPayload) => void | Promise<void>
 }
 
 type LocalDataType = {
   enabled: boolean
-  pipeline: Partial<BPipeline>
+  steps: X6Step[]
   graph: { cells: any[] }
   zoom: number
   translate: { tx: number; ty: number }
@@ -25,7 +25,7 @@ type OnLoadedPayload = {
   /** 从本地缓存中恢复 X6 图 */
   loadGraph: () => void
   /** 从本地缓存中恢复流程数据 */
-  loadPipeline: (raw: BPipeline) => BPipeline
+  loadSteps: (rawSteps: X6Step[]) => X6Step[]
 }
 
 export const useX6Cache = (uid: string, payload: X6CachePayload) => {
@@ -51,12 +51,12 @@ export const useX6Cache = (uid: string, payload: X6CachePayload) => {
     graphInst.translate(translate.tx, translate.ty)
     log(uid, 'X6 Graph loaded from cache')
   }
-  lsrPayload.loadPipeline = (raw: BPipeline): BPipeline => {
-    if (!enabled()) return raw
-    const { pipeline } = data.value!
-    const steps = isEmpty(pipeline?.steps) ? raw.steps : pipeline.steps!
-    log(uid, 'Bioflow Pipeline loaded from cache')
-    return { ...raw, steps }
+  lsrPayload.loadSteps = (rawSteps: X6Step[]): X6Step[] => {
+    if (!enabled()) return rawSteps
+    const { steps } = data.value!
+    const finalSteps = isEmpty(steps) ? rawSteps : steps
+    log(uid, 'Bioflow Pipeline steps loaded from cache')
+    return finalSteps
   }
 
   const save = (on?: string) => {
@@ -65,7 +65,7 @@ export const useX6Cache = (uid: string, payload: X6CachePayload) => {
     const graph = payload.getGraphInst()
     data.value = {
       enabled: enabled(),
-      pipeline: payload.dumpPipeline(),
+      steps: payload.dumpSteps(),
       graph: graph.toJSON(),
       zoom: graph.zoom(),
       translate: graph.translate(),

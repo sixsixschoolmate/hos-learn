@@ -6,17 +6,14 @@ import { getGraphSteps, getGraphElementsFromSteps } from '../utils/step'
 const createStore = (id: string) =>
   defineStore(id, () => {
     const prepared = ref(false)
-    const pipeline = ref<BPipeline>()
     const steps = ref<X6Step[]>([])
     const modules = ref<BModule[]>([])
     const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
     const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
 
-    const init = (payload: { pipeline: BPipeline; modules: BModule[] }) => {
+    const init = (payload: { steps: X6Step[]; modules: BModule[] }) => {
       modules.value = payload.modules
-      steps.value = getGraphSteps(payload.pipeline.steps, modules.value)
-      pipeline.value = payload.pipeline
-      pipeline.value.steps = steps.value
+      steps.value = getGraphSteps(payload.steps, modules.value)
       prepared.value = true
     }
 

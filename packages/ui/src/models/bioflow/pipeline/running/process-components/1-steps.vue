@@ -22,6 +22,7 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" scene="run" :pipeline="pipeline" :modules="modules" :uid="`RunningSteps-${pipeline.uuid}`" />
+    <X6Editor ref="inst" scene="run" :steps="pipeline.steps" :modules="modules"
+      :uid="`RunningSteps-${pipeline.uuid}`" />
   </div>
 </template>
