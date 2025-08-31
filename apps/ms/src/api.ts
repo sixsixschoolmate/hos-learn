@@ -24,6 +24,31 @@ const {
   volumeApi,
 } = getBioFlowApiSet(axios)
 
+import type { BrFileTreeSelectProps } from '@bios/ui-br'
+/** 获取用户在当前服务器上可用的所有数据卷文件树数据, 支持自动查询当前服务器 ID */
+const getAvailableVolumeTreeOptions = async (serverId?: number) => {
+  if (serverId === undefined) {
+    serverId = (await serverApi.getCachableCurrentServer()).id
+  }
+  const volumes = await serverApi.getAvailableVolumes(serverId)
+  const rootNodes = volumes.map(vol => ({
+    name: vol.name,
+    type: 'dir',
+    ctime: 0,
+    mtime: 0,
+    mod: '',
+    path: `${vol.name}:${vol.id}:`,
+    $volume: vol,
+    children: [],
+  }))
+  return {
+    rootNodes,
+    checkedType: 'file',
+    getSubTree: async (node: BVolumeDirNode) => volumeApi.tree(node),
+  } as BrFileTreeSelectProps
+}
+const complexApi = { getAvailableVolumeTreeOptions }
+
 export {
   moduleApi,
   graphApi,
@@ -37,6 +62,7 @@ export {
   pipelineApi,
   serverApi,
   volumeApi,
+  complexApi,
   // auth
   userApi,
 }
