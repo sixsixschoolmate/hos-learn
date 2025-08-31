@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { getTeleport } from '@antv/x6-vue-shape'
 import { eventEmitter } from '@bios/utils/event'
 
 import { theme } from './utils/theme'
@@ -25,8 +24,6 @@ interface Props {
 const props = defineProps<Props>()
 const { uid: UID, scene } = props
 const persist = debounce(props.persist, 300)
-
-const TeleportContainer = getTeleport()
 
 const graphContainerId = `${UID}-GraphContainer` // 图形组件挂载点的ID
 const stencilContainerId = `${UID}-StencilContainer` // 拖拽库组件挂载点的ID
@@ -257,7 +254,6 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
         </div>
       </n-scrollbar>
     </div>
-    <TeleportContainer />
     <EdgeContextMenu />
     <NodeContextMenu />
     <n-modal v-if="detailStepInfo" class="w-1000px" v-model:show="detailStepShown">

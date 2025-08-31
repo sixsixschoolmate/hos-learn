@@ -3,7 +3,9 @@ import { DndProvider } from 'vue3-dnd'
 import { defineComponent, h } from 'vue'
 import { NConfigProvider, NGlobalStyle, NBackTop, NMessageProvider, useMessage } from 'naive-ui'
 import { HTML5Backend } from 'react-dnd-html5-backend'
+
 import { registerVueChartLoaders } from '@bios/charts/vue-charts'
+import { getTeleport, registerCustomNodes } from '@bios/ui/models'
 import { useThemeStore } from '@bios/ui/default-layout'
 </script>
 
@@ -19,6 +21,8 @@ const themeStore = useThemeStore()
 const { alive, loading } = useBiosSetup(biosCustomData)
 
 registerVueChartLoaders()
+registerCustomNodes()
+const TeleportContainer = getTeleport()
 </script>
 
 <template>
@@ -27,6 +31,7 @@ registerVueChartLoaders()
       <api-message />
     </n-message-provider>
     <dnd-provider :backend="HTML5Backend">
+      <TeleportContainer />
       <router-view v-if="alive" />
       <n-modal :show="loading">
         <div class="w-screen h-screen fx-c">
