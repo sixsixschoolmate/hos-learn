@@ -140,3 +140,10 @@ export const useLargeStorageRef = <T>(value: any, cacheKey: string, options?: Lo
   _LS_REF_MAPS.set(cacheKey, data)
   return { data, loaded, dump }
 }
+
+export const useDevMode = () => {
+  const route = useRoute()
+  const params = route.query as any
+  const isDevMode = ref(params['dev'] === '1')
+  return { isDevMode }
+}
