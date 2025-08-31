@@ -60,9 +60,9 @@ defineExpose({ validate })
           <n-radio-button value="csv">CSV 视图</n-radio-button>
           <n-radio-button value="json">JSON 视图</n-radio-button>
         </n-radio-group>
-        <template v-show="editMode === 'csv'">
+        <div v-show="editMode === 'csv'">
           <n-checkbox v-model:checked="editComponentExtraProps.csv.tsv">使用制表符</n-checkbox>
-        </template>
+        </div>
       </div>
       <div class="fx-r sx-2">
         <n-text class="text-nowrap">新建样本</n-text>
