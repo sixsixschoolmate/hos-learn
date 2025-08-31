@@ -12,7 +12,6 @@ watch(() => props.value, loadData, { deep: true })
 watch(emittedDataHash, () => emit("update:value", emittedData.value))
 
 const validateRepeat = (val: string) => {
-  if (val === K_MERGE) return true
   if (isValidJsVariableName(val)) return true
   BIOS.$message.error('样本名称只能包含字母、数字和下划线，且不能以数字开头')
   return false
@@ -30,7 +29,9 @@ const isRemovable = (payload: any) => {
   <n-card bordered embedded class="mb-4" content-style="padding: 8px;">
     <div class="sx-2 mb-2">
       <n-text>样本名称:</n-text>
-      <BrEditableText v-model:text="repeat" text-type="info" :validate="validateRepeat" />
+      <n-text v-if="repeat === K_MERGE">{{ repeat }}</n-text>
+      <BrEditableText v-else v-model:text="repeat" text-type="info" note="只能包含字母、数字和下划线，且不能以数字开头" title="修改样本名称"
+        :validate="validateRepeat" />
     </div>
     <n-table size="small" :bordered="false" :bottom-bordered="false">
       <thead>
