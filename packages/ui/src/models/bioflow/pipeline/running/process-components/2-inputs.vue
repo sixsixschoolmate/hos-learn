@@ -15,6 +15,7 @@ const files = ref<FileRow[]>(props.feeds.filter(f => f.type === 'merge').map(f =
 })))
 const editMode = useLocalStorage("bios-pipeline-run-input-mode", "ui")
 const editComponents: SARecord = { ui: UiView, csv: CsvView, json: JsonView }
+const editComponentExtraProps = ref<any>({ csv: { tsv: false } })
 
 const containerInst = ref()
 const { height: height } = useElementSize(containerInst)
@@ -53,11 +54,14 @@ defineExpose({ validate })
   <div class="h-full">
     <!-- header -->
     <div class="fx-b h-35px">
-      <n-radio-group v-model:value="editMode">
-        <n-radio-button value="ui">UI 视图</n-radio-button>
-        <n-radio-button value="csv">CSV 视图</n-radio-button>
-        <n-radio-button value="json">JSON 视图</n-radio-button>
-      </n-radio-group>
+      <div class="fx-l sx-4">
+        <n-radio-group v-model:value="editMode">
+          <n-radio-button value="ui">UI 视图</n-radio-button>
+          <n-radio-button value="csv">CSV 视图</n-radio-button>
+          <n-radio-button value="json">JSON 视图</n-radio-button>
+        </n-radio-group>
+        <n-checkbox v-model:checked="editComponentExtraProps.csv.tsv">使用制表符</n-checkbox>
+      </div>
       <div class="fx-r sx-2">
         <n-text class="text-nowrap">新建样本</n-text>
         <n-input v-model:value="newSampleName" clearable placeholder="输入样本名称" class="w-150px!"></n-input>
@@ -67,7 +71,8 @@ defineExpose({ validate })
     <!-- body: 不同编辑器视图 -->
     <div ref="containerInst" class="mt-1 w-full h-[calc(100%-35px)]">
       <template v-for="k in Object.keys(editComponents)" :key="k">
-        <component :is="editComponents[k]" v-show="editMode === k" v-model:value="files" :height="height" />
+        <component :is="editComponents[k]" v-show="editMode === k" v-model:value="files" :height="height"
+          v-bind="editComponentExtraProps[k]" />
       </template>
     </div>
   </div>

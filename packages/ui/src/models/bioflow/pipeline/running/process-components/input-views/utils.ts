@@ -98,29 +98,30 @@ export const useUiData = (props: { value: FileRow[] }) => {
   }
 }
 
-export const useCsvData = (props: { value: FileRow[] }) => {
-  const SEP = ','
+export const useCsvData = (props: { value: FileRow[]; tsv?: boolean }) => {
+  const sep = computed(() => (props.tsv ? '\t' : ','))
   const KEYS = ['Repeat', 'Feed', 'FilePath'] as (keyof FileRow)[]
-  const load = () => [KEYS.join(SEP), ...props.value.map(r => KEYS.map(k => r[k]).join(SEP)), ''].join('\n')
+  const load = () => [KEYS.join(sep.value), ...props.value.map(r => KEYS.map(k => r[k]).join(sep.value)), ''].join('\n')
   const data = ref(load())
   const emittedData = computed(() => {
     const arr = data.value.trim().split('\n')
-    const headers = arr[0].split(SEP)
+    const headers = arr[0].split(sep.value)
     const rows = arr.slice(1).map(line => {
-      const vs = line.split(SEP)
+      const vs = line.split(sep.value)
       const row = Object.fromEntries(headers.map((h, i) => [h, vs[i]]))
       return row as FileRow
     })
     return rows
   })
-
+  const loadData = () => {
+    data.value = load()
+  }
+  watch(sep, loadData)
   return {
     data,
     emittedData,
     emittedDataHash: data,
-    loadData: () => {
-      data.value = load()
-    },
+    loadData,
   }
 }
 
