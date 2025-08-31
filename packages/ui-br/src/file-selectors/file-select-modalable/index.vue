@@ -2,9 +2,17 @@
 import { BrTooltip } from '../../tooltip'
 import { BrFileSelect, type UploadedFile, type BrUploadedFileOrList, type BrFileSelectOption } from '../file-select'
 
-interface Props extends BrFileSelectOption { value: BrUploadedFileOrList }
-const props = defineProps<Props>()
-const emit = defineEmits<{ (e: "update:value", _1: BrUploadedFileOrList): void }>()
+interface Props extends BrFileSelectOption {
+  value: BrUploadedFileOrList
+  /** 目标元素是否可以移除 */
+  removable?: (payload: { target: UploadedFile; list?: UploadedFile[]; index?: number }) => boolean
+}
+const props = withDefaults(defineProps<Props>(), {
+  removable: (_: any) => true
+})
+const emit = defineEmits<{
+  (e: "update:value", _1: BrUploadedFileOrList): void
+}>()
 
 const getCopiedValue = () => {
   if (isNil(props.value)) return props.multiple ? [] : null
@@ -48,13 +56,18 @@ const showAddButton = computed(() => {
 
 const onRemove = (index: number) => {
   if (props.multiple) {
-    const prox = targetFiles.value as UploadedFile[]
-    prox.splice(index, 1)
-    emit('update:value', [...prox])
+    const list = targetFiles.value as UploadedFile[]
+    if (props.removable({ target: list[index], list, index })) {
+      list.splice(index, 1)
+      emit('update:value', [...list])
+    }
   }
   else {
-    targetFiles.value = null
-    emit('update:value', null)
+    const target = targetFiles.value as UploadedFile
+    if (props.removable({ target })) {
+      targetFiles.value = null
+      emit('update:value', null)
+    }
   }
 }
 
