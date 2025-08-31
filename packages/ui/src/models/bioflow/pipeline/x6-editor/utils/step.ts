@@ -5,44 +5,23 @@ import { layoutNodesAndEdges } from './x6-graph'
 export const join = (stepName: string, sampleName: string | null) => (sampleName ? `${stepName}_${sampleName}` : stepName)
 
 export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
-  const moduleQd = Object.fromEntries(modules.map(m => [m.id, m]))
+  const stepQd = Object.fromEntries(steps.map(step => [step.name, step])) // 此时可能包含 StartStep
+  const moduleQd = Object.fromEntries(modules.map(m => [m.id, m])) // 此时必定不包含 StartModule
 
   // 给定的步骤列表若包含 START 步骤，则说明是本地缓存的数据！
-  const _result = steps.find(d => d._is_start)
-  const useLocalData = !!_result
-  if (useLocalData) moduleQd[_result.module.id] = _result.module
-  const StartStep = _result ?? getStartStep()
+  let StartStep = steps.find(d => d._is_start)
 
-  // 1. 将 step.module 和 step.params 替换成引用;
-  // 2. 计算各个模块的 param 和 output 的引用;
-  const outputQds = {} as { [moduleId: number]: { [name: string]: BModuleOutput } }
-  steps.forEach(step => {
-    step.module = moduleQd[step.module.id]
-    outputQds[step.module.id] = Object.fromEntries(step.module.outputs.map(o => [o.name, o]))
-  })
-
-  const stepQd = Object.fromEntries(steps.map(step => [step.name, step]))
-  stepQd[StartStep.name] = StartStep
-
-  steps.forEach(step => {
-    // 将依赖项替换成引用
-    const module = moduleQd[step.module.id]
-    const paramQd = Object.fromEntries(module.params.map(p => [p.name, p]))
-    step.dependencies.forEach(dep => {
-      dep.inkey = paramQd[dep.inkey.name]
-      dep.prev = stepQd[dep.prev.name]
-      dep.outkey = outputQds[dep.prev.module.id][dep.outkey.name]
-    })
-
-    // 非缓存数据时需要单独设置开始节点
-    if (!useLocalData) {
-      // 处理用户节点和开始步骤节点之间的依赖项
+  if (StartStep === undefined) {
+    StartStep = getStartStep()
+    stepQd[StartStep.name] = StartStep // 此时必定包含 StartStep
+    // 处理用户节点和开始步骤节点之间的依赖项
+    steps.forEach(step => {
       step.feeds.forEach(feed => {
         if (isEmpty(feed.source)) return
         // 开始节点是否已经存在相应的输出端口？
-        const res = StartStep.module.outputs.find(o => o.name === feed.source)
+        const res = StartStep!.module.outputs.find(o => o.name === feed.source)
         // 不存在时为开始节点创建输出端口
-        if (!res) StartStep.module.outputs.push({ name: feed.source } as BModuleOutput)
+        if (!res) StartStep!.module.outputs.push({ name: feed.source } as BModuleOutput)
         // 将依赖项添加到步骤的 dependencies 中
         step.dependencies.push({
           prev: StartStep,
@@ -52,10 +31,30 @@ export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
           adapter_code: '',
         } as BPipelineStepDependency)
       })
-    }
+    })
+  }
+  moduleQd[StartStep.module.id] = StartStep.module // 此时必定包含 StartModule
+
+  // 1. 将 step.module 和 step.params 替换成引用;
+  // 2. 计算各个模块的 param 和 output 的引用;
+  const outputQds = {} as { [moduleId: number]: { [name: string]: BModuleOutput } }
+  Object.values(stepQd).forEach(step => {
+    step.module = moduleQd[step.module.id]
+    outputQds[step.module.id] = Object.fromEntries(step.module.outputs.map(o => [o.name, o]))
   })
 
-  return useLocalData ? steps : [StartStep, ...steps]
+  // 将依赖项替换成引用
+  steps.forEach(step => {
+    const module = moduleQd[step.module.id]
+    const paramQd = Object.fromEntries(module.params.map(p => [p.name, p]))
+    step.dependencies.forEach(dep => {
+      dep.inkey = paramQd[dep.inkey.name]
+      dep.prev = stepQd[dep.prev.name]
+      dep.outkey = outputQds[dep.prev.module.id][dep.outkey.name]
+    })
+  })
+
+  return Object.values(stepQd)
 }
 
 /** 从流程步骤列表中拆解出绘图需要的节点和边 */
