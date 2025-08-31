@@ -1,21 +1,23 @@
-import { uuidv4 } from '@bios/utils/exjs'
+let cachedStartStep: X6Step | null = null
 
 export const getStartStep = () => {
-  return {
+  if (cachedStartStep) return cachedStartStep
+  cachedStartStep = {
     _is_start: true,
     id: 0,
-    uuid: uuidv4(),
+    uuid: 'e6cbfc02-139d-469e-b9b6-99258148b9f1',
     name: 'START',
     feeds: [] as BPipelineStepFeed[],
     dependencies: [] as BPipelineStepDependency[],
     params: [] as BPipelineStepParamItem[],
     module: {
       id: 0,
-      uuid: uuidv4(),
+      uuid: 'c3b7425b-cb47-47c1-ac46-004753086167',
       params: [] as BModuleParam[],
       outputs: [] as BModuleOutput[],
     } as BModule,
   } as X6Step
+  return cachedStartStep
 }
 
 /** 构造生成 Node 实例需要的数据对象 */
