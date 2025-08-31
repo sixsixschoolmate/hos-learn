@@ -64,7 +64,7 @@ defineExpose({ validate })
         <n-button type="primary" @click="createNewSample">确定</n-button>
       </div>
     </div>
-    <!-- body -->
+    <!-- body: 不同编辑器视图 -->
     <div ref="containerInst" class="mt-1 w-full h-[calc(100%-35px)]">
       <template v-for="k in Object.keys(editComponents)" :key="k">
         <component :is="editComponents[k]" v-show="editMode === k" v-model:value="files" :height="height" />

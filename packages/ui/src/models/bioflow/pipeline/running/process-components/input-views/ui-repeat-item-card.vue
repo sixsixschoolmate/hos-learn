@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BrEditableText } from '@bios/ui-br'
+import { BrEditableText, BrModalableFileSelect } from '@bios/ui-br'
 import { isValidJsVariableName } from '@bios/utils/form'
 import { useUiItemData, K_MERGE } from './utils'
 import type { FileRowGroup } from './typing'
@@ -17,6 +17,13 @@ const validateRepeat = (val: string) => {
   BIOS.$message.error('样本名称只能包含字母、数字和下划线，且不能以数字开头')
   return false
 }
+
+const isRemovable = (payload: any) => {
+  if (payload.list === undefined) return true
+  if (payload.list.length > 1) return true
+  BIOS.$message.info("再删就没有了 @_@")
+  return false
+}
 </script>
 
 <template>
@@ -28,14 +35,17 @@ const validateRepeat = (val: string) => {
     <n-table size="small" :bordered="false" :bottom-bordered="false">
       <thead>
         <tr>
-          <th>文件组</th>
+          <th class="w-100px">文件组</th>
           <th>文件列表</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="feed in feeds" :key="feed">
           <td>{{ feed }}</td>
-          <td>{{ data[feed] }}</td>
+          <td>
+            <!-- 手动更新数据确保文件列表至少包含一个文件项 -->
+            <BrModalableFileSelect v-model:value="data[feed]" multiple inputable :removable="isRemovable" />
+          </td>
         </tr>
       </tbody>
     </n-table>

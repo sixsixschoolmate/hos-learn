@@ -7,10 +7,7 @@ const props = defineProps<{ value: FileRow[]; height: number }>()
 const emit = defineEmits<{ (e: 'update:value', value: FileRow[]): void }>()
 const { data: repeatDataList, emittedData, emittedDataHash, loadData } = useUiData(props)
 watch(() => props.value, loadData, { deep: true })
-watch(emittedDataHash, () => {
-  console.log(111, emittedData.value)
-  emit('update:value', emittedData.value)
-})
+watch(emittedDataHash, () => emit('update:value', emittedData.value))
 </script>
 
 <template>

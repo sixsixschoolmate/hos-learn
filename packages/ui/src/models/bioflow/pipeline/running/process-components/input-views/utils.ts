@@ -19,23 +19,21 @@ export const hashObject = <T extends Object>(data: T) => {
 export const useUiItemData = (props: { value: FileRowGroup }) => {
   const repeat = computedRef(() => props.value.repeat)
   const feeds = computed(() => props.value.data.map(item => item.feed))
-  const load = () => Object.fromEntries(props.value.data.map(item => [item.feed, item.rows]))
+  const load = () => Object.fromEntries(props.value.data.map(item => [item.feed, item.rows.map(r => r.FilePath)]))
 
   const data = ref(load())
   const emittedData = computed<FileRowGroup>(() => ({
     repeat: repeat.value,
-    data: feeds.value.map(feed => ({ feed, rows: data.value[feed] })),
+    data: feeds.value.map(feed => ({
+      feed,
+      rows: data.value[feed].map(v => ({
+        Repeat: repeat.value,
+        Feed: feed,
+        FilePath: v,
+      })),
+    })),
   }))
   const emittedDataHash = computed(() => hashObject(emittedData.value))
-
-  // 修改样本名称时，需要同步修改所有文件行对象的 Repeat 属性
-  watch(repeat, v => {
-    Object.values(data.value).forEach(rows => {
-      rows.forEach(row => {
-        row.Repeat = v
-      })
-    })
-  })
 
   return {
     data,
