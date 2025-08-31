@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PROCESS_CODE, useProcessData } from './running-process'
-import { COMPONENTS } from './process-sections'
+import { PROCESS_COMPONENTS } from './process-components'
+import { PROCESS_CODE, useProcessData } from './process'
 
 interface Props {
   pipeline: BPipeline
@@ -8,16 +8,25 @@ interface Props {
 }
 const props = defineProps<Props>()
 
-const { options, confs } = useProcessData(COMPONENTS)
-const compProps = {
-  pipeline: props.pipeline,
-  modules: props.modules
+const { options, confs } = useProcessData(PROCESS_COMPONENTS)
+const compProps: NRecord<any> = {
+  [PROCESS_CODE.STEPS]: {
+    pipeline: props.pipeline,
+    modules: props.modules
+  },
+  [PROCESS_CODE.INPUTS]: {
+    feeds: [
+      { name: "fq1", type: "repeat" },
+      { name: "fq2", type: "repeat" },
+      { name: "ref", type: "merge" },
+    ]
+  }
 }
 
 const procData = ref({
   steps: [] as BPipelineStep[]
 })
-watch(procData, d => console.log(d), { deep: true })
+// watch(procData, d => console.log(d), { deep: true })
 
 const currentStepCode = ref<number>(PROCESS_CODE.STEPS)
 
@@ -55,10 +64,10 @@ const styles: StyleDataSet = {
       </template>
     </n-steps>
     <n-divider style="margin: 0; margin-bottom: 4px;" />
-    <div :style="styles.componentContainer" class=" bg-gray-50">
+    <div :style="styles.componentContainer">
       <template v-for="conf in confs" :key="conf.code">
         <component v-show="conf.isActive(currentStepCode)" :is="conf.component" :ref="conf.setInst"
-          v-model:value="procData" v-bind="compProps" class="w-full h-full" />
+          v-model:value="procData" v-bind="compProps[conf.code]" class="w-full h-full" />
       </template>
     </div>
   </div>

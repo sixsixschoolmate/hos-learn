@@ -1,1 +1,1 @@
-export { default as PipelineRunningProcess } from './running-process.vue'
+export { default as PipelineRunningProcess } from './process.vue'

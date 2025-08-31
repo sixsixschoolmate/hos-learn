@@ -7,9 +7,7 @@ interface Props {
   modules: BModule[]
 }
 const props = defineProps<Props>()
-const emit = defineEmits<{
-  (e: 'update:value', v: { steps: BPipelineStep[] }): void
-}>()
+const emit = defineEmits<{ (e: 'update:value', v: { steps: BPipelineStep[] }): void }>()
 
 const inst = ref()
 const validate = async () => {
