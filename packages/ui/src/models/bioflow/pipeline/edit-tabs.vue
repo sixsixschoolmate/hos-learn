@@ -38,7 +38,7 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
     </n-tab-pane>
     <n-tab-pane name="steps" tab="步骤管理" display-directive="show">
       <X6Editor ref="stepsRef" scene="edit" :steps="pipeline.steps" :modules="modules" :uid="UID"
-        disable-operation-container />
+        :control-options="{ disableOperationContainer: true }" />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板管理" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">

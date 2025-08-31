@@ -11,9 +11,16 @@ const props = defineProps<{
   modules: BModule[];
   /** 每个 X6Editor 组件都需要分配一个唯一的 UID */
   uid: string;
-  /** 禁用操作按钮列表容器挂载点。需要将按钮列表挂载到外部节点时请启用此选项禁用默认的挂载点。 */
-  disableOperationContainer?: boolean;
+  controlOptions?: Partial<X6ControlOption>
 }>()
+
+const controlOptions = Object.assign({
+  disableOperationContainer: false,
+  disableCache: false,
+  disableStencil: false,
+} as X6ControlOption, props.controlOptions)
+
+provide("x6ControlOptions", controlOptions)
 
 const useX6GraphStore = createX6GraphStore(`${props.uid}-x6graph`)
 provide("useX6GraphStore", useX6GraphStore)
@@ -30,7 +37,9 @@ const { data, save, clear } = useX6Cache(props.uid, {
   dumpSteps: () => pipelineStore.steps,
   onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
     pipelineStore.init({ steps: loadSteps(props.steps), modules: props.modules })
-    graphStore.init({ stencilData: pipelineStore.getStencilData() })
+    if (!controlOptions.disableStencil) {
+      graphStore.init({ stencilData: pipelineStore.getStencilData() })
+    }
     init.value = async () => {
       if (hasCached()) loadGraph()
       else {
@@ -43,6 +52,7 @@ const { data, save, clear } = useX6Cache(props.uid, {
     }
   }
 })
+if (controlOptions.disableCache) data.value.enabled = false
 
 const onEnableCache = () => BIOS.reload(1)
 const onResetCache = () => { clear(); BIOS.reload(1) }
@@ -65,15 +75,19 @@ defineExpose({ getValidatedData })
 </script>
 
 <template>
-  <div v-if="!disableOperationContainer" :id="`${uid}-OperationContainer`" class="fixed right-0 z-100"></div>
+  <div v-if="!controlOptions.disableOperationContainer" :id="`${uid}-OperationContainer`" class="fixed right-0 z-100">
+  </div>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board :uid="uid" :scene="scene" :stencil="showStencil" :init="init" :persist="save" />
+      <X6Board :uid="uid" :scene="scene" :stencil="showStencil" :init="init" :persist="save"
+        :disable-stencil="controlOptions.disableStencil" />
     </template>
     <Teleport :to="`#${uid}-OperationContainer`" defer>
       <div class="fx-c sx-2 mr-2">
-        <n-button @click="showStencil = !showStencil">{{ showStencil ? '隐藏' : '显示' }}节点库</n-button>
-        <n-popover placement="bottom">
+        <n-button v-if="!controlOptions.disableStencil" @click="showStencil = !showStencil">
+          {{ showStencil ? '隐藏' : '显示' }}节点库
+        </n-button>
+        <n-popover v-if="!controlOptions.disableCache" placement="bottom">
           <template #trigger>
             <n-button type="warning" class="mr-2">
               <i-octicon-cache-24 class="mr-1" />

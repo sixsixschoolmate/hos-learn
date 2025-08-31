@@ -71,6 +71,15 @@ declare global {
     target?: { cell: string; port: string }
     data: X6EdgeData
   }
+
+  interface X6ControlOption {
+    /** 禁用操作按钮列表容器挂载点。需要将按钮列表挂载到外部节点时请启用此选项禁用默认的挂载点。 */
+    disableOperationContainer: boolean
+    /** 禁用本地缓存 */
+    disableCache: boolean
+    /** 禁用拖拽库 */
+    disableStencil: boolean
+  }
 }
 
 export {}

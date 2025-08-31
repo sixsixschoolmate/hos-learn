@@ -9,6 +9,11 @@ interface Props {
 const props = defineProps<Props>()
 const emit = defineEmits<{ (e: 'update:value', v: { steps: BPipelineStep[] }): void }>()
 
+const controlOptions = {
+  disableCache: true,
+  disableStencil: true
+}
+
 const inst = ref()
 const validate = async () => {
   const { steps } = await inst.value.getValidatedData()
@@ -23,6 +28,6 @@ defineExpose({ validate })
 <template>
   <div>
     <X6Editor ref="inst" scene="run" :steps="pipeline.steps" :modules="modules"
-      :uid="`RunningSubtasks-${pipeline.uuid}`" />
+      :uid="`RunningSubtasks-${pipeline.uuid}`" :control-options="controlOptions" />
   </div>
 </template>
