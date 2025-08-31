@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BrSugguestiveInput } from '@bios/ui-br'
 import { useCachedModuleContainers, StepRunningMode, StepRunningModeOptions, type RunningModeDataType } from './utils'
 
 const allowedKeys = ['running_mode', 'running_docker_container', 'running_docker_container_id', 'running_docker_custom_image']
@@ -16,7 +17,11 @@ const props = defineProps<{
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
 
 }>()
-const emit = defineEmits<{ (e: "update:value", v: RunningModeDataType): void }>()
+
+const emit = defineEmits<{
+  // 此处不用 v-model 双向绑定，避免 stepEx 的其他属性被覆盖 
+  (e: "update-value", v: RunningModeDataType): void
+}>()
 
 const formData = ref<RunningModeDataType>(Object.assign(initialValue, props.value))
 const isDocker = computed(() => formData.value.running_mode === StepRunningMode.Docker)
@@ -28,7 +33,7 @@ const { containers, containerOptions } = useCachedModuleContainers(moduleId, pro
 watch(formData, fd => {
   const _container = containers.value?.find(c => c.id === fd.running_docker_container_id)
   fd.running_docker_container = _container ?? null
-  emit("update:value", pick(fd, allowedKeys) as any)
+  emit("update-value", pick(fd, allowedKeys) as any)
 }, { deep: true })
 
 </script>
@@ -43,11 +48,14 @@ watch(formData, fd => {
       </template>
     </n-radio-group>
   </n-form-item>
-  <n-form-item v-if="isDocker" label="镜像版本（优先使用自定义镜像名称）" path="$running_docker_image" required>
-    <div class="w-full fx-b gap-2">
-      <n-select v-model:value="formData.running_docker_container_id" :options="containerOptions ?? []" filterable
-        placeholder="选择仓库镜像" />
-      <n-input v-model:value="formData.running_docker_custom_image" placeholder="或输入自定义镜像名称" />
-    </div>
+  <n-form-item v-if="isDocker" label="镜像版本" path="$running_docker_image" required>
+    <BrSugguestiveInput note="同时指定时，优先使用自定义镜像名称">
+      <div class="w-full fx-b gap-2">
+        <n-select v-model:value="formData.running_docker_container_id" :options="containerOptions ?? []" filterable
+          placeholder="选择仓库镜像" />
+        <n-text>或</n-text>
+        <n-input v-model:value="formData.running_docker_custom_image" placeholder="输入自定义镜像名称" />
+      </div>
+    </BrSugguestiveInput>
   </n-form-item>
 </template>

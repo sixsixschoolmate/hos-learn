@@ -10,7 +10,7 @@ const stepEx = ref<X6Step>(props.step) // 强引用
 const moduleId = computed(() => props.step.module.id)
 
 // 表单验证
-const formInst = useTemplateRef("formInst")
+const formInst = ref()
 const formRules = computed(() => ({
   name: USUAL_RULES.isaVariableStringV2('步骤名称'),
   $docker_image: {
@@ -49,7 +49,8 @@ defineExpose({ validate })
       <n-switch v-model:value="stepEx.is_merge" />
       <span class="ml-2">该步骤是否用于对所有样本独立结果的综合分析？即输入是所有样本的独立结果，输出是与具体样本无关的综合结果。</span>
     </n-form-item>
-    <StepRunningModeFormItems v-model:value="(stepEx as any)" :module-id="moduleId"
-      :get-module-container-list="getModuleContainerList" />
+    <!-- 此处不用 v-model 双向绑定，避免 stepEx 的其他属性被覆盖  -->
+    <StepRunningModeFormItems :value="(stepEx as any)" :module-id="moduleId"
+      :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(stepEx, data)" />
   </n-form>
 </template>

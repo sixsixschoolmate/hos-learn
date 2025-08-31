@@ -130,9 +130,9 @@ const onSubmit = async () => {
           </template>
         </n-input>
       </n-form-item>
-      <!-- 这里不用 v-model 双向绑定，因为 v-model 会给 formData 整体赋值，从而失去原本的 formData.computing_resources  -->
+      <!-- 此处不用 v-model 双向绑定，避免 formData 的其他属性被覆盖  -->
       <StepRunningModeFormItems :value="formData" :module-id="module.id"
-        :get-module-container-list="getModuleContainerList" @update:value="data => Object.assign(formData, data)" />
+        :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(formData, data)" />
     </n-form>
     <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.computing_resources" scene="module" />
     <n-form-item label="输入文件" class="form-item">
