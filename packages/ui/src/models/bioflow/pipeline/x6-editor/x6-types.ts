@@ -80,6 +80,10 @@ declare global {
     /** 禁用拖拽库 */
     disableStencil: boolean
   }
+
+  type X6FeedInfoItem = { step: X6Step; param: BModuleParam }
+  type X6FeedInfoSet = { [feed: string]: X6FeedInfoItem[] }
+  type X6FeedInfoData = { merge: X6FeedInfoSet; repeat: X6FeedInfoSet }
 }
 
 export {}
