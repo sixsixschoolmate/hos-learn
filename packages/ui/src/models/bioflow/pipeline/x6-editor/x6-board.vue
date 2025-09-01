@@ -13,7 +13,7 @@ interface Props {
   scene: 'edit' | 'view' | 'run'
   /** 初始化画布的异步函数 */
   init: () => void
-  /** 是否启用侧边拖拽库 */
+  /** 是否显示侧边拖拽库 */
   stencil?: boolean
   /** 数据持久化 */
   persist: (on?: string) => void
@@ -22,8 +22,8 @@ interface Props {
 const props = defineProps<Props>()
 const { uid: UID, scene } = props
 const persist = debounce(props.persist, 300)
-const controlOptions = inject('x6ControlOptions') as X6ControlOption
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
+const GC = inject('x6ControlOptions') as X6ControlOption
 
 const graphContainerId = `${UID}-GraphContainer` // 图形组件挂载点的ID
 const stencilContainerId = `${UID}-StencilContainer` // 拖拽库组件挂载点的ID
@@ -39,10 +39,9 @@ const nodeUtil = useNodeUtil()
 
 onMounted(async () => {
   const el = document.getElementById(graphContainerId) as HTMLElement
-  const graph = graphStore.createGraph(el)
+  const graph = graphStore.createGraph(el, GC)
   graphInstRef.value = graph
   props.init()
-
 
   graph.on('blank:click', () => {
     nodeUtil.openContextMenu.undo()
@@ -72,12 +71,14 @@ onMounted(async () => {
 
   // 打开节点右键菜单
   graph.on('node:contextmenu', ({ node, e }) => {
+    if (GC.disableNodeContextMenu) return
     edgeUtil.openContextMenu.undo()
     nodeUtil.openContextMenu.do(graph, node, { event: e, scene })
   })
 
   // 打开边的右键菜单
   graph.on('edge:contextmenu', ({ edge, e }) => {
+    if (GC.disableEdgeContextMenu) return
     nodeUtil.openContextMenu.undo()
     edgeUtil.activate.do(graph, edge)
     edgeUtil.openContextMenu.do(graph, edge, { event: e, scene })
@@ -85,10 +86,11 @@ onMounted(async () => {
 
   // 单击边
   graph.on('edge:click', ({ edge }) => {
+    if (GC.disableEdgeClick) return
     edgeUtil.activate.do(graph, edge)
   })
 
-  // 新增边
+  // 新增边: 点击起始桩开始拖拽时触发 edge:added, 连接到终点桩后触发 edge:connected
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
     // 检测是否是重复的边: 新建重复边时手动移除重复的边，此时不应该向父组件发出 edge:removed
@@ -130,7 +132,7 @@ onMounted(async () => {
     targetStep.dependencies.push(dep)
     const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
     pipelineStore.steps.splice(index, 1, targetStep)
-    persist('edge:added')
+    persist('edge:connected')
   })
 
   // 删除边
@@ -174,15 +176,27 @@ onMounted(async () => {
     persist('edge:removed')
   })
 
-  graph.bindKey('backspace', () => {
+  graph.bindKey(['delete', 'backspace'], () => {
+    if (GC.disableRemoveNode && GC.disableRemoveEdge) return
+
     // checked 通过退格键移除节点或者边
     const cells = graph.getSelectedCells()
-    if (cells.length === 0) console.warn('[0x06dce8ea] 非预期的退格键事件, 未选中任何节点或边')
-    else if (cells[0].isNode()) graph.removeNode(cells[0].id)
-    else graph.removeEdge(cells[0] as X6Edge)
+    if (cells.length === 0) {
+      console.warn('[0x06dce8ea] 非预期的退格键事件, 未选中任何节点或边')
+    }
+    else if (cells[0].isNode()) {
+      if (!GC.disableRemoveNode) {
+        graph.removeNode(cells[0].id)
+      }
+    }
+    else {
+      if (!GC.disableRemoveEdge) {
+        graph.removeEdge(cells[0] as X6Edge)
+      }
+    }
   })
 
-  if (!controlOptions.disableStencil) {
+  if (!GC.disableStencil) {
     graphStore.setupStencil(stencilContainerId)
   }
 })
@@ -247,14 +261,14 @@ const onSubmitDetail = (data: Partial<X6Step>) => {
 
 const styles = computed(() => ({
   errors: {
-    width: !controlOptions.disableStencil && props.stencil ? `calc(100% - ${theme.stencil.width}px)` : '100%'
+    width: !GC.disableStencil && props.stencil ? `calc(100% - ${theme.stencil.width}px)` : '100%'
   }
 }))
 </script>
 
 <template>
   <div class="flex w-full h-full relative">
-    <div v-if="!controlOptions.disableStencil" v-show="stencil" :id="stencilContainerId" class="stencilcontainer"
+    <div v-if="!GC.disableStencil" v-show="stencil" :id="stencilContainerId" class="stencilcontainer"
       :style="{ width: `${theme.stencil.width}px` }"></div>
     <div :id="graphContainerId" class="w-full! h-full!"></div>
     <div v-show="errors.length > 0" class="errorInfo shadow-md" :style="styles.errors">

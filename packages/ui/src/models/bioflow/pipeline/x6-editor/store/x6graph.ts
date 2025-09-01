@@ -14,8 +14,8 @@ const createStore = (id: string) =>
       stencilData.value = payload.stencilData
     }
 
-    const createGraph = (container: HTMLElement) => {
-      const graph = createX6Graph(container)
+    const createGraph = (container: HTMLElement, controlOptions?: X6ControlOption) => {
+      const graph = createX6Graph(container, controlOptions)
       graphInstRef.value = graph
       return graph
     }

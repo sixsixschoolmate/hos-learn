@@ -9,9 +9,16 @@ interface Props {
 const props = defineProps<Props>()
 const emit = defineEmits<{ (e: 'update:value', v: { steps: BPipelineStep[] }): void }>()
 
-const controlOptions = {
-  disableCache: true,
-  disableStencil: true
+const controlOptions: Partial<X6ControlOption> = {
+  disableLocalCache: true,
+  disableStartNodeDetailOperations: true,
+  disableEditStepNodeDetailBaseInfo: true,
+  disableStencil: true,
+  disableRemoveEdge: true,
+  disableRemoveNode: true,
+  disableEdgeContextMenu: true,
+  disableEdgeClick: true,
+  disableAddEdge: true,
 }
 
 const inst = ref()

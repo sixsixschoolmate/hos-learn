@@ -3,7 +3,13 @@ import { useNFormInstRef } from '@bios/utils/vue'
 import { USUAL_RULES } from '@bios/utils/form'
 import { StepRunningModeFormItems } from '../../step'
 
-const props = defineProps<{ step: X6Step; getModuleContainerList: (m: number) => Promise<BModuleContainer[]> }>()
+const controlOptions = inject('x6ControlOptions') as X6ControlOption
+const disabled = controlOptions.disableEditStepNodeDetailBaseInfo ?? false
+
+const props = defineProps<{
+  step: X6Step
+  getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
+}>()
 
 const stepEx = ref<X6Step>(props.step) // 强引用
 
@@ -36,7 +42,8 @@ defineExpose({ validate })
 </script>
 
 <template>
-  <n-form ref="formInst" :model="stepEx" :rules="formRules" label-placement="left" label-width="80px">
+  <n-form ref="formInst" :model="stepEx" :rules="formRules" :disabled="disabled" label-placement="left"
+    label-width="80px">
     <n-form-item label="步骤名称" path="name">
       <n-input v-model:value="stepEx.name" placeholder="输入步骤名称" />
     </n-form-item>

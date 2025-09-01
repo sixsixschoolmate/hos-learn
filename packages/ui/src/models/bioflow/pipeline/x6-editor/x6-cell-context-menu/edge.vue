@@ -6,6 +6,7 @@ import { unwrapX6Edge } from '../utils/x6-edge'
 
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
 const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
+const controlOptions = inject('x6ControlOptions') as X6ControlOption
 const graphStore = useX6GraphStore()
 
 const payloadData = shallowRef<EdgeEmitterPayload>()
@@ -40,49 +41,59 @@ const adapterTypeOptions = [
   { label: '复杂映射', value: 2 },
 ]
 
-const MENU_LIST = [
+const rootInst = useInstRef('rootInst', HTMLDivElement)
+const hideRootInst = () => { rootInst.value!.style.display = 'none' }
+const isModalShown = ref(false)
+
+type MenuItem = {
+  key: string
+  text: string
+  hidden?: boolean
+  hideForStartNode?: boolean
+  handler: () => void
+}
+
+const MENU_LIST: MenuItem[] = [
   {
     key: "adapter",
     text: '🛰️ 修改输出→输入路径映射',
-    disabledForStartNode: true,
-    handler: () => (isModalShown.value = true),
+    hideForStartNode: true, // 对开始节点不可见
+    handler: () => {
+      isModalShown.value = true
+      hideRootInst()
+    },
   },
   {
     key: "disable",
     text: '🔒 禁用 / 🔓 启用',
+    hidden: true, // 在菜单中隐藏
+    hideForStartNode: true,
     handler: () => {
       const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
       const ed = edge.data as X6EdgeData
       graphStore.setEdgeDisabled(edge, !ed.disabled)
+      hideRootInst()
     },
   },
   {
     key: "remove",
-    text: '🚫 移除此数据管道',
+    text: '🚫 删除',
+    hidden: controlOptions.graph?.disableRemoveCell,
     handler: () => {
       const { graph, edge } = payloadData.value || {}
       if (!graph || !edge) return
       graph.removeEdge(edge)
+      hideRootInst()
     },
   }
 ]
-const menuQueryDict = Object.fromEntries(MENU_LIST.map(item => [item.key, item]))
 
-const rootInst = useInstRef('rootInst', HTMLDivElement)
-const isModalShown = ref(false)
-
-const fullMenuKeys = ['remove', 'adapter']
-const menuKeys = ref([...fullMenuKeys])
-const menuItems = computed(() =>
-  menuKeys.value.map(key => ({
-    ...menuQueryDict[key],
-    handler: () => {
-      menuQueryDict[key].handler()
-      rootInst.value.style.display = 'none'
-    },
-  }))
-)
+const getMenuList = (f?: (d: MenuItem) => boolean) => {
+  const items = MENU_LIST.filter(d => !d.hidden)
+  return f ? items.filter(f) : items
+}
+const menuList = shallowRef(getMenuList())
 
 const updateAdapterInfo = () => {
   isModalShown.value = false
@@ -109,9 +120,9 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
   }
 
   if (sourceNodeData.step?._is_start) {
-    menuKeys.value = fullMenuKeys.filter(v => !menuQueryDict[v].disabledForStartNode)
+    menuList.value = getMenuList(d => !d.hideForStartNode)
   } else {
-    menuKeys.value = fullMenuKeys
+    menuList.value = getMenuList()
   }
 
   rootInst.value.style.display = 'block'
@@ -129,7 +140,7 @@ eventEmitter.on('xedge:close-context-menu', () => {
 <template>
   <div ref="rootInst" class="fixed bg-white w-250px py-1 text-14px"
     :style="{ border: '1px solid #dcdfe3', display: 'none', lineHeight: '30px' }">
-    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuItems" :key="index"
+    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuList" :key="index"
       @click="item.handler">
       {{ item.text }}
     </div>

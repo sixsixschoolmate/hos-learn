@@ -8,6 +8,10 @@ const emit = defineEmits<{
 }>()
 
 const items = ref(props.step.module.outputs.map(({ name }) => ({ id: name, name })))
+const controlOptions = inject('x6ControlOptions') as X6ControlOption
+const portListProps = controlOptions.disableStartNodeDetailOperations
+  ? { can_add: false, can_edit: false, can_delete: false }
+  : { can_add: true, can_edit: true, can_delete: true }
 
 const submit = () => {
   const outputs = items.value.map(d => ({ name: d.name }))
@@ -20,6 +24,6 @@ const submit = () => {
     <template #header-extra>
       <n-button type="primary" @click="submit">确定</n-button>
     </template>
-    <DraggablePortList v-model:value="items" can_add can_edit can_delete class="w-400px" />
+    <DraggablePortList v-model:value="items" v-bind="portListProps" class="w-400px" />
   </n-card>
 </template>

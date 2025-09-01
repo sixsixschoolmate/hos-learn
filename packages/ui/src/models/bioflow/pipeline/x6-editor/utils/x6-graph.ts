@@ -51,7 +51,7 @@ export const layoutNodesAndEdges = async (payload: { nodes: X6NodeMeta[]; edges:
   return { nodes, edges }
 }
 
-export const createX6Graph = (container: HTMLElement) => {
+export const createX6Graph = (container: HTMLElement, controlOptions?: X6ControlOption) => {
   const graph: X6Graph = new GraphCls({
     container,
     grid: true,
@@ -72,6 +72,7 @@ export const createX6Graph = (container: HTMLElement) => {
       highlight: true,
       connector: { name: 'smooth', args: { direction: 'H' } },
       validateConnection({ sourceMagnet, targetMagnet }) {
+        if (controlOptions && controlOptions.disableAddEdge) return false
         if (!sourceMagnet || sourceMagnet.getAttribute('port-group') === 'input') return false
         if (!targetMagnet || targetMagnet.getAttribute('port-group') === 'output') return false
         return true

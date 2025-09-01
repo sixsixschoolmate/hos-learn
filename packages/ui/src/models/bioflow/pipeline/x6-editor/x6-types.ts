@@ -74,11 +74,20 @@ declare global {
 
   interface X6ControlOption {
     /** 禁用操作按钮列表容器挂载点。需要将按钮列表挂载到外部节点时请启用此选项禁用默认的挂载点。 */
-    disableOperationContainer: boolean
+    disableOperationContainer?: boolean
     /** 禁用本地缓存 */
-    disableCache: boolean
-    /** 禁用拖拽库 */
-    disableStencil: boolean
+    disableLocalCache?: boolean
+    /** 禁用开始节点详情弹窗中除排序外的所有操作 */
+    disableStartNodeDetailOperations?: boolean
+    /** 禁止编辑步骤节点详情弹窗中的基本信息 */
+    disableEditStepNodeDetailBaseInfo?: boolean
+    disableStencil?: boolean
+    disableEdgeContextMenu?: boolean
+    disableNodeContextMenu?: boolean
+    disableEdgeClick?: boolean
+    disableAddEdge?: boolean
+    disableRemoveEdge?: boolean
+    disableRemoveNode?: boolean
   }
 
   type X6FeedInfoItem = { step: X6Step; param: BModuleParam }
