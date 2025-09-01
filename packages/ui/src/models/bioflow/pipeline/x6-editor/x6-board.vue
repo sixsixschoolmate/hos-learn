@@ -161,12 +161,10 @@ onMounted(async () => {
 
     // 更新数据仓中的步骤对象
     const { sourceStep, targetStep, sourcePortId } = unwrap()
-    targetStep.dependencies = targetStep.dependencies.filter(dep => {
-      return !(dep.prev.uuid === sourceStep.uuid && dep.outkey.name === sourcePortId)
-    })
-    const index = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
-    pipelineStore.steps.splice(index, 1, targetStep)
-
+    const index1 = targetStep.dependencies.findIndex(dep => dep.prev.uuid === sourceStep.uuid && dep.outkey.name === sourcePortId)!
+    targetStep.dependencies.splice(index1, 1)
+    const index2 = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
+    pipelineStore.steps.splice(index2, 1, targetStep)
     persist('edge:removed')
   })
 
