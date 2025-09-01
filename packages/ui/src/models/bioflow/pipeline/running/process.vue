@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { BrFileTreeSelectProps } from '@bios/ui-br'
-import { PROCESS_COMPONENTS } from './process-components'
+import { PROCESS_COMPONENTS, type FileRow, type FeedInfo } from './process-components'
 import { PROCESS_CODE, useProcessData } from './process'
 
 interface Props {
@@ -10,63 +10,34 @@ interface Props {
 }
 const props = defineProps<Props>()
 
+type ProcData = {
+  steps: BPipelineStep[]
+  feeds: FeedInfo[]
+  files: FileRow[]
+}
+const procData = ref<ProcData>({
+  steps: [],
+  feeds: [],
+  files: []
+})
+watch(procData, d => console.log('procData = ', d), { deep: true })
+
 const { options, confs } = useProcessData(PROCESS_COMPONENTS)
-const compProps: NRecord<any> = {
+const compProps: Ref<NRecord<any>> = computed(() => ({
   [PROCESS_CODE.STEPS]: {
     pipeline: props.pipeline,
     modules: props.modules
   },
   [PROCESS_CODE.INPUTS]: {
-    feeds: [
-      { name: "fq1", type: "repeat" },
-      { name: "fq2", type: "repeat" },
-      { name: "tree_ref", type: "merge" },
-      { name: "tree_db", type: "merge" },
-    ],
+    feeds: procData.value.feeds,
+    files: procData.value.files,
     volumeTreeOptions: props.volumeTreeOptions
   },
   [PROCESS_CODE.SUBTASKS]: {
     pipeline: props.pipeline,
     modules: props.modules
   }
-}
-
-const procData = ref({
-  steps: [] as BPipelineStep[],
-  files: [
-    {
-      "Repeat": "#merge",
-      "Feed": "tree_ref",
-      "FilePath": "________"
-    },
-    {
-      "Repeat": "#merge",
-      "Feed": "tree_db",
-      "FilePath": "________"
-    },
-    {
-      "Repeat": "aaa",
-      "Feed": "fq1",
-      "FilePath": "________"
-    },
-    {
-      "Repeat": "aaa",
-      "Feed": "fq2",
-      "FilePath": "________"
-    },
-    {
-      "Repeat": "bbb",
-      "Feed": "fq1",
-      "FilePath": "________"
-    },
-    {
-      "Repeat": "bbb",
-      "Feed": "fq2",
-      "FilePath": "________"
-    }
-  ]
-})
-watch(procData, d => console.log(d), { deep: true })
+}))
 
 const currentStepCode = ref<number>(PROCESS_CODE.STEPS)
 const activatedCodes = ref<Set<number>>(new Set([PROCESS_CODE.STEPS]))
@@ -84,10 +55,10 @@ const onUpdateCurrentStepCode = async (code: number) => {
     return
   }
   // 进入该步骤
-  currentStepCode.value = code
   for (let i = 1; i <= code; i++) {
     activatedCodes.value.add(i)
   }
+  currentStepCode.value = code
 }
 
 const styles: StyleDataSet = {

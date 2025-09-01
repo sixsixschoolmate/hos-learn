@@ -1,23 +1,34 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
-import { useDevMode } from '@bios/utils/vue'
+import { useDevMode, useSettableRef } from '@bios/utils/vue'
 import { isValidJsVariableName } from '@bios/utils/form'
 
 import type { FileRow, FeedInfo, BrFileTreeSelectProps } from './input-views'
 import { UiView, CsvView, JsonView, K_MERGE, K_PLACEHOLDER } from './input-views'
 
 type VT = { files: FileRow[] }
-interface Props { value: VT; feeds: FeedInfo[]; volumeTreeOptions?: BrFileTreeSelectProps }
-const props = defineProps<Props>()
-const emit = defineEmits<{ (e: 'update:value', v: VT): void }>()
+const props = defineProps<{
+  value: VT
+  feeds: FeedInfo[]
+  volumeTreeOptions?: BrFileTreeSelectProps
+}>()
+const emit = defineEmits<{
+  (e: 'update:value', v: VT): void
+}>()
+const { volumeTreeOptions } = props // static
 
-const files = ref<FileRow[]>(props.value.files ?? props.feeds.filter(f => f.type === 'merge').map(f => ({
-  Repeat: K_MERGE, Feed: f.name, FilePath: K_PLACEHOLDER
-})))
+const { data: files, setData: setFiles } = useSettableRef(() => {
+  return props.value.files ??
+    props.feeds.filter(f => f.type === 'merge').map(f => ({
+      Repeat: K_MERGE, Feed: f.name, FilePath: K_PLACEHOLDER
+    }))
+})
+watch([() => props.value.files, () => props.feeds], setFiles)
+
 const editMode = useLocalStorage("bios-pipeline-run-input-mode", "ui")
 const editComponents: SARecord = { ui: UiView, csv: CsvView, json: JsonView }
 const editComponentExtraProps = ref<any>({
-  ui: { volumeTreeOptions: props.volumeTreeOptions },
+  ui: { volumeTreeOptions },
   csv: { tsv: false }
 })
 
@@ -50,7 +61,7 @@ const validate = async () => {
   }
   // emit
   const proxy = props.value
-  proxy.files = [...files.value]
+  proxy.files = files.value
   emit('update:value', proxy)
   return Promise.resolve(true)
 }
