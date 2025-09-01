@@ -68,6 +68,57 @@ if (controlOptions.disableCache) data.value.enabled = false
 const onEnableCache = () => BIOS.reload(1)
 const onResetCache = () => { clear(); BIOS.reload(1) }
 
+const getData = () => {
+  let steps = cloneDeep(pipelineStore.steps)
+  const startStepIndex = steps.findIndex(d => d._is_start)!
+  const startStep = steps.splice(startStepIndex, 1)[0]
+
+  const feedData: X6FeedInfoSet = {}
+
+  // 将连接到开始节点的依赖同步到开始步骤的feeds中
+  steps.forEach(step => {
+    const feeds = step.dependencies.filter(dep => dep.prev._is_start).map(dep => ({
+      source: dep.outkey.name,
+      param: dep.inkey,
+      required: dep.inkey.required,
+    }))
+    step.feeds = feeds
+    step.dependencies = step.dependencies.filter(dep => !dep.prev._is_start)
+    // 统计 feed 的分布情况
+    feeds.forEach(feed => {
+      if (!feedData[feed.source]) { feedData[feed.source] = [] }
+      feedData[feed.source].push({ step, param: feed.param })
+    })
+  })
+
+  const mdict: X6FeedInfoSet = {}
+  const rdict: X6FeedInfoSet = {}
+
+  Object.entries(feedData).forEach(([feed, items]) => items.forEach(({ step, param }) => {
+    if (step.is_merge) {
+      if (!mdict[feed]) { mdict[feed] = [] }
+      mdict[feed].push({ step, param })
+    }
+    else {
+      if (!rdict[feed]) { rdict[feed] = [] }
+      rdict[feed].push({ step, param })
+    }
+  }))
+
+  const feedInfoData: X6FeedInfoData = { merge: mdict, repeat: rdict }
+
+  return {
+    /** 与 API 交互的标准步骤 */
+    steps,
+    /** 适用于 x6 graph 的起始步骤 */
+    startStep,
+    /** 适用于 x6 graph 的步骤 */
+    graphSteps: pipelineStore.steps,
+    /** feed 在各个步骤中的分布情况 */
+    feedInfoData
+  }
+}
+
 const getValidatedData = async () => {
   save("validated")
   // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
@@ -82,7 +133,7 @@ const getValidatedData = async () => {
   })
   return { steps }
 }
-defineExpose({ getValidatedData })
+defineExpose({ getData, getValidatedData })
 </script>
 
 <template>
