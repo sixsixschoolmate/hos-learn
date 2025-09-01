@@ -4,6 +4,7 @@ import { computedRef } from '@bios/utils/vue'
 import type { FileRow, FileRowGroup } from './typing'
 
 export const K_MERGE = '#merge'
+export const K_REPEAT = '#default'
 export const K_PLACEHOLDER = '________'
 
 export const hashObject = <T extends Object>(data: T) => {
