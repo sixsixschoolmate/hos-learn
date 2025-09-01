@@ -112,7 +112,7 @@ export const useEdgeUtil = () => {
       },
     },
     openContextMenu: {
-      do: (graph: X6Graph, edge: X6Edge, payload: { event: any; scene: string }) => {
+      do: (graph: X6Graph, edge: X6Edge, payload: { event: any }) => {
         payload.event.preventDefault()
         const data = { graph, edge, ...payload } as EdgeEmitterPayload
         eventEmitter.emit('xedge:open-context-menu', data)
@@ -126,7 +126,7 @@ export const useNodeUtil = () => {
   const eventEmitter = inject('x6EventEmitter') as EventEmitter
   return {
     openContextMenu: {
-      do: (graph: X6Graph, node: X6Node, payload: { event: any; scene: string }) => {
+      do: (graph: X6Graph, node: X6Node, payload: { event: any }) => {
         if ((node.data as X6NodeData).step?._is_start) return
         payload.event.preventDefault()
         const data = { graph, node, ...payload } as NodeEmitterPayload

@@ -10,7 +10,6 @@ import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 
 interface Props {
   uid: string
-  scene: 'edit' | 'view' | 'run'
   /** 初始化画布的异步函数 */
   init: () => void
   /** 是否显示侧边拖拽库 */
@@ -20,7 +19,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { uid: UID, scene } = props
+const { uid: UID } = props
 const persist = debounce(props.persist, 300)
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
 const GC = inject('x6ControlOptions') as X6ControlOption
@@ -73,7 +72,7 @@ onMounted(async () => {
   graph.on('node:contextmenu', ({ node, e }) => {
     if (GC.disableNodeContextMenu) return
     edgeUtil.openContextMenu.undo()
-    nodeUtil.openContextMenu.do(graph, node, { event: e, scene })
+    nodeUtil.openContextMenu.do(graph, node, { event: e })
   })
 
   // 打开边的右键菜单
@@ -81,7 +80,7 @@ onMounted(async () => {
     if (GC.disableEdgeContextMenu) return
     nodeUtil.openContextMenu.undo()
     edgeUtil.activate.do(graph, edge)
-    edgeUtil.openContextMenu.do(graph, edge, { event: e, scene })
+    edgeUtil.openContextMenu.do(graph, edge, { event: e })
   })
 
   // 单击边

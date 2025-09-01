@@ -8,7 +8,6 @@ import createX6PipelineStore from './store/pipeline'
 import createX6GraphStore from './store/x6graph'
 
 const props = defineProps<{
-  scene: 'edit' | 'view' | 'run';
   steps: X6Step[];
   modules: BModule[];
   /** 每个 X6Editor 组件都需要分配一个唯一的 UID */
@@ -135,8 +134,7 @@ defineExpose({ getData, getValidatedData })
   </div>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board :uid="uid" :scene="scene" :stencil="showStencil" :init="init" :persist="save"
-        :disable-stencil="!enableStencil" />
+      <X6Board :uid="uid" :stencil="showStencil" :init="init" :persist="save" :disable-stencil="!enableStencil" />
     </template>
     <Teleport :to="`#${uid}-OperationContainer`" defer>
       <div class="fx-c sx-2 mr-2">
