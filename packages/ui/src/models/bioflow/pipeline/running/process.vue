@@ -29,7 +29,8 @@ const compProps: Ref<NRecord<any>> = computed(() => ({
   // feeds: FeedInfo[]      用户输入文件组配置
   // files: FileRow[]       基于默认样本(#merge,#default)的文件列表
   [PROCESS_CODE.STEPS]: {
-    pipeline: props.pipeline,
+    guid: `RunningStepGraph-${props.pipeline.id}`,
+    steps: props.pipeline.steps,
     modules: props.modules
   },
   // 输入组件提供
@@ -42,8 +43,8 @@ const compProps: Ref<NRecord<any>> = computed(() => ({
   // 子任务组件提供
   // subtasks: BSubtask[]   完整的子任务配置
   [PROCESS_CODE.SUBTASKS]: {
+    guid: `RunningSubtaskGraph-${props.pipeline.id}`,
     steps: procData.value.steps.length === 0 ? props.pipeline.steps : procData.value.steps,
-    guid: `RunningSubtasks-${props.pipeline.id}`
   }
 }))
 

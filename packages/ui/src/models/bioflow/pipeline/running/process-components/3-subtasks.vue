@@ -17,8 +17,8 @@ type ModelType = {
 }
 const props = defineProps<{
   value: ModelType
-  steps: BPipelineStep[]
   guid: string
+  steps: BPipelineStep[]
 }>()
 const emit = defineEmits<{
   (e: 'update:value', v: ModelType): void

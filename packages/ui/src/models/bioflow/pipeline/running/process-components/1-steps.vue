@@ -11,7 +11,8 @@ type VT = {
 }
 const props = defineProps<{
   value: VT
-  pipeline: BPipeline
+  guid: string
+  steps: BPipelineStep[]
   modules: BModule[]
 }>()
 const emit = defineEmits<{
@@ -103,6 +104,6 @@ defineExpose({ validate })
         </template>
       </n-card>
     </div>
-    <X6Editor ref="inst" :steps="pipeline.steps" :modules="modules" :guid="`RunningSteps-${pipeline.uuid}`" />
+    <X6Editor ref="inst" :steps="steps" :modules="modules" :guid="guid" />
   </div>
 </template>
