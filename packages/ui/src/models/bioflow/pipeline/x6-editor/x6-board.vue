@@ -152,19 +152,25 @@ onMounted(async () => {
         const targetStep = targetData.step!
         const sourceStep = (graphStore.nodeInstDict[source!.cell].data as X6NodeData).step!
         const sourcePortId = source!.port
-        return { sourceStep, targetStep, sourcePortId }
+        const targetPortId = target!.port
+        return { sourceStep, targetStep, sourcePortId, targetPortId }
       } else {
-        const { sourceStep, targetStep, sourcePortId } = unwrapX6Edge(graph, edge)
-        return { sourceStep, targetStep, sourcePortId }
+        const { sourceStep, targetStep, sourcePortId, targetPortId } = unwrapX6Edge(graph, edge)
+        return { sourceStep, targetStep, sourcePortId, targetPortId }
       }
     }
 
-    // 更新数据仓中的步骤对象
-    const { sourceStep, targetStep, sourcePortId } = unwrap()
-    const index1 = targetStep.dependencies.findIndex(dep => dep.prev.uuid === sourceStep.uuid && dep.outkey.name === sourcePortId)!
-    targetStep.dependencies.splice(index1, 1)
-    const index2 = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
-    pipelineStore.steps.splice(index2, 1, targetStep)
+    const { sourceStep, sourcePortId, targetStep, targetPortId } = unwrap()
+
+    const targetDepIndex = targetStep.dependencies.findIndex(dep => {
+      return dep.prev.uuid === sourceStep.uuid
+        && dep.outkey.name === sourcePortId
+        && dep.inkey.name === targetPortId
+    })
+    targetStep.dependencies.splice(targetDepIndex, 1)
+    const targetStepIndex = pipelineStore.findStepIndexByUUID(targetStep.uuid)!
+    pipelineStore.steps.splice(targetStepIndex, 1, targetStep)
+
     persist('edge:removed')
   })
 
