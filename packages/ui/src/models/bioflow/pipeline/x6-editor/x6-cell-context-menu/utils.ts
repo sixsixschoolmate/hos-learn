@@ -1,0 +1,39 @@
+import { useInstRef } from '@bios/utils/vue'
+import type { ContextMenuEvent } from '../utils/event'
+
+export type MenuItem = {
+  label: string
+  hidden?: boolean
+  hideForStartNode?: boolean
+  handler: () => void
+}
+
+export const useMenuList = (items: MenuItem[]) => {
+  const rootInst = useInstRef('rootInst', HTMLDivElement)
+  const hideRootInst = () => {
+    rootInst.value!.style.display = 'none'
+  }
+  const showRootInst = (event: ContextMenuEvent) => {
+    rootInst.value.style.display = 'block'
+    rootInst.value.style.left = `${event.clientX + 10}px`
+    rootInst.value.style.top = `${event.clientY + 10}px`
+  }
+
+  const getMenuList = (f?: (d: MenuItem) => boolean) => {
+    const arr = items
+      .filter(d => !d.hidden)
+      .map(d => ({
+        ...d,
+        handler: () => {
+          d.handler()
+          hideRootInst()
+        },
+      }))
+    return f ? arr.filter(f) : arr
+  }
+  const menuList = shallowRef(getMenuList())
+  const setMenuList = (f?: (d: MenuItem) => boolean) => {
+    menuList.value = getMenuList(f)
+  }
+  return { rootInst, menuList, setMenuList, hideRootInst, showRootInst }
+}
