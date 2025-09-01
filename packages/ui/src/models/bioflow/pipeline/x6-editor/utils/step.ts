@@ -4,12 +4,17 @@ import { layoutNodesAndEdges } from './x6-graph'
 /** 连接步骤名称和样本名称形成子任务名称 */
 export const join = (stepName: string, sampleName: string | null) => (sampleName ? `${stepName}_${sampleName}` : stepName)
 
-export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
-  const stepQd = Object.fromEntries(steps.map(step => [step.name, step])) // 此时可能包含 StartStep
-  const moduleQd = Object.fromEntries(modules.map(m => [m.id, m])) // 此时必定不包含 StartModule
+export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
+  // 子任务图不需要提供模块列表
+  const enableModuleData = modules !== undefined
 
-  // 给定的步骤列表若包含 START 步骤，则说明是本地缓存的数据！
-  let StartStep = steps.find(d => d._is_start)
+  // 此时必定不包含 StartModule, 无modules时从步骤中读取模块对象
+  const moduleQd = enableModuleData
+    ? Object.fromEntries(modules!.map(m => [m.id, m]))
+    : Object.fromEntries(steps.map(step => [step.module.id, step.module]))
+
+  const stepQd = Object.fromEntries(steps.map(step => [step.name, step])) // 此时可能包含 StartStep
+  let StartStep = steps.find(d => d._is_start) // 给定的步骤列表若包含 START 步骤，则说明是本地缓存的数据！
 
   if (StartStep === undefined) {
     StartStep = getStartStep()

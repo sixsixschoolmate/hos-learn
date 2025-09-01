@@ -9,7 +9,7 @@ import createX6GraphStore from './store/x6graph'
 
 const props = defineProps<{
   steps: X6Step[];
-  modules: BModule[];
+  modules?: BModule[];
   /** 每个 X6Editor 组件都需要分配一个唯一的 guid */
   guid: string;
   controlOptions?: Partial<X6ControlOption>
