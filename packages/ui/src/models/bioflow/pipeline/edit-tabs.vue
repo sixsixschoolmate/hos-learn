@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const origin = cloneDeep(props.pipeline)
 const pipeline = ref(cloneDeep(props.pipeline))
-const UID = 'PipelineSteps-' + props.pipeline.uuid
+const guid = 'PipelineSteps-' + props.pipeline.uuid
 
 const baseRef = ref()
 const stepsRef = ref()
@@ -37,12 +37,12 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
       <BaseEditor ref="baseRef" mode="edit" :record="pipeline" :tag-options="tags" />
     </n-tab-pane>
     <n-tab-pane name="steps" tab="步骤管理" display-directive="show">
-      <X6Editor ref="stepsRef" :steps="pipeline.steps" :modules="modules" :uid="UID"
+      <X6Editor ref="stepsRef" :steps="pipeline.steps" :modules="modules" :guid="guid"
         :control-options="{ disableOperationContainer: true }" />
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板管理" display-directive="show"></n-tab-pane>
     <template #suffix="{ tabKey }">
-      <div v-show="tabKey === 'steps'" :id="`${UID}-OperationContainer`"></div>
+      <div v-show="tabKey === 'steps'" :id="`${guid}-OperationContainer`"></div>
     </template>
   </DataEditTabs>
 </template>

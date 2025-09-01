@@ -1,6 +1,6 @@
 import { useLargeStorageRef } from '@bios/utils/vue'
 
-const log = (uid: string, message: string) => console.log(`%c[${uid}] X6Cache: ${message}`, 'color: green; text-size: 10px')
+const log = (guid: string, message: string) => console.log(`%c[${guid}] X6Cache: ${message}`, 'color: green; text-size: 10px')
 
 type X6CachePayload = {
   getGraphInst: () => X6Graph
@@ -28,8 +28,8 @@ type OnLoadedPayload = {
   loadSteps: (rawSteps: X6Step[]) => X6Step[]
 }
 
-export const useX6Cache = (uid: string, payload: X6CachePayload) => {
-  const CKEY = `x6-${uid}`
+export const useX6Cache = (guid: string, payload: X6CachePayload) => {
+  const CKEY = `x6-${guid}`
 
   const lsrPayload: Partial<OnLoadedPayload> = {}
   const onLoaded = () => {
@@ -49,19 +49,19 @@ export const useX6Cache = (uid: string, payload: X6CachePayload) => {
     graphInst.fromJSON(graph)
     graphInst.zoomTo(zoom)
     graphInst.translate(translate.tx, translate.ty)
-    log(uid, 'X6 Graph loaded from cache')
+    log(guid, 'X6 Graph loaded from cache')
   }
   lsrPayload.loadSteps = (rawSteps: X6Step[]): X6Step[] => {
     if (!enabled()) return rawSteps
     const { steps } = data.value!
     const finalSteps = isEmpty(steps) ? rawSteps : steps
-    log(uid, 'Bioflow Pipeline steps loaded from cache')
+    log(guid, 'Bioflow Pipeline steps loaded from cache')
     return finalSteps
   }
 
   const save = (on?: string) => {
     if (!enabled()) return
-    log(uid, `Saved on '${on}'`)
+    log(guid, `Saved on '${on}'`)
     const graph = payload.getGraphInst()
     const { cells } = graph.toJSON()
     data.value = {

@@ -10,8 +10,8 @@ import createX6GraphStore from './store/x6graph'
 const props = defineProps<{
   steps: X6Step[];
   modules: BModule[];
-  /** 每个 X6Editor 组件都需要分配一个唯一的 UID */
-  uid: string;
+  /** 每个 X6Editor 组件都需要分配一个唯一的 guid */
+  guid: string;
   controlOptions?: Partial<X6ControlOption>
 }>()
 
@@ -22,17 +22,17 @@ const eventEmitter = new EventEmitter()
 const getEventEmitter = () => eventEmitter
 provide("x6EventEmitter", eventEmitter)
 
-const useX6GraphStore = createX6GraphStore(`${props.uid}-x6graph`)
+const useX6GraphStore = createX6GraphStore(`${props.guid}-x6graph`)
 provide("useX6GraphStore", useX6GraphStore)
 const graphStore = useX6GraphStore()
 
-const useX6PipelineStore = createX6PipelineStore(`${props.uid}-x6pipeline`)
+const useX6PipelineStore = createX6PipelineStore(`${props.guid}-x6pipeline`)
 provide("useX6PipelineStore", useX6PipelineStore)
 const pipelineStore = useX6PipelineStore()
 
 const showStencil = ref(false)
 const init = ref<() => void>()
-const { data, save, clear } = useX6Cache(props.uid, {
+const { data, save, clear } = useX6Cache(props.guid, {
   getGraphInst: () => graphStore.graphInstRef,
   dumpSteps: () => pipelineStore.steps,
   onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
@@ -130,13 +130,13 @@ defineExpose({ getData, getValidatedData })
 </script>
 
 <template>
-  <div v-if="!controlOptions?.disableOperationContainer" :id="`${uid}-OperationContainer`" class="fixed right-0 z-100">
+  <div v-if="!controlOptions?.disableOperationContainer" :id="`${guid}-OperationContainer`" class="fixed right-0 z-100">
   </div>
   <div class="w-full" style="height: calc(100vh - 130px);">
     <template v-if="init">
-      <X6Board :uid="uid" :stencil="showStencil" :init="init" :persist="save" :disable-stencil="!enableStencil" />
+      <X6Board :guid="guid" :stencil="showStencil" :init="init" :persist="save" :disable-stencil="!enableStencil" />
     </template>
-    <Teleport :to="`#${uid}-OperationContainer`" defer>
+    <Teleport :to="`#${guid}-OperationContainer`" defer>
       <div class="fx-c sx-2 mr-2">
         <n-button v-if="enableStencil" @click="showStencil = !showStencil">
           {{ showStencil ? '隐藏' : '显示' }}节点库

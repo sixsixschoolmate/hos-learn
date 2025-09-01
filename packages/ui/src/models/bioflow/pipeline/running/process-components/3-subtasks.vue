@@ -34,7 +34,7 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" :steps="pipeline.steps" :modules="modules" :uid="`RunningSubtasks-${pipeline.uuid}`"
+    <X6Editor ref="inst" :steps="pipeline.steps" :modules="modules" :guid="`RunningSubtasks-${pipeline.uuid}`"
       :control-options="controlOptions" />
   </div>
 </template>

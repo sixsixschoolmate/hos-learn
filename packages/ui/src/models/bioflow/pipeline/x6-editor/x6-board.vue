@@ -9,7 +9,7 @@ import { getDetailCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 
 interface Props {
-  uid: string
+  guid: string
   /** 初始化画布的异步函数 */
   init: () => void
   /** 是否显示侧边拖拽库 */
@@ -19,13 +19,13 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { uid: UID } = props
+const { guid } = props
 const persist = debounce(props.persist, 300)
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
 const GC = inject('x6ControlOptions') as X6ControlOption
 
-const graphContainerId = `${UID}-GraphContainer` // 图形组件挂载点的ID
-const stencilContainerId = `${UID}-StencilContainer` // 拖拽库组件挂载点的ID
+const graphContainerId = `${guid}-GraphContainer` // 图形组件挂载点的ID
+const stencilContainerId = `${guid}-StencilContainer` // 拖拽库组件挂载点的ID
 
 const graphInstRef = shallowRef<X6Graph>()
 const useX6PipelineStore = inject("useX6PipelineStore") as UseX6PipelineStoreFn
