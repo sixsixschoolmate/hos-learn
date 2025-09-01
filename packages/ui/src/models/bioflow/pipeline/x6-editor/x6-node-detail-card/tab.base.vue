@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useNFormInstRef } from '@bios/utils/vue'
 import { USUAL_RULES } from '@bios/utils/form'
 import { StepRunningModeFormItems } from '../../step'
 
@@ -10,7 +11,7 @@ const stepEx = ref<X6Step>(props.step) // 强引用
 const moduleId = computed(() => props.step.module.id)
 
 // 表单验证
-const formInst = ref()
+const formInst = useNFormInstRef('formInst')
 const formRules = computed(() => ({
   name: USUAL_RULES.isaVariableStringV2('步骤名称'),
   $docker_image: {
@@ -24,7 +25,7 @@ const formRules = computed(() => ({
 }))
 
 const validate = async () => {
-  await formInst.value?.validate()
+  await formInst.value.validate()
   const data: Partial<X6Step> = pick(stepEx.value, [
     'name', 'description', 'is_merge',
     'running_mode', 'running_docker_container', 'running_docker_custom_image'

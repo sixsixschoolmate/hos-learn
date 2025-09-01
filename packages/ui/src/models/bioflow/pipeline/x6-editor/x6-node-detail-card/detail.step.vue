@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { flatten } from 'lodash'
-import { getInject } from '@bios/utils/vue'
+import { getInject, useInstRef } from '@bios/utils/vue'
 import BaseTab from './tab.base.vue'
 import ParamsTab from './tab.params.vue'
 import PortTab from './tab.port.vue'
@@ -22,9 +22,9 @@ const emit = defineEmits<{
 }>()
 
 const tabname = ref('base')
-const baseFormInst = useTemplateRef("baseFormInst")
-const paramFormInst = useTemplateRef("paramFormInst")
-const portInst = useTemplateRef("portInst")
+const baseFormInst = useInstRef("baseFormInst", BaseTab)
+const paramFormInst = useInstRef('paramFormInst', ParamsTab)
+const portInst = useInstRef("portInst", PortTab)
 const formInstList = [baseFormInst, paramFormInst, portInst]
 const submit = async () => {
   if (tabname.value === 'port') {

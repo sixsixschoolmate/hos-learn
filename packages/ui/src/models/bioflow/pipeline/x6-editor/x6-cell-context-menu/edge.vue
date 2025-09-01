@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useInstRef } from '@bios/utils/vue'
 import type { EventEmitter } from '@bios/utils/event'
 import type { EdgeEmitterPayload } from '../utils/event'
 import { unwrapX6Edge } from '../utils/x6-edge'
@@ -68,7 +69,7 @@ const MENU_LIST = [
 ]
 const menuQueryDict = Object.fromEntries(MENU_LIST.map(item => [item.key, item]))
 
-const rootElRef = useTemplateRef<HTMLElement>('root')
+const rootInst = useInstRef('rootInst', HTMLDivElement)
 const isModalShown = ref(false)
 
 const fullMenuKeys = ['remove', 'adapter']
@@ -78,7 +79,7 @@ const menuItems = computed(() =>
     ...menuQueryDict[key],
     handler: () => {
       menuQueryDict[key].handler()
-      rootElRef.value!.style.display = 'none'
+      rootInst.value.style.display = 'none'
     },
   }))
 )
@@ -94,7 +95,7 @@ const updateAdapterInfo = () => {
 
 // 打开边的右键菜单
 eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
-  if (!rootElRef.value) return
+  if (!rootInst.value) return
 
   payloadData.value = { ...payload }
   const { graph, event, edge } = payloadData.value
@@ -113,20 +114,20 @@ eventEmitter.on('xedge:open-context-menu', (payload: EdgeEmitterPayload) => {
     menuKeys.value = fullMenuKeys
   }
 
-  rootElRef.value.style.display = 'block'
-  rootElRef.value.style.left = `${event.clientX + 10}px`
-  rootElRef.value.style.top = `${event.clientY + 10}px`
+  rootInst.value.style.display = 'block'
+  rootInst.value.style.left = `${event.clientX + 10}px`
+  rootInst.value.style.top = `${event.clientY + 10}px`
 })
 
 // 关闭边的右键菜单
 eventEmitter.on('xedge:close-context-menu', () => {
-  if (!rootElRef.value) return
-  rootElRef.value.style.display = 'none'
+  if (!rootInst.value) return
+  rootInst.value.style.display = 'none'
 })
 </script>
 
 <template>
-  <div ref="root" class="fixed bg-white w-250px py-1 text-14px"
+  <div ref="rootInst" class="fixed bg-white w-250px py-1 text-14px"
     :style="{ border: '1px solid #dcdfe3', display: 'none', lineHeight: '30px' }">
     <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuItems" :key="index"
       @click="item.handler">
