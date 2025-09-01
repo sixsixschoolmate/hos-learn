@@ -23,13 +23,18 @@ export const getGraphSteps = (steps: BPipelineStep[], modules: BModule[]) => {
         // 不存在时为开始节点创建输出端口
         if (!res) StartStep!.module.outputs.push({ name: feed.source } as BModuleOutput)
         // 将依赖项添加到步骤的 dependencies 中
-        step.dependencies.push({
-          prev: StartStep,
-          outkey: { name: feed.source } as BModuleOutput,
-          inkey: feed.param,
-          adapter_type: 1,
-          adapter_code: '',
-        } as BPipelineStepDependency)
+        const index = step.dependencies.findIndex(
+          d => d.prev.name === StartStep!.name && d.outkey.name === feed.source && d.inkey.name === feed.param.name
+        )
+        if (index === -1) {
+          step.dependencies.push({
+            prev: StartStep,
+            outkey: { name: feed.source } as BModuleOutput,
+            inkey: feed.param,
+            adapter_type: 1,
+            adapter_code: '',
+          } as BPipelineStepDependency)
+        }
       })
     })
   }
