@@ -12,7 +12,7 @@ watch(emittedDataHash, () => emit('update:value', emittedData.value))
 
 <template>
   <div :style="{ height: `${height}px` }">
-    <template v-for="(_, index) in repeatDataList" :key="index">
+    <template v-for="(_, index) in repeatDataList" :key="`${emittedDataHash}-${index}`">
       <RepeatItemCard v-model:value="repeatDataList[index]" :volume-tree-options="volumeTreeOptions" />
     </template>
   </div>
