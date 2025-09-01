@@ -147,3 +147,27 @@ export const useDevMode = () => {
   const isDevMode = ref(params['dev'] === '1')
   return { isDevMode }
 }
+
+/** 提升 useTemplateRef 的类型推导 */
+export const useInstRef = <T extends abstract new (...args: any) => any>(key: string, VueComponent: T) => {
+  type D = InstanceType<typeof VueComponent>
+  const inst = useTemplateRef<D>(key)
+  return inst as Ref<D>
+}
+
+export const useNFormInstRef = (key: string) => {
+  type T = import('naive-ui').FormInst
+  const inst = useTemplateRef<T>(key)
+  return inst as Ref<T>
+}
+
+/** 提供一个额外的 set 方法修改 ref 的数据 */
+export const useSettableRef = <T>(getData: () => T) => {
+  const data = ref(getData())
+  return {
+    data,
+    setData: () => {
+      data.value = getData()
+    },
+  }
+}
