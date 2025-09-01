@@ -1,14 +1,6 @@
 <script setup lang="ts">
 import { X6Editor } from '../../x6-editor'
 
-interface Props {
-  value: { steps: BPipelineStep[] }
-  pipeline: BPipeline
-  modules: BModule[]
-}
-const props = defineProps<Props>()
-const emit = defineEmits<{ (e: 'update:value', v: { steps: BPipelineStep[] }): void }>()
-
 const controlOptions: Partial<X6ControlOption> = {
   disableLocalCache: true,
   disableStartNodeDetailOperations: true,
@@ -21,11 +13,23 @@ const controlOptions: Partial<X6ControlOption> = {
   disableAddEdge: true,
 }
 
+type ModelType = {
+}
+const props = defineProps<{
+  value: ModelType
+  steps: BPipelineStep[]
+  guid: string
+}>()
+const emit = defineEmits<{
+  (e: 'update:value', v: ModelType): void
+}>()
+watch(() => props.steps, v => console.log(v))
+
 const inst = ref()
 const validate = async () => {
-  const { steps } = await inst.value.getValidatedData()
+  // const { steps } = await inst.value.getValidatedData()
   const data = props.value
-  data.steps = steps
+  // data.steps = steps
   emit('update:value', data)
   return Promise.resolve(true)
 }
@@ -34,7 +38,6 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" :steps="pipeline.steps" :modules="modules" :guid="`RunningSubtasks-${pipeline.uuid}`"
-      :control-options="controlOptions" />
+    <X6Editor ref="inst" :steps="steps" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>

@@ -15,27 +15,35 @@ type ProcData = {
   feeds: FeedInfo[]
   files: FileRow[]
 }
-const procData = ref<ProcData>({
+const procData = shallowRef<ProcData>({
   steps: [],
   feeds: [],
   files: []
 })
-watch(procData, d => console.log('procData = ', d), { deep: true })
+// watch(procData, d => console.log('procData = ', d), { deep: true })
 
 const { options, confs } = useProcessData(PROCESS_COMPONENTS)
 const compProps: Ref<NRecord<any>> = computed(() => ({
+  // 步骤组件提供
+  // steps: BPipelineStep[] 完整的流程步骤配置
+  // feeds: FeedInfo[]      用户输入文件组配置
+  // files: FileRow[]       基于默认样本(#merge,#default)的文件列表
   [PROCESS_CODE.STEPS]: {
     pipeline: props.pipeline,
     modules: props.modules
   },
+  // 输入组件提供
+  // files: FileRow[]       经过用户处理的文件列表
   [PROCESS_CODE.INPUTS]: {
     feeds: procData.value.feeds,
     files: procData.value.files,
     volumeTreeOptions: props.volumeTreeOptions
   },
+  // 子任务组件提供
+  // subtasks: BSubtask[]   完整的子任务配置
   [PROCESS_CODE.SUBTASKS]: {
-    pipeline: props.pipeline,
-    modules: props.modules
+    steps: procData.value.steps.length === 0 ? props.pipeline.steps : procData.value.steps,
+    guid: `RunningSubtasks-${props.pipeline.id}`
   }
 }))
 
