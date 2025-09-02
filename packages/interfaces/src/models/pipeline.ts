@@ -43,6 +43,8 @@ declare global {
     // client only
     _is_start?: boolean
     running_docker_container_id: number
+    // for subtask step
+    $repeatName?: string
   }
 
   interface BPipelineComputingResource {

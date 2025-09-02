@@ -64,10 +64,8 @@ const createStore = (id: string) =>
       init,
       createStep,
       removeStep,
-      findStepByID: (id: number) => steps.value.find(step => step.id === id),
       findStepByUUID: (uuid: string) => steps.value.find(step => step.uuid === uuid),
       findStepIndexByUUID: (uuid: string) => steps.value.findIndex(step => step.uuid === uuid),
-      findStepByName: (name: string) => steps.value.find(step => step.name === name),
       getStencilData: () => getStencilData(modules.value),
       getGraphData: () => getGraphElementsFromSteps(steps.value),
     }

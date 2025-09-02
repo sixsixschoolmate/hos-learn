@@ -54,12 +54,14 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
   })
 
   // 将依赖项替换成引用
+  // dep: {prev:{name},outkey:{name},inkey:{name}}
   steps.forEach(step => {
     const module = moduleQd[step.module.id]
     const paramQd = Object.fromEntries(module.params.map(p => [p.name, p]))
     step.dependencies.forEach(dep => {
       dep.inkey = paramQd[dep.inkey.name]
       dep.prev = stepQd[dep.prev.name]
+      // if (dep.prev === undefined) console.log(step.name, dep, stepQd)
       dep.outkey = outputQds[dep.prev.module.id][dep.outkey.name]
     })
   })
@@ -72,7 +74,7 @@ const convertGraphStepsToGraphElements = (steps: X6Step[], sampleNames: string[]
   const nodes: X6NodeMeta[] = []
   const edges: X6EdgeMeta[] = []
   const nodeQdict: { [id: string]: X6NodeMeta } = {}
-  const stepQdict = Object.fromEntries(steps.map(x => [x.id, x]))
+  const stepQdict = Object.fromEntries(steps.map(x => [x.name, x]))
 
   const createNode = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]) => {
     const node = makeNodeMetadata(nodeId, step, module, ports)
@@ -131,7 +133,7 @@ const convertGraphStepsToGraphElements = (steps: X6Step[], sampleNames: string[]
   for (const step of steps) {
     // * 添加步骤间的依赖边
     step.dependencies.forEach(dep => {
-      const prevStep = stepQdict[dep.prev.id!]
+      const prevStep = stepQdict[dep.prev.name!]
       if (sampleNames.length === 0 || (prevStep.is_merge && step.is_merge)) {
         // 无样本或者 M->M 边
         createTaskEdge(dep, prevStep.name, step.name)
