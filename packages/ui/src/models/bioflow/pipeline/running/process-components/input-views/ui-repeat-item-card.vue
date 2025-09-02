@@ -6,8 +6,14 @@ import { useUiItemData, K_MERGE } from './utils'
 import type { FileRowGroup } from './typing'
 
 const store = useProcessStore()
-const props = defineProps<{ value: FileRowGroup }>()
-const emit = defineEmits<{ (e: 'update:value', value: FileRowGroup): void }>()
+const props = defineProps<{
+  value: FileRowGroup
+  removable?: boolean
+}>()
+const emit = defineEmits<{
+  (e: 'update:value', value: FileRowGroup): void
+  (e: 'remove'): void
+}>()
 
 /** 启用服务器数据卷路径选择功能 */
 const treeOptions = store.volumeTreeOptions
@@ -32,11 +38,16 @@ const isRemovable = (payload: any) => {
 
 <template>
   <n-card bordered embedded class="mb-4" content-style="padding: 8px;">
-    <div class="sx-2 mb-2">
-      <n-text>样本名称:</n-text>
-      <n-text v-if="repeat === K_MERGE">{{ repeat }}</n-text>
-      <BrEditableText v-else v-model:text="repeat" text-type="info" note="只能包含字母、数字和下划线，且不能以数字开头" title="修改样本名称"
-        :validate="validateRepeat" />
+    <div class="fx-b mb-2">
+      <div class="fx-l sx-2">
+        <n-text>样本名称:</n-text>
+        <n-text v-if="repeat === K_MERGE">{{ repeat }}</n-text>
+        <BrEditableText v-else v-model:text="repeat" text-type="info" note="只能包含字母、数字和下划线，且不能以数字开头" title="修改样本名称"
+          :validate="validateRepeat" />
+      </div>
+      <n-button text v-show="removable" @click="emit('remove')">
+        <i-iwwa-delete />
+      </n-button>
     </div>
     <n-table size="small" :bordered="false" :bottom-bordered="false">
       <thead>
