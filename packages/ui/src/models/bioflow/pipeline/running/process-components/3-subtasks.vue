@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { useInstRef } from '@bios/utils/vue'
 import { X6Editor } from '../../x6-editor'
-import { useProcessStore } from './store'
+import { useSubtaskGenerator } from './subtask-generator'
 
 const controlOptions: Partial<X6ControlOption> = {
   disableLocalCache: true,
@@ -14,11 +15,12 @@ const controlOptions: Partial<X6ControlOption> = {
   disableAddEdge: true,
 }
 
-const store = useProcessStore()
-const guid = computed(() => `RunningSubtaskGraph-${store.pipeline.id}`)
-const viewedSteps = computed(() => store.steps.length > 0 ? store.steps : store.pipeline.steps)
+const inst = useInstRef('inst', X6Editor)
+const { store, setData } = useSubtaskGenerator()
+const sampleStr = computed(() => store.repeatNames.join('-').replace('#', ''))
+const guid = computed(() => `RunningSubtaskGraph-${store.pipeline.id}-${sampleStr.value}`)
+watch([() => store.steps, () => store.feeds, () => store.files], setData, { immediate: true })
 
-const inst = ref()
 const validate = async () => {
   return Promise.resolve(true)
 }
@@ -27,6 +29,6 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" :steps="viewedSteps" :guid="guid" :control-options="controlOptions" />
+    <X6Editor ref="inst" :key="guid" :steps="store.taskSteps" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>

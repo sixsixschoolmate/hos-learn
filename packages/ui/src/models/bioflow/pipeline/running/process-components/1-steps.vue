@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { uniq } from 'lodash'
 import { useDevMode, useInstRef } from '@bios/utils/vue'
 import { hashObject } from '@bios/utils/exjs'
 import { X6Editor } from '../../x6-editor'
@@ -73,12 +72,12 @@ const validate = async () => {
   }
 
   // 第一次验证步骤1时直接赋值
-  if (store.files.length === 0) {
+  if (store.feeds.length === 0) {
     store.files = defaultFileRows
     store.feeds = feedConfs
+    store.steps = steps
   }
   else if (hash(feedConfs) !== hash(store.feeds)) {
-    const repeatNames = uniq(store.files.map(r => r.Repeat)).filter(k => k !== K_MERGE)
     const currMergeFeeds = feedConfs.filter(f => f.type === 'merge').map(f => f.name)
     const currRepeatFeeds = feedConfs.filter(f => f.type === 'repeat').map(f => f.name)
     const prevMergeFeeds = store.feeds.filter(f => f.type === 'merge').map(f => f.name)
@@ -95,11 +94,11 @@ const validate = async () => {
       // 遗留的repeat样本文件行
       ...store.files.filter(r => r.Repeat !== K_MERGE && !removedRepeatFeeds.includes(r.Feed)),
       // 新增的repeat样本文件行
-      ...newRepeatFeeds.map(feed => repeatNames.map(repeat => createFileRow(repeat, feed))).flat(),
+      ...newRepeatFeeds.map(feed => store.repeatNames.map(repeat => createFileRow(repeat, feed))).flat(),
     ]
     store.feeds = feedConfs
+    store.steps = steps
   }
-  store.steps = steps
   return Promise.resolve(true)
 }
 
