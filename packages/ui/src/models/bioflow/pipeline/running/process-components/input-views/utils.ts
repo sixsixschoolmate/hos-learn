@@ -1,4 +1,3 @@
-import { flatten } from 'lodash'
 import { computed, ref } from 'vue'
 import { computedRef } from '@bios/utils/vue'
 import { hashObject } from '@bios/utils/exjs'
@@ -84,17 +83,36 @@ export const useUiData = () => {
       })),
     }))
   }
-  const load = () => [loadMerge(), ...loadRepeatList()]
+  const load = () => {
+    const ms = loadMerge()
+    const rds: FileRowGroup[] = []
+    if (ms.data.length > 0) rds.push(ms)
+    rds.push(...loadRepeatList())
+    return rds
+  }
 
   const data = ref(load())
-  const emittedData = computed(() => flatten(data.value.map(rd => flatten(rd.data.map(fd => fd.rows)))))
+  const removable = computed(() => {
+    const least = store.feeds.find(f => f.type === 'merge') ? 2 : 1
+    return data.value.length > least
+  })
+  const remove = (index: number) => {
+    data.value = data.value.filter((_, i) => i !== index)
+  }
+
+  const emittedData = computed(() =>
+    data.value
+      .map(rd => rd.data.map(fd => fd.rows))
+      .flat()
+      .flat()
+  )
   const emittedDataHash = computed(() => hashObject(emittedData.value))
 
   const loadData = () => (data.value = load())
   watch(() => store.files, loadData)
   watch(emittedDataHash, () => (store.files = emittedData.value))
 
-  return { data, emittedDataHash }
+  return { data, emittedDataHash, removable, remove }
 }
 
 export const useCsvData = (sep: ComputedRef<string>) => {

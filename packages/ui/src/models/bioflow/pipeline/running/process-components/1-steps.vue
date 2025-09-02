@@ -72,7 +72,6 @@ const validate = async () => {
     return Promise.reject("步骤未就绪")
   }
 
-  console.log(hash(feedConfs) !== hash(store.feeds), store.feeds, feedConfs)
   // 第一次验证步骤1时直接赋值
   if (store.files.length === 0) {
     store.files = defaultFileRows
