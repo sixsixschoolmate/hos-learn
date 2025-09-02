@@ -134,7 +134,7 @@ const onSubmit = async () => {
       <StepRunningModeFormItems :value="formData" :module-id="module.id"
         :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(formData, data)" />
     </n-form>
-    <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.computing_resources" scene="module" />
+    <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.computing_resources" />
     <n-form-item label="输入文件" class="form-item">
       <template #label>
         <span>输入文件</span>

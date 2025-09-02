@@ -1,21 +1,11 @@
 <script setup lang="ts">
-import type { BrFileTreeSelectProps } from '@bios/ui-br'
 import { PROCESS_COMPONENTS } from './process-components'
-import { useProcessStore } from './process-components/store'
+import { useProcessStore, type ProcessProps } from './process-components/store'
 import { PROCESS_CODE, useProcessData } from './process'
 
-interface Props {
-  pipeline: BPipeline
-  modules: BModule[]
-  volumeTreeOptions?: BrFileTreeSelectProps
-}
-const props = defineProps<Props>()
 const store = useProcessStore()
-store.init({
-  pipeline: props.pipeline,
-  modules: props.modules,
-  volumeTreeOptions: props.volumeTreeOptions
-})
+const props = defineProps<ProcessProps>()
+store.init(props)
 
 /** 
  * 各个组件提供的数据:

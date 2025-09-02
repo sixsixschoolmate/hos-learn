@@ -4,12 +4,36 @@ import type { ShallowRef } from 'vue'
 import type { BrFileTreeSelectProps } from '@bios/ui-br'
 import { type FileRow, type FeedInfo, K_MERGE, K_REPEAT } from './input-views'
 
-type InitPayload = { pipeline: BPipeline; modules: BModule[]; volumeTreeOptions?: BrFileTreeSelectProps }
+export type SubmitData = {}
+
+export type SubmitMethod = (data: SubmitData) => Promise<BGraph>
+
+export interface ProcessProps {
+  pipeline: BPipeline
+  modules: BModule[]
+  volumeTreeOptions?: BrFileTreeSelectProps
+  submit: SubmitMethod
+}
+
+/**
+ * 各个组件提供的数据:
+ * 1. 流程图组件提供
+ *  - `files`: `FileRow[]`
+ *  - `feeds`: `FeedInfo[]`
+ *  - `pipeGraphSteps`: `BPipelineStep[]`
+ * 2. 输入组件提供
+ *  - `files`: `FileRow[]`
+ * 3. 任务图组件提供
+ *  - `taskGraphSteps`: `BPipelineStep[]`
+ *  - `subtaskSteps`: `BPipelineStep[]`
+ * 4. 资源组件提供的其他信息
+ */
 export const useProcessStore = defineStore('running-process', () => {
   const inited = ref(false)
   const pipeline = shallowRef<BPipeline>() as ShallowRef<BPipeline>
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
+  const submit = shallowRef<SubmitMethod>()
 
   const pipeGraphSteps = ref<BPipelineStep[]>([])
   const feeds = ref<FeedInfo[]>([])
@@ -22,10 +46,11 @@ export const useProcessStore = defineStore('running-process', () => {
     return names.length === 0 ? [K_REPEAT] : names
   })
 
-  const init = (payload: InitPayload) => {
-    pipeline.value = payload.pipeline
-    modules.value = payload.modules
-    volumeTreeOptions.value = payload.volumeTreeOptions
+  const init = (props: ProcessProps) => {
+    pipeline.value = props.pipeline
+    modules.value = props.modules
+    volumeTreeOptions.value = props.volumeTreeOptions
+    submit.value = props.submit
     pipeGraphSteps.value = [...pipeline.value.steps]
     inited.value = true
   }
