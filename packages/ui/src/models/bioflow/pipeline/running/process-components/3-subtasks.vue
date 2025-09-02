@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useInstRef } from '@bios/utils/vue'
 import { X6Editor } from '../../x6-editor'
-import { useSubtaskGenerator } from './subtask-generator'
+import { useSubtaskGenerator } from './subtask-graph'
 
 const controlOptions: Partial<X6ControlOption> = {
   disableLocalCache: true,
@@ -19,9 +19,35 @@ const inst = useInstRef('inst', X6Editor)
 const { store, setData } = useSubtaskGenerator()
 const sampleStr = computed(() => store.repeatNames.join('-').replace('#', ''))
 const guid = computed(() => `RunningSubtaskGraph-${store.pipeline.id}-${sampleStr.value}`)
-watch([() => store.steps, () => store.feeds, () => store.files], setData, { immediate: true })
+watch([() => store.pipeGraphSteps, () => store.feeds, () => store.files], setData, { immediate: true })
 
 const validate = async () => {
+  const { steps } = inst.value.getData()
+
+  type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
+  const errors: ErrorItem[] = []
+  steps.forEach(step => {
+    step.module.params.forEach(param => {
+      const addError = (message: string) => errors.push({ step, param, message })
+      if (param.is_input) { }
+      else if (param.is_output) { }
+      else {
+        const info = step.params.find(x => x.name === param.name)
+        if (param.required) {
+          const adderr = () => addError(`${step.name}.${param.name} 是必须参数, 但是没有指定有效的参数值`)
+          if (info === undefined) adderr()
+          else if (param.type === 'str' && isEmpty(info.value)) adderr()
+          else if (param.type.endsWith('list') && info.value.length === 0) adderr()
+        }
+      }
+    })
+  })
+
+  if (errors.length > 0) {
+    return Promise.reject("步骤未就绪")
+  }
+
+  store.subtaskSteps = steps
   return Promise.resolve(true)
 }
 defineExpose({ validate })
@@ -29,6 +55,6 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" :key="guid" :steps="store.taskSteps" :guid="guid" :control-options="controlOptions" />
+    <X6Editor ref="inst" :key="guid" :steps="store.taskGraphSteps" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>

@@ -11,7 +11,7 @@ export const useSubtaskGenerator = () => {
   const store = useProcessStore()
 
   const setData = () => {
-    store.taskSteps = generateSubtaskSteps(store)
+    store.taskGraphSteps = generateSubtaskSteps(store)
   }
   return { store, setData }
 }
@@ -46,11 +46,9 @@ const cloneStep = (rawStep: BPipelineStep, repeat: string): BPipelineStep => {
 }
 
 const generateSubtaskSteps = (store: StoreType): BPipelineStep[] => {
-  console.log('Generating subtasks...')
-
   // 先产生所有的任务步骤
   const taskSteps: BPipelineStep[] = []
-  store.steps.forEach(rawStep => {
+  store.pipeGraphSteps.forEach(rawStep => {
     if (rawStep.is_merge) {
       taskSteps.push(cloneStep(rawStep, K_MERGE))
     } else {
@@ -63,7 +61,7 @@ const generateSubtaskSteps = (store: StoreType): BPipelineStep[] => {
   })
 
   // 再修改步骤的依赖
-  const pipeStepDict = Object.fromEntries(store.steps.map(step => [step.name, step]))
+  const pipeStepDict = Object.fromEntries(store.pipeGraphSteps.map(step => [step.name, step]))
   taskSteps.forEach(step => {
     if (step.is_merge) {
       const deps2d = step.dependencies.map(dep => {

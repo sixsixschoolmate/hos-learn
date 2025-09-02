@@ -75,7 +75,7 @@ const validate = async () => {
   if (store.feeds.length === 0) {
     store.files = defaultFileRows
     store.feeds = feedConfs
-    store.steps = steps
+    store.pipeGraphSteps = steps
   }
   else if (hash(feedConfs) !== hash(store.feeds)) {
     const currMergeFeeds = feedConfs.filter(f => f.type === 'merge').map(f => f.name)
@@ -97,7 +97,7 @@ const validate = async () => {
       ...newRepeatFeeds.map(feed => store.repeatNames.map(repeat => createFileRow(repeat, feed))).flat(),
     ]
     store.feeds = feedConfs
-    store.steps = steps
+    store.pipeGraphSteps = steps
   }
   return Promise.resolve(true)
 }

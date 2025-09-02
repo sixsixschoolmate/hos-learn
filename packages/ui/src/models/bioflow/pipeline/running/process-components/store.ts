@@ -11,10 +11,12 @@ export const useProcessStore = defineStore('running-process', () => {
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
 
-  const steps = ref<BPipelineStep[]>([])
+  const pipeGraphSteps = ref<BPipelineStep[]>([])
   const feeds = ref<FeedInfo[]>([])
   const files = ref<FileRow[]>([])
-  const taskSteps = ref<BPipelineStep[]>([])
+  const taskGraphSteps = ref<BPipelineStep[]>([])
+  const subtaskSteps = ref<BPipelineStep[]>([])
+
   const repeatNames = computed(() => {
     const names = uniq(files.value.map(r => r.Repeat)).filter(k => k !== K_MERGE)
     return names.length === 0 ? [K_REPEAT] : names
@@ -24,22 +26,34 @@ export const useProcessStore = defineStore('running-process', () => {
     pipeline.value = payload.pipeline
     modules.value = payload.modules
     volumeTreeOptions.value = payload.volumeTreeOptions
-    steps.value = [...pipeline.value.steps]
+    pipeGraphSteps.value = [...pipeline.value.steps]
     inited.value = true
   }
 
   return {
-    // init
+    //== 数据初始化 ==//
+    /** 本次运行的模板流程 */
     pipeline,
+    /** 当前用户可用的模块列表 */
     modules,
+    /** 当前用户可用的数据卷的文件树配置 */
     volumeTreeOptions,
+    /** 是否已初始化 */
     inited,
     init,
-    // process data
-    steps,
+
+    //== 运行步骤相关 ==//
+    /** 用户输入文件组元信息 */
     feeds,
+    /** 用户输入文件列表 */
     files,
+    /** 包括 #default 在内的样本名称列表 */
     repeatNames,
-    taskSteps,
+    /** 用于初始化流程图的步骤列表 */
+    pipeGraphSteps,
+    /** 用于初始化任务图的步骤列表 */
+    taskGraphSteps,
+    /** 用于初始化子任务的步骤列表 */
+    subtaskSteps,
   }
 })
