@@ -9,6 +9,8 @@ const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 
 const { formInst, formData, formRules, coreStep, memStep, diskStep } = useForm<ValueType>(props)
 watch(formData, fd => { emit('update:value', filterOnScene('subtask', fd)) }, { deep: true, immediate: true })
+
+defineExpose({ getResources: () => filterOnScene('subtask', formData.value) })
 </script>
 
 <template>

@@ -12,7 +12,6 @@ export interface ProcessProps {
   pipeline: BPipeline
   modules: BModule[]
   volumeTreeOptions?: BrFileTreeSelectProps
-  submit: SubmitMethod
 }
 
 /**
@@ -33,7 +32,6 @@ export const useProcessStore = defineStore('running-process', () => {
   const pipeline = shallowRef<BPipeline>() as ShallowRef<BPipeline>
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
-  const submit = shallowRef<SubmitMethod>()
 
   const pipeGraphSteps = ref<BPipelineStep[]>([])
   const feeds = ref<FeedInfo[]>([])
@@ -50,7 +48,6 @@ export const useProcessStore = defineStore('running-process', () => {
     pipeline.value = props.pipeline
     modules.value = props.modules
     volumeTreeOptions.value = props.volumeTreeOptions
-    submit.value = props.submit
     pipeGraphSteps.value = [...pipeline.value.steps]
     inited.value = true
   }

@@ -15,10 +15,12 @@ const { data } = useBlockedRetrieveEx({
     treeOptions: () => complexApi.getAvailableVolumeTreeOptions()
   },
 })
-const submit = (data: any) => pipelineApi.run(data.pipeline.id, data)
+const onSubmit = (data: any) => {
+  console.log("submit", data)
+}
 </script>
 
 <template>
   <PipelineRunningProcess v-if="data" :pipeline="data.pipeline" :modules="data.modules"
-    :volume-tree-options="data.treeOptions" :submit="submit" />
+    :volume-tree-options="data.treeOptions" @submit="onSubmit" />
 </template>

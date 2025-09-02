@@ -4,9 +4,13 @@ import { useStorage } from '@vueuse/core'
 import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
 import { useInstRef, useNFormInstRef } from '@bios/utils/vue'
 import { getNowTimestampString } from '@bios/utils/date'
+import { viewJSONDataInNewTab } from '@bios/utils'
 import { GraphSchedulerForm } from '../../../server'
 import { DevOptionCard, type DevOptionData } from '../../../chore'
 import { useProcessStore } from './store'
+
+const emit = defineEmits<{ (e: 'submit', data: any): void }>()
+defineExpose({ validate: () => Promise.resolve(true) })
 
 const store = useProcessStore()
 const isDevMode = useStorage('bios-pipeline-running-enabled-dev-mode', false)
@@ -29,12 +33,36 @@ const fromRules: FormRules = {}
 const baseInst = useNFormInstRef('baseInst')
 const schedulerInst = useInstRef('schedulerInst', GraphSchedulerForm)
 
-const onSubmit = async () => { }
+const onSubmit = async () => {
+  let fd: Partial<typeof formData.value> = { ...formData.value }
 
-const validate = async () => {
-  return Promise.resolve(true)
+  // 验证请求参数
+  let hasError = false
+  try { await baseInst.value?.validate(); }
+  catch (_) { hasError = true; }
+  if (hasError) return
+
+  // 请求参数转换
+  const reqdata = {
+    name: fd.name!,
+    resources: schedulerInst.value.getResources(),
+    dev_enabled: isDevMode.value,
+    dev_options: fd.dev_options
+  }
+
+  // 检查调试选项
+  if (reqdata.dev_enabled) {
+    formData.value.name = getNewName()// 调试模式下提交任务总是刷新任务名称
+    const qd = reqdata.dev_options!
+    if (qd.print_only) {
+      viewJSONDataInNewTab(reqdata)
+      return
+    }
+  } else {
+    delete reqdata.dev_options
+  }
+  emit('submit', reqdata)
 }
-defineExpose({ validate })
 </script>
 
 <template>

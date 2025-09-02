@@ -12,6 +12,8 @@ const { formInst, formData, formRules, isSlurm, coreStep } = useForm<ValueType>(
 const showSchedulerDetail = useStorage('bios-show-scheduler-detail', false)
 
 watch(formData, fd => { emit('update:value', filterOnScene('graph', fd)) }, { deep: true, immediate: true })
+
+defineExpose({ getResources: () => filterOnScene('graph', formData.value) })
 </script>
 
 <template>

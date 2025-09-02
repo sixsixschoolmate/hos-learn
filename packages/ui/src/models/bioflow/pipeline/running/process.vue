@@ -5,6 +5,7 @@ import { PROCESS_CODE, useProcessData } from './process'
 
 const store = useProcessStore()
 const props = defineProps<ProcessProps>()
+const emit = defineEmits<{ (e: 'submit', data: any): void }>()
 store.init(props)
 
 /** 
@@ -62,7 +63,8 @@ const styles: StyleDataSet = {
     <div v-if="store.inited" :style="styles.componentContainer">
       <template v-for="conf in confs" :key="conf.code">
         <component v-if="activatedCodes.has(currentStepCode)" v-show="conf.isActive(currentStepCode)"
-          :is="conf.component" :ref="conf.setInst" class="w-full h-full" />
+          :is="conf.component" :ref="conf.setInst" class="w-full h-full"
+          @submit="(data: any) => emit('submit', data)" />
       </template>
     </div>
   </div>
