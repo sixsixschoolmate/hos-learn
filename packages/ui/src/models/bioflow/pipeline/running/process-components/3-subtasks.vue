@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { X6Editor } from '../../x6-editor'
+import { useProcessStore } from './store'
 
 const controlOptions: Partial<X6ControlOption> = {
   disableLocalCache: true,
@@ -13,24 +14,12 @@ const controlOptions: Partial<X6ControlOption> = {
   disableAddEdge: true,
 }
 
-type ModelType = {
-}
-const props = defineProps<{
-  value: ModelType
-  guid: string
-  steps: BPipelineStep[]
-}>()
-const emit = defineEmits<{
-  (e: 'update:value', v: ModelType): void
-}>()
-watch(() => props.steps, v => console.log(v))
+const store = useProcessStore()
+const guid = computed(() => `RunningSubtaskGraph-${store.pipeline.id}`)
+const viewedSteps = computed(() => store.steps.length > 0 ? store.steps : store.pipeline.steps)
 
 const inst = ref()
 const validate = async () => {
-  // const { steps } = await inst.value.getValidatedData()
-  const data = props.value
-  // data.steps = steps
-  emit('update:value', data)
   return Promise.resolve(true)
 }
 defineExpose({ validate })
@@ -38,6 +27,6 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <X6Editor ref="inst" :steps="steps" :guid="guid" :control-options="controlOptions" />
+    <X6Editor ref="inst" :steps="viewedSteps" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>

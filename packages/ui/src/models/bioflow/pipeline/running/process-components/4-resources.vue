@@ -1,6 +1,8 @@
 <script setup lang="ts">
-interface Props { }
-const props = defineProps<Props>()
+import { useProcessStore } from './store'
+
+const store = useProcessStore()
+const props = defineProps<{}>()
 
 const validate = async () => {
   return Promise.resolve(true)

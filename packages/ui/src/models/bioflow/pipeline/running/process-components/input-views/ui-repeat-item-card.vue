@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { BrEditableText, BrModalableFileSelect } from '@bios/ui-br'
 import { isValidJsVariableName } from '@bios/utils/form'
+import { useProcessStore } from '../store'
 import { useUiItemData, K_MERGE } from './utils'
-import type { FileRowGroup, BrFileTreeSelectProps } from './typing'
+import type { FileRowGroup } from './typing'
 
-const props = defineProps<{
-  value: FileRowGroup;
-  /** 启用服务器数据卷路径选择功能 */
-  volumeTreeOptions?: BrFileTreeSelectProps
-}>()
+const store = useProcessStore()
+const props = defineProps<{ value: FileRowGroup }>()
 const emit = defineEmits<{ (e: 'update:value', value: FileRowGroup): void }>()
+
+/** 启用服务器数据卷路径选择功能 */
+const treeOptions = store.volumeTreeOptions
 
 const { data, emittedData, emittedDataHash, loadData, repeat, feeds } = useUiItemData(props)
 watch(() => props.value, loadData, { deep: true })
@@ -49,8 +50,8 @@ const isRemovable = (payload: any) => {
           <td>{{ feed }}</td>
           <td>
             <!-- 手动更新数据确保文件列表至少包含一个文件项 -->
-            <BrModalableFileSelect v-model:value="data[feed]" multiple inputable :selectable="!!volumeTreeOptions"
-              :tree-options="volumeTreeOptions" :removable="isRemovable" />
+            <BrModalableFileSelect v-model:value="data[feed]" multiple inputable :selectable="!!treeOptions"
+              :tree-options="treeOptions" :removable="isRemovable" />
           </td>
         </tr>
       </tbody>

@@ -1,27 +1,20 @@
 <script setup lang="ts">
+import { uniq } from 'lodash'
 import { useDevMode, useInstRef } from '@bios/utils/vue'
+import { hashObject } from '@bios/utils/exjs'
 import { X6Editor } from '../../x6-editor'
-import { K_MERGE, K_REPEAT, K_PLACEHOLDER, type FileRow, type FeedInfo } from './input-views'
+import { createFileRow, K_MERGE, K_REPEAT, type FileRow, type FeedInfo } from './input-views'
+import { useProcessStore } from './store'
 
-type VT = {
-  steps: BPipelineStep[]
-  feeds: FeedInfo[]
-  files: FileRow[]
-  // feedInfoData: X6FeedInfoData
-}
-const props = defineProps<{
-  value: VT
-  guid: string
-  steps: BPipelineStep[]
-  modules: BModule[]
-}>()
-const emit = defineEmits<{
-  (e: 'update:value', v: VT): void
-}>()
+type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
+const sort = (data: FeedInfo[]) => data.sort((a, b) => a.name.localeCompare(b.name))
+const hash = (data: FeedInfo[]) => hashObject(sort(data))
+
+const store = useProcessStore()
+const guid = computed(() => `RunningStepGraph-${store.pipeline.id}`)
 
 const inst = useInstRef('inst', X6Editor)
 const { isDevMode } = useDevMode()
-type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
 const validationErrors = shallowRef<ErrorItem[]>([])
 const validate = async () => {
   const { steps, feedInfoData } = inst.value.getData()
@@ -68,23 +61,46 @@ const validate = async () => {
   const defaultFileRows: FileRow[] = []
   Object.keys(feedInfoData.merge).forEach(feed => {
     feedConfs.push({ name: feed, type: 'merge' })
-    defaultFileRows.push({ Repeat: K_MERGE, Feed: feed, FilePath: K_PLACEHOLDER })
+    defaultFileRows.push(createFileRow(K_MERGE, feed))
   })
   Object.keys(feedInfoData.repeat).forEach(feed => {
     feedConfs.push({ name: feed, type: 'repeat' })
-    defaultFileRows.push({ Repeat: K_REPEAT, Feed: feed, FilePath: K_PLACEHOLDER })
+    defaultFileRows.push(createFileRow(K_REPEAT, feed))
   })
 
   if (validationErrors.value.length > 0) {
-    // validationErrors.value.forEach(d => console.log(d.message, d))
     return Promise.reject("步骤未就绪")
   }
 
-  const data = props.value
-  data.steps = steps
-  data.feeds = feedConfs
-  data.files = defaultFileRows
-  emit('update:value', data)
+  console.log(hash(feedConfs) !== hash(store.feeds), store.feeds, feedConfs)
+  // 第一次验证步骤1时直接赋值
+  if (store.files.length === 0) {
+    store.files = defaultFileRows
+    store.feeds = feedConfs
+  }
+  else if (hash(feedConfs) !== hash(store.feeds)) {
+    const repeatNames = uniq(store.files.map(r => r.Repeat)).filter(k => k !== K_MERGE)
+    const currMergeFeeds = feedConfs.filter(f => f.type === 'merge').map(f => f.name)
+    const currRepeatFeeds = feedConfs.filter(f => f.type === 'repeat').map(f => f.name)
+    const prevMergeFeeds = store.feeds.filter(f => f.type === 'merge').map(f => f.name)
+    const prevRepeatFeeds = store.feeds.filter(f => f.type === 'repeat').map(f => f.name)
+    const newMergeFeeds = currMergeFeeds.filter(f => !prevMergeFeeds.includes(f))
+    const newRepeatFeeds = currRepeatFeeds.filter(f => !prevRepeatFeeds.includes(f))
+    const removedMergeFeeds = prevMergeFeeds.filter(f => !currMergeFeeds.includes(f))
+    const removedRepeatFeeds = prevRepeatFeeds.filter(f => !currRepeatFeeds.includes(f))
+    store.files = [
+      // 遗留的merge样本文件行
+      ...store.files.filter(r => r.Repeat === K_MERGE && !removedMergeFeeds.includes(r.Feed)),
+      // 新增的merge样本文件行
+      ...newMergeFeeds.map(feed => createFileRow(K_MERGE, feed)),
+      // 遗留的repeat样本文件行
+      ...store.files.filter(r => r.Repeat !== K_MERGE && !removedRepeatFeeds.includes(r.Feed)),
+      // 新增的repeat样本文件行
+      ...newRepeatFeeds.map(feed => repeatNames.map(repeat => createFileRow(repeat, feed))).flat(),
+    ]
+    store.feeds = feedConfs
+  }
+  store.steps = steps
   return Promise.resolve(true)
 }
 
@@ -104,6 +120,6 @@ defineExpose({ validate })
         </template>
       </n-card>
     </div>
-    <X6Editor ref="inst" :steps="steps" :modules="modules" :guid="guid" />
+    <X6Editor ref="inst" :steps="store.pipeline.steps" :modules="store.modules" :guid="guid" />
   </div>
 </template>

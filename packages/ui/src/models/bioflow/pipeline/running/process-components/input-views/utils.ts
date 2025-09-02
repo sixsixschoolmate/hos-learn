@@ -1,21 +1,19 @@
 import { flatten } from 'lodash'
 import { computed, ref } from 'vue'
 import { computedRef } from '@bios/utils/vue'
+import { hashObject } from '@bios/utils/exjs'
 import type { FileRow, FileRowGroup } from './typing'
+import { useProcessStore } from '../store'
 
 export const K_MERGE = '#merge'
 export const K_REPEAT = '#default'
 export const K_PLACEHOLDER = '________'
 
-export const hashObject = <T extends Object>(data: T) => {
-  const str = JSON.stringify(data)
-  let hash = 5381
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) + hash + str.charCodeAt(i)
-    hash = hash & 0xffffffff
-  }
-  return Math.abs(hash).toString(16)
-}
+export const createFileRow = (repeat: string, feed: string) => ({
+  Repeat: repeat,
+  Feed: feed,
+  FilePath: K_PLACEHOLDER,
+})
 
 export const useUiItemData = (props: { value: FileRowGroup }) => {
   const repeat = computedRef(() => props.value.repeat)
@@ -48,9 +46,11 @@ export const useUiItemData = (props: { value: FileRowGroup }) => {
   }
 }
 
-export const useUiData = (props: { value: FileRow[] }) => {
+export const useUiData = () => {
+  const store = useProcessStore()
+
   const loadMerge = (): FileRowGroup => {
-    const rows = props.value.filter(f => f.Repeat === K_MERGE)
+    const rows = store.files.filter(f => f.Repeat === K_MERGE)
     const feeds: string[] = []
     const rowData: { [feed: string]: FileRow[] } = {}
     for (const row of rows) {
@@ -64,7 +64,7 @@ export const useUiData = (props: { value: FileRow[] }) => {
     }
   }
   const loadRepeatList = (): FileRowGroup[] => {
-    const rows = props.value.filter(f => f.Repeat !== K_MERGE)
+    const rows = store.files.filter(f => f.Repeat !== K_MERGE)
     const repeats: string[] = []
     const feeds: { [repeat: string]: string[] } = {}
     const rowData: { [repeat: string]: { [feed: string]: FileRow[] } } = {}
@@ -89,20 +89,19 @@ export const useUiData = (props: { value: FileRow[] }) => {
   const data = ref(load())
   const emittedData = computed(() => flatten(data.value.map(rd => flatten(rd.data.map(fd => fd.rows)))))
   const emittedDataHash = computed(() => hashObject(emittedData.value))
-  return {
-    data,
-    emittedData,
-    emittedDataHash,
-    loadData: () => {
-      data.value = load()
-    },
-  }
+
+  const loadData = () => (data.value = load())
+  watch(() => store.files, loadData)
+  watch(emittedDataHash, () => (store.files = emittedData.value))
+
+  return { data, emittedDataHash }
 }
 
-export const useCsvData = (props: { value: FileRow[]; tsv?: boolean }) => {
-  const sep = computed(() => (props.tsv ? '\t' : ','))
+export const useCsvData = (sep: ComputedRef<string>) => {
+  const store = useProcessStore()
+
   const KEYS = ['Repeat', 'Feed', 'FilePath'] as (keyof FileRow)[]
-  const load = () => [KEYS.join(sep.value), ...props.value.map(r => KEYS.map(k => r[k]).join(sep.value)), ''].join('\n')
+  const load = () => [KEYS.join(sep.value), ...store.files.map(r => KEYS.map(k => r[k]).join(sep.value)), ''].join('\n')
   const data = ref(load())
   const emittedData = computed(() => {
     const arr = data.value.trim().split('\n')
@@ -114,28 +113,26 @@ export const useCsvData = (props: { value: FileRow[]; tsv?: boolean }) => {
     })
     return rows
   })
-  const loadData = () => {
-    data.value = load()
-  }
-  watch(sep, loadData)
-  return {
-    data,
-    emittedData,
-    emittedDataHash: data,
-    loadData,
-  }
+  const emittedDataHash = data
+
+  const loadData = () => (data.value = load())
+  watch([sep, () => store.files], loadData)
+  watch(emittedDataHash, () => (store.files = emittedData.value))
+
+  return { data }
 }
 
-export const useJsonData = (props: { value: FileRow[] }) => {
-  const load = () => JSON.stringify(props.value, null, 2)
+export const useJsonData = () => {
+  const store = useProcessStore()
+
+  const load = () => JSON.stringify(store.files, null, 2)
   const data = ref(load())
   const emittedData = computed(() => JSON.parse(data.value))
-  return {
-    data,
-    emittedData,
-    emittedDataHash: data,
-    loadData: () => {
-      data.value = load()
-    },
-  }
+  const emittedDataHash = data
+
+  const loadData = () => (data.value = load())
+  watch(() => store.files, loadData)
+  watch(emittedDataHash, () => (store.files = emittedData.value))
+
+  return { data }
 }
