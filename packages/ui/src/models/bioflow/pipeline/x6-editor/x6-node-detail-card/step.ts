@@ -32,14 +32,17 @@ const defineStoreFactory = (rawStep: X6Step) => {
       } as Partial<X6Step>
     }
 
-    /** 重置所有表单数据为初始值 */
-    const reset = () => {
+    // 用于强制重新渲染 NTabs 节点
+    const { data: key, setData: updateKey } = useSettableRef(() => Date.now().toString())
+
+    const reRender = () => {
       setBaseData()
       setParamData()
       setResourceData()
+      updateKey()
     }
 
-    return { step, baseData, paramData, resourceData, getUpdatedStepPartialData, reset }
+    return { step, baseData, paramData, resourceData, getUpdatedStepPartialData, reRender, key }
   })
 }
 

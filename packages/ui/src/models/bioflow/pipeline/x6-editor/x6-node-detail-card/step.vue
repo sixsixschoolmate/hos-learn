@@ -39,12 +39,12 @@ const submit = async () => {
   }
 }
 
-defineExpose({ reset: () => store.reset() })
+defineExpose({ reRender: () => store.reRender() })
 </script>
 
 <template>
   <n-card title="详情" class="min-h-[calc(100vh-100px)]" closable @close="emit('close')">
-    <n-tabs v-model:value="tabname" default-value="base">
+    <n-tabs :key="store.key" v-model:value="tabname" default-value="base">
       <n-tab-pane name="base" tab="基本信息" display-directive="show">
         <BaseTab ref="baseInst" />
       </n-tab-pane>

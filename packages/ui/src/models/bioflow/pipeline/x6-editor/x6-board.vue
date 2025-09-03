@@ -211,7 +211,7 @@ eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
   if (!step) throw new Error('Step not found')
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
-  if (!step._is_start) nextTick(() => detailCardInst.value?.reset())
+  if (!step._is_start) nextTick(() => detailCardInst.value?.reRender())
 })
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
