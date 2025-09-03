@@ -18,15 +18,19 @@ const controlOptions: Partial<X6ControlOption> = {
 const inst = useInstRef('inst', X6Editor)
 const { store, setData } = useSubtaskGenerator()
 const { data: guid, setData: updateGuid } = useSettableRef(() => `RunningSubtaskGraph-${Date.now()}`)
-watch([
-  () => store.pipeGraphSteps,
-  () => store.feeds,
-  () => store.files
-], () => {
-  console.log(`Update running subtask graph with GUID '${guid.value}'`)
-  updateGuid()
+
+// 用奇怪的方式修复了第三步打开步骤详情时任务图偶尔刷新的问题
+const update = () => {
+  console.log('Update subtask graph')
   setData()
-}, { immediate: true, deep: true })
+  updateGuid()
+}
+watch(() => store.files, update, { deep: true })
+watch(() => store.pipeGraphSteps, (na, oa) => {
+  const nsize = JSON.stringify(na ?? "").length
+  const osize = JSON.stringify(oa ?? "").length
+  if (nsize !== osize) update()
+}, { immediate: true })
 
 const validate = async () => {
   const { steps } = inst.value.getData()

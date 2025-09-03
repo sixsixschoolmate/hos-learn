@@ -19,8 +19,8 @@ const onUpdateCurrentStepCode = async (code: number) => {
     currentStepCode.value = 1
     return
   }
-  // 进入第 N 步时激活并验证所有前 N 个组件
-  for (let i = 1; i <= code; i++) {
+  // 进入第 N 步时激活并验证所有前 N-1 个组件
+  for (let i = 1; i < code; i++) {
     activatedCodes.value.add(i)
     await nextTick()
     try { await confs[i].validate() }
@@ -30,6 +30,7 @@ const onUpdateCurrentStepCode = async (code: number) => {
       return
     }
   }
+  activatedCodes.value.add(code)
   currentStepCode.value = code
 }
 

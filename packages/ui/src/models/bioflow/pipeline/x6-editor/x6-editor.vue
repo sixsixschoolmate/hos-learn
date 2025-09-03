@@ -124,6 +124,7 @@ const getData = () => {
   }
 }
 
+const redraw = () => graphStore.redraw()
 const getValidatedData = async () => {
   save("validated")
   // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
@@ -138,7 +139,7 @@ const getValidatedData = async () => {
   })
   return { steps }
 }
-defineExpose({ getData, getValidatedData })
+defineExpose({ redraw, getData, getValidatedData })
 </script>
 
 <template>
