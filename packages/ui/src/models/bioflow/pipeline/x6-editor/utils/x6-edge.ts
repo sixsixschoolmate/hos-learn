@@ -42,3 +42,25 @@ export const setEdgeLine = (edge: X6Edge, mode: keyof typeof theme.edge) => {
 export const isSameEdge = (x: any, y: any) => {
   return x.source.cell === y.source.cell && x.source.port === y.source.port && x.target.cell === y.target.cell && x.target.port === y.target.port
 }
+
+/** 如果边的 adapter_code 不为空，则在箭头上添加标记 */
+export const setAdapterMark = (edge: X6Edge, enabled: boolean) => {
+  const circle = {
+    position: 0.95,
+    markup: [
+      {
+        tagName: 'circle',
+        selector: 'dot',
+        attrs: {
+          r: 3, // 半径
+          fill: '#FFD600', // 颜色
+          stroke: '#fff',
+          'stroke-width': 1,
+          cx: 0,
+          cy: 0,
+        },
+      },
+    ],
+  }
+  edge.setLabels(enabled ? [circle] : [])
+}

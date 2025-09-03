@@ -3,7 +3,7 @@ import { useInstRef } from '@bios/utils/vue'
 import type { EventEmitter } from '@bios/utils/event'
 
 import { theme } from './utils/theme'
-import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
+import { unwrapX6Edge, isSameEdge, setAdapterMark } from './utils/x6-edge'
 import { cleanInvalidEdges, useEdgeUtil, useNodeUtil } from './utils/x6-graph'
 import { createStartPortMeta, addChildToNode } from './utils/x6-node'
 import { DetailStartCard, DetailStepCard } from './x6-node-detail-card'
@@ -90,7 +90,7 @@ onMounted(async () => {
     edgeUtil.activate.do(graph, edge)
   })
 
-  // 新增边: 点击起始桩开始拖拽时触发 edge:added, 连接到终点桩后触发 edge:connected
+  // 新增边: 点击起始桩开始拖拽时触发 edge:added, 连接到终点桩后触发 edge:connected 
   graph.on('edge:connected', ({ isNew, edge }) => {
     if (!isNew) return
     // 检测是否是重复的边: 新建重复边时手动移除重复的边，此时不应该向父组件发出 edge:removed
@@ -216,14 +216,17 @@ eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
   if (!step) return
-  const dep = payload.dependency as BPipelineStepDependency
+  let dep = payload.dependency as BPipelineStepDependency
   const dependency = step.dependencies.find(d => d.prev.uuid === dep.prev.uuid && d.outkey.uuid === dep.outkey.uuid && d.inkey.uuid === dep.inkey.uuid)
   if (dependency) {
     dependency.adapter_type = dep.adapter_type
     dependency.adapter_code = dep.adapter_code
+    dep = dependency
   } else {
     step.dependencies.push(dep)
   }
+  // 存在有效的 adapter code
+  setAdapterMark(payload.edge, dep.adapter_code.length > 0)
 })
 
 watch(detailStepShown, () => {

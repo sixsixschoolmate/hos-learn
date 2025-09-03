@@ -5,7 +5,7 @@ export const theme = {
   edge: {
     default: { stroke: 'gray', strokeWidth: 1 },
     disabled: { stroke: 'red', strokeWidth: 1 },
-    clicked_active: { stroke: 'black', strokeWidth: 3 },
+    clicked_active: { stroke: 'black', strokeWidth: 2 },
     clicked_weak: { stroke: 'lightgray', strokeWidth: 1 },
   },
   stencil: {

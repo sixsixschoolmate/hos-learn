@@ -45,7 +45,7 @@ const isModalShown = ref(false)
 
 const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuList([
   {
-    label: '编辑路径映射代码',
+    label: '编辑路径映射规则',
     icon: ILink,
     hideForStartNode: true, // 对开始节点不可见
     handler: () => { isModalShown.value = true },
@@ -115,7 +115,7 @@ eventEmitter.on('xedge:close-context-menu', () => {
     </div>
   </div>
   <n-modal v-if="edgeInfo" class="w-600px" v-model:show="isModalShown">
-    <n-card title="修改输出→输入路径映射" style="width: calc(100vw - 200px);" closable @close="isModalShown = false">
+    <n-card title="编辑路径映射规则" style="width: calc(100vw - 200px);" closable @close="isModalShown = false">
       <div class="sy-2">
         <template v-for="vd in edgeViewData">
           <div class="fx-l items-start sx-2">
