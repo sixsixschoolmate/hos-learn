@@ -1,4 +1,4 @@
-import type { Ref } from 'vue'
+import type { Ref, ShallowRef } from 'vue'
 import { ref, watch, computed, inject } from 'vue'
 import { cloneDeep, debounce, isNil } from 'lodash'
 import { useRoute, useRouter } from 'vue-router'
@@ -147,9 +147,12 @@ export const isTestMode = () => {
   return ['true', '1'].includes(val.toLowerCase())
 }
 
+export type ComponentInstType<T extends abstract new (...args: any) => any> = InstanceType<T> & HTMLElement
+export type ComponentInstRef<T extends abstract new (...args: any) => any> = Readonly<ShallowRef<ComponentInstType<T>>>
+
 /** 提升 useTemplateRef 的类型推导 */
 export const useInstRef = <T extends abstract new (...args: any) => any>(key: string, VueComponent: T) => {
-  type D = InstanceType<typeof VueComponent> & HTMLElement
+  type D = ComponentInstType<typeof VueComponent>
   const inst = useTemplateRef<D>(key)
   return inst as Ref<D>
 }
