@@ -142,9 +142,9 @@ export const useLargeStorageRef = <T>(value: any, cacheKey: string, options?: Lo
 }
 
 export const isTestMode = () => {
-  const route = useRoute()
-  const params = route.query as any
-  return params['test'] === 'true'
+  const params = new URLSearchParams(window.location.search)
+  const val = params.get('test') ?? 'false'
+  return ['true', '1'].includes(val.toLowerCase())
 }
 
 /** 提升 useTemplateRef 的类型推导 */
