@@ -43,11 +43,3 @@ export const useMenuList = (items: MenuItem[]) => {
   }
   return { rootInst, menuList, setMenuList, hideRootInst, showRootInst }
 }
-
-export const deleteSubTree = (graph: X6Graph, node: X6Node) => {
-  ;(node.data as X6NodeData).children!.forEach(childId => {
-    const child = graph.getCellById(childId) as X6Node
-    child && deleteSubTree(graph, child)
-  })
-  graph.removeNode(node)
-}
