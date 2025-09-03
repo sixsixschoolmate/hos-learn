@@ -24,22 +24,23 @@ const { options, confs } = useProcessData(PROCESS_COMPONENTS)
 const currentStepCode = ref<number>(PROCESS_CODE.STEPS)
 const activatedCodes = ref<Set<number>>(new Set([PROCESS_CODE.STEPS]))
 const onUpdateCurrentStepCode = async (code: number) => {
-  // 第一个步骤可以直接进入
+  // 进入第 N 步时激活所有前 N 个组件
+  for (let i = 1; i <= code; i++) {
+    activatedCodes.value.add(i)
+  }
+  // 第一个步骤无需验证可以直接进入
   if (code === 1) {
     currentStepCode.value = 1
     return
   }
-  // 其余步骤需要验证前置步骤是否准备就绪
+  // 从第 2 个步骤开始需要验证自身及前置所有步骤是否就绪
   const prevConf = confs[code - 1]
   try { await prevConf.validateAll() }
   catch (error) {
     BIOS.$message.error(`${error}`)
     return
   }
-  // 进入该步骤
-  for (let i = 1; i <= code; i++) {
-    activatedCodes.value.add(i)
-  }
+  // 自身及前置所有步骤就绪时
   currentStepCode.value = code
 }
 
@@ -62,9 +63,8 @@ const styles: StyleDataSet = {
     <n-divider style="margin: 0; margin-bottom: 4px;" />
     <div v-if="store.inited" :style="styles.componentContainer">
       <template v-for="conf in confs" :key="conf.code">
-        <component v-if="activatedCodes.has(currentStepCode)" v-show="conf.isActive(currentStepCode)"
-          :is="conf.component" :ref="conf.setInst" class="w-full h-full"
-          @submit="(data: any) => emit('submit', data)" />
+        <component v-if="activatedCodes.has(conf.code)" v-show="conf.isActive(currentStepCode)" :is="conf.component"
+          :ref="conf.setInst" class="w-full h-full" @submit="(data: any) => emit('submit', data)" />
       </template>
     </div>
   </div>

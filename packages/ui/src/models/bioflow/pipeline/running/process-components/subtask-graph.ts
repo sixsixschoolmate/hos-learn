@@ -80,6 +80,19 @@ const generateSubtaskSteps = (store: StoreType): BPipelineStep[] => {
     } else {
       step.dependencies = step.dependencies.map(dep => {
         const prevPipeStep = pipeStepDict[dep.prev.name]
+        if (prevPipeStep === undefined) {
+          const items = [
+            `步骤 ${step.name} 的依赖项 ${dep.prev.name} 未找到，请检查步骤名称是否正确`,
+            '\nPipeline Step Dict:\n',
+            pipeStepDict,
+            '\nCurrent Step:\n',
+            step,
+            '\nCurrent Step Dependency:\n',
+            dep,
+          ]
+          console.error(...items)
+          throw new Error(items[0] as string)
+        }
         if (prevPipeStep.is_merge) {
           return shakeDep(dep)
         } else {
