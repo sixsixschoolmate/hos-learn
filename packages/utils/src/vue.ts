@@ -149,7 +149,7 @@ export const isTestMode = () => {
 
 /** 提升 useTemplateRef 的类型推导 */
 export const useInstRef = <T extends abstract new (...args: any) => any>(key: string, VueComponent: T) => {
-  type D = InstanceType<typeof VueComponent>
+  type D = InstanceType<typeof VueComponent> & HTMLElement
   const inst = useTemplateRef<D>(key)
   return inst as Ref<D>
 }
