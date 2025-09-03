@@ -9,7 +9,7 @@ const controlOptions: Partial<X6ControlOption> = {
   disableEditStepNodeDetailBaseInfo: true,
   disableStencil: true,
   disableRemoveEdge: true,
-  disableRemoveNode: true,
+  // disableRemoveNode: true,
   disableEdgeContextMenu: true,
   disableEdgeClick: true,
   disableAddEdge: true,
