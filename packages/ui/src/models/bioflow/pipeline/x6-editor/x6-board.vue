@@ -207,7 +207,6 @@ const detailStepInfo = shallowRef<{ node: X6Node; step: X6Step }>()
 const detailCardInst = useInstRef("detailCardInst", DetailStepCard)
 eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
   const step = pipelineStore.findStepByUUID(node.data.step.uuid)
-  console.log('pipelineStore.steps.length', pipelineStore.steps.length)
   if (!step) throw new Error('Step not found')
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value

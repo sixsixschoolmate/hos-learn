@@ -67,7 +67,7 @@ const validate = async () => {
   })
 
   if (validationErrors.value.length > 0) {
-    return Promise.reject("步骤未就绪")
+    return Promise.reject("当前步骤未就绪, 请参考页面提示解决问题")
   }
 
   // 第一次验证步骤1时直接赋值
@@ -106,7 +106,7 @@ defineExpose({ validate })
 
 <template>
   <div>
-    <div v-if="validationErrors.length > 0" class="fixed">
+    <div v-if="validationErrors.length > 0" class="fixed z-100">
       <n-card content-style="padding: 8px;">
         <n-text>此步骤未就绪! 你必须先解决下面的这些问题:</n-text>
         <template v-for="(error, index) in validationErrors">
