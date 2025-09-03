@@ -1,4 +1,4 @@
-import { makeNodeMetadata, getStartStep } from './x6-node'
+import { makeNodeMetadata, getStartStep, addChildToNode } from './x6-node'
 import { layoutNodesAndEdges } from './x6-graph'
 
 /** 连接步骤名称和样本名称形成子任务名称 */
@@ -90,8 +90,7 @@ const convertGraphStepsToGraphElements = (steps: X6Step[], sampleNames: string[]
 
   const createTaskEdge = (dep: BPipelineStepDependency, fromNodeId: string, toNodeId: string) => {
     const fromNode = nodeQdict[fromNodeId]
-    if (fromNode.data.children === undefined) fromNode.data.children = []
-    fromNode.data.children.push(toNodeId)
+    addChildToNode(fromNode, toNodeId)
     const edge: X6EdgeMeta = {
       data: {
         dependency: dep,

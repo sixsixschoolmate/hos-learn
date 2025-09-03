@@ -1,8 +1,14 @@
+import IDelete from '~icons/fluent/delete-20-regular'
+import IDeleteTree from '~icons/fluent/delete-20-filled'
+import ILink from '~icons/iconamoon/link-thin'
 import { useInstRef } from '@bios/utils/vue'
 import type { ContextMenuEvent } from '../utils/event'
 
+export { IDelete, IDeleteTree, ILink }
+
 export type MenuItem = {
   label: string
+  icon?: any
   hidden?: boolean
   hideForStartNode?: boolean
   handler: () => void
@@ -36,4 +42,12 @@ export const useMenuList = (items: MenuItem[]) => {
     menuList.value = getMenuList(f)
   }
   return { rootInst, menuList, setMenuList, hideRootInst, showRootInst }
+}
+
+export const deleteSubTree = (graph: X6Graph, node: X6Node) => {
+  ;(node.data as X6NodeData).children!.forEach(childId => {
+    const child = graph.getCellById(childId) as X6Node
+    child && deleteSubTree(graph, child)
+  })
+  graph.removeNode(node)
 }

@@ -2,7 +2,7 @@
 import type { EventEmitter } from '@bios/utils/event'
 import type { EdgeEmitterPayload } from '../utils/event'
 import { unwrapX6Edge } from '../utils/x6-edge'
-import { useMenuList } from './utils'
+import { useMenuList, IDelete, ILink } from './utils'
 
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
 const useX6GraphStore = inject("useX6GraphStore") as UseX6GraphStoreFn
@@ -45,7 +45,8 @@ const isModalShown = ref(false)
 
 const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuList([
   {
-    label: '🛰️ 修改输出→输入路径映射',
+    label: '编辑路径映射代码',
+    icon: ILink,
     hideForStartNode: true, // 对开始节点不可见
     handler: () => { isModalShown.value = true },
   },
@@ -61,7 +62,8 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
     },
   },
   {
-    label: '🚫 删除',
+    label: '删除',
+    icon: IDelete,
     hidden: controlOptions.disableRemoveEdge,
     handler: () => {
       const { graph, edge } = payloadData.value || {}
@@ -106,9 +108,10 @@ eventEmitter.on('xedge:close-context-menu', () => {
 <template>
   <div ref="rootInst" class="fixed bg-white w-250px py-1 text-14px"
     :style="{ border: '1px solid #dcdfe3', display: 'none', lineHeight: '30px' }">
-    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuList" :key="index"
+    <div class="px-2 fx-l cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuList" :key="index"
       @click="item.handler">
-      {{ item.label }}
+      <component :is="item.icon" class="inline-block mr-2" />
+      <n-text>{{ item.label }}</n-text>
     </div>
   </div>
   <n-modal v-if="edgeInfo" class="w-600px" v-model:show="isModalShown">

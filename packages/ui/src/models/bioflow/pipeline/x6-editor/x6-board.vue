@@ -5,7 +5,7 @@ import type { EventEmitter } from '@bios/utils/event'
 import { theme } from './utils/theme'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import { cleanInvalidEdges, useEdgeUtil, useNodeUtil } from './utils/x6-graph'
-import { createStartPortMeta } from './utils/x6-node'
+import { createStartPortMeta, addChildToNode } from './utils/x6-node'
 import { DetailStartCard, DetailStepCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 
@@ -125,7 +125,7 @@ onMounted(async () => {
     }
     graphStore.updateEdgeData(edge, data)
 
-    if (!sourceNodeData.children?.includes(targetNode.id)) sourceNode.data.children.push(targetNode.id)
+    addChildToNode(sourceNode, targetNode)
     if (disabled) graphStore.setEdgeDisabled(edge, true)
 
     // 更新数据仓中的步骤对象
@@ -135,7 +135,7 @@ onMounted(async () => {
     persist('edge:connected')
   })
 
-  // 删除边
+  // 删除边: 在直接删除边和删除节点时都会触发
   graph.on('edge:removed', ({ edge }) => {
     // 从输入端点拉箭头出去到空白处会触发这个事件
     if (edge.data === undefined) return

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { EventEmitter } from '@bios/utils/event'
 import type { NodeEmitterPayload } from '../utils/event'
-import { useMenuList } from './utils'
+import { deleteSubTree, useMenuList, IDelete, IDeleteTree } from './utils'
 
 const eventEmitter = inject('x6EventEmitter') as EventEmitter
 
@@ -13,8 +13,8 @@ const controlOptions = inject('x6ControlOptions') as X6ControlOption
 const graphStore = useX6GraphStore()
 
 const addNodeToQueue = (queue: X6Node[], node: X6Node) => {
-  queue.unshift(node)
-  node.data.children.forEach((id: string) => {
+  queue.unshift(node);
+  (node.data as X6NodeData).children!.forEach((id: string) => {
     const child = xgraph.value!.getCellById(id) as X6Node
     child && addNodeToQueue(queue, child)
   })
@@ -23,6 +23,7 @@ const addNodeToQueue = (queue: X6Node[], node: X6Node) => {
 const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuList([
   {
     label: '🔒 禁用 / 🔓 启用',
+    hidden: true,
     hideForStartNode: true,
     handler: () => {
       if (!xgraph.value || !xnode.value) return
@@ -31,6 +32,7 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
   },
   {
     label: '🔒 批量禁用',
+    hidden: true,
     hideForStartNode: true,
     handler: () => {
       if (!xgraph.value || !xnode.value) return
@@ -40,14 +42,25 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
     }
   },
   {
-    label: '🚫 删除',
+    label: '删除',
+    icon: IDelete,
     hidden: controlOptions.disableRemoveNode,
     hideForStartNode: true,
     handler: () => {
       if (!xgraph.value || !xnode.value) return
       xgraph.value.removeNode(xnode.value.id)
     }
-  }
+  },
+  {
+    label: '删除以此节点为根的子树',
+    icon: IDeleteTree,
+    hidden: controlOptions.disableRemoveNode,
+    hideForStartNode: true,
+    handler: () => {
+      if (!xgraph.value || !xnode.value) return
+      deleteSubTree(xgraph.value, xnode.value)
+    }
+  },
 ])
 
 eventEmitter.on('xnode:open-context-menu', (payload: NodeEmitterPayload) => {
@@ -69,9 +82,10 @@ eventEmitter.on('xnode:close-context-menu', () => {
 <template>
   <div ref="rootInst" class="fixed bg-white w-250px py-1 text-14px"
     :style="{ border: '1px solid #dcdfe3', display: 'none', lineHeight: '30px' }">
-    <div class="px-6 cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuList" :key="index"
+    <div class="px-2 fx-l cursor-pointer hover:bg-[#2ca7f8]" v-for="(item, index) in menuList" :key="index"
       @click="item.handler">
-      {{ item.label }}
+      <component :is="item.icon" class="inline-block mr-2" />
+      <n-text>{{ item.label }}</n-text>
     </div>
   </div>
 </template>

@@ -115,3 +115,11 @@ export const reCalcPortRegionSize = (node: X6Node) => {
   const height = items.length * 24
   return { width, height }
 }
+
+/** 向目标节点的 children 中添加一个子节点 */
+export const addChildToNode = (target: X6Node | X6NodeMeta, child: X6Node | X6NodeMeta | string) => {
+  const data = target.data as X6NodeData
+  const childId = typeof child === 'string' ? child : child.id
+  if (!data.children) data.children = []
+  if (!data.children.includes(childId)) data.children.push(childId)
+}
