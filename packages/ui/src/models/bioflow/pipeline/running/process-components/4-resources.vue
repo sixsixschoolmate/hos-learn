@@ -4,12 +4,12 @@ import { useStorage } from '@vueuse/core'
 import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
 import { useInstRef, useNFormInstRef } from '@bios/utils/vue'
 import { getNowTimestampString } from '@bios/utils/date'
-import { viewJSONDataInNewTab } from '@bios/utils'
 import { GraphSchedulerForm } from '../../../server'
 import { DevOptionCard, type DevOptionData } from '../../../chore'
 import { useProcessStore } from './store'
+import type { PipelineRunningData } from './typing'
 
-const emit = defineEmits<{ (e: 'submit', data: any): void }>()
+const emit = defineEmits<{ (e: 'submit', data: Partial<PipelineRunningData>): void }>()
 defineExpose({ validate: () => Promise.resolve(true) })
 
 const store = useProcessStore()
@@ -43,24 +43,19 @@ const onSubmit = async () => {
   if (hasError) return
 
   // 请求参数转换
-  const reqdata = {
+  const reqdata: Partial<PipelineRunningData> = {
     name: fd.name!,
-    resources: schedulerInst.value.getResources(),
     dev_enabled: isDevMode.value,
-    dev_options: fd.dev_options
+    dev_options: fd.dev_options,
+    resources: schedulerInst.value.getResources(),
   }
 
   // 检查调试选项
   if (reqdata.dev_enabled) {
-    formData.value.name = getNewName()// 调试模式下提交任务总是刷新任务名称
-    const qd = reqdata.dev_options!
-    if (qd.print_only) {
-      viewJSONDataInNewTab(reqdata)
-      return
-    }
-  } else {
-    delete reqdata.dev_options
+    // 调试模式下提交任务总是刷新任务名称
+    formData.value.name = getNewName()
   }
+
   emit('submit', reqdata)
 }
 </script>

@@ -67,7 +67,7 @@ const validate = async () => {
   })
 
   if (validationErrors.value.length > 0) {
-    return Promise.reject("当前步骤未就绪, 请参考页面提示解决问题")
+    return Promise.reject("第 1 步未就绪, 请参考页面提示解决问题")
   }
 
   // 第一次验证步骤1时直接赋值

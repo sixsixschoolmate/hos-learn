@@ -51,9 +51,12 @@ const validate = async () => {
   })
 
   if (errors.length > 0) {
-    return Promise.reject("步骤未就绪")
+    return Promise.reject("第 3 步未就绪, 请参考页面提示解决问题")
   }
 
+  if (steps.length === 0) {
+    return Promise.reject("第 3 步未就绪, 请检查或者等待子任务生成")
+  }
   store.subtaskSteps = steps
   return Promise.resolve(true)
 }

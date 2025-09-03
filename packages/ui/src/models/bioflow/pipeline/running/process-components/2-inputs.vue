@@ -36,7 +36,7 @@ const validate = async () => {
     for (const row of store.files) {
       const txt = JSON.stringify(row)
       if (txt.includes(K_PLACEHOLDER)) {
-        return Promise.reject(`当前步骤未就绪: ${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径`)
+        return Promise.reject(`第 2 步未就绪: ${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径`)
       }
     }
   }
