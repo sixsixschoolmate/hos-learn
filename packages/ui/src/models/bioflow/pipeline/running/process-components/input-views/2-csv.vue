@@ -4,7 +4,9 @@ import { useCsvData } from './utils'
 
 const props = defineProps<{ height: number; tsv?: boolean }>()
 const sep = computed(() => (props.tsv ? '\t' : ','))
-const { data } = useCsvData(sep)
+const { data, loadData } = useCsvData(sep)
+
+defineExpose({ reset: loadData })
 </script>
 
 <template>

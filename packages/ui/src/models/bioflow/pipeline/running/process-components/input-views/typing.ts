@@ -1,6 +1,7 @@
 export type { BrFileTreeSelectProps } from '@bios/ui-br'
 
 export type FileRow = {
+  [key: string]: string
   Repeat: string
   Feed: string
   FilePath: string

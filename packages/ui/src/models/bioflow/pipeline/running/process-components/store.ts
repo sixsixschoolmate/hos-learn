@@ -28,6 +28,10 @@ export interface ProcessProps {
  * 4. 资源组件提供的其他信息
  */
 export const useProcessStore = defineStore('running-process', () => {
+  const inputEditor = useLocalStorage('bios-pipeline-run-input-mode', 'ui')
+  const inputEditorError = ref<string | null>(null)
+  const hasInputEditorError = computed(() => inputEditorError.value !== null)
+
   const inited = ref(false)
   const pipeline = shallowRef<BPipeline>() as ShallowRef<BPipeline>
   const modules = shallowRef<BModule[]>([])
@@ -53,6 +57,10 @@ export const useProcessStore = defineStore('running-process', () => {
   }
 
   return {
+    inputEditor,
+    inputEditorError,
+    hasInputEditorError,
+
     //== 数据初始化 ==//
     /** 本次运行的模板流程 */
     pipeline,

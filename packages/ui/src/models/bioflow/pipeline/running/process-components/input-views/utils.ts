@@ -1,12 +1,32 @@
 import { computed, ref } from 'vue'
 import { computedRef } from '@bios/utils/vue'
 import { hashObject } from '@bios/utils/exjs'
+import { isValidJsVariableName } from '@bios/utils/form'
 import type { FileRow, FileRowGroup } from './typing'
 import { useProcessStore } from '../store'
 
 export const K_MERGE = '#merge'
 export const K_REPEAT = '#default'
 export const K_PLACEHOLDER = '________'
+
+const ColumnValidators = {
+  Repeat: (v: string | undefined) => {
+    if (v === undefined || v.length === 0) return false
+    return v === K_MERGE || v === K_REPEAT || isValidJsVariableName(v)
+  },
+  Feed: (v: string | undefined) => {
+    if (v === undefined || v.length === 0) return false
+    return isValidJsVariableName(v)
+  },
+  FilePath: (v: string | undefined) => {
+    if (v === undefined || v.length === 0) return false
+    return true
+  },
+}
+
+const validateFileRow = (row: FileRow) => {
+  return Object.entries(ColumnValidators).every(([key, validate]) => validate(row[key]))
+}
 
 export const createFileRow = (repeat: string, feed: string) => ({
   Repeat: repeat,
@@ -112,7 +132,7 @@ export const useUiData = () => {
   watch(() => store.files, loadData)
   watch(emittedDataHash, () => (store.files = emittedData.value))
 
-  return { data, emittedDataHash, removable, remove }
+  return { data, emittedDataHash, removable, remove, loadData }
 }
 
 export const useCsvData = (sep: ComputedRef<string>) => {
@@ -122,22 +142,35 @@ export const useCsvData = (sep: ComputedRef<string>) => {
   const load = () => [KEYS.join(sep.value), ...store.files.map(r => KEYS.map(k => r[k]).join(sep.value)), ''].join('\n')
   const data = ref(load())
   const emittedData = computed(() => {
-    const arr = data.value.trim().split('\n')
-    const headers = arr[0].split(sep.value)
-    const rows = arr.slice(1).map(line => {
-      const vs = line.split(sep.value)
-      const row = Object.fromEntries(headers.map((h, i) => [h, vs[i]]))
-      return row as FileRow
-    })
-    return rows
+    try {
+      const arr = data.value.trim().split('\n')
+      const headers = arr[0].split(sep.value)
+      const rows: FileRow[] = []
+      for (const line of arr.slice(1)) {
+        const vs = line.split(sep.value)
+        const row = Object.fromEntries(headers.map((h, i) => [h, vs[i]])) as FileRow
+        if (!validateFileRow(row)) return null
+        else rows.push(row)
+      }
+      return rows
+    } catch {
+      return null
+    }
   })
   const emittedDataHash = data
 
   const loadData = () => (data.value = load())
   watch([sep, () => store.files], loadData)
-  watch(emittedDataHash, () => (store.files = emittedData.value))
+  watch(emittedDataHash, () => {
+    if (emittedData.value === null) {
+      store.inputEditorError = 'Invalid CSV data'
+    } else {
+      store.inputEditorError = null
+      store.files = emittedData.value
+    }
+  })
 
-  return { data }
+  return { data, loadData }
 }
 
 export const useJsonData = () => {
@@ -145,12 +178,29 @@ export const useJsonData = () => {
 
   const load = () => JSON.stringify(store.files, null, 2)
   const data = ref(load())
-  const emittedData = computed(() => JSON.parse(data.value))
+  const emittedData = computed(() => {
+    try {
+      const rows = JSON.parse(data.value) as FileRow[]
+      for (const row of rows) {
+        if (!validateFileRow(row)) return null
+      }
+      return rows
+    } catch {
+      return null
+    }
+  })
   const emittedDataHash = data
 
   const loadData = () => (data.value = load())
   watch(() => store.files, loadData)
-  watch(emittedDataHash, () => (store.files = emittedData.value))
+  watch(emittedDataHash, () => {
+    if (emittedData.value === null) {
+      store.inputEditorError = 'Invalid JSON data'
+    } else {
+      store.inputEditorError = null
+      store.files = emittedData.value
+    }
+  })
 
-  return { data }
+  return { data, loadData }
 }

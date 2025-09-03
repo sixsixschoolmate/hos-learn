@@ -3,7 +3,9 @@ import { BrCodeEditor } from '@bios/ui-br'
 import { useJsonData } from './utils'
 
 defineProps<{ height: number }>()
-const { data } = useJsonData()
+const { data, loadData } = useJsonData()
+
+defineExpose({ reset: loadData })
 </script>
 
 <template>

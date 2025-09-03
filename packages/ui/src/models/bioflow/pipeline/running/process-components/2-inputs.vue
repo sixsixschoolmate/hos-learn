@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
+import { BrTooltip } from '@bios/ui-br'
 import { isTestMode, useInstRef } from '@bios/utils/vue'
 import { isValidJsVariableName } from '@bios/utils/form'
 
@@ -8,11 +9,11 @@ import { useProcessStore } from './store'
 
 const store = useProcessStore()
 
-const editMode = useLocalStorage("bios-pipeline-run-input-mode", "ui")
 const editComponents: SARecord = { ui: UiView, csv: CsvView, json: JsonView }
-const editComponentExtraProps = ref<any>({
-  csv: { tsv: false }
-})
+const editComponentExtraProps = ref<any>({ csv: { tsv: false } })
+
+const instList = ref<{ [key: string]: any }>({})
+const onReset = () => { instList.value[store.inputEditor].reset() }
 
 const containerInst = useInstRef('containerInst', HTMLDivElement)
 const { height } = useElementSize(containerInst)
@@ -50,13 +51,21 @@ defineExpose({ validate })
     <!-- header -->
     <div class="fx-b h-35px">
       <div class="fx-l sx-4">
-        <n-radio-group v-model:value="editMode">
+        <n-radio-group v-model:value="store.inputEditor" :disabled="store.hasInputEditorError">
           <n-radio-button value="ui">UI 视图</n-radio-button>
           <n-radio-button value="csv">CSV 视图</n-radio-button>
           <n-radio-button value="json">JSON 视图</n-radio-button>
         </n-radio-group>
-        <div v-show="editMode === 'csv'">
-          <n-checkbox v-model:checked="editComponentExtraProps.csv.tsv">使用制表符</n-checkbox>
+        <BrTooltip content="重置到最近一次格式正确的版本">
+          <n-button type="warning" size="small" @click="onReset">重置</n-button>
+        </BrTooltip>
+        <div v-show="store.inputEditor === 'csv'">
+          <n-checkbox v-model:checked="editComponentExtraProps.csv.tsv" :disabled="store.hasInputEditorError">
+            使用制表符
+          </n-checkbox>
+        </div>
+        <div v-if="store.hasInputEditorError">
+          <n-text type="error">{{ store.inputEditorError }}</n-text>
         </div>
       </div>
       <div class="fx-r sx-2">
@@ -68,8 +77,8 @@ defineExpose({ validate })
     <!-- body: 不同编辑器视图 -->
     <div ref="containerInst" class="mt-1 w-full h-[calc(100%-35px)]">
       <template v-for="k in Object.keys(editComponents)" :key="k">
-        <component :is="editComponents[k]" v-show="editMode === k" :height="height"
-          v-bind="editComponentExtraProps[k]" />
+        <component :ref="(el: any) => { instList[k] = el }" :is="editComponents[k]" v-show="store.inputEditor === k"
+          :height="height" v-bind="editComponentExtraProps[k]" />
       </template>
     </div>
   </div>
