@@ -46,15 +46,20 @@ export const isSameEdge = (x: any, y: any) => {
 /** 如果边的 adapter_code 不为空，则在箭头上添加标记 */
 export const setAdapterMark = (edge: X6Edge, enabled: boolean) => {
   const circle = {
-    position: 0.95,
+    position: {
+      distance: -20,
+      options: {
+        absoluteDistance: true, // 启用绝对像素距离
+      },
+    },
     markup: [
       {
         tagName: 'circle',
         selector: 'dot',
         attrs: {
           r: 3, // 半径
-          fill: '#FFD600', // 颜色
-          stroke: '#fff',
+          fill: '#e6ed1bff', // 颜色
+          stroke: '#b5b5b5ff',
           'stroke-width': 1,
           cx: 0,
           cy: 0,

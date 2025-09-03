@@ -6,6 +6,7 @@ import X6Board from './x6-board.vue'
 import { useX6Cache } from './composables'
 import createX6PipelineStore from './store/pipeline'
 import createX6GraphStore from './store/x6graph'
+import { setAdapterMark } from './utils/x6-edge'
 
 const props = defineProps<{
   steps: X6Step[];
@@ -45,11 +46,6 @@ const { data, save, clear } = useX6Cache(props.guid, {
         graphStore.graphInstRef.fromJSON(graphData)
       }
 
-      // 节点组件收不到事件收发器，这里直接绑定到节点的数据上
-      graphStore.graphInstRef.getNodes().forEach(node => {
-        node.data.$$getEventEmitter = getEventEmitter
-      })
-
       graphStore.nodeInstDict = Object.fromEntries(graphStore.graphInstRef.getNodes().map(n => [n.id, n]))
 
       // 初始化时可能存在没有对应node的step
@@ -58,6 +54,17 @@ const { data, save, clear } = useX6Cache(props.guid, {
       pipelineStore.steps = pipelineStore.steps.filter(step => stepNodeMap[step.uuid])
       cd.to = pipelineStore.steps.length
       if (cd.from !== cd.to) { console.log("初始化时移除了 " + (cd.from - cd.to) + " 个步骤") }
+
+      // 节点组件收不到事件收发器，这里直接绑定到节点的数据上
+      graphStore.graphInstRef.getNodes().forEach(node => {
+        node.data.$$getEventEmitter = getEventEmitter
+      })
+
+      // 存在有效的 adapter code 时，给边添加标记
+      graphStore.graphInstRef.getEdges().forEach(edge => {
+        const code = (edge.data as X6EdgeData).dependency.adapter_code
+        setAdapterMark(edge, !!code && code.length > 0)
+      })
     }
   }
 })

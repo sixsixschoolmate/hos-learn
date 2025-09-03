@@ -226,6 +226,7 @@ eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
     step.dependencies.push(dep)
   }
   setAdapterMark(payload.edge, dep.adapter_code.length > 0)
+  persist('edge:update-adapter')
 })
 
 watch(detailStepShown, () => {
