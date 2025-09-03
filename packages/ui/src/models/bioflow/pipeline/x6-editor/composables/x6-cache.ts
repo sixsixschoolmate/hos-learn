@@ -1,6 +1,6 @@
 import { useLargeStorageRef } from '@bios/utils/vue'
 
-const log = (guid: string, message: string) => console.log(`%c[${guid}] X6Cache: ${message}`, 'color: green; text-size: 10px')
+const log = (guid: string, message: string) => console.log(`%c[${guid}] ${message}`, 'color: green; text-size: 10px')
 
 type X6CachePayload = {
   getGraphInst: () => X6Graph
@@ -49,19 +49,19 @@ export const useX6Cache = (guid: string, payload: X6CachePayload) => {
     graphInst.fromJSON(graph)
     graphInst.zoomTo(zoom)
     graphInst.translate(translate.tx, translate.ty)
-    log(guid, 'X6 Graph loaded from cache')
+    const c = { nodes: graphInst.getNodes().length, edges: graphInst.getEdges().length }
+    log(guid, `Pipeline graph loaded: ${c.nodes} nodes, ${c.edges} edges`)
   }
   lsrPayload.loadSteps = (rawSteps: X6Step[]): X6Step[] => {
     if (!enabled()) return rawSteps
     const { steps } = data.value!
     const finalSteps = isEmpty(steps) ? rawSteps : steps
-    log(guid, 'Bioflow Pipeline steps loaded from cache')
+    log(guid, `Pipeline steps loaded: ${finalSteps.length} ${isEmpty(steps) ? 'remote' : 'cached'} steps`)
     return finalSteps
   }
 
   const save = (on?: string) => {
     if (!enabled()) return
-    log(guid, `Saved on '${on}'`)
     const graph = payload.getGraphInst()
     const { cells } = graph.toJSON()
     data.value = {
@@ -79,6 +79,8 @@ export const useX6Cache = (guid: string, payload: X6CachePayload) => {
       zoom: graph.zoom(),
       translate: graph.translate(),
     }
+    const c = { steps: data.value.steps.length, nodes: graph.getNodes().length, edges: graph.getEdges().length }
+    log(guid, `Saved on '${on}': ${c.steps} steps, ${c.nodes} nodes, ${c.edges} edges`)
   }
 
   const clear = () => {

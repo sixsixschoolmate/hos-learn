@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import DraggablePortList from './draggable-port-list.vue'
+import DraggablePortList from './draggable.port.list.vue'
 const { node } = defineProps<{ node: X6Node }>()
-
 
 const inItems = ref(node.ports.items.filter(d => d.group === 'input').map(d => ({ id: d.id!, name: d.id! })))
 const outItems = ref(node.ports.items.filter(d => d.group === 'output').map(d => ({ id: d.id!, name: d.id! })))
@@ -12,8 +11,7 @@ const validate = () => {
   const inPorts = node.ports.items.filter(d => d.group === 'input').sort((x, y) => paramQd[x.id!] - paramQd[y.id!])
   const outPorts = node.ports.items.filter(d => d.group === 'output').sort((x, y) => outputQd[x.id!] - outputQd[y.id!])
   node.ports.items = []
-  node.addPorts([...inPorts, ...outPorts])
-  return Promise.resolve({})
+  node.addPorts([...inPorts, ...outPorts]) // auto redraw!
 }
 defineExpose({ validate })
 </script>

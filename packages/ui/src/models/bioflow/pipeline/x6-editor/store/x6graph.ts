@@ -90,6 +90,7 @@ const createStore = (id: string) =>
 
     return {
       graphInstRef: graphInstRef as Ref<X6Graph>,
+      /** `{ [nodeId: string]: X6Node }` */
       nodeInstDict,
       init,
       redraw,

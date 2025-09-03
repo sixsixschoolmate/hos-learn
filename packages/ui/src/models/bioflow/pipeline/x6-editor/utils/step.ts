@@ -13,6 +13,7 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
     ? Object.fromEntries(modules!.map(m => [m.id, m]))
     : Object.fromEntries(steps.map(step => [step.module.id, step.module]))
 
+  // steps 可能是直接请求的数据，也可能是本地缓存的数据
   const stepQd = Object.fromEntries(steps.map(step => [step.name, step])) // 此时可能包含 StartStep
   let StartStep = steps.find(d => d._is_start) // 给定的步骤列表若包含 START 步骤，则说明是本地缓存的数据！
 
@@ -61,7 +62,6 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
     step.dependencies.forEach(dep => {
       dep.inkey = paramQd[dep.inkey.name]
       dep.prev = stepQd[dep.prev.name]
-      // if (dep.prev === undefined) console.log(step.name, dep, stepQd)
       dep.outkey = outputQds[dep.prev.module.id][dep.outkey.name]
     })
   })

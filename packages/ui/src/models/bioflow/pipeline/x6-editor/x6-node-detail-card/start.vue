@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DraggablePortList from './draggable-port-list.vue'
+import DraggablePortList from './draggable.port.list.vue'
 
 const props = defineProps<{ step: X6Step }>()
 const emit = defineEmits<{

@@ -51,8 +51,13 @@ const { data, save, clear } = useX6Cache(props.guid, {
       })
 
       graphStore.nodeInstDict = Object.fromEntries(graphStore.graphInstRef.getNodes().map(n => [n.id, n]))
-      // DEV 移除没有对应节点的步骤
-      pipelineStore.steps = pipelineStore.steps.filter(step => graphStore.nodeInstDict[step.name])
+
+      // 初始化时可能存在没有对应node的step
+      const cd = { from: pipelineStore.steps.length, to: 0 }
+      const stepNodeMap = Object.fromEntries(graphStore.graphInstRef.getNodes().map(n => [(n.data as X6NodeData).step!.uuid, n]))
+      pipelineStore.steps = pipelineStore.steps.filter(step => stepNodeMap[step.uuid])
+      cd.to = pipelineStore.steps.length
+      if (cd.from !== cd.to) { console.log("初始化时移除了 " + (cd.from - cd.to) + " 个步骤") }
     }
   }
 })

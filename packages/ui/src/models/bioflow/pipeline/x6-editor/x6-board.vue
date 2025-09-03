@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { useInstRef } from '@bios/utils/vue'
 import type { EventEmitter } from '@bios/utils/event'
 
 import { theme } from './utils/theme'
 import { unwrapX6Edge, isSameEdge } from './utils/x6-edge'
 import { cleanInvalidEdges, useEdgeUtil, useNodeUtil } from './utils/x6-graph'
 import { createStartPortMeta } from './utils/x6-node'
-import { getDetailCard } from './x6-node-detail-card'
+import { DetailStartCard, DetailStepCard } from './x6-node-detail-card'
 import { NodeContextMenu, EdgeContextMenu } from './x6-cell-context-menu'
 
 interface Props {
@@ -202,19 +203,15 @@ onMounted(async () => {
 
 
 const detailStepShown = ref(false)
-const detailStepInfo = ref<{ node: X6Node; step: X6Step }>()
-const detailCardComp = shallowRef()
-const detailCardCompProps = shallowRef()
-eventEmitter.on('node:open-step-detail-modal', ({ node }: { node: X6Node }) => {
+const detailStepInfo = shallowRef<{ node: X6Node; step: X6Step }>()
+const detailCardInst = useInstRef("detailCardInst", DetailStepCard)
+eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
   const step = pipelineStore.findStepByUUID(node.data.step.uuid)
+  console.log('pipelineStore.steps.length', pipelineStore.steps.length)
   if (!step) throw new Error('Step not found')
   detailStepInfo.value = { node, step }
   detailStepShown.value = !detailStepShown.value
-  detailCardComp.value = getDetailCard(step._is_start)
-  detailCardCompProps.value = { step, node }
-  if (!step._is_start) {
-    Object.assign(detailCardCompProps.value, { showSchedulerTab: true })
-  }
+  if (!step._is_start) nextTick(() => detailCardInst.value?.reset())
 })
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
@@ -284,7 +281,9 @@ const styles = computed(() => ({
     <EdgeContextMenu />
     <NodeContextMenu />
     <n-modal v-if="detailStepInfo" class="w-1000px" v-model:show="detailStepShown">
-      <component :is="detailCardComp" v-bind="detailCardCompProps" @submit="onSubmitDetail"
+      <DetailStartCard v-if="detailStepInfo.step._is_start" v-bind="detailStepInfo" @submit="onSubmitDetail"
+        @close="detailStepShown = false" />
+      <DetailStepCard v-else ref="detailCardInst" v-bind="detailStepInfo" @submit="onSubmitDetail"
         @close="detailStepShown = false" />
     </n-modal>
   </div>

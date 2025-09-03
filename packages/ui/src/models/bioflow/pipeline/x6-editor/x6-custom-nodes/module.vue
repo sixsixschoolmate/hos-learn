@@ -9,7 +9,7 @@ const getX6EventEmitter = NODE.data.$$getEventEmitter
 const { resizeNode } = useResizeNode(NODE)
 onMounted(resizeNode)
 
-const onOpenDetailModal = () => getX6EventEmitter().emit('node:open-step-detail-modal', { node: NODE })
+const onOpenDetailModal = () => getX6EventEmitter().emit('node:open-detail-card', { node: NODE })
 
 const CV = {
   TITLE_PADDING: 5,
