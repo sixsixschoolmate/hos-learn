@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useInstRef } from '@bios/utils/vue'
+import { useInstRef, useSettableRef } from '@bios/utils/vue'
 import { X6Editor } from '../../x6-editor'
 import { useSubtaskGenerator } from './subtask-graph'
 
@@ -17,9 +17,16 @@ const controlOptions: Partial<X6ControlOption> = {
 
 const inst = useInstRef('inst', X6Editor)
 const { store, setData } = useSubtaskGenerator()
-const sampleStr = computed(() => store.repeatNames.join('-').replace('#', ''))
-const guid = computed(() => `RunningSubtaskGraph-${store.pipeline.id}-${sampleStr.value}`)
-watch([() => store.pipeGraphSteps, () => store.feeds, () => store.files], setData, { immediate: true })
+const { data: guid, setData: updateGuid } = useSettableRef(() => `RunningSubtaskGraph-${Date.now()}`)
+watch([
+  () => store.pipeGraphSteps,
+  () => store.feeds,
+  () => store.files
+], () => {
+  console.log(`Update running subtask graph with GUID '${guid.value}'`)
+  updateGuid()
+  setData()
+}, { immediate: true, deep: true })
 
 const validate = async () => {
   const { steps } = inst.value.getData()

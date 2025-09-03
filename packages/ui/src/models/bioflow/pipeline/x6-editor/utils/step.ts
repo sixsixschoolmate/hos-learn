@@ -62,6 +62,12 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
     step.dependencies.forEach(dep => {
       dep.inkey = paramQd[dep.inkey.name]
       dep.prev = stepQd[dep.prev.name]
+      if (dep.prev === undefined) {
+        console.log('Step Query Dict: ', stepQd)
+        console.log('Current Step: ', step)
+        console.log('Current Dependency: ', dep)
+        throw new Error(`步骤 ${step.name} 的依赖项 ${dep.prev} 未找到，请检查步骤名称是否正确`)
+      }
       dep.outkey = outputQds[dep.prev.module.id][dep.outkey.name]
     })
   })
