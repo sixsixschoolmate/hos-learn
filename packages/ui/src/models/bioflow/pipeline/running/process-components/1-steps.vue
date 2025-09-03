@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDevMode, useInstRef } from '@bios/utils/vue'
+import { isTestMode, useInstRef } from '@bios/utils/vue'
 import { hashObject } from '@bios/utils/exjs'
 import { X6Editor } from '../../x6-editor'
 import { createFileRow, K_MERGE, K_REPEAT, type FileRow, type FeedInfo } from './input-views'
@@ -13,12 +13,11 @@ const store = useProcessStore()
 const guid = computed(() => `RunningStepGraph-${store.pipeline.id}`)
 
 const inst = useInstRef('inst', X6Editor)
-const { isDevMode } = useDevMode()
 const validationErrors = shallowRef<ErrorItem[]>([])
 const validate = async () => {
   const { steps, feedInfoData } = inst.value.getData()
 
-  if (!isDevMode.value) {
+  if (!isTestMode()) {
     const errors: ErrorItem[] = []
     steps.forEach(step => {
       step.module.params.forEach(param => {

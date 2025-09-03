@@ -141,11 +141,10 @@ export const useLargeStorageRef = <T>(value: any, cacheKey: string, options?: Lo
   return { data, loaded, dump }
 }
 
-export const useDevMode = () => {
+export const isTestMode = () => {
   const route = useRoute()
   const params = route.query as any
-  const isDevMode = ref(params['dev'] === '1')
-  return { isDevMode }
+  return params['test'] === 'true'
 }
 
 /** 提升 useTemplateRef 的类型推导 */

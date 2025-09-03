@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
-import { useDevMode, useInstRef } from '@bios/utils/vue'
+import { isTestMode, useInstRef } from '@bios/utils/vue'
 import { isValidJsVariableName } from '@bios/utils/form'
 
 import { UiView, CsvView, JsonView, K_PLACEHOLDER } from './input-views'
@@ -30,10 +30,9 @@ const addNewRepeat = () => {
   newRepeat.value = ''
 }
 
-const { isDevMode } = useDevMode()
 const validate = async () => {
   // validate: 开发模式下不验证路径是否有效
-  if (!isDevMode.value) {
+  if (!isTestMode()) {
     for (const row of store.files) {
       const txt = JSON.stringify(row)
       if (txt.includes(K_PLACEHOLDER)) {
