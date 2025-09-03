@@ -75,6 +75,9 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
 
 const updateAdapterInfo = () => {
   isModalShown.value = false
+  const edgeData = (payloadData.value?.edge as X6Edge).data as X6EdgeData
+  // dependency 是从 edge.data 中取出来的，这里需要还回去
+  Object.assign(edgeData.dependency, adapterData.value)
   eventEmitter.emit("edge:update-dependency-adapter-info", {
     edge: payloadData.value?.edge,
     step: edgeInfo.value?.targetStep,

@@ -215,7 +215,7 @@ eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
 })
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
-  if (!step) return
+  if (!step) throw new Error('Step not found')
   let dep = payload.dependency as BPipelineStepDependency
   const dependency = step.dependencies.find(d => d.prev.uuid === dep.prev.uuid && d.outkey.uuid === dep.outkey.uuid && d.inkey.uuid === dep.inkey.uuid)
   if (dependency) {
@@ -225,7 +225,6 @@ eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   } else {
     step.dependencies.push(dep)
   }
-  // 存在有效的 adapter code
   setAdapterMark(payload.edge, dep.adapter_code.length > 0)
 })
 
