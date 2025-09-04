@@ -38,9 +38,9 @@ declare global {
     name: string
     isCollapsed?: boolean
     disabled?: boolean
-    module?: BModule
-    step?: X6Step
-    children?: string[]
+    module: BModule
+    step: X6Step
+    children: string[]
   }
 
   interface X6NodeMeta extends Node.Metadata {
