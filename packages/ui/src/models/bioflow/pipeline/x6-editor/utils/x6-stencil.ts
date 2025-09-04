@@ -1,3 +1,4 @@
+import type { EventEmitter } from '@bios/utils/event'
 import { Stencil } from '@antv/x6-plugin-stencil'
 import { theme } from './theme'
 import { getUniqNodeId, getPortsForModule, reCalcPortRegionSize } from './x6-node'
@@ -16,6 +17,8 @@ export const getStencilData = (modules: BModule[]) => {
         name: module.name,
         module,
         children: [],
+        // 拖拽库中的节点用不到step属性
+        step: {} as X6Step,
       },
     }
     if (module.tags.length === 0) {
@@ -40,8 +43,14 @@ const wrapText = (text: string, lineLen: number) => {
   return lines.join('\n')
 }
 
-export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData, containerId: string) => {
+export const setupGraphStencil = (payload: {
+  graph: X6Graph
+  stencilData: StencilGroupData
+  containerId: string
+  getEventEmitter: () => EventEmitter
+}) => {
   const conf = theme.stencil
+  const { graph, stencilData, containerId, getEventEmitter } = payload
   const stencil = new Stencil({
     title: '流程图',
     target: graph,
@@ -60,6 +69,7 @@ export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData,
       nodeMeta.ports = getPortsForModule(nodeMeta.data.module!)
       const node = graph.createNode(nodeMeta)
       node.data.name = nodeId
+      node.data.$$getEventEmitter = getEventEmitter
       const { width, height } = reCalcPortRegionSize(node)
       node.setSize(width, height)
       return node
@@ -68,7 +78,9 @@ export const setupGraphStencil = (graph: X6Graph, stencilData: StencilGroupData,
     getDropNode: draggingNode => {
       const nodeMeta = draggingNode.toJSON() as X6NodeMeta
       nodeMeta.id = nodeMeta.data.name
-      return graph.createNode(nodeMeta)
+      const node = graph.createNode(nodeMeta)
+      node.data.$$getEventEmitter = getEventEmitter
+      return node
     },
   })
 

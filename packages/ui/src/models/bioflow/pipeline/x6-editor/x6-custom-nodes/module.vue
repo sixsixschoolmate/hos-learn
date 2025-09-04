@@ -5,11 +5,12 @@ import { useResizeNode } from '../composables'
 const NODE = (inject('getNode') as () => X6Node)()
 const DATA = NODE.data as X6NodeData
 const getX6EventEmitter = NODE.data.$$getEventEmitter
+const eventEmitter = getX6EventEmitter()
 
 const { resizeNode } = useResizeNode(NODE)
 onMounted(resizeNode)
 
-const onOpenDetailModal = () => getX6EventEmitter().emit('node:open-detail-card', { node: NODE })
+const onOpenDetailModal = () => eventEmitter.emit('node:open-detail-card', { node: NODE })
 
 const CV = {
   TITLE_PADDING: 5,

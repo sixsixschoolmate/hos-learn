@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import type { EventEmitter } from '@bios/utils/event'
 import { setEdgeLine } from '../utils/x6-edge'
 import { createX6Graph } from '../utils/x6-graph'
 import { setupGraphStencil, type StencilGroupData } from '../utils/x6-stencil'
@@ -8,10 +9,13 @@ const createStore = (id: string) =>
     const graphInstRef = shallowRef<X6Graph>()
     const nodeInstDict: Record<string, X6Node> = {}
     const edgeInstDict: Record<string, X6Edge> = {}
-    const stencilData = shallowRef<StencilGroupData>()
+    const initedData = shallowRef<{
+      stencilData?: StencilGroupData
+      getEventEmitter: () => EventEmitter
+    }>()
 
-    const init = (payload: { stencilData: StencilGroupData }) => {
-      stencilData.value = payload.stencilData
+    const init = (payload: { stencilData?: StencilGroupData; getEventEmitter: () => EventEmitter }) => {
+      initedData.value = { ...payload }
     }
 
     const createGraph = (container: HTMLElement, controlOptions?: X6ControlOption) => {
@@ -21,8 +25,16 @@ const createStore = (id: string) =>
     }
 
     const setupStencil = (containerId: string) => {
-      if (!stencilData.value) throw new Error(`${id}: 请先调用 init 方法初始化 stencilData`)
-      setupGraphStencil(graphInstRef.value!, stencilData.value, containerId)
+      if (initedData.value) {
+        setupGraphStencil({
+          graph: graphInstRef.value!,
+          stencilData: initedData.value.stencilData!,
+          containerId,
+          getEventEmitter: initedData.value.getEventEmitter,
+        })
+      } else {
+        throw new Error(`${id}: 请先调用 init 方法初始化 stencilData`)
+      }
     }
 
     const updateNodeData = (node: X6Node, data: Partial<X6NodeData>) => {

@@ -38,7 +38,8 @@ const { data, save, clear } = useX6Cache(props.guid, {
   dumpSteps: () => pipelineStore.steps,
   onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
     pipelineStore.init({ steps: loadSteps(props.steps), modules: props.modules })
-    if (enableStencil) { graphStore.init({ stencilData: pipelineStore.getStencilData() }) }
+    const stencilData = enableStencil ? pipelineStore.getStencilData() : undefined
+    graphStore.init({ getEventEmitter, stencilData })
     init.value = async () => {
       if (hasCached()) loadGraph()
       else {
