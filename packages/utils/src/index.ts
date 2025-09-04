@@ -22,26 +22,63 @@ export async function loadExternJsAsync<T = any>(path: string, key: string, depr
   return get(window, key) as T
 }
 
-/** 在新标签页中查看 JSON 数据 */
-export const viewJSONDataInNewTab = (data: any) => {
-  // 1. 格式化 JSON（2 空格缩进）
+/**
+ * 展示或保存 JSON 数据
+ * @param data 要展示/保存的数据
+ * @param openInTab 是否在新标签页展示（true，默认），false 时直接下载
+ */
+export const viewJsonData = (data: any, action: 'save' | 'view' = 'view') => {
   const jsonStr = JSON.stringify(data, null, 2)
-  // 2. 构造一个完整 HTML：高亮 + 可折叠
-  const html = `
-    <!doctype html>
-    <title>JSON Viewer</title>
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
-    <style>body{margin:0;padding:2rem;font-family:Consolas,Monaco,monospace}</style>
-    <pre><code class="language-json">${jsonStr}</code></pre>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"><\/script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"><\/script>
-  `
-  // 3. 打开新标签页并写入 HTML
-  const tab = window.open('', '_blank')
-  if (tab) {
-    tab.document.write(html)
-    tab.document.close()
+  if (action === 'save') {
+    // 直接下载 JSON 文件
+    const blob = new Blob([jsonStr], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'data.json'
+    document.body.appendChild(a)
+    a.click()
+    setTimeout(() => {
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    }, 100)
+  } else if (action === 'view') {
+    // 新标签页展示
+    const html = `
+      <!doctype html>
+      <title>JSON Viewer</title>
+      <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+      <style>
+        body{margin:0;padding:2rem;font-family:Consolas,Monaco,monospace}
+        .download-btn{position:fixed;top:16px;right:32px;z-index:10;padding:8px 16px;background:#ffd600;color:#333;border:none;border-radius:4px;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #0001;}
+        .download-btn:hover{background:#ffe066;}
+      </style>
+      <button class="download-btn" onclick="downloadJSON()">保存为 JSON 文件</button>
+      <pre><code class="language-json">${jsonStr}</code></pre>
+  
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"><\/script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"><\/script>
+      <script>
+        function downloadJSON() {
+          const blob = new Blob([${JSON.stringify(jsonStr)}], {type: 'application/json'})
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = 'data.json'
+          document.body.appendChild(a)
+          a.click()
+          setTimeout(() => {
+            document.body.removeChild(a)
+            URL.revokeObjectURL(url)
+          }, 100)
+        }
+      <\/script>
+    `
+    const tab = window.open('', '_blank')
+    if (tab) {
+      tab.document.write(html)
+      tab.document.close()
+    }
   }
 }

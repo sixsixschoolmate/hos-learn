@@ -6,7 +6,7 @@ import { BrSubmitButton, BrSugguestiveInput, BrCollapseTransition } from '@bios/
 import type { BrUploadedFileOrList, BrFileTreeSelectProps } from '@bios/ui-br'
 import { getNowTimestampString } from '@bios/utils/date'
 import { USUAL_RULES } from '@bios/utils/form'
-import { viewJSONDataInNewTab } from '@bios/utils'
+import { viewJsonData } from '@bios/utils'
 
 import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
 import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
@@ -107,7 +107,7 @@ const onSubmit = async () => {
     refreshTaskName() // 调试模式下提交任务总是刷新任务名称
     const qd = reqdata.dev_options!
     if (qd.print_only) {
-      viewJSONDataInNewTab(reqdata)
+      viewJsonData(reqdata, 'view')
       return
     }
   }

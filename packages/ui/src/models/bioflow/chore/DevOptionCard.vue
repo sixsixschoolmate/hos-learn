@@ -19,9 +19,11 @@ watch(data, () => emit('update:value', data.value), { deep: true })
     <div class="sy-2">
       <div class="fx-l sx-2">
         <n-switch v-model:value="data.print_only" size="small" />
-        <n-text>仅在浏览器中打印详细的提交参数</n-text>
+        <n-text>查看提交参数</n-text>
       </div>
-      <template v-if="!data.print_only">
+      <template v-if="data.print_only">
+      </template>
+      <template v-else>
         <div class="fx-l sx-2">
           <n-switch v-model:value="data.submit" size="small" />
           <n-text>提交任务到分析服务器</n-text>

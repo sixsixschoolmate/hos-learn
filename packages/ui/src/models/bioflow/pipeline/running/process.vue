@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { viewJsonData } from '@bios/utils'
 import { PROCESS_COMPONENTS, type PipelineRunningData } from './process-components'
 import { useProcessStore, type ProcessProps } from './process-components/store'
 import { PROCESS_CODE, useProcessData } from './process'
-import { viewJSONDataInNewTab } from '@bios/utils'
 
 const store = useProcessStore()
 const props = defineProps<ProcessProps>()
@@ -52,7 +52,7 @@ const onSubmit = (data: Partial<PipelineRunningData>) => {
   } as PipelineRunningData)
   if (reqdata.dev_enabled) {
     if (reqdata.dev_options!.print_only) {
-      viewJSONDataInNewTab(reqdata)
+      viewJsonData(reqdata, 'save')
       return
     }
   } else {
