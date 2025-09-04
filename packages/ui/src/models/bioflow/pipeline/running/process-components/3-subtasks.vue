@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { IRefresh } from '@bios/ui-br'
 import { useInstRef, useSettableRef } from '@bios/utils/vue'
 import { X6Editor } from '../../x6-editor'
 import { useSubtaskGenerator } from './subtask-graph'
@@ -21,16 +22,18 @@ const { data: guid, setData: updateGuid } = useSettableRef(() => `RunningSubtask
 
 // 用奇怪的方式修复了第三步打开步骤详情时任务图偶尔刷新的问题
 const update = () => {
-  console.log('Update subtask graph')
   setData()
   updateGuid()
+  console.log(`Update subtask graph with GUID: ${guid.value}`)
+  // console.log(`${store.pipeGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
 }
+update()
 watch(() => store.files, update, { deep: true })
 watch(() => store.pipeGraphSteps, (na, oa) => {
   const nsize = JSON.stringify(na ?? "").length
   const osize = JSON.stringify(oa ?? "").length
   if (nsize !== osize) update()
-}, { immediate: true })
+}, { deep: true })
 
 const validate = async () => {
   const { steps } = inst.value.getData()
@@ -69,6 +72,11 @@ defineExpose({ validate })
 
 <template>
   <div>
+    <div class="fixed right-20px z-100">
+      <n-button size="small" type="info" @click="update">
+        <IRefresh />刷新
+      </n-button>
+    </div>
     <X6Editor ref="inst" :key="guid" :steps="store.taskGraphSteps" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>
