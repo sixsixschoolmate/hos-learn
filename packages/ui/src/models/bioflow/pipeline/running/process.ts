@@ -1,3 +1,6 @@
+import { filterComputingResouce } from '../../server/scheduler/utils'
+import type { PipelineRunningData } from './process-components'
+
 /** 运行进程代码 */
 export const PROCESS_CODE = {
   /** 流程步骤编辑环节 */
@@ -53,4 +56,35 @@ export const useProcessData = (components: any[]) => {
     }
   }
   return { options, confs, instListRef }
+}
+
+const brief = <T>(obj: T) => pick(obj, ['id', 'name', 'uuid']) as T
+export const cleanRunningData = (raw: PipelineRunningData) => {
+  // 流程步骤
+  raw.steps = raw.steps.map(step => ({
+    ...step,
+    module: brief(step.module),
+    feeds: step.feeds.map(feed => ({ ...feed, param: brief(feed.param) })),
+    dependencies: step.dependencies.map(dep => ({
+      ...dep,
+      prev: brief(dep.prev),
+      inkey: brief(dep.inkey),
+      outkey: brief(dep.outkey),
+    })),
+    computing_resource: filterComputingResouce(step.computing_resource, 'subtask'),
+  }))
+  // 子任务
+  raw.subtasks = raw.subtasks.map(subtask => ({
+    ...subtask,
+    module: brief(subtask.module),
+    feeds: subtask.feeds.map(feed => ({ ...feed, param: brief(feed.param) })),
+    dependencies: subtask.dependencies.map(dep => ({
+      ...dep,
+      prev: brief(dep.prev),
+      inkey: brief(dep.inkey),
+      outkey: brief(dep.outkey),
+    })),
+    computing_resource: filterComputingResouce(subtask.computing_resource, 'subtask'),
+  }))
+  return cloneDeep(raw)
 }

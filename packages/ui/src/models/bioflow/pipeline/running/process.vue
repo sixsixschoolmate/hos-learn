@@ -2,7 +2,7 @@
 import { viewJsonData } from '@bios/utils'
 import { PROCESS_COMPONENTS, type PipelineRunningData } from './process-components'
 import { useProcessStore, type ProcessProps } from './process-components/store'
-import { PROCESS_CODE, useProcessData } from './process'
+import { cleanRunningData, PROCESS_CODE, useProcessData } from './process'
 
 const store = useProcessStore()
 const props = defineProps<ProcessProps>()
@@ -42,7 +42,7 @@ const styles: StyleDataSet = {
 }
 
 const onSubmit = (data: Partial<PipelineRunningData>) => {
-  const reqdata = cloneDeep({
+  const reqdata = cleanRunningData({
     ...data,
     steps: store.pipeGraphSteps,
     subtasks: store.subtaskSteps,
@@ -52,7 +52,7 @@ const onSubmit = (data: Partial<PipelineRunningData>) => {
   } as PipelineRunningData)
   if (reqdata.dev_enabled) {
     if (reqdata.dev_options!.print_only) {
-      viewJsonData(reqdata, 'save')
+      viewJsonData(reqdata, { action: 'save', saveAs: reqdata.name + '.json' })
       return
     }
   } else {

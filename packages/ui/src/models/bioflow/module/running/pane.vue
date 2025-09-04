@@ -107,7 +107,7 @@ const onSubmit = async () => {
     refreshTaskName() // 调试模式下提交任务总是刷新任务名称
     const qd = reqdata.dev_options!
     if (qd.print_only) {
-      viewJsonData(reqdata, 'view')
+      viewJsonData(reqdata, { action: 'view' })
       return
     }
   }
