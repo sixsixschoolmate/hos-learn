@@ -19,10 +19,10 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
     icon: IDelete,
     hidden: controlOptions.disableRemoveNode,
     hideForStartNode: true,
-    handler: () => dataRepo.graphManager.removeNode(dataRepo.node)
+    handler: () => dataRepo.graphManager.removeTargetNode(dataRepo.node)
   },
   {
-    label: '尝试删除以当前节点为根的完全子树',
+    label: '同时删除以当前节点为根的完全子树',
     icon: IDeleteTree,
     hidden: controlOptions.disableRemoveNode,
     hideForStartNode: true,
@@ -36,7 +36,7 @@ const { menuList, rootInst, setMenuList, hideRootInst, showRootInst } = useMenuL
     handler: () => dataRepo.graphManager.removeNodeOuterTree(dataRepo.node)
   },
   {
-    label: '同时删除下游所有节点（保留列表参数）',
+    label: '同时删除下游所有同类型节点',
     icon: IDeleteTree,
     hidden: controlOptions.disableRemoveNode,
     hideForStartNode: true,
