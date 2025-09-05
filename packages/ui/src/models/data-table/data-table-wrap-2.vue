@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends BaseDataModel">
+<script setup lang="ts" generic="T extends BDataModel">
 // 这是一个中间组件，目的是简化具体资源对 ModelDataTable 组件的调用
 import { computed, ref } from 'vue'
 import type { DataTableColumn } from 'naive-ui'

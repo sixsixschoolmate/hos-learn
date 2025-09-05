@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends BaseDataModel">
+<script setup lang="ts" generic="T extends BDataModel">
 import { formatMillisecondsEx } from '@bios/utils/date';
 import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';

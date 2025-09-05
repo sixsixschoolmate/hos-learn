@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends BaseDataModel">
+<script setup lang="ts" generic="T extends BDataModel">
 import type { UploadFileInfo } from 'naive-ui'
 import { BrSubmitCard } from '@bios/ui-br'
 

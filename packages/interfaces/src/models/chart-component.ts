@@ -1,5 +1,5 @@
 declare global {
-  interface BChartComponent extends BaseDataModel {
+  interface BChartComponent extends BDataModel {
     script: string
     editor: string
     template: string

@@ -39,7 +39,7 @@ watch(() => store.pipeGraphSteps, (na, oa) => {
 const validate = async () => {
   const { steps } = inst.value.getData()
 
-  type ErrorItem = { step: BStep, param: BModuleParam, message: string }
+  type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
   const errors: ErrorItem[] = []
   steps.forEach(step => {
     step.module.params.forEach(param => {

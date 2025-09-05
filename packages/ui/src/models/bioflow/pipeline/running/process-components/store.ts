@@ -6,7 +6,7 @@ import { type FileRow, type FeedInfo, K_MERGE, K_REPEAT } from './input-views'
 
 export type SubmitData = {}
 
-export type SubmitMethod = (data: SubmitData) => Promise<BGraph>
+export type SubmitMethod = (data: SubmitData) => Promise<BPipelineTask>
 
 export interface ProcessProps {
   pipeline: BPipeline
@@ -37,11 +37,11 @@ export const useProcessStore = defineStore('running-process', () => {
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
 
-  const pipeGraphSteps = ref<BStep[]>([])
+  const pipeGraphSteps = ref<BPipelineStep[]>([])
   const feeds = ref<FeedInfo[]>([])
   const files = ref<FileRow[]>([])
-  const taskGraphSteps = ref<BStep[]>([])
-  const subtaskSteps = ref<BStep[]>([])
+  const taskGraphSteps = ref<BPipelineStep[]>([])
+  const subtaskSteps = ref<BPipelineStep[]>([])
 
   const repeatNames = computed(() => {
     const names = uniq(files.value.map(r => r.Repeat)).filter(k => k !== K_MERGE)

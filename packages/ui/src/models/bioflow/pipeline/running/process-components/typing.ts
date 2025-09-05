@@ -11,9 +11,9 @@ export interface PipelineRunningData {
   /** 计算资源 */
   resources: Partial<BPipelineResourceData>
   /** 流程步骤 */
-  steps: BStep[]
+  steps: BPipelineStep[]
   /** 子任务 */
-  subtasks: BStep[]
+  subtasks: BPipelineStep[]
   /** 数据源 */
   feeds: FeedInfo[]
   /** 文件 */

@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends BaseDataModel">
+<script setup lang="ts" generic="T extends BDataModel">
 import { NCollapseTransition, NTag, NButton, NDivider, NDataTable, type DataTableColumn } from 'naive-ui'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'

@@ -36,7 +36,7 @@ declare global {
     module_output: BModuleOutput
   }
 
-  interface BModuleContainer extends BaseDataModel {
+  interface BModuleContainer extends BDataModel {
     document: string
     repository: string
     tag: string
@@ -52,7 +52,7 @@ declare global {
     fullname: Readonly<string>
   }
 
-  interface BModule extends BaseDataModel {
+  interface BModule extends BDataModel {
     bindings: BModuleChartBinding[]
     containers: BModuleContainer[]
     default_container: BModuleContainer | null

@@ -107,7 +107,7 @@ onMounted(async () => {
       sourceOutput, targetParam } = unwrapX6Edge(graph, edge)
 
     const disabled = sourceNodeData.disabled || targetNodeData.disabled
-    const dep: BStepDep = {
+    const dep: BStepDepend = {
       prev: sourceStep,
       outkey: sourceOutput,
       inkey: targetParam,
@@ -215,7 +215,7 @@ eventEmitter.on('node:open-detail-card', ({ node }: { node: X6Node }) => {
 eventEmitter.on('edge:update-dependency-adapter-info', (payload: any) => {
   const step = pipelineStore.findStepByUUID(payload.step.uuid)
   if (!step) throw new Error('Step not found')
-  let dep = payload.dependency as BStepDep
+  let dep = payload.dependency as BStepDepend
   const dependency = step.dependencies.find(d => d.prev.uuid === dep.prev.uuid && d.outkey.uuid === dep.outkey.uuid && d.inkey.uuid === dep.inkey.uuid)
   if (dependency) {
     dependency.adapter_type = dep.adapter_type

@@ -51,7 +51,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
     }
 
     const feeds: BStepFeed[] = []
-    const params: BStepParamItem[] = []
+    const params: BStepParam[] = []
     module.params.forEach(param => {
       if (param.is_input) {
         feeds.push({ param, source: '', required: param.required })
@@ -60,7 +60,8 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       }
     })
 
-    const step: BStep = {
+    const step: BPipelineStep = {
+      id: -1,
       uuid: uuidv4(),
       name: expectedNewStepName,
       description: '',
@@ -69,6 +70,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       params,
       feeds,
       dependencies: [],
+      templates: [],
       resources: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
       running_mode: 1,
       running_docker_container: null,

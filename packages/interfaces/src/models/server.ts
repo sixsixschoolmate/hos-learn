@@ -1,5 +1,5 @@
 declare global {
-  interface BServer extends BaseDataModel {}
+  interface BServer extends BDataModel {}
 }
 
 export type { BServer }

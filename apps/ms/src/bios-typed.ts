@@ -5,7 +5,7 @@ import type { CurrentUserStoreType } from './store/user'
 export {}
 
 declare global {
-  // 如果需要使用任意类型，请使用 AnyType
+  /** 如果确实是任意类型，请使用 AnyType */
   type AnyType = any
 
   type BIOSConfData = {

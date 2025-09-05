@@ -9,7 +9,7 @@ declare global {
     accept?: string
   }
 
-  interface BChart extends BaseDataModel {
+  interface BChart extends BDataModel {
     poster: string
     script: string
     template: string

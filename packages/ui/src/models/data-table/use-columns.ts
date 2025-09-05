@@ -47,7 +47,7 @@ type UseNameColumnOption<T> = {
   }
 }
 
-export const useNameColumn = <T extends BaseDataModel>(options: UseNameColumnOption<T>) => {
+export const useNameColumn = <T extends BDataModel>(options: UseNameColumnOption<T>) => {
   const column: DataTableColumn<T> = {
     title: '名称',
     key: 'name',

@@ -3,8 +3,8 @@ import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type
 
 const props = withDefaults(
   defineProps<{
-    api: ApiType<BGraph>
-    records: BGraph[]
+    api: ApiType<BPipelineTask>
+    records: BPipelineTask[]
     obpm?: boolean
     operationKeys?: OperationKeyType[]
   }>(), {

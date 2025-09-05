@@ -1,5 +1,5 @@
 declare global {
-  interface BChartPreload extends BaseDataModel {
+  interface BChartPreload extends BDataModel {
     key: string
     content: string
   }

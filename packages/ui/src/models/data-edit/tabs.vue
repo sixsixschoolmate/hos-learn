@@ -16,7 +16,7 @@ const getDelta = async <T>(editorRef: Ref<{ getValidatedData: () => Promise<Part
 export type OnSaveOptions = { tab: string, delta: typeof getDelta }
 </script>
 
-<script setup lang="ts" generic="T extends BaseDataModel">
+<script setup lang="ts" generic="T extends BDataModel">
 import { onKeyStroke } from '@vueuse/core'
 import { BrTooltip } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'

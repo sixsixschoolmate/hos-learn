@@ -10,8 +10,8 @@ export const getStartStep = () => {
     uuid: 'e6cbfc02-139d-469e-b9b6-99258148b9f1',
     name: START_NODE_ID,
     feeds: [] as BStepFeed[],
-    dependencies: [] as BStepDep[],
-    params: [] as BStepParamItem[],
+    dependencies: [] as BStepDepend[],
+    params: [] as BStepParam[],
     module: {
       id: 0,
       uuid: 'c3b7425b-cb47-47c1-ac46-004753086167',

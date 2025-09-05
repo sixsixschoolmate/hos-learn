@@ -9,7 +9,7 @@ import IDestroy from '~icons/material-symbols/delete-outline-rounded'
 import IRun from '~icons/codicon/debug-start'
 import { raiseUnless } from '@bios/utils/exjs'
 
-export const usePosterButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
+export const usePosterButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
   const elementId = options?.elementId ?? 'bios-modal-poster-img'
   const data: Ref<ModelPosterData<T>> = ref({ show: false, mode: null, src: '', record: null })
 
@@ -36,7 +36,7 @@ export const usePosterButton = <T extends BaseDataModel>(checked: boolean, obpm:
   return { elementId, data, config }
 }
 
-export const useDetailButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
+export const useDetailButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -61,7 +61,7 @@ export const useDetailButton = <T extends BaseDataModel>(checked: boolean, obpm:
   return { config }
 }
 
-export const useEditButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
+export const useEditButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -86,7 +86,7 @@ export const useEditButton = <T extends BaseDataModel>(checked: boolean, obpm: b
   return { config }
 }
 
-export const useExportButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => {
+export const useExportButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -104,7 +104,7 @@ export const useExportButton = <T extends BaseDataModel>(checked: boolean, obpm:
   return { config }
 }
 
-export const useDestroyButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => {
+export const useDestroyButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(
@@ -125,7 +125,7 @@ export const useDestroyButton = <T extends BaseDataModel>(checked: boolean, obpm
   return { config }
 }
 
-export const useRunningButton = <T extends BaseDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
+export const useRunningButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {
     const render = (row: T) => {
       return h(

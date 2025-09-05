@@ -4,7 +4,7 @@ import { NButtonGroup, NCheckbox, NCheckboxGroup, NPopover, type DataTableColumn
 import IFilter from '~icons/gridicons/filter'
 import { operationButtonQueryDict } from './use-operation-buttons'
 
-export type OperationItem<T extends BaseDataModel = any> = {
+export type OperationItem<T extends BDataModel = any> = {
   /** 操作UID */
   key: string
   /** 该操作是否展示在操作列中 */
@@ -15,7 +15,7 @@ export type OperationItem<T extends BaseDataModel = any> = {
   render?: (_1: T) => VNode
 }
 
-type _Option<T extends BaseDataModel> = {
+type _Option<T extends BDataModel> = {
   api: ApiType<T>
   obpm: boolean
   ckey: string
@@ -27,7 +27,7 @@ type _Option<T extends BaseDataModel> = {
 
 export type OperationKeyType = OperationItem | string
 
-const useOperationItems = <T extends BaseDataModel>(keys: OperationKeyType[], options: _Option<T>) => {
+const useOperationItems = <T extends BDataModel>(keys: OperationKeyType[], options: _Option<T>) => {
   const { obpm, ckey, api } = options
   const items: Required<OperationItem<T>>[] = []
   let posterData: Ref<ModelPosterData<T>> | null = null
@@ -79,7 +79,7 @@ const useOperationItems = <T extends BaseDataModel>(keys: OperationKeyType[], op
 }
 
 /** 用于渲染【列表页】的操作列和按钮组 */
-export const useOperationColumn = <T extends BaseDataModel>(checkable: boolean, keys: OperationKeyType[], options: _Option<T>) => {
+export const useOperationColumn = <T extends BDataModel>(checkable: boolean, keys: OperationKeyType[], options: _Option<T>) => {
   const { items, posterData, posterImgId } = useOperationItems(keys, options)
   const checked = ref<string[]>(items.filter(d => d.checked).map(d => d.key))
   const render = (row: T) => {
@@ -131,7 +131,7 @@ export const useOperationColumn = <T extends BaseDataModel>(checkable: boolean, 
 }
 
 /** 用于渲染【详情页】的操作按钮组 */
-export const useOperationButtonGroup = <T extends BaseDataModel>(keys: OperationKeyType[], options: _Option<T>) => {
+export const useOperationButtonGroup = <T extends BDataModel>(keys: OperationKeyType[], options: _Option<T>) => {
   const { items, posterData, posterImgId } = useOperationItems(keys, options)
   const render = (row: T) => h(NButtonGroup, { size: 'small' }, () => items.map(d => d.render(row)))
   return { render, posterData, posterImgId }

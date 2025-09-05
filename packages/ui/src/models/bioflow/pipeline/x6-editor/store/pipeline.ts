@@ -23,6 +23,7 @@ const createStore = (id: string) =>
       if (!module) throw new Error(`[0x5536eeda] Module not found: ${module_uuid}`)
       const params = module.params.map(param => ({ name: param.name, value: param.default }))
       const step: X6Step = {
+        id: -1,
         uuid: uuidv4(),
         name: step_name,
         description: '',
@@ -37,6 +38,7 @@ const createStore = (id: string) =>
           snakemake_mem_mb: -1,
           snakemake_disk_mb: -1,
         },
+        templates: [],
         running_mode: 1,
         running_docker_container: null,
         running_docker_custom_image: null,

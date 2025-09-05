@@ -9,7 +9,7 @@ interface NodeBase {
 }
 
 declare global {
-  interface BVolume extends BaseDataModel {
+  interface BVolume extends BDataModel {
     path: string
     ignore_patterns: string[]
     scene: number
