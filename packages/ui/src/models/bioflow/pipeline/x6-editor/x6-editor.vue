@@ -97,7 +97,7 @@ const onEnableCache = () => BIOS.reload(1)
 const onResetCache = () => { clear(); BIOS.reload(1) }
 
 /** 将制图步骤转换成流程步骤 */
-const toPipelineSteps = () => {
+const toPipelineSteps = (prune: boolean) => {
   const graph = graphStore.graphInstRef
   const stepNodeDict = Object.fromEntries(graph.getNodes().map(node => [$(node).step.uuid, node as X6Node]))
 
@@ -120,7 +120,7 @@ const toPipelineSteps = () => {
       inports: node.getPortsByGroup('input').map(d => d.id!),
       outports: node.getPortsByGroup('output').map(d => d.id!)
     }
-    pruneStep(step)
+    if (prune) pruneStep(step)
   })
   // #BOOKMARK pipeline.x6data: dump from x6 graph
   const pipelineX6Data: X6Pipeline['x6data'] = {
@@ -147,7 +147,7 @@ const toPipelineSteps = () => {
 }
 
 const getData = () => {
-  const { pipelineSteps: steps, startStep } = toPipelineSteps()
+  const { pipelineSteps: steps, startStep } = toPipelineSteps(false)
 
   // #region 统计 feed 的分布情况
   const feedData: X6FeedInfoSet = {}
@@ -188,7 +188,7 @@ const getData = () => {
 
 const getValidatedData = async () => {
   save("validated")
-  const { pipelineSteps, pipelineX6Data: graphPositionData } = toPipelineSteps()
+  const { pipelineSteps, pipelineX6Data: graphPositionData } = toPipelineSteps(true)
   return { steps: pipelineSteps, x6data: graphPositionData }
 }
 

@@ -140,7 +140,6 @@ export const getGraphElementsFromSteps = async (steps: X6Step[]) => {
       node.ports = [...inPorts.map(v => portDict[v]), ...outPorts.map(v => portDict[v])]
     }
   })
-  console.log(nodes)
   return { nodes, edges }
 }
 
