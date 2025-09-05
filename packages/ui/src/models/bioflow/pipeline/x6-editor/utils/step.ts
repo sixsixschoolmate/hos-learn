@@ -5,9 +5,10 @@ import { layoutNodesAndEdges } from './x6-graph'
 /** 连接步骤名称和样本名称形成子任务名称 */
 export const join = (stepName: string, sampleName: string | null) => (sampleName ? `${stepName}_${sampleName}` : stepName)
 
-export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
+export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
   // 子任务图不需要提供模块列表
   const enableModuleData = modules !== undefined
+  const { steps, x6data } = pipeline
 
   // 此时必定不包含 StartModule, 无modules时从步骤中读取模块对象
   const moduleQd = enableModuleData
@@ -44,6 +45,10 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
         }
       })
     })
+    // 如果 pipeline.x6data 提供了开始节点的端口列表，直接使用它
+    if (x6data?.startstep.module.outputs) {
+      StartStep.module.outputs = x6data.startstep.module.outputs
+    }
   }
   moduleQd[StartStep.module.id] = StartStep.module // 此时必定包含 StartModule
 

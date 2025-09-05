@@ -994,15 +994,35 @@
         }
       }
     ],
-    "x6_position": {
-      "zoom": 0.7,
-      "translate": {
-        "tx": 182.2364501953125,
-        "ty": 313.7692749023438
+    "x6data": {
+      "graph": {
+        "zoom": 0.7,
+        "translate": {
+          "tx": 182.2364501953125,
+          "ty": 313.7692749023438
+        }
       },
-      "startPosition": {
-        "x": -160,
-        "y": 210
+      "startstep": {
+        "x6_position": {
+          "x": -160,
+          "y": 210
+        },
+        "module": {
+          "outputs": [
+            {
+              "name": "fq1"
+            },
+            {
+              "name": "fq2"
+            },
+            {
+              "name": "tree_ref"
+            },
+            {
+              "name": "tree_db"
+            }
+          ]
+        }
       }
     }
   },

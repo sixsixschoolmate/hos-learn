@@ -12,7 +12,7 @@ import { pruneStep } from './utils/step'
 import { START_NODE_ID } from './utils/x6-node'
 
 const props = defineProps<{
-  pipeline: Pick<BPipeline, 'steps' | 'x6_position'>;
+  pipeline: X6Pipeline;
   modules?: BModule[];
   /** 每个 X6Editor 组件都需要分配一个唯一的 guid */
   guid: string;
@@ -40,7 +40,11 @@ const { data, save, clear } = useX6Cache(props.guid, {
   getGraphInst: () => graphStore.graphInstRef,
   dumpSteps: () => pipelineStore.steps,
   onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
-    pipelineStore.init({ steps: loadSteps(props.pipeline.steps), modules: props.modules })
+    const pipeline: X6Pipeline = {
+      steps: loadSteps(props.pipeline.steps),
+      x6data: props.pipeline.x6data
+    }
+    pipelineStore.init({ pipeline, modules: props.modules })
     const stencilData = enableStencil ? pipelineStore.getStencilData() : undefined
     graphStore.init({ getEventEmitter, stencilData })
 
@@ -52,8 +56,11 @@ const { data, save, clear } = useX6Cache(props.guid, {
         const graphData = await pipelineStore.getGraphData()
         graph.fromJSON(graphData)
         // // 单独重设图和开始节点的位置
-        if (props.pipeline.x6_position) {
-          const { zoom, translate: { tx, ty }, startPosition: { x, y } } = props.pipeline.x6_position
+        if (props.pipeline.x6data) {
+          const {
+            graph: { zoom, translate: { tx, ty } },
+            startstep: { x6_position: { x, y } }
+          } = props.pipeline.x6data
           graph.zoomTo(zoom)
           graph.translate(tx, ty)
           const root = graph.getCellById(START_NODE_ID) as X6Node
@@ -108,14 +115,21 @@ const toPipelineSteps = () => {
     pruneStep(step)
   })
   // 图本身的位置和开始节点的位置
-  const graphPositionData = {
-    zoom: graph.zoom(),
-    translate: graph.translate(),
-    startPosition: stepPosDict[startStep.uuid]
+  const pipelineX6Data: X6Pipeline['x6data'] = {
+    graph: {
+      zoom: graph.zoom(),
+      translate: graph.translate(),
+    },
+    startstep: {
+      x6_position: stepPosDict[startStep.uuid],
+      module: {
+        outputs: startStep.module.outputs
+      }
+    },
   }
   startStep.x6_position = stepPosDict[startStep.uuid]
 
-  return { pipelineSteps: steps, startStep, graphPositionData }
+  return { pipelineSteps: steps, startStep, pipelineX6Data }
 }
 
 const getData = () => {
@@ -160,9 +174,8 @@ const getData = () => {
 
 const getValidatedData = async () => {
   save("validated")
-  const { pipelineSteps, graphPositionData } = toPipelineSteps()
-  console.log(JSON.stringify({ steps: pipelineSteps, x6_position: graphPositionData }))
-  return { steps: pipelineSteps, x6_position: graphPositionData }
+  const { pipelineSteps, pipelineX6Data: graphPositionData } = toPipelineSteps()
+  return { steps: pipelineSteps, x6data: graphPositionData }
 }
 
 defineExpose({

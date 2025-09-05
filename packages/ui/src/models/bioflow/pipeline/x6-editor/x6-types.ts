@@ -4,6 +4,7 @@ import { PortManager } from '@antv/x6/lib/model/port'
 declare global {
   /** X6Board 作用域内使用 X6Step 表示一个步骤或者子任务, 禁止使用 pipeline 对象 */
   type X6Step = BPipelineStep
+  type X6Pipeline = Pick<BPipeline, 'steps' | 'x6data'>
 
   class X6Graph extends Graph {}
   class X6Edge extends Edge {}

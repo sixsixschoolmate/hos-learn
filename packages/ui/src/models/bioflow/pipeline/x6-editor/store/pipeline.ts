@@ -11,9 +11,9 @@ const createStore = (id: string) =>
     const moduleQueryDict = computed(() => Object.fromEntries(modules.value.map(m => [m.id, m])))
     const moduleOptions = computed(() => modules.value.map(m => ({ value: m.id, label: m.name })))
 
-    const init = (payload: { steps: X6Step[]; modules?: BModule[] }) => {
+    const init = (payload: { pipeline: X6Pipeline; modules?: BModule[] }) => {
       modules.value = payload.modules ?? []
-      steps.value = getGraphSteps(payload.steps, payload.modules)
+      steps.value = getGraphSteps(payload.pipeline, payload.modules)
       prepared.value = true
     }
 

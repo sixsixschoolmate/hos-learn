@@ -64,11 +64,21 @@ declare global {
     columns: { name: string; description: string }[]
     computing_resource: BPipelineComputingResource
     templates: { name: string; value: string; description: string }[]
-    x6_position: {
-      zoom: number
-      translate: { tx: number; ty: number }
-      startPosition: { x: number; y: number }
-    } | null
+    x6data: null | {
+      graph: {
+        zoom: number
+        translate: { tx: number; ty: number }
+      }
+      startstep: {
+        x6_position: {
+          x: number
+          y: number
+        }
+        module: {
+          outputs: BModuleOutput[]
+        }
+      }
+    }
   }
 }
 
