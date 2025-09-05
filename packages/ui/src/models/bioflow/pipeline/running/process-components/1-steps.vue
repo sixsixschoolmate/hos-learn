@@ -34,7 +34,7 @@ const validate = async () => {
             }
           }
           // 非列表输入参数最多只能存在一个输入源（必须参数=1, 可选参数≤1）
-          if (!param.name.endsWith('list')) {
+          if (!param.type.endsWith('list')) {
             if (st.feed + st.dep > 1) {
               addError(`${step.name}.${param.name} 是非列表类型的输入参数, 不允许存在多个输入源或者依赖源`)
             }
