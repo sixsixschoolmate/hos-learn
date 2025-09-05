@@ -55,11 +55,11 @@ const { data, save, clear } = useX6Cache(props.guid, {
         // 这里调用了布局算法
         const graphData = await pipelineStore.getGraphData()
         graph.fromJSON(graphData)
-        // // 单独重设图和开始节点的位置
+        // #BOOKMARK pipeline.x6data: restore to x6 graph
         if (props.pipeline.x6data) {
           const {
             graph: { zoom, translate: { tx, ty } },
-            startstep: { x6_position: { x, y } }
+            startstep: { x6data: { position: { x, y } } }
           } = props.pipeline.x6data
           graph.zoomTo(zoom)
           graph.translate(tx, ty)
@@ -99,35 +99,49 @@ const onResetCache = () => { clear(); BIOS.reload(1) }
 /** 将制图步骤转换成流程步骤 */
 const toPipelineSteps = () => {
   const graph = graphStore.graphInstRef
-  const stepPosDict = Object.fromEntries(graph.getNodes().map(node => [$(node).step.uuid, node.position()]))
+  const stepNodeDict = Object.fromEntries(graph.getNodes().map(node => [$(node).step.uuid, node as X6Node]))
+
   let steps: X6Step[] = cloneDeep(pipelineStore.steps)
   const startStepIndex = steps.findIndex(d => d._is_start)!
   const startStep = steps.splice(startStepIndex, 1)[0]
+
   // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
   steps.forEach(step => {
+    const node = stepNodeDict[step.uuid]
     step.feeds = step.dependencies.filter(dep => dep.prev._is_start).map(dep => ({
       source: dep.outkey.name,
       param: dep.inkey,
       required: dep.inkey.required,
     }))
     step.dependencies = step.dependencies.filter(dep => !dep.prev._is_start)
-    step.x6_position = stepPosDict[step.uuid]
+    // #BOOKMARK pipeline.step.x6data: dump from x6 graph
+    step.x6data = {
+      position: node.position(),
+      inports: node.getPortsByGroup('input').map(d => d.id!),
+      outports: node.getPortsByGroup('output').map(d => d.id!)
+    }
     pruneStep(step)
   })
-  // 图本身的位置和开始节点的位置
+  // #BOOKMARK pipeline.x6data: dump from x6 graph
   const pipelineX6Data: X6Pipeline['x6data'] = {
     graph: {
       zoom: graph.zoom(),
       translate: graph.translate(),
     },
     startstep: {
-      x6_position: stepPosDict[startStep.uuid],
+      x6data: {
+        position: stepNodeDict[startStep.uuid].position()
+      },
       module: {
         outputs: startStep.module.outputs
       }
     },
   }
-  startStep.x6_position = stepPosDict[startStep.uuid]
+  startStep.x6data = {
+    position: stepNodeDict[startStep.uuid].position(),
+    inports: [],
+    outports: startStep.module.outputs.map(o => o.name)
+  }
 
   return { pipelineSteps: steps, startStep, pipelineX6Data }
 }

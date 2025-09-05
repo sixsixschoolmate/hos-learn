@@ -41,7 +41,7 @@ const createStore = (id: string) =>
         running_docker_container: null,
         running_docker_custom_image: null,
         running_docker_container_id: 0,
-        x6_position: null,
+        x6data: null,
       }
       steps.value.push(step)
       return step

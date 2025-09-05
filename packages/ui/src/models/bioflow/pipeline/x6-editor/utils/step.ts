@@ -128,11 +128,19 @@ export const getGraphElementsFromSteps = async (steps: X6Step[]) => {
   const cells = convertGraphStepsToGraphElements(steps)
   // 这里调用了布局算法
   const { nodes, edges } = await layoutNodesAndEdges(cells)
-  // 恢复缓存的位置信息
-  const stepPosDict = Object.fromEntries(steps.map(step => [step.name, step.x6_position]))
+  // #BOOKMARK pipeline.step.x6data: restore to x6 graph
+  const x6dataDict = Object.fromEntries(steps.map(step => [step.name, step.x6data]))
   nodes.forEach(node => {
-    node.position = stepPosDict[node.id] ?? undefined
+    if (x6dataDict[node.id]) {
+      const { position, inports, outports } = x6dataDict[node.id]!
+      node.position = position ?? undefined
+      const portDict = Object.fromEntries(node.ports.map(d => [d.id, d]))
+      const inPorts = inports ?? node.ports.filter(d => d.group === 'input').map(d => d.id)
+      const outPorts = outports ?? node.ports.filter(d => d.group === 'output').map(d => d.id)
+      node.ports = [...inPorts.map(v => portDict[v]), ...outPorts.map(v => portDict[v])]
+    }
   })
+  console.log(nodes)
   return { nodes, edges }
 }
 

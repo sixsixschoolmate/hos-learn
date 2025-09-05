@@ -1,4 +1,23 @@
 declare global {
+  type BPipelineStepX6Data = {
+    position: { x: number; y: number }
+    inports?: string[]
+    outports?: string[]
+  }
+
+  type BPipelineX6Data = {
+    graph: {
+      zoom: number
+      translate: { tx: number; ty: number }
+    }
+    startstep: {
+      x6data: BPipelineStepX6Data
+      module: {
+        outputs: BModuleOutput[]
+      }
+    }
+  }
+
   interface BPipelineStepFeed {
     id?: number
     required: boolean
@@ -26,6 +45,7 @@ declare global {
   }
 
   type BPipelineStepParamItem = { name: string; value: any; $ref?: BModuleParam }
+
   interface BPipelineStep {
     id?: number
     uuid: string
@@ -40,7 +60,7 @@ declare global {
     running_mode: number
     running_docker_container: { id: number; name: string } | null
     running_docker_custom_image: string | null
-    x6_position: { x: number; y: number } | null
+    x6data: BPipelineStepX6Data | null
     // client only
     _is_start?: boolean
     running_docker_container_id: number
@@ -64,21 +84,7 @@ declare global {
     columns: { name: string; description: string }[]
     computing_resource: BPipelineComputingResource
     templates: { name: string; value: string; description: string }[]
-    x6data: null | {
-      graph: {
-        zoom: number
-        translate: { tx: number; ty: number }
-      }
-      startstep: {
-        x6_position: {
-          x: number
-          y: number
-        }
-        module: {
-          outputs: BModuleOutput[]
-        }
-      }
-    }
+    x6data: BPipelineX6Data | null
   }
 }
 

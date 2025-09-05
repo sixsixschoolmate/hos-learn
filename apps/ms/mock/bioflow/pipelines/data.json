@@ -160,9 +160,13 @@
           }
         ],
         "dependencies": [],
-        "x6_position": {
-          "x": 160,
-          "y": 60
+        "x6data": {
+          "position": {
+            "x": 160,
+            "y": 60
+          },
+          "inports": ["fq1", "fq2"],
+          "outports": ["clean_1p", "clean_1u", "clean_2p", "clean_2u", "saved_sn", "qc_report_1p", "qc_report_2p"]
         }
       },
       {
@@ -247,9 +251,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 432.1544715447154,
-          "y": 132
+        "x6data": {
+          "position": {
+            "x": 432.1544715447154,
+            "y": 132
+          },
+          "inports": ["clean_1p", "clean_2p"],
+          "outports": ["saved_sn", "scaffolds_fasta"]
         }
       },
       {
@@ -349,9 +357,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 470,
-          "y": -10
+        "x6data": {
+          "position": {
+            "x": 470,
+            "y": -10
+          },
+          "inports": ["clean_1p", "clean_2p"],
+          "outports": ["report"]
         }
       },
       {
@@ -412,9 +424,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 830,
-          "y": -180
+        "x6data": {
+          "position": {
+            "x": 830,
+            "y": -180
+          },
+          "inports": ["assembled_fasta"],
+          "outports": ["output_tsv", "output_blastn"]
         }
       },
       {
@@ -514,9 +530,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 890,
-          "y": 400
+        "x6data": {
+          "position": {
+            "x": 890,
+            "y": 400
+          },
+          "inports": ["sample_assembly", "tree_ref", "tree_db"],
+          "outports": ["newick", "retree_ref", "retree_db"]
         }
       },
       {
@@ -609,9 +629,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 1390,
-          "y": -120
+        "x6data": {
+          "position": {
+            "x": 1390,
+            "y": -120
+          },
+          "inports": ["resfinder", "vfdb", "assembled_fasta"],
+          "outports": ["browser_data"]
         }
       },
       {
@@ -704,9 +728,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 1536.9291338582677,
-          "y": 390
+        "x6data": {
+          "position": {
+            "x": 1520,
+            "y": 400
+          },
+          "inports": ["sample_assembly", "tree_ref", "tree_db"],
+          "outports": ["newick", "retree_db", "retree_ref"]
         }
       },
       {
@@ -767,9 +795,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 1149.375,
-          "y": 170
+        "x6data": {
+          "position": {
+            "x": 1149.375,
+            "y": 170
+          },
+          "inports": ["assembled_fasta"],
+          "outports": ["output_tsv", "output_blastn"]
         }
       },
       {
@@ -830,9 +862,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 820,
-          "y": -70
+        "x6data": {
+          "position": {
+            "x": 820,
+            "y": -70
+          },
+          "inports": ["assembled_fasta"],
+          "outports": ["output_tsv", "output_blastn"]
         }
       },
       {
@@ -893,9 +929,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 1189.375,
-          "y": 50
+        "x6data": {
+          "position": {
+            "x": 1189.375,
+            "y": 50
+          },
+          "inports": ["assembled_fasta"],
+          "outports": ["output_tsv", "output_blastn"]
         }
       },
       {
@@ -988,9 +1028,13 @@
             }
           }
         ],
-        "x6_position": {
-          "x": 1530,
-          "y": 250
+        "x6data": {
+          "position": {
+            "x": 1530,
+            "y": 250
+          },
+          "inports": ["resfinder", "vfdb", "assembled_fasta"],
+          "outports": ["browser_data"]
         }
       }
     ],
@@ -998,14 +1042,16 @@
       "graph": {
         "zoom": 0.7,
         "translate": {
-          "tx": 182.2364501953125,
-          "ty": 313.7692749023438
+          "tx": 156.2364501953125,
+          "ty": 303.7692749023438
         }
       },
       "startstep": {
-        "x6_position": {
-          "x": -160,
-          "y": 210
+        "x6data": {
+          "position": {
+            "x": -160,
+            "y": 210
+          }
         },
         "module": {
           "outputs": [
@@ -1103,198 +1149,72 @@
     ],
     "steps": [
       {
-        "id": 12,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "fe1ab3ce-ffe6-4a63-ba83-2225c1248220",
+        "id": 1,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "cd68a572-13c7-4375-83ae-c6912a2bcdc2",
         "index": 0,
-        "name": "D",
+        "name": "qc",
         "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
-        "running_mode": 1,
-        "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
-        "running_docker_container": null,
-        "waitings": [],
-        "module": { "id": 11, "name": "DemoD", "uuid": "1c19f99f-efb2-483f-8ce6-b09af039ab19" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
-        "feeds": [],
-        "dependencies": [
+        "params": [
           {
-            "id": 19,
+            "name": "adapter",
             "index": 0,
-            "prev": { "id": 14, "name": "A", "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a" },
-            "outkey": { "id": 19, "name": "out1", "uuid": "61124433-94b2-4d6b-8c53-1b09254ced57" },
-            "inkey": { "id": 40, "name": "in1", "uuid": "5d385e43-03f5-4b75-9c01-b0de75a2786f" }
-          }
-        ],
-        "x6_position": { "x": 660, "y": -48 }
-      },
-      {
-        "id": 13,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7",
-        "index": 1,
-        "name": "B",
-        "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
-        "running_mode": 1,
-        "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
-        "running_docker_container": null,
-        "waitings": [],
-        "module": { "id": 9, "name": "DemoB", "uuid": "ae7f2ad6-8595-431e-ae42-10c3a7911579" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
-        "feeds": [
-          {
-            "source": "bi1",
-            "param": {
-              "id": 34,
-              "uuid": "e3125c38-9bef-4d08-bbd9-ee039feff8d1",
-              "index": 2,
-              "name": "in1",
-              "description": "",
-              "flag": "-i1",
-              "long_flag": "--input-file1",
-              "required": true,
-              "default": null,
-              "type": "str",
-              "props": {},
-              "is_input": true,
-              "is_output": false,
-              "is_multi_threads": false,
-              "choices": null,
-              "is_notfile": false
-            },
-            "required": true
+            "value": "${env:adapter_fa}"
           },
           {
-            "source": "bi2",
-            "param": {
-              "id": 33,
-              "uuid": "3de136bc-c8ae-4319-b1a4-572d750b607b",
-              "index": 1,
-              "name": "in2",
-              "description": "",
-              "flag": "-i2",
-              "long_flag": "--input-file2",
-              "required": true,
-              "default": null,
-              "type": "str",
-              "props": {},
-              "is_input": true,
-              "is_output": false,
-              "is_multi_threads": false,
-              "choices": null,
-              "is_notfile": false
-            },
-            "required": true
-          }
-        ],
-        "dependencies": [],
-        "x6_position": { "x": 230, "y": 77 }
-      },
-      {
-        "id": 14,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a",
-        "index": 2,
-        "name": "A",
-        "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
-        "running_mode": 1,
-        "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
-        "running_docker_container": null,
-        "waitings": [],
-        "module": { "id": 8, "name": "DemoA", "uuid": "f4a089b8-f4ce-4b2f-bca6-04b76ac06b8c" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
-        "feeds": [
-          {
-            "source": "ai",
-            "param": {
-              "id": 29,
-              "uuid": "1f51d303-611b-4aac-a08c-db2959c96ad8",
-              "index": 0,
-              "name": "input_file",
-              "description": "文件内容为[x,y]",
-              "flag": "-i",
-              "long_flag": "--input-file",
-              "required": true,
-              "default": null,
-              "type": "str",
-              "props": {},
-              "is_input": true,
-              "is_output": false,
-              "is_multi_threads": false,
-              "choices": null,
-              "is_notfile": false
-            },
-            "required": true
-          }
-        ],
-        "dependencies": [],
-        "x6_position": { "x": 240, "y": -60 }
-      },
-      {
-        "id": 15,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "df3907d4-a48c-43f8-b74d-95366dadc79a",
-        "index": 3,
-        "name": "E",
-        "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
-        "running_mode": 1,
-        "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
-        "running_docker_container": null,
-        "waitings": [],
-        "module": { "id": 12, "name": "DemoE", "uuid": "5e12726b-ccf3-4d6b-b625-7fca873f583c" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
-        "feeds": [],
-        "dependencies": [
-          {
-            "id": 20,
-            "index": 0,
-            "prev": { "id": 13, "name": "B", "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7" },
-            "outkey": { "id": 22, "name": "out2", "uuid": "2c80daf9-59e0-4576-93d9-b0f6748dc819" },
-            "inkey": { "id": 42, "name": "in2", "uuid": "8fea4a14-12fe-4250-9c51-4280db609288" }
-          },
-          {
-            "id": 21,
+            "name": "quality",
             "index": 1,
-            "prev": { "id": 17, "name": "C", "uuid": "530a0d19-2c57-4a6f-a533-04750af3ed31" },
-            "outkey": { "id": 23, "name": "out", "uuid": "be4c25ce-9c2b-4d05-a148-f5c52fd5dcff" },
-            "inkey": { "id": 43, "name": "in1", "uuid": "7dd20ea2-6712-46f0-8202-b12273caf5fb" }
+            "value": 33
+          },
+          {
+            "name": "threads",
+            "index": 2,
+            "value": 32
+          },
+          {
+            "name": "platform",
+            "index": 3,
+            "value": "${SLF:Platform}"
+          },
+          {
+            "name": "sample_name",
+            "index": 4,
+            "value": "${TPL:SampleName}"
           }
         ],
-        "x6_position": { "x": 820, "y": 190 }
-      },
-      {
-        "id": 16,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "88115401-fbd0-4bc6-ac10-a9537e81e8c8",
-        "index": 4,
-        "name": "G",
-        "is_merge": true,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
+        "addinfo": {
+          "depreplacers": {}
+        },
         "running_docker_container": null,
         "waitings": [],
-        "module": { "id": 14, "name": "DemoG", "uuid": "a2546e98-3a3b-4b98-a977-6af5ed9acaf9" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
+        "module": {
+          "id": 1,
+          "name": "PathogenQC",
+          "uuid": "b7aadc7d-e6f2-407b-8d24-c3af9432f92b"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
         "feeds": [
           {
-            "source": "gi",
+            "source": "fq1",
             "param": {
-              "id": 50,
-              "uuid": "c2b90461-0eb9-4ca3-819d-0e54fc23060a",
-              "index": 2,
-              "name": "in0",
+              "id": 2,
+              "uuid": "6e532927-f145-4b7f-a936-2e61464a4714",
+              "index": 1,
+              "name": "fq1",
               "description": "",
-              "flag": "-i0",
-              "long_flag": "--input-file0",
+              "flag": "",
+              "long_flag": "--fq1",
               "required": true,
               "default": null,
               "type": "str",
@@ -1306,45 +1226,17 @@
               "is_notfile": false
             },
             "required": true
-          }
-        ],
-        "dependencies": [
+          },
           {
-            "id": 22,
-            "index": 0,
-            "prev": { "id": 18, "name": "F", "uuid": "5be056bc-9052-49e6-b3c6-b67c6cc3ae8a" },
-            "outkey": { "id": 26, "name": "out", "uuid": "130f67b1-3f53-4025-9a19-01eafb9079d4" },
-            "inkey": { "id": 49, "name": "ins", "uuid": "62c3ca04-8ccd-471d-9d45-d45676fecb8c" }
-          }
-        ],
-        "x6_position": { "x": 430, "y": 220 }
-      },
-      {
-        "id": 17,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "530a0d19-2c57-4a6f-a533-04750af3ed31",
-        "index": 5,
-        "name": "C",
-        "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
-        "running_mode": 1,
-        "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
-        "running_docker_container": null,
-        "waitings": [],
-        "module": { "id": 10, "name": "DemoC", "uuid": "c456fb67-1b49-47ae-82f2-0a71acd8d064" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
-        "feeds": [
-          {
-            "source": "ci3",
+            "source": "fq2",
             "param": {
-              "id": 36,
-              "uuid": "d3379db6-fd14-487d-b7fd-d4aa86b5e6da",
-              "index": 1,
-              "name": "in3",
+              "id": 3,
+              "uuid": "ca28284a-f53d-4f48-b938-c2e8e13e5683",
+              "index": 2,
+              "name": "fq2",
               "description": "",
-              "flag": "-i3",
-              "long_flag": "--input-file3",
+              "flag": "",
+              "long_flag": "--fq2",
               "required": false,
               "default": null,
               "type": "str",
@@ -1356,96 +1248,315 @@
               "is_notfile": false
             },
             "required": false
-          },
-          {
-            "source": "ci1",
-            "param": {
-              "id": 38,
-              "uuid": "74adea34-0d2e-455a-801b-a8bfef0c3fcc",
-              "index": 3,
-              "name": "in1",
-              "description": "",
-              "flag": "-i1",
-              "long_flag": "--input-file1",
-              "required": true,
-              "default": null,
-              "type": "str",
-              "props": {},
-              "is_input": true,
-              "is_output": false,
-              "is_multi_threads": false,
-              "choices": null,
-              "is_notfile": false
-            },
-            "required": true
-          },
-          {
-            "source": "ci2",
-            "param": {
-              "id": 37,
-              "uuid": "c1bf5b3c-7b32-440e-824b-3aebbe0e2291",
-              "index": 2,
-              "name": "in2",
-              "description": "",
-              "flag": "-i2",
-              "long_flag": "--input-file2",
-              "required": true,
-              "default": null,
-              "type": "str",
-              "props": {},
-              "is_input": true,
-              "is_output": false,
-              "is_multi_threads": false,
-              "choices": null,
-              "is_notfile": false
-            },
-            "required": true
           }
         ],
-        "dependencies": [
-          {
-            "id": 23,
-            "index": 0,
-            "prev": { "id": 14, "name": "A", "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a" },
-            "outkey": { "id": 20, "name": "out2", "uuid": "181d36ff-e255-47ba-b573-f33d80283a10" },
-            "inkey": { "id": 38, "name": "in1", "uuid": "74adea34-0d2e-455a-801b-a8bfef0c3fcc" }
-          },
-          {
-            "id": 24,
-            "index": 1,
-            "prev": { "id": 13, "name": "B", "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7" },
-            "outkey": { "id": 21, "name": "out1", "uuid": "dd8fe6a7-7d89-4202-80dc-4b83b31a2fc6" },
-            "inkey": { "id": 37, "name": "in2", "uuid": "c1bf5b3c-7b32-440e-824b-3aebbe0e2291" }
+        "dependencies": [],
+        "x6data": {
+          "position": {
+            "x": 160,
+            "y": 60
           }
-        ],
-        "x6_position": { "x": 610, "y": 53 }
+        }
       },
       {
-        "id": 18,
-        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
-        "uuid": "5be056bc-9052-49e6-b3c6-b67c6cc3ae8a",
-        "index": 6,
-        "name": "F",
+        "id": 2,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2",
+        "index": 1,
+        "name": "assembly",
         "is_merge": false,
-        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
+        "params": [
+          {
+            "name": "threads",
+            "index": 0,
+            "value": 4
+          },
+          {
+            "name": "sample_name",
+            "index": 1,
+            "value": "${TPL:SampleName}"
+          }
+        ],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
+        "addinfo": {
+          "depreplacers": {}
+        },
         "running_docker_container": null,
         "waitings": [],
-        "module": { "id": 13, "name": "DemoF", "uuid": "d7dc99b3-ba7f-4a7b-81b7-75344daa132b" },
-        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
+        "module": {
+          "id": 2,
+          "name": "PathogenAssembly",
+          "uuid": "f4cf28a8-7f6b-4082-9425-594e950e87e3"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 1,
+            "index": 0,
+            "prev": {
+              "id": 1,
+              "name": "qc",
+              "uuid": "cd68a572-13c7-4375-83ae-c6912a2bcdc2"
+            },
+            "outkey": {
+              "id": 1,
+              "name": "clean_1p",
+              "uuid": "33caa451-67b2-47bf-9a20-0e1b2966c414"
+            },
+            "inkey": {
+              "id": 10,
+              "name": "clean_1p",
+              "uuid": "12f1f6ef-97b5-4aed-a16c-545c7f146144"
+            }
+          },
+          {
+            "id": 2,
+            "index": 1,
+            "prev": {
+              "id": 1,
+              "name": "qc",
+              "uuid": "cd68a572-13c7-4375-83ae-c6912a2bcdc2"
+            },
+            "outkey": {
+              "id": 3,
+              "name": "clean_2p",
+              "uuid": "ec8fba5f-3fb3-4aaf-8c5f-e160c8f924c4"
+            },
+            "inkey": {
+              "id": 9,
+              "name": "clean_2p",
+              "uuid": "5cd1f299-186b-47ca-9999-3d182abf2265"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 432.1544715447154,
+            "y": 132
+          }
+        }
+      },
+      {
+        "id": 3,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "d83f9839-5f5a-45c6-9f56-67d0b33e5781",
+        "index": 2,
+        "name": "kraken",
+        "is_merge": false,
+        "params": [
+          {
+            "name": "db",
+            "index": 0,
+            "value": "${env:kraken2_db}"
+          },
+          {
+            "name": "threads",
+            "index": 1,
+            "value": 4
+          },
+          {
+            "name": "confidence",
+            "index": 2,
+            "value": 0
+          },
+          {
+            "name": "sample_name",
+            "index": 3,
+            "value": "${TPL:SampleName}"
+          },
+          {
+            "name": "minimum_hit_groups",
+            "index": 4,
+            "value": 3
+          }
+        ],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 6,
+          "name": "PathogenKraken2",
+          "uuid": "01cec6ea-21cd-4d09-a34c-573491e6f947"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 3,
+            "index": 0,
+            "prev": {
+              "id": 1,
+              "name": "qc",
+              "uuid": "cd68a572-13c7-4375-83ae-c6912a2bcdc2"
+            },
+            "outkey": {
+              "id": 1,
+              "name": "clean_1p",
+              "uuid": "33caa451-67b2-47bf-9a20-0e1b2966c414"
+            },
+            "inkey": {
+              "id": 20,
+              "name": "clean_1p",
+              "uuid": "5816a326-5fa2-48bb-bd17-32e6d95772e6"
+            }
+          },
+          {
+            "id": 4,
+            "index": 1,
+            "prev": {
+              "id": 1,
+              "name": "qc",
+              "uuid": "cd68a572-13c7-4375-83ae-c6912a2bcdc2"
+            },
+            "outkey": {
+              "id": 3,
+              "name": "clean_2p",
+              "uuid": "ec8fba5f-3fb3-4aaf-8c5f-e160c8f924c4"
+            },
+            "inkey": {
+              "id": 22,
+              "name": "clean_2p",
+              "uuid": "6a600f3e-36fa-47f5-839f-e72b34d90b42"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 470,
+            "y": -10
+          }
+        }
+      },
+      {
+        "id": 4,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "b2e92bf3-6ba1-4a5c-94ac-f4478dc5767f",
+        "index": 3,
+        "name": "resfinder",
+        "is_merge": false,
+        "params": [
+          {
+            "name": "ref",
+            "index": 0,
+            "value": "${env:resfinder_ref}"
+          }
+        ],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 4,
+          "name": "PathogenResFinder",
+          "uuid": "9cd5b9d4-6a13-4557-a477-67063f6c1934"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 5,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 15,
+              "name": "assembled_fasta",
+              "uuid": "88242f58-6e88-486d-935a-4b86cb38b4e2"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 830,
+            "y": -180
+          }
+        }
+      },
+      {
+        "id": 5,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "0ad7e1b4-dc28-4741-b867-671deb6c4d81",
+        "index": 4,
+        "name": "tree",
+        "is_merge": true,
+        "params": [],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 5,
+          "name": "PathogenTree",
+          "uuid": "5c1b88e1-1296-4af0-b466-23fbaf50af10"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
         "feeds": [
           {
-            "source": "fi1",
+            "source": "tree_db",
             "param": {
-              "id": 46,
-              "uuid": "c6c6914f-0ae9-4479-af1b-5cc455ef7b3b",
-              "index": 2,
-              "name": "in1",
+              "id": 17,
+              "uuid": "d1283f67-22a5-4366-9619-cb2f88ad4864",
+              "index": 1,
+              "name": "tree_db",
               "description": "",
-              "flag": "-i1",
-              "long_flag": "--input-file1",
+              "flag": "",
+              "long_flag": "--tree-db",
               "required": true,
               "default": null,
               "type": "str",
@@ -1459,15 +1570,15 @@
             "required": true
           },
           {
-            "source": "fi2",
+            "source": "tree_ref",
             "param": {
-              "id": 45,
-              "uuid": "e1178567-476c-4bc0-a15c-5f4d9e6f4e93",
-              "index": 1,
-              "name": "in2",
+              "id": 16,
+              "uuid": "22a956a2-c075-4bd2-a94a-9b57629d51d6",
+              "index": 0,
+              "name": "tree_ref",
               "description": "",
-              "flag": "-i2",
-              "long_flag": "--input-file2",
+              "flag": "",
+              "long_flag": "--tree-ref",
               "required": true,
               "default": null,
               "type": "str",
@@ -1483,24 +1594,553 @@
         ],
         "dependencies": [
           {
-            "id": 25,
+            "id": 6,
             "index": 0,
-            "prev": { "id": 12, "name": "D", "uuid": "fe1ab3ce-ffe6-4a63-ba83-2225c1248220" },
-            "outkey": { "id": 24, "name": "out", "uuid": "3204fedd-7c21-48b8-8f6d-4db696c7f426" },
-            "inkey": { "id": 45, "name": "in2", "uuid": "e1178567-476c-4bc0-a15c-5f4d9e6f4e93" }
-          },
-          {
-            "id": 26,
-            "index": 1,
-            "prev": { "id": 15, "name": "E", "uuid": "df3907d4-a48c-43f8-b74d-95366dadc79a" },
-            "outkey": { "id": 25, "name": "out", "uuid": "1f54e9ef-3df1-4b7e-8553-036a46cd5e93" },
-            "inkey": { "id": 47, "name": "in3", "uuid": "a4ccd3d3-3d8e-4e6e-b122-7e6168030141" }
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 18,
+              "name": "sample_assembly",
+              "uuid": "d4dfbfb6-2db6-4b69-a58a-3135618c1652"
+            }
           }
         ],
-        "x6_position": { "x": 1120, "y": 23 }
+        "x6data": {
+          "position": {
+            "x": 890,
+            "y": 400
+          },
+          "inports": ["sample_assembly", "tree_ref", "tree_db"]
+        }
+      },
+      {
+        "id": 6,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "dc8c1f24-3bcf-4af4-8877-6182c321290e",
+        "index": 5,
+        "name": "vgbrowser",
+        "is_merge": false,
+        "params": [],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 7,
+          "name": "PathogenVGBrowser",
+          "uuid": "b5529a33-6710-4dc4-91e4-a196e47047a0"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 7,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 28,
+              "name": "assembled_fasta",
+              "uuid": "d9b9515c-0e46-4533-8e83-8a2a0045f549"
+            }
+          },
+          {
+            "id": 8,
+            "index": 1,
+            "prev": {
+              "id": 9,
+              "name": "vfdb",
+              "uuid": "c53d234e-cc4a-45a5-8dae-d1d1c7954e97"
+            },
+            "outkey": {
+              "id": 10,
+              "name": "output_tsv",
+              "uuid": "be660d6c-ab82-4f4e-83ee-8d6b2a98aec2"
+            },
+            "inkey": {
+              "id": 27,
+              "name": "vfdb",
+              "uuid": "cff28602-0320-459a-931c-6034c23cff55"
+            }
+          },
+          {
+            "id": 9,
+            "index": 2,
+            "prev": {
+              "id": 4,
+              "name": "resfinder",
+              "uuid": "b2e92bf3-6ba1-4a5c-94ac-f4478dc5767f"
+            },
+            "outkey": {
+              "id": 12,
+              "name": "output_tsv",
+              "uuid": "b92f785f-7d19-406f-984d-160908ffd273"
+            },
+            "inkey": {
+              "id": 26,
+              "name": "resfinder",
+              "uuid": "eb7a4837-a602-465e-8a73-92560c534753"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 1390,
+            "y": -120
+          }
+        }
+      },
+      {
+        "id": 7,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "23cf47bd-6bc7-42f7-91cf-80dd99fc3ebc",
+        "index": 6,
+        "name": "retree",
+        "is_merge": true,
+        "params": [],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 5,
+          "name": "PathogenTree",
+          "uuid": "5c1b88e1-1296-4af0-b466-23fbaf50af10"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 10,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 18,
+              "name": "sample_assembly",
+              "uuid": "d4dfbfb6-2db6-4b69-a58a-3135618c1652"
+            }
+          },
+          {
+            "id": 11,
+            "index": 1,
+            "prev": {
+              "id": 5,
+              "name": "tree",
+              "uuid": "0ad7e1b4-dc28-4741-b867-671deb6c4d81"
+            },
+            "outkey": {
+              "id": 15,
+              "name": "retree_db",
+              "uuid": "7c671768-1ca1-4794-b8c2-1116f4a3b6b9"
+            },
+            "inkey": {
+              "id": 17,
+              "name": "tree_db",
+              "uuid": "d1283f67-22a5-4366-9619-cb2f88ad4864"
+            }
+          },
+          {
+            "id": 12,
+            "index": 2,
+            "prev": {
+              "id": 5,
+              "name": "tree",
+              "uuid": "0ad7e1b4-dc28-4741-b867-671deb6c4d81"
+            },
+            "outkey": {
+              "id": 16,
+              "name": "retree_ref",
+              "uuid": "a9a8ce7d-33dd-4d6f-883b-5507ce5d4b40"
+            },
+            "inkey": {
+              "id": 16,
+              "name": "tree_ref",
+              "uuid": "22a956a2-c075-4bd2-a94a-9b57629d51d6"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 1536.9291338582677,
+            "y": 390
+          }
+        }
+      },
+      {
+        "id": 8,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "ff5eea3e-6fe3-4046-90d5-f06dd0e6f505",
+        "index": 7,
+        "name": "vfdb_yers",
+        "is_merge": false,
+        "params": [
+          {
+            "name": "ref",
+            "index": 0,
+            "value": "${env:vfdb_yers_ref}"
+          }
+        ],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 3,
+          "name": "PathogenVFDB",
+          "uuid": "79f096df-edfc-4830-92a8-70e14904fa58"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 13,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 13,
+              "name": "assembled_fasta",
+              "uuid": "efabe368-b88f-4d0c-8652-c05b50739bd9"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 1149.375,
+            "y": 170
+          }
+        }
+      },
+      {
+        "id": 9,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "c53d234e-cc4a-45a5-8dae-d1d1c7954e97",
+        "index": 8,
+        "name": "vfdb",
+        "is_merge": false,
+        "params": [
+          {
+            "name": "ref",
+            "index": 0,
+            "value": "${env:vfdb_ref}"
+          }
+        ],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 3,
+          "name": "PathogenVFDB",
+          "uuid": "79f096df-edfc-4830-92a8-70e14904fa58"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 14,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 13,
+              "name": "assembled_fasta",
+              "uuid": "efabe368-b88f-4d0c-8652-c05b50739bd9"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 820,
+            "y": -70
+          }
+        }
+      },
+      {
+        "id": 10,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "50b386db-9e67-4c45-a819-6d8b963a0ab4",
+        "index": 9,
+        "name": "resfinder_yers",
+        "is_merge": false,
+        "params": [
+          {
+            "name": "ref",
+            "index": 0,
+            "value": "${env:resfinder_yers_ref}"
+          }
+        ],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 4,
+          "name": "PathogenResFinder",
+          "uuid": "9cd5b9d4-6a13-4557-a477-67063f6c1934"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 15,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 15,
+              "name": "assembled_fasta",
+              "uuid": "88242f58-6e88-486d-935a-4b86cb38b4e2"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 1189.375,
+            "y": 50
+          }
+        }
+      },
+      {
+        "id": 11,
+        "computing_resource": {
+          "snakemake_threads": 4,
+          "snakemake_mem_mb": -1,
+          "snakemake_disk_mb": -1,
+          "snakemake_runtime": ""
+        },
+        "uuid": "09e42294-c0e0-4dca-9310-7aa9b17789e4",
+        "index": 10,
+        "name": "vgbrowser_yers",
+        "is_merge": false,
+        "params": [],
+        "running_mode": 1,
+        "running_docker_custom_image": null,
+        "addinfo": {
+          "depreplacers": {}
+        },
+        "running_docker_container": null,
+        "waitings": [],
+        "module": {
+          "id": 7,
+          "name": "PathogenVGBrowser",
+          "uuid": "b5529a33-6710-4dc4-91e4-a196e47047a0"
+        },
+        "pipeline": {
+          "id": 1,
+          "name": "Pathogen",
+          "uuid": "9ea9eca0-4654-43f8-aac4-4af8c942f2de"
+        },
+        "feeds": [],
+        "dependencies": [
+          {
+            "id": 16,
+            "index": 0,
+            "prev": {
+              "id": 2,
+              "name": "assembly",
+              "uuid": "4dd45b21-cc90-41d3-9d9e-8fc960cf5bd2"
+            },
+            "outkey": {
+              "id": 9,
+              "name": "scaffolds_fasta",
+              "uuid": "512a5abe-fcb5-4d48-b8a2-4f3234c17d82"
+            },
+            "inkey": {
+              "id": 28,
+              "name": "assembled_fasta",
+              "uuid": "d9b9515c-0e46-4533-8e83-8a2a0045f549"
+            }
+          },
+          {
+            "id": 17,
+            "index": 1,
+            "prev": {
+              "id": 8,
+              "name": "vfdb_yers",
+              "uuid": "ff5eea3e-6fe3-4046-90d5-f06dd0e6f505"
+            },
+            "outkey": {
+              "id": 10,
+              "name": "output_tsv",
+              "uuid": "be660d6c-ab82-4f4e-83ee-8d6b2a98aec2"
+            },
+            "inkey": {
+              "id": 27,
+              "name": "vfdb",
+              "uuid": "cff28602-0320-459a-931c-6034c23cff55"
+            }
+          },
+          {
+            "id": 18,
+            "index": 2,
+            "prev": {
+              "id": 10,
+              "name": "resfinder_yers",
+              "uuid": "50b386db-9e67-4c45-a819-6d8b963a0ab4"
+            },
+            "outkey": {
+              "id": 12,
+              "name": "output_tsv",
+              "uuid": "b92f785f-7d19-406f-984d-160908ffd273"
+            },
+            "inkey": {
+              "id": 26,
+              "name": "resfinder",
+              "uuid": "eb7a4837-a602-465e-8a73-92560c534753"
+            }
+          }
+        ],
+        "x6data": {
+          "position": {
+            "x": 1530,
+            "y": 250
+          }
+        }
       }
     ],
-    "x6_position": { "zoom": 1, "translate": { "tx": 18, "ty": 204 }, "startPosition": { "x": 0, "y": 220 } }
+    "x6data": {
+      "graph": {
+        "zoom": 0.7,
+        "translate": {
+          "tx": 216.2364501953125,
+          "ty": 302.7692749023438
+        }
+      },
+      "startstep": {
+        "x6data": {
+          "position": {
+            "x": -160,
+            "y": 210
+          }
+        },
+        "module": {
+          "outputs": [
+            {
+              "name": "fq1"
+            },
+            {
+              "name": "fq2"
+            },
+            {
+              "name": "tree_ref"
+            },
+            {
+              "name": "tree_db"
+            }
+          ]
+        }
+      }
+    }
   },
   "7995c993-d1e6-453c-8574-f42661a94a34": {
     "id": 3,

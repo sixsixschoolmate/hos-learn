@@ -70,7 +70,7 @@ export const makeNodeMetadata = (nodeId: string, step: X6Step): X6NodeMeta => {
       ports,
       data: { name: nodeId, module: step.module, step, children: [] },
       // 这里设置了也会被布局算法重写
-      // position: step.x6_position ?? undefined,
+      // position: step.x6data.position ?? undefined,
     }
   }
 }
