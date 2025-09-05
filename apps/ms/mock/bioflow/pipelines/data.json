@@ -9501,16 +9501,10 @@
       {
         "id": 96,
         "computing_resource": {
-          "id": 110,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "c533f07f-771d-417a-9caf-22760ffc908e",
         "index": 0,
@@ -9552,50 +9546,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 125,
-            "index": 0,
-            "source": "files",
-            "required": true,
-            "param": {
-              "id": 230,
-              "name": "files"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 98,
             "index": 0,
             "prev": {
               "id": 106,
-              "name": "kraken2_count"
+              "name": "kraken2_count",
+              "uuid": "1494c7c9-7a2f-439f-a900-ad1ae21d772f"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 230,
-              "name": "files"
+              "name": "files",
+              "uuid": "1035152c-6abc-45a5-98f7-a014ec867162"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 20,
+            "y": 1510
+          },
+          "inports": ["files"],
+          "outports": ["outfile"]
+        }
       },
       {
         "id": 97,
         "computing_resource": {
-          "id": 111,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "d50b8566-f607-4baa-bf71-01bbbe5212ee",
         "index": 1,
@@ -9653,50 +9641,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 126,
-            "index": 0,
-            "source": "files_with_contigs",
-            "required": true,
-            "param": {
-              "id": 201,
-              "name": "files_with_contigs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 99,
             "index": 0,
             "prev": {
               "id": 99,
-              "name": "assembly"
+              "name": "assembly",
+              "uuid": "91b2d3a7-e546-4940-897c-b9afeee77916"
             },
             "outkey": {
               "id": 189,
-              "name": "final_contigs_fa"
+              "name": "final_contigs_fa",
+              "uuid": "e75cb579-17d5-431f-bc79-a575c4c0ca7a"
             },
             "inkey": {
               "id": 201,
-              "name": "files_with_contigs"
+              "name": "files_with_contigs",
+              "uuid": "986e3a2a-a8f5-4366-9769-804f76e003ed"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -118.5651501980102,
+            "y": 884
+          },
+          "inports": ["files_with_contigs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 98,
         "computing_resource": {
-          "id": 112,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "40ad6f00-63b1-4e38-b120-7e0f0d66a1c3",
         "index": 2,
@@ -9749,53 +9731,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 127,
-            "index": 0,
-            "source": "index_dir",
-            "required": true,
-            "param": {
-              "id": 240,
-              "name": "index_dir"
-            }
-          },
-          {
-            "id": 128,
-            "index": 1,
-            "source": "fq1",
-            "required": true,
-            "param": {
-              "id": 238,
-              "name": "fq1"
-            }
-          },
-          {
-            "id": 129,
-            "index": 2,
-            "source": "fq2",
-            "required": true,
-            "param": {
-              "id": 237,
-              "name": "fq2"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 100,
             "index": 0,
             "prev": {
               "id": 113,
-              "name": "quant_index"
+              "name": "quant_index",
+              "uuid": "426dbff8-b92a-4c2e-83e6-4bd47ac026a7"
             },
             "outkey": {
               "id": 195,
-              "name": "salmon_index"
+              "name": "salmon_index",
+              "uuid": "a772cb51-52b9-4561-a76e-ef002426d008"
             },
             "inkey": {
               "id": 240,
-              "name": "index_dir"
+              "name": "index_dir",
+              "uuid": "ab900e42-dec4-42a1-9c55-ca30cd893768"
             }
           },
           {
@@ -9803,15 +9757,18 @@
             "index": 1,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 180,
-              "name": "out_fq1"
+              "name": "out_fq1",
+              "uuid": "f957d1a3-3f74-4244-9c70-a99e1fdb8013"
             },
             "inkey": {
               "id": 238,
-              "name": "fq1"
+              "name": "fq1",
+              "uuid": "e1d64296-fafa-4867-8df2-5b0795d6d83b"
             }
           },
           {
@@ -9819,32 +9776,37 @@
             "index": 2,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 181,
-              "name": "out_fq2"
+              "name": "out_fq2",
+              "uuid": "3f7f7f20-e072-45a6-8f83-3ccf66035907"
             },
             "inkey": {
               "id": 237,
-              "name": "fq2"
+              "name": "fq2",
+              "uuid": "589d58dd-3747-4936-8b0a-b354758f9133"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 531.9637638807715,
+            "y": 730
+          },
+          "inports": ["fq1", "fq2", "index_dir"],
+          "outports": ["quant_out"]
+        }
       },
       {
         "id": 99,
         "computing_resource": {
-          "id": 113,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "91b2d3a7-e546-4940-897c-b9afeee77916",
         "index": 3,
@@ -9889,43 +9851,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 130,
-            "index": 0,
-            "source": "pe1",
-            "required": true,
-            "param": {
-              "id": 195,
-              "name": "pe1"
-            }
-          },
-          {
-            "id": 131,
-            "index": 1,
-            "source": "pe2",
-            "required": true,
-            "param": {
-              "id": 196,
-              "name": "pe2"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 103,
             "index": 0,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 180,
-              "name": "out_fq1"
+              "name": "out_fq1",
+              "uuid": "f957d1a3-3f74-4244-9c70-a99e1fdb8013"
             },
             "inkey": {
               "id": 195,
-              "name": "pe1"
+              "name": "pe1",
+              "uuid": "605b174c-8a8f-4960-babf-562f2058e143"
             }
           },
           {
@@ -9933,32 +9877,37 @@
             "index": 1,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 181,
-              "name": "out_fq2"
+              "name": "out_fq2",
+              "uuid": "3f7f7f20-e072-45a6-8f83-3ccf66035907"
             },
             "inkey": {
               "id": 196,
-              "name": "pe2"
+              "name": "pe2",
+              "uuid": "11ec19e3-943a-400e-85c1-f31fa413eb45"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -536.6666666666666,
+            "y": 968
+          },
+          "inports": ["pe1", "pe2"],
+          "outports": ["outdir", "final_contigs_fa"]
+        }
       },
       {
         "id": 100,
         "computing_resource": {
-          "id": 114,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "52d57be3-45cd-4d30-a29e-3d9b2feab143",
         "index": 4,
@@ -10006,50 +9955,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 132,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 105,
             "index": 0,
             "prev": {
               "id": 108,
-              "name": "translate"
+              "name": "translate",
+              "uuid": "b570b27d-0a67-4590-a51f-d29a10cbf333"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 540,
+            "y": 1210
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 101,
         "computing_resource": {
-          "id": 115,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "6e85bbcf-b7d2-4c2c-bc8e-7864c409b19c",
         "index": 5,
@@ -10121,55 +10064,49 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 133,
-            "index": 0,
-            "source": "query",
-            "required": true,
-            "param": {
-              "id": 248,
-              "name": "query"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 106,
             "index": 0,
             "prev": {
               "id": 108,
-              "name": "translate"
+              "name": "translate",
+              "uuid": "b570b27d-0a67-4590-a51f-d29a10cbf333"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 248,
-              "name": "query"
+              "name": "query",
+              "uuid": "49231669-c66a-48c0-a336-5ca80797c27a"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 619.1379310344828,
+            "y": 1074
+          },
+          "inports": ["query"],
+          "outports": ["outfile"]
+        }
       },
       {
         "id": 102,
         "computing_resource": {
-          "id": 116,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "aad483d3-ff09-4687-95ae-d9badb48cc30",
         "index": 6,
         "name": "kraken2_stat",
-        "is_merge": false,
+        "is_merge": true,
         "params": [
           {
             "name": "tabs",
@@ -10212,50 +10149,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 134,
-            "index": 0,
-            "source": "infile",
-            "required": true,
-            "param": {
-              "id": 235,
-              "name": "infile"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 107,
             "index": 0,
             "prev": {
               "id": 96,
-              "name": "kraken2_merge"
+              "name": "kraken2_merge",
+              "uuid": "c533f07f-771d-417a-9caf-22760ffc908e"
             },
             "outkey": {
               "id": 203,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "57d30d65-5d00-42d0-a69f-4d40a7f78209"
             },
             "inkey": {
               "id": 235,
-              "name": "infile"
+              "name": "infile",
+              "uuid": "a7cf626d-2f01-4530-81d1-fdce0458790e"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 332.2132918503155,
+            "y": 1510
+          },
+          "inports": ["infile"],
+          "outports": ["outfile"]
+        }
       },
       {
         "id": 103,
         "computing_resource": {
-          "id": 117,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8",
         "index": 7,
@@ -10335,41 +10266,67 @@
         },
         "feeds": [
           {
-            "id": 135,
-            "index": 0,
             "source": "fq1",
-            "required": true,
             "param": {
               "id": 162,
-              "name": "i1"
-            }
+              "uuid": "8450d82b-3746-48fe-85bc-0a6cf29e799f",
+              "index": 4,
+              "name": "i1",
+              "description": "",
+              "flag": "-i1",
+              "long_flag": null,
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           },
           {
-            "id": 136,
-            "index": 1,
             "source": "fq2",
-            "required": true,
             "param": {
               "id": 163,
-              "name": "i2"
-            }
+              "uuid": "e8b74481-f5d2-40d7-a9ea-effe742d5fd8",
+              "index": 5,
+              "name": "i2",
+              "description": "",
+              "flag": "-i2",
+              "long_flag": null,
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
-        "dependencies": []
+        "dependencies": [],
+        "x6data": {
+          "position": {
+            "x": -940,
+            "y": 872
+          },
+          "inports": ["i1", "i2"],
+          "outports": ["output_dir", "out_fq1", "out_fq2", "out_fqs"]
+        }
       },
       {
         "id": 104,
         "computing_resource": {
-          "id": 118,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "a2d4f0c3-fdc2-4846-9444-483a2216d791",
         "index": 8,
@@ -10421,50 +10378,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 137,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 108,
             "index": 0,
             "prev": {
               "id": 115,
-              "name": "bracken_count"
+              "name": "bracken_count",
+              "uuid": "cae0d0cb-8031-4d6c-9cdb-6cfcbfffc1ae"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 128.27586206896552,
+            "y": 1424
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 105,
         "computing_resource": {
-          "id": 119,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "20a37026-72c7-4b27-982a-41ada0fbfe50",
         "index": 9,
@@ -10502,50 +10453,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 138,
-            "index": 0,
-            "source": "dirs",
-            "required": true,
-            "param": {
-              "id": 156,
-              "name": "dirs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 109,
             "index": 0,
             "prev": {
               "id": 122,
-              "name": "fastqc"
+              "name": "fastqc",
+              "uuid": "225f3bb8-8c6d-48cc-9995-135d3e004745"
             },
             "outkey": {
               "id": 176,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "44c776ac-6714-4a1a-aa9d-ff352b8076ae"
             },
             "inkey": {
               "id": 156,
-              "name": "dirs"
+              "name": "dirs",
+              "uuid": "6321f27c-7540-4515-9489-549992e13d31"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -361.03641456582625,
+            "y": 778
+          },
+          "inports": ["dirs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 106,
         "computing_resource": {
-          "id": 120,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "1494c7c9-7a2f-439f-a900-ad1ae21d772f",
         "index": 10,
@@ -10593,50 +10538,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 139,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 110,
             "index": 0,
             "prev": {
               "id": 119,
-              "name": "kraken2_mpa"
+              "name": "kraken2_mpa",
+              "uuid": "2fe56bf8-9561-40d4-9983-b4f2d37b8f91"
             },
             "outkey": {
               "id": 202,
-              "name": "out_mpa"
+              "name": "out_mpa",
+              "uuid": "f393edcc-145b-487c-916f-bc4f011770c7"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -200.86206896551724,
+            "y": 1414
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 107,
         "computing_resource": {
-          "id": 121,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "ad533f93-7921-4804-96ae-ad784f4c405d",
         "index": 11,
@@ -10681,41 +10620,67 @@
         },
         "feeds": [
           {
-            "id": 140,
-            "index": 0,
             "source": "fq1",
-            "required": true,
             "param": {
               "id": 152,
-              "name": "fq1"
-            }
+              "uuid": "a918709a-1ed3-498e-a3cb-c5d99fc70585",
+              "index": 0,
+              "name": "fq1",
+              "description": "",
+              "flag": null,
+              "long_flag": null,
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           },
           {
-            "id": 141,
-            "index": 1,
             "source": "fq2",
-            "required": true,
             "param": {
               "id": 153,
-              "name": "fq2"
-            }
+              "uuid": "5c70c38e-86a3-4f31-b1e9-011089d24c75",
+              "index": 1,
+              "name": "fq2",
+              "description": "",
+              "flag": null,
+              "long_flag": null,
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
-        "dependencies": []
+        "dependencies": [],
+        "x6data": {
+          "position": {
+            "x": -910,
+            "y": 658
+          },
+          "inports": ["fq1", "fq2"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 108,
         "computing_resource": {
-          "id": 122,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "b570b27d-0a67-4590-a51f-d29a10cbf333",
         "index": 12,
@@ -10763,50 +10728,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 142,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 111,
             "index": 0,
             "prev": {
               "id": 110,
-              "name": "cluster"
+              "name": "cluster",
+              "uuid": "87ef3537-08dd-46a2-8578-7ebfaa5b7044"
             },
             "outkey": {
               "id": 194,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "7c0e2ce7-b0fb-48f8-9399-45feeee7a8a2"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 220,
+            "y": 1160
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 109,
         "computing_resource": {
-          "id": 123,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "33a7eaf7-662e-4ded-b697-37d4da2ba90d",
         "index": 13,
@@ -10844,50 +10803,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 143,
-            "index": 0,
-            "source": "dirs",
-            "required": true,
-            "param": {
-              "id": 156,
-              "name": "dirs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 112,
             "index": 0,
             "prev": {
               "id": 107,
-              "name": "fastqc0"
+              "name": "fastqc0",
+              "uuid": "ad533f93-7921-4804-96ae-ad784f4c405d"
             },
             "outkey": {
               "id": 176,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "44c776ac-6714-4a1a-aa9d-ff352b8076ae"
             },
             "inkey": {
               "id": 156,
-              "name": "dirs"
+              "name": "dirs",
+              "uuid": "6321f27c-7540-4515-9489-549992e13d31"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -656.6666666666667,
+            "y": 580
+          },
+          "inports": ["dirs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 110,
         "computing_resource": {
-          "id": 124,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "87ef3537-08dd-46a2-8578-7ebfaa5b7044",
         "index": 14,
@@ -10955,50 +10908,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 144,
-            "index": 0,
-            "source": "infa",
-            "required": true,
-            "param": {
-              "id": 212,
-              "name": "infa"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 113,
             "index": 0,
             "prev": {
               "id": 121,
-              "name": "prediction"
+              "name": "prediction",
+              "uuid": "dfa5f7e5-44cf-4807-9a9b-d72ebb91abbe"
             },
             "outkey": {
               "id": 192,
-              "name": "outfa"
+              "name": "outfa",
+              "uuid": "2b353289-3fd8-4f9f-a379-6460b24b6149"
             },
             "inkey": {
               "id": 212,
-              "name": "infa"
+              "name": "infa",
+              "uuid": "e2a43013-c917-48b5-a410-61e0aff1d767"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -49.13793103448276,
+            "y": 1098
+          },
+          "inports": ["infa"],
+          "outports": ["outfile"]
+        }
       },
       {
         "id": 111,
         "computing_resource": {
-          "id": 125,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "8314eb4d-fd64-49fd-9e72-6488ed78e26d",
         "index": 15,
@@ -11061,60 +11008,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 145,
-            "index": 0,
-            "source": "infile",
-            "required": false,
-            "param": {
-              "id": 186,
-              "name": "infile"
-            }
-          },
-          {
-            "id": 146,
-            "index": 1,
-            "source": "paired",
-            "required": false,
-            "param": {
-              "id": 181,
-              "name": "paired"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 114,
             "index": 0,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 179,
-              "name": "out_fqs"
+              "name": "out_fqs",
+              "uuid": "116ca082-c3c1-410a-b3fb-98c8012e6ba3"
             },
             "inkey": {
               "id": 181,
-              "name": "paired"
+              "name": "paired",
+              "uuid": "99955719-396d-4570-aae8-c217901d2160"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -730,
+            "y": 1050
+          },
+          "inports": ["paired", "infile"],
+          "outports": ["report", "output"]
+        }
       },
       {
         "id": 112,
         "computing_resource": {
-          "id": 126,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "7c666daf-c34d-4893-8c71-b1fc14bc3809",
         "index": 16,
@@ -11162,33 +11093,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 147,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 115,
             "index": 0,
             "prev": {
               "id": 108,
-              "name": "translate"
+              "name": "translate",
+              "uuid": "b570b27d-0a67-4590-a51f-d29a10cbf333"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           },
           {
@@ -11196,15 +11119,18 @@
             "index": 1,
             "prev": {
               "id": 110,
-              "name": "cluster"
+              "name": "cluster",
+              "uuid": "87ef3537-08dd-46a2-8578-7ebfaa5b7044"
             },
             "outkey": {
               "id": 194,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "7c0e2ce7-b0fb-48f8-9399-45feeee7a8a2"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           },
           {
@@ -11212,32 +11138,37 @@
             "index": 2,
             "prev": {
               "id": 99,
-              "name": "assembly"
+              "name": "assembly",
+              "uuid": "91b2d3a7-e546-4940-897c-b9afeee77916"
             },
             "outkey": {
               "id": 189,
-              "name": "final_contigs_fa"
+              "name": "final_contigs_fa",
+              "uuid": "e75cb579-17d5-431f-bc79-a575c4c0ca7a"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 467.41379310344837,
+            "y": 992
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 113,
         "computing_resource": {
-          "id": 127,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "426dbff8-b92a-4c2e-83e6-4bd47ac026a7",
         "index": 17,
@@ -11280,50 +11211,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 148,
-            "index": 0,
-            "source": "transcript_fasta_file",
-            "required": true,
-            "param": {
-              "id": 221,
-              "name": "transcript_fasta_file"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 118,
             "index": 0,
             "prev": {
               "id": 110,
-              "name": "cluster"
+              "name": "cluster",
+              "uuid": "87ef3537-08dd-46a2-8578-7ebfaa5b7044"
             },
             "outkey": {
               "id": 194,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "7c0e2ce7-b0fb-48f8-9399-45feeee7a8a2"
             },
             "inkey": {
               "id": 221,
-              "name": "transcript_fasta_file"
+              "name": "transcript_fasta_file",
+              "uuid": "40eaf4fe-4ed2-49d5-bb32-9b20e5c78e91"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 202.04189003187486,
+            "y": 908
+          },
+          "inports": ["transcript_fasta_file"],
+          "outports": ["salmon_index"]
+        }
       },
       {
         "id": 114,
         "computing_resource": {
-          "id": 128,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "8e6618f8-9eb5-4e79-9a9b-51b6868d70a3",
         "index": 18,
@@ -11361,50 +11286,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 149,
-            "index": 0,
-            "source": "input_dir",
-            "required": true,
-            "param": {
-              "id": 172,
-              "name": "input_dir"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 119,
             "index": 0,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 178,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "5aea6488-d879-4d99-bacf-d46aba5b9dd6"
             },
             "inkey": {
               "id": 172,
-              "name": "input_dir"
+              "name": "input_dir",
+              "uuid": "1abd72e8-0a49-48ae-985d-59fb6ae93c42"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -673.3333333333334,
+            "y": 682
+          },
+          "inports": ["input_dir"],
+          "outports": ["output_file"]
+        }
       },
       {
         "id": 115,
         "computing_resource": {
-          "id": 129,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "cae0d0cb-8031-4d6c-9cdb-6cfcbfffc1ae",
         "index": 19,
@@ -11447,50 +11366,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 150,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 120,
             "index": 0,
             "prev": {
               "id": 120,
-              "name": "bracken"
+              "name": "bracken",
+              "uuid": "af591ec8-157b-4346-b959-68cd3b5104ed"
             },
             "outkey": {
               "id": 187,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "f382a5b2-e758-4ca7-b074-b89af6bcad6a"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -118.5651501980102,
+            "y": 1320
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 116,
         "computing_resource": {
-          "id": 130,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "e192eba4-cf61-4ae5-9de5-c26909e7b43a",
         "index": 20,
@@ -11553,60 +11466,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 151,
-            "index": 0,
-            "source": "infile",
-            "required": false,
-            "param": {
-              "id": 186,
-              "name": "infile"
-            }
-          },
-          {
-            "id": 152,
-            "index": 1,
-            "source": "paired",
-            "required": false,
-            "param": {
-              "id": 181,
-              "name": "paired"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 121,
             "index": 0,
             "prev": {
               "id": 110,
-              "name": "cluster"
+              "name": "cluster",
+              "uuid": "87ef3537-08dd-46a2-8578-7ebfaa5b7044"
             },
             "outkey": {
               "id": 194,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "7c0e2ce7-b0fb-48f8-9399-45feeee7a8a2"
             },
             "inkey": {
               "id": 186,
-              "name": "infile"
+              "name": "infile",
+              "uuid": "dedce093-dac8-4317-8f6c-34187bc24991"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 263.5080554454087,
+            "y": 1272
+          },
+          "inports": ["paired", "infile"],
+          "outports": ["report", "output"]
+        }
       },
       {
         "id": 117,
         "computing_resource": {
-          "id": 131,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "4f5edd13-45a8-46fd-a8b7-3c95e1c2f85e",
         "index": 21,
@@ -11654,33 +11551,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 153,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 122,
             "index": 0,
             "prev": {
               "id": 116,
-              "name": "NRGene_kraken2"
+              "name": "NRGene_kraken2",
+              "uuid": "e192eba4-cf61-4ae5-9de5-c26909e7b43a"
             },
             "outkey": {
               "id": 186,
-              "name": "output"
+              "name": "output",
+              "uuid": "cda0e877-4bce-479a-9640-939e054e034e"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           },
           {
@@ -11688,32 +11577,37 @@
             "index": 1,
             "prev": {
               "id": 123,
-              "name": "quantmerge"
+              "name": "quantmerge",
+              "uuid": "1ee3ee47-9e28-4d85-9782-38e0ef93d478"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 1241.7241379310344,
+            "y": 1160
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 118,
         "computing_resource": {
-          "id": 132,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "96d8b7b1-07b0-42e2-89a2-f121aea69100",
         "index": 22,
@@ -11761,50 +11655,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 154,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 124,
             "index": 0,
             "prev": {
               "id": 114,
-              "name": "kneaddata_read_count_table"
+              "name": "kneaddata_read_count_table",
+              "uuid": "8e6618f8-9eb5-4e79-9a9b-51b6868d70a3"
             },
             "outkey": {
               "id": 182,
-              "name": "output_file"
+              "name": "output_file",
+              "uuid": "9e7953f7-d905-4619-b63c-8033dd0bf0ea"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -330,
+            "y": 658
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 119,
         "computing_resource": {
-          "id": 133,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "2fe56bf8-9561-40d4-9983-b4f2d37b8f91",
         "index": 23,
@@ -11847,50 +11735,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 155,
-            "index": 0,
-            "source": "report",
-            "required": true,
-            "param": {
-              "id": 229,
-              "name": "report"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 125,
             "index": 0,
             "prev": {
               "id": 111,
-              "name": "kraken2_report"
+              "name": "kraken2_report",
+              "uuid": "8314eb4d-fd64-49fd-9e72-6488ed78e26d"
             },
             "outkey": {
               "id": 185,
-              "name": "report"
+              "name": "report",
+              "uuid": "1ed366c5-c7bb-4c6d-88e8-762d8d0b201b"
             },
             "inkey": {
               "id": 229,
-              "name": "report"
+              "name": "report",
+              "uuid": "a1d13539-78d1-489d-97a5-2f366eee6b42"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -413.1223739495798,
+            "y": 1320
+          },
+          "inports": ["report"],
+          "outports": ["out_mpa"]
+        }
       },
       {
         "id": 120,
         "computing_resource": {
-          "id": 134,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "af591ec8-157b-4346-b959-68cd3b5104ed",
         "index": 24,
@@ -11948,50 +11830,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 156,
-            "index": 0,
-            "source": "kraken_report",
-            "required": true,
-            "param": {
-              "id": 190,
-              "name": "kraken_report"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 126,
             "index": 0,
             "prev": {
               "id": 111,
-              "name": "kraken2_report"
+              "name": "kraken2_report",
+              "uuid": "8314eb4d-fd64-49fd-9e72-6488ed78e26d"
             },
             "outkey": {
               "id": 185,
-              "name": "report"
+              "name": "report",
+              "uuid": "1ed366c5-c7bb-4c6d-88e8-762d8d0b201b"
             },
             "inkey": {
               "id": 190,
-              "name": "kraken_report"
+              "name": "kraken_report",
+              "uuid": "7e7bdfe6-3e00-4124-990c-302a9bd8896c"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -373.640581232493,
+            "y": 1220
+          },
+          "inports": ["kraken_report"],
+          "outports": ["outfile"]
+        }
       },
       {
         "id": 121,
         "computing_resource": {
-          "id": 135,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "dfa5f7e5-44cf-4807-9a9b-d72ebb91abbe",
         "index": 25,
@@ -12044,50 +11920,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 157,
-            "index": 0,
-            "source": "infile",
-            "required": true,
-            "param": {
-              "id": 207,
-              "name": "infile"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 127,
             "index": 0,
             "prev": {
               "id": 99,
-              "name": "assembly"
+              "name": "assembly",
+              "uuid": "91b2d3a7-e546-4940-897c-b9afeee77916"
             },
             "outkey": {
               "id": 189,
-              "name": "final_contigs_fa"
+              "name": "final_contigs_fa",
+              "uuid": "e75cb579-17d5-431f-bc79-a575c4c0ca7a"
             },
             "inkey": {
               "id": 207,
-              "name": "infile"
+              "name": "infile",
+              "uuid": "a25a9744-1a46-469e-a1c2-63d652add973"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -251.89848353134352,
+            "y": 1098
+          },
+          "inports": ["infile"],
+          "outports": ["outfa", "outfile"]
+        }
       },
       {
         "id": 122,
         "computing_resource": {
-          "id": 136,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "225f3bb8-8c6d-48cc-9995-135d3e004745",
         "index": 26,
@@ -12130,43 +12000,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 158,
-            "index": 0,
-            "source": "fq1",
-            "required": true,
-            "param": {
-              "id": 152,
-              "name": "fq1"
-            }
-          },
-          {
-            "id": 159,
-            "index": 1,
-            "source": "fq2",
-            "required": true,
-            "param": {
-              "id": 153,
-              "name": "fq2"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 128,
             "index": 0,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 180,
-              "name": "out_fq1"
+              "name": "out_fq1",
+              "uuid": "f957d1a3-3f74-4244-9c70-a99e1fdb8013"
             },
             "inkey": {
               "id": 152,
-              "name": "fq1"
+              "name": "fq1",
+              "uuid": "a918709a-1ed3-498e-a3cb-c5d99fc70585"
             }
           },
           {
@@ -12174,32 +12026,37 @@
             "index": 1,
             "prev": {
               "id": 103,
-              "name": "kneaddata"
+              "name": "kneaddata",
+              "uuid": "d873a1b4-9ecf-4bce-a875-88c44f6ff3e8"
             },
             "outkey": {
               "id": 181,
-              "name": "out_fq2"
+              "name": "out_fq2",
+              "uuid": "3f7f7f20-e072-45a6-8f83-3ccf66035907"
             },
             "inkey": {
               "id": 153,
-              "name": "fq2"
+              "name": "fq2",
+              "uuid": "5c70c38e-86a3-4f31-b1e9-011089d24c75"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": -640,
+            "y": 790
+          },
+          "inports": ["fq1", "fq2"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 123,
         "computing_resource": {
-          "id": 137,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "1ee3ee47-9e28-4d85-9782-38e0ef93d478",
         "index": 27,
@@ -12247,50 +12104,44 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 160,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 130,
             "index": 0,
             "prev": {
               "id": 98,
-              "name": "quant"
+              "name": "quant",
+              "uuid": "40ad6f00-63b1-4e38-b120-7e0f0d66a1c3"
             },
             "outkey": {
               "id": 205,
-              "name": "quant_out"
+              "name": "quant_out",
+              "uuid": "f8ec6a6b-983f-425d-8c24-471e04ae5af5"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 769.1379310344828,
+            "y": 754
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 124,
         "computing_resource": {
-          "id": 138,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "1ebc80d1-2d2d-4a0b-abd1-33cc30241ffc",
         "index": 28,
@@ -12338,33 +12189,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 161,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 131,
             "index": 0,
             "prev": {
               "id": 101,
-              "name": "CAZy_blastp"
+              "name": "CAZy_blastp",
+              "uuid": "6e85bbcf-b7d2-4c2c-bc8e-7864c409b19c"
             },
             "outkey": {
               "id": 206,
-              "name": "outfile"
+              "name": "outfile",
+              "uuid": "408ce4ab-9f3a-43e9-b0f9-b75f7e6c8280"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           },
           {
@@ -12372,32 +12215,37 @@
             "index": 1,
             "prev": {
               "id": 123,
-              "name": "quantmerge"
+              "name": "quantmerge",
+              "uuid": "1ee3ee47-9e28-4d85-9782-38e0ef93d478"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 1241.7241379310344,
+            "y": 864
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       },
       {
         "id": 125,
         "computing_resource": {
-          "id": 139,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
           "snakemake_threads": 4,
-          "snakemake_runtime": "",
           "snakemake_mem_mb": -1,
           "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
+          "snakemake_runtime": ""
         },
         "uuid": "975b6483-ff1a-4118-b71e-091e4fec357a",
         "index": 29,
@@ -12445,33 +12293,25 @@
           "name": "MGE3",
           "uuid": "fe4da560-dc2d-4d39-a25e-758fad3afa95"
         },
-        "feeds": [
-          {
-            "id": 162,
-            "index": 0,
-            "source": "inputs",
-            "required": true,
-            "param": {
-              "id": 174,
-              "name": "inputs"
-            }
-          }
-        ],
+        "feeds": [],
         "dependencies": [
           {
             "id": 133,
             "index": 0,
             "prev": {
               "id": 123,
-              "name": "quantmerge"
+              "name": "quantmerge",
+              "uuid": "1ee3ee47-9e28-4d85-9782-38e0ef93d478"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           },
           {
@@ -12479,20 +12319,58 @@
             "index": 1,
             "prev": {
               "id": 100,
-              "name": "eggNOG_mapper"
+              "name": "eggNOG_mapper",
+              "uuid": "52d57be3-45cd-4d30-a29e-3d9b2feab143"
             },
             "outkey": {
               "id": 183,
-              "name": "output_dir"
+              "name": "output_dir",
+              "uuid": "7d0d2208-8901-4f2e-bfb6-8c689f215e54"
             },
             "inkey": {
               "id": 174,
-              "name": "inputs"
+              "name": "inputs",
+              "uuid": "dd0a965b-6a90-46d8-9c9d-30b3cd784eec"
             }
           }
-        ]
+        ],
+        "x6data": {
+          "position": {
+            "x": 1241.7241379310344,
+            "y": 1004
+          },
+          "inports": ["inputs"],
+          "outports": ["output_dir"]
+        }
       }
-    ]
+    ],
+    "x6data": {
+      "graph": {
+        "zoom": 0.5,
+        "translate": {
+          "tx": 691.9921374067205,
+          "ty": -96.13944825671967
+        }
+      },
+      "startstep": {
+        "x6data": {
+          "position": {
+            "x": -1240,
+            "y": 872
+          }
+        },
+        "module": {
+          "outputs": [
+            {
+              "name": "fq1"
+            },
+            {
+              "name": "fq2"
+            }
+          ]
+        }
+      }
+    }
   },
   "86165b8c-1ec8-4d22-96b0-264668be6a0e": {
     "id": 15,
