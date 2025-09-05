@@ -37,11 +37,11 @@ export const useProcessStore = defineStore('running-process', () => {
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
 
-  const pipeGraphSteps = ref<BPipelineStep[]>([])
+  const pipeGraphSteps = ref<BStep[]>([])
   const feeds = ref<FeedInfo[]>([])
   const files = ref<FileRow[]>([])
-  const taskGraphSteps = ref<BPipelineStep[]>([])
-  const subtaskSteps = ref<BPipelineStep[]>([])
+  const taskGraphSteps = ref<BStep[]>([])
+  const subtaskSteps = ref<BStep[]>([])
 
   const repeatNames = computed(() => {
     const names = uniq(files.value.map(r => r.Repeat)).filter(k => k !== K_MERGE)

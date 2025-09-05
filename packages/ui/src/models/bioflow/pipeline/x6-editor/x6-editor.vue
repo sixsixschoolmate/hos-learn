@@ -59,12 +59,12 @@ const { data, save, clear } = useX6Cache(props.guid, {
         if (props.pipeline.x6data) {
           const {
             graph: { zoom, translate: { tx, ty } },
-            startstep: { x6data: { position: { x, y } } }
+            startstep: { x6data: { position } }
           } = props.pipeline.x6data
           graph.zoomTo(zoom)
           graph.translate(tx, ty)
           const root = graph.getCellById(START_NODE_ID) as X6Node
-          root.position(x, y)
+          if (position) root.position(position.x, position.y)
         }
       }
 

@@ -31,7 +31,7 @@ const createStore = (id: string) =>
         params,
         feeds: [],
         dependencies: [],
-        computing_resource: {
+        resources: {
           snakemake_threads: -1,
           snakemake_runtime: '',
           snakemake_mem_mb: -1,

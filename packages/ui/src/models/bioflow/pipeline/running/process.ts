@@ -71,7 +71,7 @@ export const cleanRunningData = (raw: PipelineRunningData) => {
       inkey: brief(dep.inkey),
       outkey: brief(dep.outkey),
     })),
-    computing_resource: filterComputingResouce(step.computing_resource, 'subtask'),
+    resources: filterComputingResouce(step.resources, 'subtask'),
   }))
   // 子任务
   raw.subtasks = raw.subtasks.map(subtask => ({
@@ -84,7 +84,7 @@ export const cleanRunningData = (raw: PipelineRunningData) => {
       inkey: brief(dep.inkey),
       outkey: brief(dep.outkey),
     })),
-    computing_resource: filterComputingResouce(subtask.computing_resource, 'subtask'),
+    resources: filterComputingResouce(subtask.resources, 'subtask'),
   }))
   return cloneDeep(raw)
 }

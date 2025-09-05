@@ -18,7 +18,7 @@ const getNewName = () => `${store.pipeline.name}_${getNowTimestampString()}`
 
 const formData = ref<{
   name: string;
-  computing_resources: Partial<BPipelineComputingResource>
+  computing_resources: Partial<BPipelineResourceData>
   dev_options: DevOptionData;
 }>({
   name: getNewName(),

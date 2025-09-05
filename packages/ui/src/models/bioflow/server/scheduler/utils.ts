@@ -62,7 +62,7 @@ export const filterOnScene = <T>(scene: SchedulerSceneKeyType, raw: Partial<T>) 
 export const filterComputingResouce = (<T>(data: T, scene: SchedulerSceneKeyType) => {
   return filterOnScene<T>(scene, data)
 }) as {
-  (data: BPipelineComputingResource, scene: 'pipeline'): BPipelineComputingResource
-  (data: BPipelineStepComputingResource, scene: 'subtask'): BPipelineStepComputingResource
-  (data: BPipelineComputingResource & BPipelineStepComputingResource, scene: 'module'): BPipelineComputingResource & BPipelineStepComputingResource
+  (data: BPipelineResourceData, scene: 'pipeline'): BPipelineResourceData
+  (data: BStepResourceData, scene: 'subtask'): BStepResourceData
+  (data: BPipelineResourceData & BStepResourceData, scene: 'module'): BPipelineResourceData & BStepResourceData
 }

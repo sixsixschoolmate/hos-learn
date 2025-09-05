@@ -39,8 +39,6 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
     })
   }
 
-  //   const setDefaultResources = (resources: BPipelineStepComputingResource) => (defaultResources = resources)
-
   const createNewStep = (moduleId: number) => {
     raiseUnless(inited.value, '[0x30fc] pipelineStore is not initialized')
     const module = moduleQueryDict.value[moduleId]
@@ -52,8 +50,8 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       expectedNewStepName = `${module.name}_${suffixIndex++}`
     }
 
-    const feeds: BPipelineStepFeed[] = []
-    const params: BPipelineStepParamItem[] = []
+    const feeds: BStepFeed[] = []
+    const params: BStepParamItem[] = []
     module.params.forEach(param => {
       if (param.is_input) {
         feeds.push({ param, source: '', required: param.required })
@@ -62,7 +60,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       }
     })
 
-    const step: BPipelineStep = {
+    const step: BStep = {
       uuid: uuidv4(),
       name: expectedNewStepName,
       description: '',
@@ -71,7 +69,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       params,
       feeds,
       dependencies: [],
-      computing_resource: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
+      resources: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
       running_mode: 1,
       running_docker_container: null,
       running_docker_custom_image: '',

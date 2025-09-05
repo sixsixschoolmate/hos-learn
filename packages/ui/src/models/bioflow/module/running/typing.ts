@@ -10,8 +10,8 @@ export type ModuleRunningData = {
   /** 输入文件（输入参数） */
   files: { [paramName: string]: BrUploadedFileOrList }
   resources: {
-    graph: BPipelineComputingResource
-    subtask: BPipelineStepComputingResource
+    graph: BPipelineResourceData
+    subtask: BStepResourceData
   }
   dev_enabled: boolean
   dev_options?: DevOptionData

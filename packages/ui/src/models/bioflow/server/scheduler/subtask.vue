@@ -3,7 +3,7 @@
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { useForm, filterOnScene } from './utils'
 
-type ValueType = Partial<BPipelineStepComputingResource>
+type ValueType = Partial<BStepResourceData>
 const props = defineProps<{ value: ValueType }>()
 const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 
@@ -12,7 +12,7 @@ watch(formData, fd => { emit('update:value', filterOnScene('subtask', fd)) }, { 
 
 const getResources = () => filterOnScene('subtask', formData.value)
 defineExpose({
-  validate: () => Promise.resolve({ 'computing_resource': getResources() } as Partial<X6Step>),
+  validate: () => Promise.resolve({ 'resources': getResources() } as Partial<X6Step>),
   getResources
 })
 </script>

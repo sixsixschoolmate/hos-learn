@@ -29,7 +29,7 @@ const formData = ref<{
   name: string;
   params: Record<string, any>;
   input_files: { [param: string]: BrUploadedFileOrList };
-  computing_resources: Partial<BPipelineComputingResource & BPipelineStepComputingResource>
+  computing_resources: Partial<BPipelineResourceData & BStepResourceData>
   dev_options: DevOptionData;
 } & RunningModeDataType>({
   name: `${props.module.name}_${getNowTimestampString()}`,

@@ -19,13 +19,13 @@ export const useSubtaskGenerator = () => {
 /////////////////////////////////////////////////////////////////////////////////////
 
 /** 只保留对象的 name 属性 */
-const shakeDep = (dep: BPipelineStepDependency) =>
+const shakeDep = (dep: BStepDep) =>
   ({
     ...dep,
     prev: { name: dep.prev.name },
     outkey: { name: dep.outkey.name },
     inkey: { name: dep.inkey.name },
-  } as BPipelineStepDependency)
+  } as BStepDep)
 
 /** 连接步骤名称和样本名称 */
 const joinRepeat = (stepName: string, repeatName: string) => {
@@ -34,7 +34,7 @@ const joinRepeat = (stepName: string, repeatName: string) => {
 }
 
 /** 深度复制步骤对象，但是保留指定的引用字段，如 module */
-const cloneStep = (rawStep: BPipelineStep, repeat: string): BPipelineStep => {
+const cloneStep = (rawStep: BStep, repeat: string): BStep => {
   // 保留指定的引用字段
   const refkeys = ['module', 'dependencies']
   let newStep = { ...cloneDeep(omit(rawStep, refkeys)), ...pick(rawStep, refkeys) }
@@ -42,12 +42,12 @@ const cloneStep = (rawStep: BPipelineStep, repeat: string): BPipelineStep => {
   newStep.uuid = uuidv4()
   newStep.dependencies = newStep.dependencies!.map(shakeDep)
   newStep.$repeatName = repeat
-  return newStep as BPipelineStep
+  return newStep as BStep
 }
 
-const generateSubtaskSteps = (store: StoreType): BPipelineStep[] => {
+const generateSubtaskSteps = (store: StoreType): BStep[] => {
   // 先产生所有的任务步骤
-  const taskSteps: BPipelineStep[] = []
+  const taskSteps: BStep[] = []
   store.pipeGraphSteps.forEach(rawStep => {
     if (rawStep.is_merge) {
       taskSteps.push(cloneStep(rawStep, K_MERGE))

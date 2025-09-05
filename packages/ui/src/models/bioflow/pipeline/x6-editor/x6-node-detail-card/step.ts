@@ -21,14 +21,14 @@ const defineStoreFactory = (rawStep: X6Step) => {
       return Object.fromEntries(rawStep.params.map(d => [d.name, d.value]))
     })
 
-    const { data: resourceData, setData: setResourceData } = useSettableRef(() => ({ ...rawStep.computing_resource }))
+    const { data: resourceData, setData: setResourceData } = useSettableRef(() => ({ ...rawStep.resources }))
 
     /** 发生更新的步骤数据 */
     const getUpdatedStepPartialData = () => {
       return {
         ...baseData.value,
         params: rawStep.params.map(d => ({ ...d, value: paramData.value[d.name] })),
-        computing_resource: resourceData.value,
+        resources: resourceData.value,
       } as Partial<X6Step>
     }
 

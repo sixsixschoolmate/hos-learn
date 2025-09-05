@@ -4,7 +4,7 @@ import { useStorage } from '@vueuse/core'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { useForm, SchedulerTypeOptions, filterOnScene } from './utils'
 
-type ValueType = Partial<BPipelineComputingResource>
+type ValueType = Partial<BPipelineResourceData>
 const props = defineProps<{ value: ValueType }>()
 const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 

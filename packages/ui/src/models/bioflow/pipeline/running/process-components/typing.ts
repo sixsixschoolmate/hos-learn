@@ -9,11 +9,11 @@ export interface PipelineRunningData {
   /** 调试选项 */
   dev_options?: DevOptionData
   /** 计算资源 */
-  resources: Partial<BPipelineComputingResource>
+  resources: Partial<BPipelineResourceData>
   /** 流程步骤 */
-  steps: BPipelineStep[]
+  steps: BStep[]
   /** 子任务 */
-  subtasks: BPipelineStep[]
+  subtasks: BStep[]
   /** 数据源 */
   feeds: FeedInfo[]
   /** 文件 */
