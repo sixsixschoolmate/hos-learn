@@ -4,8 +4,9 @@ import IChartpreload from '~icons/akar-icons/javascript-fill'
 import IChartcomponent from '~icons/fluent-mdl2/web-components'
 import IChartInputAdapter from '~icons/octicon/workflow-24'
 import IPipeline from '~icons/ph/tree-structure-thin'
+import IGraph from '~icons/ph/graph-thin'
+// import ISubtask from '~icons/material-symbols-light/add-task'
 // import ISummary from '~icons/lets-icons/stat'
-// import ITask from '~icons/arcticons/carreport'
 // import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
 // import IHelpDoc from '~icons/mdi/cast-tutorial'
 // import IMore from '~icons/mingcute/more-1-line'
@@ -45,8 +46,8 @@ export const dataMenuOptions = [
   gen('MODULE', IModule, [gen('CHART_INPUT_ADAPTER', IChartInputAdapter)]),
   gen('CHART', IChart, [gen('CHART_PRELOAD', IChartpreload), gen('CHART_COMPONENT', IChartcomponent)]),
   gen('PIPELINE', IPipeline),
-  // divider,
-  // gen('graphs', ITask, [gen('reports', IReport)]),
+  divider,
+  gen('GRAPH', IGraph),
   // divider,
   // gen('serverVolumes', MdiCloudOutline),
   // divider,

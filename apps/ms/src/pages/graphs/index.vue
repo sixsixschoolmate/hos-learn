@@ -1,5 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { graphApi } from '@/api'
+import { GraphListTable } from '@bios/ui/models'
+
+BIOS.navi.list('GRAPH')
+const { data: records } = useRequest(() => BIOS.await(graphApi.list))
+</script>
 
 <template>
-    <div>1233</div>
+  <GraphListTable v-if="records" :api="graphApi" :records="records" />
 </template>

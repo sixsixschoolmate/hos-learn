@@ -1,5 +1,5 @@
 declare global {
-  interface BGraph {
+  interface BGraph extends BaseDataModel {
     id: number
     name: string
   }
