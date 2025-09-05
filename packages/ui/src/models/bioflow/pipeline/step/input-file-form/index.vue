@@ -15,7 +15,7 @@ const props = defineProps<Props>()
  * 1. 显式：参数可以接受多个用户输入
  * 2. 隐式：参数类型以 list 结尾（mflist, mvlist, arglist）
  */
-const isMultiple = (param: BModuleParam) => !!param.is_multi_feeds || param.type.endsWith('list')
+const isMultiple = (param: BModuleParam) => param.type.endsWith('list')
 // const isMultiple = (_: BModuleParam) => true
 
 const formData = ref<Props['value']>(Object.fromEntries(props.params.map(p => [p.name, isMultiple(p) ? [] : null])))

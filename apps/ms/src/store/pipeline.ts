@@ -27,21 +27,13 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
         if (feed) {
           feed.param = param
           feed.required = param.required
-          // 参数支持多文件组输入时确保 feed.source 是数组，否则确保其为单值
-          if (param.is_multi_feeds) {
-            if (!Array.isArray(feed.source)) {
-              feed.source = feed.source ? [feed.source] : []
-            }
+          if (Array.isArray(feed.source)) {
+            feed.source = feed.source.length > 0 ? feed.source[0] : ''
           } else {
-            if (Array.isArray(feed.source)) {
-              feed.source = feed.source.length > 0 ? feed.source[0] : ''
-            } else {
-              feed.source = isEmpty(feed.source) ? '' : feed.source
-            }
+            feed.source = isEmpty(feed.source) ? '' : feed.source
           }
         } else {
-          const source = param.is_multi_feeds ? [] : ''
-          step.feeds.push({ param, required: param.required, source })
+          step.feeds.push({ param, required: param.required, source: '' })
         }
       })
     })
@@ -64,7 +56,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
     const params: BPipelineStepParamItem[] = []
     module.params.forEach(param => {
       if (param.is_input) {
-        feeds.push({ param, source: param.is_multi_feeds ? [] : '', required: param.required })
+        feeds.push({ param, source: '', required: param.required })
       } else {
         params.push({ name: param.name, value: param.default })
       }
@@ -73,12 +65,18 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
     const step: BPipelineStep = {
       uuid: uuidv4(),
       name: expectedNewStepName,
+      description: '',
       is_merge: false,
       module: module,
       params,
       feeds,
       dependencies: [],
       computing_resource: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
+      running_mode: 1,
+      running_docker_container: null,
+      running_docker_custom_image: '',
+      running_docker_container_id: 0,
+      x6data: null,
     }
     pipeline.value!.steps.push(step)
     return step
