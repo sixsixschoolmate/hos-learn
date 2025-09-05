@@ -19,6 +19,7 @@ const controlOptions: Partial<X6ControlOption> = {
 const inst = useInstRef('inst', X6Editor)
 const { store, setData } = useSubtaskGenerator()
 const { data: guid, setData: updateGuid } = useSettableRef(() => `RunningSubtaskGraph-${Date.now()}`)
+const virtualPipeline = computed(() => ({ steps: store.taskGraphSteps, x6_position: null }))
 
 // 用奇怪的方式修复了第三步打开步骤详情时任务图偶尔刷新的问题
 const update = () => {
@@ -77,6 +78,6 @@ defineExpose({ validate })
         <IRefresh />刷新
       </n-button>
     </div>
-    <X6Editor ref="inst" :key="guid" :steps="store.taskGraphSteps" :guid="guid" :control-options="controlOptions" />
+    <X6Editor ref="inst" :key="guid" :pipeline="virtualPipeline" :guid="guid" :control-options="controlOptions" />
   </div>
 </template>

@@ -116,6 +116,6 @@ defineExpose({ validate })
         </template>
       </n-card>
     </div>
-    <X6Editor ref="inst" :steps="store.pipeline.steps" :modules="store.modules" :guid="guid" />
+    <X6Editor ref="inst" :pipeline="store.pipeline" :modules="store.modules" :guid="guid" />
   </div>
 </template>

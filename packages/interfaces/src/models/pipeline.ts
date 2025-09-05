@@ -40,6 +40,7 @@ declare global {
     running_mode: number
     running_docker_container: { id: number; name: string } | null
     running_docker_custom_image: string | null
+    x6_position: { x: number; y: number } | null
     // client only
     _is_start?: boolean
     running_docker_container_id: number
@@ -63,6 +64,11 @@ declare global {
     columns: { name: string; description: string }[]
     computing_resource: BPipelineComputingResource
     templates: { name: string; value: string; description: string }[]
+    x6_position: {
+      zoom: number
+      translate: { tx: number; ty: number }
+      startPosition: { x: number; y: number }
+    } | null
   }
 }
 

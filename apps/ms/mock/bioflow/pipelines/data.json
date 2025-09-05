@@ -15873,569 +15873,403 @@
     "steps": [
       {
         "id": 12,
-        "computing_resource": {
-          "id": 14,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "fe1ab3ce-ffe6-4a63-ba83-2225c1248220",
         "index": 0,
         "name": "D",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 11,
-          "name": "DemoD",
-          "uuid": "1c19f99f-efb2-483f-8ce6-b09af039ab19"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 11, "name": "DemoD", "uuid": "1c19f99f-efb2-483f-8ce6-b09af039ab19" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [],
         "dependencies": [
           {
             "id": 19,
             "index": 0,
-            "prev": {
-              "id": 14,
-              "name": "A"
-            },
-            "outkey": {
-              "id": 19,
-              "name": "out1"
-            },
-            "inkey": {
-              "id": 40,
-              "name": "in1"
-            }
+            "prev": { "id": 14, "name": "A", "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a" },
+            "outkey": { "id": 19, "name": "out1", "uuid": "61124433-94b2-4d6b-8c53-1b09254ced57" },
+            "inkey": { "id": 40, "name": "in1", "uuid": "5d385e43-03f5-4b75-9c01-b0de75a2786f" }
           }
-        ]
+        ],
+        "x6_position": { "x": 660, "y": -48 }
       },
       {
         "id": 13,
-        "computing_resource": {
-          "id": 15,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7",
         "index": 1,
         "name": "B",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 9,
-          "name": "DemoB",
-          "uuid": "ae7f2ad6-8595-431e-ae42-10c3a7911579"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 9, "name": "DemoB", "uuid": "ae7f2ad6-8595-431e-ae42-10c3a7911579" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [
           {
-            "id": 23,
-            "index": 0,
             "source": "bi1",
-            "required": true,
             "param": {
               "id": 34,
-              "name": "in1"
-            }
+              "uuid": "e3125c38-9bef-4d08-bbd9-ee039feff8d1",
+              "index": 2,
+              "name": "in1",
+              "description": "",
+              "flag": "-i1",
+              "long_flag": "--input-file1",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           },
           {
-            "id": 24,
-            "index": 1,
             "source": "bi2",
-            "required": true,
             "param": {
               "id": 33,
-              "name": "in2"
-            }
+              "uuid": "3de136bc-c8ae-4319-b1a4-572d750b607b",
+              "index": 1,
+              "name": "in2",
+              "description": "",
+              "flag": "-i2",
+              "long_flag": "--input-file2",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
-        "dependencies": []
+        "dependencies": [],
+        "x6_position": { "x": 230, "y": 77 }
       },
       {
         "id": 14,
-        "computing_resource": {
-          "id": 16,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a",
         "index": 2,
         "name": "A",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 8,
-          "name": "DemoA",
-          "uuid": "f4a089b8-f4ce-4b2f-bca6-04b76ac06b8c"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 8, "name": "DemoA", "uuid": "f4a089b8-f4ce-4b2f-bca6-04b76ac06b8c" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [
           {
-            "id": 25,
-            "index": 0,
             "source": "ai",
-            "required": true,
             "param": {
               "id": 29,
-              "name": "input_file"
-            }
+              "uuid": "1f51d303-611b-4aac-a08c-db2959c96ad8",
+              "index": 0,
+              "name": "input_file",
+              "description": "文件内容为[x,y]",
+              "flag": "-i",
+              "long_flag": "--input-file",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
-        "dependencies": []
+        "dependencies": [],
+        "x6_position": { "x": 240, "y": -60 }
       },
       {
         "id": 15,
-        "computing_resource": {
-          "id": 17,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "df3907d4-a48c-43f8-b74d-95366dadc79a",
         "index": 3,
         "name": "E",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 12,
-          "name": "DemoE",
-          "uuid": "5e12726b-ccf3-4d6b-b625-7fca873f583c"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 12, "name": "DemoE", "uuid": "5e12726b-ccf3-4d6b-b625-7fca873f583c" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [],
         "dependencies": [
           {
             "id": 20,
             "index": 0,
-            "prev": {
-              "id": 13,
-              "name": "B"
-            },
-            "outkey": {
-              "id": 22,
-              "name": "out2"
-            },
-            "inkey": {
-              "id": 42,
-              "name": "in2"
-            }
+            "prev": { "id": 13, "name": "B", "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7" },
+            "outkey": { "id": 22, "name": "out2", "uuid": "2c80daf9-59e0-4576-93d9-b0f6748dc819" },
+            "inkey": { "id": 42, "name": "in2", "uuid": "8fea4a14-12fe-4250-9c51-4280db609288" }
           },
           {
             "id": 21,
             "index": 1,
-            "prev": {
-              "id": 17,
-              "name": "C"
-            },
-            "outkey": {
-              "id": 23,
-              "name": "out"
-            },
-            "inkey": {
-              "id": 43,
-              "name": "in1"
-            }
+            "prev": { "id": 17, "name": "C", "uuid": "530a0d19-2c57-4a6f-a533-04750af3ed31" },
+            "outkey": { "id": 23, "name": "out", "uuid": "be4c25ce-9c2b-4d05-a148-f5c52fd5dcff" },
+            "inkey": { "id": 43, "name": "in1", "uuid": "7dd20ea2-6712-46f0-8202-b12273caf5fb" }
           }
-        ]
+        ],
+        "x6_position": { "x": 820, "y": 190 }
       },
       {
         "id": 16,
-        "computing_resource": {
-          "id": 18,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "88115401-fbd0-4bc6-ac10-a9537e81e8c8",
         "index": 4,
         "name": "G",
         "is_merge": true,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 14,
-          "name": "DemoG",
-          "uuid": "a2546e98-3a3b-4b98-a977-6af5ed9acaf9"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 14, "name": "DemoG", "uuid": "a2546e98-3a3b-4b98-a977-6af5ed9acaf9" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [
           {
-            "id": 26,
-            "index": 0,
             "source": "gi",
-            "required": true,
             "param": {
               "id": 50,
-              "name": "in0"
-            }
+              "uuid": "c2b90461-0eb9-4ca3-819d-0e54fc23060a",
+              "index": 2,
+              "name": "in0",
+              "description": "",
+              "flag": "-i0",
+              "long_flag": "--input-file0",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
         "dependencies": [
           {
             "id": 22,
             "index": 0,
-            "prev": {
-              "id": 18,
-              "name": "F"
-            },
-            "outkey": {
-              "id": 26,
-              "name": "out"
-            },
-            "inkey": {
-              "id": 49,
-              "name": "ins"
-            }
+            "prev": { "id": 18, "name": "F", "uuid": "5be056bc-9052-49e6-b3c6-b67c6cc3ae8a" },
+            "outkey": { "id": 26, "name": "out", "uuid": "130f67b1-3f53-4025-9a19-01eafb9079d4" },
+            "inkey": { "id": 49, "name": "ins", "uuid": "62c3ca04-8ccd-471d-9d45-d45676fecb8c" }
           }
-        ]
+        ],
+        "x6_position": { "x": 430, "y": 220 }
       },
       {
         "id": 17,
-        "computing_resource": {
-          "id": 19,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "530a0d19-2c57-4a6f-a533-04750af3ed31",
         "index": 5,
         "name": "C",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 10,
-          "name": "DemoC",
-          "uuid": "c456fb67-1b49-47ae-82f2-0a71acd8d064"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 10, "name": "DemoC", "uuid": "c456fb67-1b49-47ae-82f2-0a71acd8d064" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [
           {
-            "id": 27,
-            "index": 0,
             "source": "ci3",
-            "required": true,
             "param": {
               "id": 36,
-              "name": "in3"
-            }
+              "uuid": "d3379db6-fd14-487d-b7fd-d4aa86b5e6da",
+              "index": 1,
+              "name": "in3",
+              "description": "",
+              "flag": "-i3",
+              "long_flag": "--input-file3",
+              "required": false,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": false
           },
           {
-            "id": 28,
-            "index": 1,
             "source": "ci1",
-            "required": true,
             "param": {
               "id": 38,
-              "name": "in1"
-            }
+              "uuid": "74adea34-0d2e-455a-801b-a8bfef0c3fcc",
+              "index": 3,
+              "name": "in1",
+              "description": "",
+              "flag": "-i1",
+              "long_flag": "--input-file1",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           },
           {
-            "id": 29,
-            "index": 2,
             "source": "ci2",
-            "required": true,
             "param": {
               "id": 37,
-              "name": "in2"
-            }
+              "uuid": "c1bf5b3c-7b32-440e-824b-3aebbe0e2291",
+              "index": 2,
+              "name": "in2",
+              "description": "",
+              "flag": "-i2",
+              "long_flag": "--input-file2",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
         "dependencies": [
           {
             "id": 23,
             "index": 0,
-            "prev": {
-              "id": 14,
-              "name": "A"
-            },
-            "outkey": {
-              "id": 20,
-              "name": "out2"
-            },
-            "inkey": {
-              "id": 38,
-              "name": "in1"
-            }
+            "prev": { "id": 14, "name": "A", "uuid": "b814a169-4d5d-4dd3-982e-d54a5123140a" },
+            "outkey": { "id": 20, "name": "out2", "uuid": "181d36ff-e255-47ba-b573-f33d80283a10" },
+            "inkey": { "id": 38, "name": "in1", "uuid": "74adea34-0d2e-455a-801b-a8bfef0c3fcc" }
           },
           {
             "id": 24,
             "index": 1,
-            "prev": {
-              "id": 13,
-              "name": "B"
-            },
-            "outkey": {
-              "id": 21,
-              "name": "out1"
-            },
-            "inkey": {
-              "id": 37,
-              "name": "in2"
-            }
+            "prev": { "id": 13, "name": "B", "uuid": "f79ea71e-76b1-45ee-b779-89d3a7b8c4f7" },
+            "outkey": { "id": 21, "name": "out1", "uuid": "dd8fe6a7-7d89-4202-80dc-4b83b31a2fc6" },
+            "inkey": { "id": 37, "name": "in2", "uuid": "c1bf5b3c-7b32-440e-824b-3aebbe0e2291" }
           }
-        ]
+        ],
+        "x6_position": { "x": 610, "y": 53 }
       },
       {
         "id": 18,
-        "computing_resource": {
-          "id": 20,
-          "scheduler": 1,
-          "snakemake_cores": 4,
-          "snakemake_jobs": 4,
-          "snakemake_threads": 4,
-          "snakemake_runtime": "",
-          "snakemake_mem_mb": -1,
-          "snakemake_disk_mb": -1,
-          "slurm_account": "root",
-          "slurm_partition": "normal"
-        },
+        "computing_resource": { "snakemake_threads": 4, "snakemake_mem_mb": -1, "snakemake_disk_mb": -1, "snakemake_runtime": "" },
         "uuid": "5be056bc-9052-49e6-b3c6-b67c6cc3ae8a",
         "index": 6,
         "name": "F",
         "is_merge": false,
-        "params": [
-          {
-            "name": "sleep",
-            "index": 0,
-            "value": 3
-          }
-        ],
+        "params": [{ "name": "sleep", "index": 0, "value": 3 }],
         "running_mode": 1,
         "running_docker_custom_image": null,
-        "addinfo": {
-          "environment": {
-            "env": "default"
-          },
-          "depreplacers": {}
-        },
+        "addinfo": { "environment": { "env": "default" }, "depreplacers": {} },
         "running_docker_container": null,
         "waitings": [],
-        "module": {
-          "id": 13,
-          "name": "DemoF",
-          "uuid": "d7dc99b3-ba7f-4a7b-81b7-75344daa132b"
-        },
-        "pipeline": {
-          "id": 2,
-          "name": "demo",
-          "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c"
-        },
+        "module": { "id": 13, "name": "DemoF", "uuid": "d7dc99b3-ba7f-4a7b-81b7-75344daa132b" },
+        "pipeline": { "id": 2, "name": "demo", "uuid": "9729c215-7bb4-42e9-940b-d64ed478b72c" },
         "feeds": [
           {
-            "id": 30,
-            "index": 0,
             "source": "fi1",
-            "required": true,
             "param": {
               "id": 46,
-              "name": "in1"
-            }
+              "uuid": "c6c6914f-0ae9-4479-af1b-5cc455ef7b3b",
+              "index": 2,
+              "name": "in1",
+              "description": "",
+              "flag": "-i1",
+              "long_flag": "--input-file1",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           },
           {
-            "id": 31,
-            "index": 1,
             "source": "fi2",
-            "required": true,
             "param": {
               "id": 45,
-              "name": "in2"
-            }
+              "uuid": "e1178567-476c-4bc0-a15c-5f4d9e6f4e93",
+              "index": 1,
+              "name": "in2",
+              "description": "",
+              "flag": "-i2",
+              "long_flag": "--input-file2",
+              "required": true,
+              "default": null,
+              "type": "str",
+              "props": {},
+              "is_input": true,
+              "is_output": false,
+              "is_multi_threads": false,
+              "choices": null,
+              "is_notfile": false
+            },
+            "required": true
           }
         ],
         "dependencies": [
           {
             "id": 25,
             "index": 0,
-            "prev": {
-              "id": 12,
-              "name": "D"
-            },
-            "outkey": {
-              "id": 24,
-              "name": "out"
-            },
-            "inkey": {
-              "id": 45,
-              "name": "in2"
-            }
+            "prev": { "id": 12, "name": "D", "uuid": "fe1ab3ce-ffe6-4a63-ba83-2225c1248220" },
+            "outkey": { "id": 24, "name": "out", "uuid": "3204fedd-7c21-48b8-8f6d-4db696c7f426" },
+            "inkey": { "id": 45, "name": "in2", "uuid": "e1178567-476c-4bc0-a15c-5f4d9e6f4e93" }
           },
           {
             "id": 26,
             "index": 1,
-            "prev": {
-              "id": 15,
-              "name": "E"
-            },
-            "outkey": {
-              "id": 25,
-              "name": "out"
-            },
-            "inkey": {
-              "id": 47,
-              "name": "in3"
-            }
+            "prev": { "id": 15, "name": "E", "uuid": "df3907d4-a48c-43f8-b74d-95366dadc79a" },
+            "outkey": { "id": 25, "name": "out", "uuid": "1f54e9ef-3df1-4b7e-8553-036a46cd5e93" },
+            "inkey": { "id": 47, "name": "in3", "uuid": "a4ccd3d3-3d8e-4e6e-b122-7e6168030141" }
           }
-        ]
+        ],
+        "x6_position": { "x": 1120, "y": 23 }
       }
-    ]
+    ],
+    "x6_position": { "zoom": 1, "translate": { "tx": 18, "ty": 204 }, "startPosition": { "x": 0, "y": 220 } }
   },
   "7995c993-d1e6-453c-8574-f42661a94a34": {
     "id": 3,

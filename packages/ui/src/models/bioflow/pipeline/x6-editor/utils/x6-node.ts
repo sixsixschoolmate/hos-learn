@@ -1,3 +1,5 @@
+export const START_NODE_ID = 'START'
+
 let cachedStartStep: X6Step | null = null
 
 export const getStartStep = () => {
@@ -6,7 +8,7 @@ export const getStartStep = () => {
     _is_start: true,
     id: 0,
     uuid: 'e6cbfc02-139d-469e-b9b6-99258148b9f1',
-    name: 'START',
+    name: START_NODE_ID,
     feeds: [] as BPipelineStepFeed[],
     dependencies: [] as BPipelineStepDependency[],
     params: [] as BPipelineStepParamItem[],
@@ -21,7 +23,29 @@ export const getStartStep = () => {
 }
 
 /** 构造生成 Node 实例需要的数据对象 */
-export const makeNodeMetadata = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]): X6NodeMeta => {
+export const makeNodeMetadata = (nodeId: string, step: X6Step): X6NodeMeta => {
+  // * 计算节点的输入输出端口
+  const ports: X6Port[] = []
+  const params = step.module.params.filter(p => p.is_input)
+  params.forEach(d =>
+    ports.push({
+      id: d.name,
+      group: 'input',
+      attrs: { text: { text: d.name } },
+      position: {},
+      data: { required: d.required, param: d },
+    })
+  )
+  step.module.outputs.forEach(output =>
+    ports.push({
+      id: output.name,
+      group: 'output',
+      attrs: { text: { text: output.name } },
+      position: {},
+      data: { output },
+    })
+  )
+
   if (step._is_start) {
     const startStep = getStartStep()
     return {
@@ -38,14 +62,17 @@ export const makeNodeMetadata = (nodeId: string, step: X6Step, module: BModule, 
         children: [],
       },
     }
-  } else
+  } else {
     return {
       id: nodeId,
       name: nodeId,
       shape: 'module-node',
       ports,
-      data: { name: nodeId, module, step, children: [] },
+      data: { name: nodeId, module: step.module, step, children: [] },
+      // 这里设置了也会被布局算法重写
+      // position: step.x6_position ?? undefined,
     }
+  }
 }
 
 /** 为 START 节点新建一个输出端口对象 */

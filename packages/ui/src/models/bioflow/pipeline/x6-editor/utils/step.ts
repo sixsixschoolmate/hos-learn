@@ -1,3 +1,4 @@
+import { filterComputingResouce } from '../../../server/scheduler/utils'
 import { makeNodeMetadata, getStartStep, addChildToNode } from './x6-node'
 import { layoutNodesAndEdges } from './x6-graph'
 
@@ -76,16 +77,16 @@ export const getGraphSteps = (steps: BPipelineStep[], modules?: BModule[]) => {
 }
 
 /** 从流程步骤列表中拆解出绘图需要的节点和边 */
-const convertGraphStepsToGraphElements = (steps: X6Step[], sampleNames: string[] = []) => {
+const convertGraphStepsToGraphElements = (steps: X6Step[]) => {
   const nodes: X6NodeMeta[] = []
   const edges: X6EdgeMeta[] = []
   const nodeQdict: { [id: string]: X6NodeMeta } = {}
   const stepQdict = Object.fromEntries(steps.map(x => [x.name, x]))
 
-  const createNode = (nodeId: string, step: X6Step, module: BModule, ports: X6Port[]) => {
-    const node = makeNodeMetadata(nodeId, step, module, ports)
+  const addStepNode = (id: string, step: X6Step) => {
+    const node = makeNodeMetadata(id, step)
     nodes.push(node)
-    nodeQdict[nodeId] = node
+    nodeQdict[id] = node
   }
 
   const createTaskEdge = (dep: BPipelineStepDependency, fromNodeId: string, toNodeId: string) => {
@@ -103,63 +104,44 @@ const convertGraphStepsToGraphElements = (steps: X6Step[], sampleNames: string[]
     edges.push(edge)
   }
 
-  // 遍历步骤和样本列表，生成节点
-  for (const step of steps) {
-    const module = step.module
-    const disableSample = sampleNames.length === 0 || step.is_merge
+  // 生成节点数据
+  steps.forEach(step => addStepNode(step.name, step))
 
-    // * 计算节点的输入输出端口
-    const ports: X6Port[] = []
-    const iparams = module.params.filter(p => p.is_input)
-    iparams.forEach(d =>
-      ports.push({
-        id: d.name,
-        group: 'input',
-        attrs: { text: { text: d.name } },
-        position: {},
-        data: { required: d.required, param: d },
-      })
-    )
-    module.outputs.forEach(output =>
-      ports.push({
-        id: output.name,
-        group: 'output',
-        attrs: { text: { text: output.name } },
-        position: {},
-        data: { output },
-      })
-    )
-
-    // * 基于样本名称列表创建或者复制节点
-    if (disableSample) createNode(step.name, step, module, ports)
-    else sampleNames.forEach(s => createNode(join(step.name, s), step, module, ports))
-  }
-
-  for (const step of steps) {
-    // * 添加步骤间的依赖边
+  // 生成边数据
+  steps.forEach(step => {
     step.dependencies.forEach(dep => {
       const prevStep = stepQdict[dep.prev.name!]
-      if (sampleNames.length === 0 || (prevStep.is_merge && step.is_merge)) {
-        // 无样本或者 M->M 边
-        createTaskEdge(dep, prevStep.name, step.name)
-      } else if (!step.is_merge && !prevStep.is_merge) {
-        // 有样本且 R->R 边
-        sampleNames.forEach(x => createTaskEdge(dep, join(prevStep.name, x), join(step.name, x)))
-      } else if (!step.is_merge) {
-        // 有样本且 M->R 边
-        sampleNames.forEach(x => createTaskEdge(dep, prevStep.name, join(step.name, x)))
-      } else {
-        // 有样本且 R->M 边
-        sampleNames.forEach(sample => createTaskEdge(dep, join(prevStep.name, sample), step.name))
-      }
+      createTaskEdge(dep, prevStep.name, step.name)
     })
-  }
+  })
 
   return { nodes, edges }
 }
 
 /** 从流程对象构建 `graph.fromJSON()` 需要的 nodes 和 edges 数据 */
-export const getGraphElementsFromSteps = async (steps: X6Step[], samples: string[] = []) => {
-  const { nodes, edges } = convertGraphStepsToGraphElements(steps, samples)
-  return await layoutNodesAndEdges({ nodes, edges })
+export const getGraphElementsFromSteps = async (steps: X6Step[]) => {
+  const cells = convertGraphStepsToGraphElements(steps)
+  // 这里调用了布局算法
+  const { nodes, edges } = await layoutNodesAndEdges(cells)
+  // 恢复缓存的位置信息
+  const stepPosDict = Object.fromEntries(steps.map(step => [step.name, step.x6_position]))
+  nodes.forEach(node => {
+    node.position = stepPosDict[node.id] ?? undefined
+  })
+  return { nodes, edges }
+}
+
+export const pruneRelationData = <T>(relation: T): T => {
+  return pick(relation, ['id', 'name', 'uuid']) as T
+}
+
+export const pruneStep = (step: BPipelineStep) => {
+  step.module = pruneRelationData(step.module)
+  step.dependencies = step.dependencies.map(dep => ({
+    ...dep,
+    prev: pruneRelationData(dep.prev),
+    inkey: pruneRelationData(dep.inkey),
+    outkey: pruneRelationData(dep.outkey),
+  }))
+  step.computing_resource = filterComputingResouce(step.computing_resource, 'subtask')
 }
