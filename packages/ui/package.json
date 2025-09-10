@@ -4,6 +4,7 @@
   "main": "src/index.ts",
   "scripts": {},
   "exports": {
+    "./chore": "./src/chore/index.ts",
     "./models": "./src/models/index.ts",
     "./default-layout": "./src/default-layout/index.ts"
   },

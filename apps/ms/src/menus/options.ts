@@ -38,7 +38,7 @@ const gen = (key: BreadCrumbKey, icon: any, children?: MenuItem[]): MenuItem => 
   }
 }
 
-export const dataMenuOptions = [
+export const menuOptions = [
   // gen('summary', ISummary),
   divider,
   // gen('projects', IProject),

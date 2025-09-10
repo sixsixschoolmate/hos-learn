@@ -56,7 +56,7 @@ declare global {
     bindings: BModuleChartBinding[]
     containers: BModuleContainer[]
     default_container: BModuleContainer | null
-    demodata: any[]
+    demodata: BDemoDataItem[]
     document: string
     executor: string
     fakestep: string | null

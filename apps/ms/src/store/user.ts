@@ -8,7 +8,7 @@ export const useCurrentUserStore = defineStore(
     const token = ref('')
     const user = ref<BUser>()
 
-    const login = async (data: { username: string; password: string }) => {
+    const login = async (data: { username: string; password: string; organization: number | null }) => {
       const rd = await userApi.login(data)
       token.value = rd.token
       user.value = rd.user
@@ -46,6 +46,9 @@ export const useCurrentUserStore = defineStore(
       }
     }
 
+    const isLoggedIn = () => token.value.length > 0
+    const isSuperAdministrator = () => (user.value?.is_staff || user.value?.is_superuser) ?? false
+    const isCurrentOrganizationAdministrator = () => user.value?.is_current_organization_administrator || isSuperAdministrator()
     return {
       token,
       /** 此成员类型被标记为非空，但实际上可能为空类型 */
@@ -53,7 +56,9 @@ export const useCurrentUserStore = defineStore(
       login,
       register,
       logout,
-      /** 为 Oviz Chart 设置获取输入数据的文件 URL */
+      isLoggedIn,
+      isSuperAdministrator,
+      isCurrentOrganizationAdministrator,
       setChosenFilePathsURL,
     }
   },

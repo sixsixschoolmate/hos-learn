@@ -7,7 +7,7 @@ declare global {
     steps: BPipelineStep[]
     /** 流程所属的项目 */
     project: BProject | null
-    /** 流程运行时输入文件列的定义 */
+    /** 流程运行时输入文件列的定义(暂无特殊功能) */
     columns: { name: string; description: string }[]
     /** 流程级(任务图级)的资源参数 */
     resources: BPipelineResourceData

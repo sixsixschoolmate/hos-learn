@@ -34,19 +34,19 @@ const joinRepeat = (stepName: string, repeatName: string) => {
 }
 
 /** 深度复制步骤对象，但是保留指定的引用字段，如 module */
-const cloneStep = (rawStep: BPipelineStep, repeat: string): BGraphStep => {
+const cloneStep = (rawStep: BPipelineStep, repeat: string): BSubtask => {
   // 保留指定的引用字段
   const refkeys = ['module', 'dependencies']
-  let newStep = { ...cloneDeep(omit(rawStep, refkeys)), ...pick(rawStep, refkeys), id: -1 } as BGraphStep
+  let newStep = { ...cloneDeep(omit(rawStep, refkeys)), ...pick(rawStep, refkeys), id: -1 } as BSubtask
   newStep.uuid = uuidv4()
   newStep.dependencies = newStep.dependencies!.map(shakeDep)
   newStep.repeat = repeat
   return newStep
 }
 
-const generateSubtaskSteps = (store: StoreType): BGraphStep[] => {
+const generateSubtaskSteps = (store: StoreType): BSubtask[] => {
   // 先产生所有的任务步骤
-  const taskSteps: BGraphStep[] = []
+  const taskSteps: BSubtask[] = []
   store.pipeGraphSteps.forEach(rawStep => {
     if (rawStep.is_merge) {
       taskSteps.push(cloneStep(rawStep, K_MERGE))

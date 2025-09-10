@@ -1,19 +1,20 @@
 import axios, { type AxiosRequestHeaders } from 'axios'
 
 export type GetAxiosInstanceOptions = {
-  isLogin: () => boolean
-  getToken: () => string
+  isLoggedIn: () => boolean
+  getToken: () => string | void
+  baseURL?: string
 }
 
 export const getAxiosInstance = (options: GetAxiosInstanceOptions) => {
-  const instance = axios.create({ baseURL: '/api' })
+  const instance = axios.create({ baseURL: options.baseURL || '/api' })
 
   // 请求拦截
   instance.interceptors.request.use(async config => {
     if (!config.headers) {
       config.headers = {} as AxiosRequestHeaders
     }
-    if (options.isLogin()) {
+    if (options.isLoggedIn()) {
       config.headers.Authorization = `Token ${options.getToken()}`
     }
     return config

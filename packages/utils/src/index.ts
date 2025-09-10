@@ -83,3 +83,9 @@ export const viewJsonData = (data: any, options?: { action?: 'save' | 'view'; sa
     }
   }
 }
+
+export const getRouteQueryParam = (name: string) => {
+  const queryString = window.location.search
+  const urlParams = new URLSearchParams(queryString)
+  return urlParams.get(name)
+}

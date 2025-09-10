@@ -72,7 +72,7 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: env.VITE_BASE_API,
           changeOrigin: true,
-          rewrite: p => p.replace(/^\/api/, ''),
+          rewrite: p => p.replace(/^\/api/, '/bioflow/api'),
         },
         '/media': {
           target: env.VITE_BASE_API,
