@@ -16,8 +16,6 @@ declare global {
     stopped_at: number | null
     /** 任务图的任务列表 */
     subtasks: BPipelineSubtask[]
-    /** 任务图的输入文件组信息 */
-    feeds: { name: string; type: 'repeat' | 'merge' }[]
     /** 任务图的输入文件列表 */
     files: { Repeat: string; Feed: string; FilePath: string; [key: string]: string }[]
     /** 任务图的样本信息 */

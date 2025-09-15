@@ -3,6 +3,8 @@ declare global {
   interface BPipeline extends BDataModel {
     /** 流程产生的背景: 全局流程模板(1), 项目内流程模板(2), 任务流程(3) */
     scene: number
+    /** 输入文件组信息 */
+    feeds: { name: string; type: 'repeat' | 'merge' }[]
     /** 流程步骤列表 */
     steps: BPipelineStep[]
     /** 流程运行时输入文件列的定义(暂无特殊功能) */
@@ -17,6 +19,11 @@ declare global {
     project_uuid: string | null
     /** 项目内流程所属的项目 (BA) */
     project: BProject | null
+
+    /** 从模块运行的任务可通过此字段访问对应的模块 */
+    module: BModule | null
+    /** 从流程运行的任务可通过此字段访问对应的流程 */
+    // pipeline: BPipeline | null
   }
 
   /** 流程步骤 */
