@@ -16,7 +16,7 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, ro
 
   const list = async (params?: QueryParams) => {
     // 强制禁用后端分页功能，服务器总是返回所有数据！
-    const resp = await axios.get<T[]>(`${prefix}/`, { params, headers: { 'X-Disable-Backend-Pagination': 'True' } })
+    const resp = await axios.get<T[]>(`${prefix}/`, { params, headers: { 'X-Disable-Pagination': true } })
     return resp.data
   }
 
