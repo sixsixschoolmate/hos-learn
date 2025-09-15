@@ -1,7 +1,7 @@
 declare global {
   interface BChartInputAdapter extends BDataModel {
     sourcecode: string
-    sourcelang: number
+    sourcelang: 1 // python
     sourcekey: string
   }
 }

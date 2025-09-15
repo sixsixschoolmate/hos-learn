@@ -2,11 +2,9 @@ declare global {
   /** 流程（流程模板） */
   interface BPipeline extends BDataModel {
     /** 流程产生的背景: 全局流程模板(1), 项目内流程模板(2), 任务流程(3) */
-    background: number
+    scene: number
     /** 流程步骤列表 */
     steps: BPipelineStep[]
-    /** 流程所属的项目 */
-    project: BProject | null
     /** 流程运行时输入文件列的定义(暂无特殊功能) */
     columns: { name: string; description: string }[]
     /** 流程级(任务图级)的资源参数 */
@@ -15,6 +13,10 @@ declare global {
     templates: BTemplateVar[]
     /** 流程级的制图信息 */
     x6data: BPipelineX6Data | null
+    /** 项目内流程所属的项目 (BF) */
+    project_uuid: string | null
+    /** 项目内流程所属的项目 (BA) */
+    project: BProject | null
   }
 
   /** 流程步骤 */

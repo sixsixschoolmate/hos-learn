@@ -62,6 +62,9 @@ declare global {
     fakestep: string | null
     outputs: BModuleOutput[]
     params: BModuleParam[]
+    /** 项目内模块所属项目 (BF) */
+    project_uuid: string | null
+    /** 项目内模块所属项目 (BA) */
     project: { id: number; uuid: string; name: string } | null
   }
 }
