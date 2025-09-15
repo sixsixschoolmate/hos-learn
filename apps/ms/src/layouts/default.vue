@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { DefaultLayout, DefaultMainMenu, DefaultMainHeader, type UserButtonProps } from '@bios/ui/default-layout'
 import { menuOptions } from '../menus/options'
-import { useCurrentUserStore } from '@/store/user'
 
-const userStore = useCurrentUserStore()
+const userStore = BIOS.pinia.useCurrentUserStore()
 const user = computed(() => userStore.user)
 const userButtonProps = computed<UserButtonProps>(() => ({
   user: {

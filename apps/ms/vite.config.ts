@@ -26,7 +26,6 @@ const VITE_DATA = '.vitedata'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
-  const mockable = process.argv.includes('--enable-mock-server')
   return {
     plugins: [
       vue(),
@@ -54,7 +53,7 @@ export default defineConfig(({ mode }) => {
       }),
       AutoIcons({ autoInstall: true }),
       UnoCSS(),
-      mockable ? viteMockServe({ mockPath: './mock', enable: true, logger: true }) : undefined,
+      mode === 'mock' ? viteMockServe({ mockPath: './mock', enable: true, logger: true }) : undefined,
       vueDevTools(),
       createHtmlPlugin({}),
     ],

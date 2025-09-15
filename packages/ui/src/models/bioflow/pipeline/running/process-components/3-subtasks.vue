@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IRefresh } from '@bios/ui-br'
+import { IRefresh } from '@bios/ui-br/iconset1'
 import { useInstRef, useSettableRef } from '@bios/utils/vue'
 import { X6Editor } from '../../x6-editor'
 import { useSubtaskGenerator } from './subtask-graph'

@@ -20,7 +20,7 @@ const UPLOAD_URL = `ws/userfiles/upload/`
 //@ts-ignore
 const globalAxios = window.BIOS.bioflowAxios
 //@ts-ignore
-const useUserStore = window.BIOS.useCurrentUserStore
+const useUserStore = BIOS.pinia.useCurrentUserStore
 
 const userFileApi = getUserFileApi(globalAxios)
 

@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./iconset1": "./src/iconset1.ts"
+  },
   "dependencies": {
     "@bios/utils": "workspace:*",
     "@guolao/vue-monaco-editor": "^1.5.5",
@@ -14,5 +18,8 @@
     "marked-katex-extension": "^5.1.5",
     "monaco-editor": "^0.52.2",
     "vue3-dnd": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3"
   }
 }

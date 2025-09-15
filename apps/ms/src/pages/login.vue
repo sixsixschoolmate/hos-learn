@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { UserLoginCard } from '@bios/ui/chore'
-import { useCurrentUserStore } from '@/store/user'
 import { userApi } from '@/api'
 
-const userStore = useCurrentUserStore()
+const userStore = BIOS.pinia.useCurrentUserStore()
 const { data: organizations } = useRequest(userApi.getAvailableOrganizations)
 </script>
 

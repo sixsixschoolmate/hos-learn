@@ -4,8 +4,6 @@ import { type StyleValue, computed, ref, shallowRef, watch } from 'vue'
 import { VueMonacoEditor, type EditorProps } from '@guolao/vue-monaco-editor'
 import { px } from '@bios/utils/css'
 import type { CodeEditor, TextModel } from './interface'
-// import { useThemeStore } from '../../../store'
-// import { px } from '../../../utils/css'
 
 type Options = EditorProps['options']
 
@@ -21,9 +19,8 @@ const props = withDefaults(defineProps<Props>(), {
   language: 'plaintext',
 })
 
-// const themeStore = useThemeStore()
-// const theme = computed(() => themeStore.monacoTheme)
-const theme = 'vs' // 'vs-dark' 
+const themeStore = BIOS.pinia.useThemeStore()
+const theme = computed(() => themeStore.monacoTheme)
 const text = ref(props.value)
 watch(
   () => props.value,

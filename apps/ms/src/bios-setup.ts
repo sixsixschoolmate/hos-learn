@@ -16,8 +16,10 @@ export const useBiosSetup = (custom: BIOSConfData) => {
     navi: BiosNaviUtils,
     $message: null as any,
     vueChartLoaders: {},
-    useThemeStore,
-    useCurrentUserStore,
+    pinia: {
+      useThemeStore,
+      useCurrentUserStore,
+    },
     reload: (timeout?: number) => {
       const _reload = (resolve: () => void) => {
         alive.value = false
@@ -64,8 +66,6 @@ export const useBiosSetup = (custom: BIOSConfData) => {
     $preloads: {},
     $components: {},
     $editors: {},
-    $useCurrentUserStore: useCurrentUserStore,
-    $useThemeStore: useThemeStore,
   }
 
   return { alive, loading }

@@ -37,8 +37,10 @@ declare global {
     /** 获取面包屑导航配置 */
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
 
-    useThemeStore: () => ThemeStoreType
-    useCurrentUserStore: () => CurrentUserStoreType
+    pinia: {
+      useThemeStore: () => ThemeStoreType
+      useCurrentUserStore: () => CurrentUserStoreType
+    }
 
     /** Vue Chart 组件的渲染代码直接集成在前端代码库中，使用前需要先注册 */
     vueChartLoaders: {
@@ -62,8 +64,6 @@ declare global {
       /** Oviz 向服务器请求绘图输入数据文件时需要 Axios 实例 */
       // $axios?: AxiosInstance
       // $userApi?: UserApi
-      $useCurrentUserStore: () => CurrentUserStoreType
-      $useThemeStore: () => ThemeStoreType
     }
 
     // Oviz 绘图支持挂载的全局包

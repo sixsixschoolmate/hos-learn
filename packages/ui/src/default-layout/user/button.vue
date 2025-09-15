@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, toRefs } from 'vue';
-import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider, type MenuOption } from 'naive-ui';
-// @ts-ignore
+import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider, type MenuOption, NIcon } from 'naive-ui';
+import { ILogout } from '@bios/ui-br/iconset1';
 import DefaultAvatar from './avatar.png';
 
 export interface Props {
@@ -17,7 +17,28 @@ const props = defineProps<Props>()
 const { user } = toRefs(props)
 const showOrgInfo: boolean | undefined = BIOS.ui.showOrgInfo
 const cardContentStyle = { width: '200px' }
-const menuOptions = computed<MenuOption[]>(() => [])
+
+
+
+const router = useRouter()
+const userStore = BIOS.pinia.useCurrentUserStore()
+const menuOptions = computed<MenuOption[]>(() => [
+  {
+    label: () =>
+      h(
+        'a',
+        {
+          onClick: async () => {
+            userStore.logout()
+            setTimeout(() => router.push('/login'), 100)
+          },
+        },
+        '退出登录'
+      ),
+    key: 'Logout',
+    icon: () => h(NIcon, null, { default: () => h(ILogout) })
+  },
+])
 </script>
 
 <template>

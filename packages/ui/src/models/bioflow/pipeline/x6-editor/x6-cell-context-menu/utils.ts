@@ -1,6 +1,4 @@
-import IDelete from '~icons/fluent/delete-20-regular'
-import IDeleteTree from '~icons/fluent/delete-20-filled'
-import ILink from '~icons/iconamoon/link-thin'
+import { IDelete, IDeleteTree, ILink } from '@bios/ui-br/iconset1'
 import { useInstRef } from '@bios/utils/vue'
 import type { ContextMenuEvent } from '../utils/event'
 

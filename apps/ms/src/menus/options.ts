@@ -1,21 +1,5 @@
-import IModule from '~icons/bx/unite'
-import IChart from '~icons/material-symbols/pie-chart'
-import IChartpreload from '~icons/akar-icons/javascript-fill'
-import IChartcomponent from '~icons/fluent-mdl2/web-components'
-import IChartInputAdapter from '~icons/octicon/workflow-24'
-import IPipeline from '~icons/ph/tree-structure-thin'
-import IGraph from '~icons/ph/graph-thin'
-// import ISubtask from '~icons/material-symbols-light/add-task'
-// import ISummary from '~icons/lets-icons/stat'
-// import IFileformat from '~icons/material-symbols/drive-file-rename-outline-outline-sharp'
-// import IHelpDoc from '~icons/mdi/cast-tutorial'
-// import IMore from '~icons/mingcute/more-1-line'
-// import MdiCloudOutline from '~icons/mdi/cloud-outline'
-// import IBug from '~icons/ph/bug-thin'
-// import IReport from '~icons/carbon/report'
-// import IDocker from '~icons/fa6-brands/docker'
-// import IProject from '~icons/arcticons/projectm'
 import type { BrMenuOption } from '@bios/ui-br'
+import { IModule, IChart, IChartComponent, IChartPreload, IChartInputAdapter, IPipeline, ITask } from '@bios/ui-br/iconset1'
 
 const confdata = BIOS.breadcrumb.confdata as Record<string, BreadCrumbData>
 const divider = { type: 'divider', attrs: { style: { 'background-color': '#d9d2d2' } } }
@@ -44,10 +28,10 @@ export const menuOptions = [
   // gen('projects', IProject),
   // gen('modules', IModule, [gen('moduleimages', IDocker), gen('quickmodule', IModule), gen('fileformats', IFileformat)]),
   gen('MODULE', IModule, [gen('CHART_INPUT_ADAPTER', IChartInputAdapter)]),
-  gen('CHART', IChart, [gen('CHART_PRELOAD', IChartpreload), gen('CHART_COMPONENT', IChartcomponent)]),
+  gen('CHART', IChart, [gen('CHART_PRELOAD', IChartPreload), gen('CHART_COMPONENT', IChartComponent)]),
   gen('PIPELINE', IPipeline),
   divider,
-  gen('GRAPH', IGraph),
+  gen('GRAPH', ITask),
   // divider,
   // gen('serverVolumes', MdiCloudOutline),
   // divider,

@@ -5,7 +5,6 @@ import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import markedKatex from 'marked-katex-extension'
 import { nextTick, onMounted, ref } from 'vue'
-// import useThemeStore from '../../store/theme'
 
 marked.use(markedKatex())
 const html = ref('')
@@ -21,9 +20,9 @@ const props = withDefaults(defineProps<{ text?: string }>(), { text: "" })
 const emit = defineEmits<{ (e: 'ready'): void; }>()
 
 // 语法高亮
-// const themeStore = useThemeStore()
-// const themeClass = computed(() => (!themeStore.dark ? 'hljs-atom-one-light' : 'hljs-atom-one-dark'))
-const themeClass = "hljs-atom-one-light"
+const themeStore = BIOS.pinia.useThemeStore()
+const themeClass = computed(() => (!themeStore.dark ? 'hljs-atom-one-light' : 'hljs-atom-one-dark'))
+// const themeClass = "hljs-atom-one-light"
 
 onMounted(() => {
   import('highlight.js').then(({ default: hljs }) => {

@@ -36,7 +36,7 @@ const renderAsyc = async () => {
 const { demoDataOptions, activedemoDataIndex, activeDemoData, downloadActiveDemoData } = useDemoData(chart)
 
 // 当切换测试数据集或修改测试数据集时，实时更新 chosen_file_paths
-const userStore = window.oviz.$useCurrentUserStore() // 这是一个不太优雅的依赖，实际上这个组件可能不需要用到用户相关的数据
+const userStore = BIOS.pinia.useCurrentUserStore() // 这是一个不太优雅的依赖，实际上这个组件可能不需要用到用户相关的数据
 const fkqdict = computed(() => Object.fromEntries(props.chart.filekeys.map(d => [d.filekey, d])))
 watch([activedemoDataIndex, activeDemoData], ([newIndex, _1], [oldIndex, _2]) => {
   if (typeof newIndex !== 'number') return

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:mock": "vite -- --enable-mock-server",
+    "mock": "vite -m mock",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"
   },

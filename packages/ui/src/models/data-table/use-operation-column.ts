@@ -1,7 +1,7 @@
 // 这里是操作列以及按钮组的定义
 import { computed, ref, h, type Ref, type VNode } from 'vue'
 import { NButtonGroup, NCheckbox, NCheckboxGroup, NPopover, type DataTableColumn } from 'naive-ui'
-import IFilter from '~icons/gridicons/filter'
+import { IFilter } from '@bios/ui-br/iconset1'
 import { operationButtonQueryDict } from './use-operation-buttons'
 
 export type OperationItem<T extends BDataModel = any> = {

@@ -87,7 +87,7 @@ const _render = () => {
 const render = debounce(_render, 100)
 
 // 切换全局主题时自动重绘图形
-const themeStore = window.oviz.$useThemeStore()
+const themeStore = BIOS.pinia.useThemeStore()
 watch(() => themeStore.theme, render)
 
 // 外部 preRender 会重新生成本组件！

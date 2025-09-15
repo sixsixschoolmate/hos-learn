@@ -6,7 +6,6 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 
 import { registerVueChartLoaders } from '@bios/charts/vue-charts'
 import { getTeleport, registerCustomNodes } from '@bios/ui/models'
-import { useThemeStore } from '@bios/ui/default-layout'
 </script>
 
 <script setup lang="ts">
@@ -17,12 +16,12 @@ const ApiMessage = defineComponent({
   render: () => h('div'),
   mounted() { BIOS.$message = useMessage() },
 })
-const themeStore = useThemeStore()
 const { alive, loading } = useBiosSetup(biosCustomData)
 
 registerVueChartLoaders()
 registerCustomNodes()
 const TeleportContainer = getTeleport()
+const themeStore = BIOS.pinia.useThemeStore()
 </script>
 
 <template>

@@ -1,12 +1,7 @@
 // 这里是操作列用到的所有按钮
 import { h, ref, type Ref } from 'vue'
 import { NButton, NPopconfirm } from 'naive-ui'
-import IPoster from '~icons/uil/image-upload'
-import IEdit from '~icons/akar-icons/edit'
-import IExport from '~icons/clarity/export-line'
-import IDetail from '~icons/icon-park-outline/view-grid-detail'
-import IDestroy from '~icons/material-symbols/delete-outline-rounded'
-import IRun from '~icons/codicon/debug-start'
+import { IPoster, IEdit, IExport, IDetail, IDestroy, IRun } from '@bios/ui-br/iconset1'
 import { raiseUnless } from '@bios/utils/exjs'
 
 export const usePosterButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {

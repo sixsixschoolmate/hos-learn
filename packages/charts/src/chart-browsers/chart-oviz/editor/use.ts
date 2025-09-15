@@ -1,7 +1,6 @@
 import { has } from 'lodash'
 import { computed, nextTick, ref } from 'vue'
 import css from '@bios/utils/css'
-// import { useThemeStore } from '@/store/theme'
 
 /** 提取表单项数据的计算函数 */
 export function getEditorComputers(editor: SARecord) {
@@ -33,7 +32,7 @@ export function getEditorComputers(editor: SARecord) {
 }
 
 export function useResize() {
-  // const theme = useThemeStore()
+  // const theme = BIOS.pinia.useThemeStore()
   const boxRef = ref<HTMLElement>()
   const boxSize = ref({ w: 0, h: 0 })
   const boxStyle = computed(() => {

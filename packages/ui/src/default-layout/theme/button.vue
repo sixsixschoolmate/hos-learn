@@ -12,6 +12,5 @@
 </template>
 
 <script setup lang="ts">
-import { useThemeStore } from './store'
-const store = useThemeStore()
+const store = BIOS.pinia.useThemeStore()
 </script>
