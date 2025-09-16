@@ -37,7 +37,6 @@ type PipelineDownload = PipelineCommon<StepDownload> & {
 
 // #region 任务的上传和下载
 type TaskCommon<SP, SK> = PipelineCommon<SP> & {
-  name: string
   server_id: number
   subtasks: SK[]
   files: any[]
@@ -236,6 +235,27 @@ declare global {
     snakemake_jobs: number
     slurm_account: string
     slurm_partition: string
+  }
+
+  /** 描述用户输入文件的一行 */
+  type BFileRow = {
+    [key: string]: string
+    Repeat: string
+    Feed: string
+    FilePath: string
+  }
+
+  type BFeedInfo = {
+    name: string
+    type: 'repeat' | 'merge'
+  }
+
+  type BFileRowGroup = {
+    repeat: string
+    data: {
+      feed: string
+      rows: BFileRow[]
+    }[]
   }
 
   interface BProject extends BDataModel {}

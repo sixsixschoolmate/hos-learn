@@ -1,5 +1,5 @@
 import { useProcessStore } from './store'
-import { K_MERGE, K_REPEAT } from './input-views'
+import { K_MERGE, K_REPEAT } from '../input-sample-list'
 import { X6Editor } from '../../x6-editor'
 
 type StoreType = ReturnType<typeof useProcessStore>

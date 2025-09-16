@@ -2,12 +2,12 @@
 import { isTestMode, useInstRef } from '@bios/utils/vue'
 import { hashObject } from '@bios/utils/exjs'
 import { X6Editor } from '../../x6-editor'
-import { createFileRow, K_MERGE, K_REPEAT, type FileRow, type FeedInfo } from './input-views'
+import { createFileRow, K_MERGE, K_REPEAT } from '../input-sample-list'
 import { useProcessStore } from './store'
 
 type ErrorItem = { step: BStepUpload, param: BModuleParam, message: string }
-const sort = (data: FeedInfo[]) => data.sort((a, b) => a.name.localeCompare(b.name))
-const hash = (data: FeedInfo[]) => hashObject(sort(data))
+const sort = (data: BFeedInfo[]) => data.sort((a, b) => a.name.localeCompare(b.name))
+const hash = (data: BFeedInfo[]) => hashObject(sort(data))
 
 const store = useProcessStore()
 const guid = computed(() => `RunningStepGraph-${store.pipeline.id}`)
@@ -55,8 +55,8 @@ const validate = async () => {
   }
 
   // 生成默认文件列表
-  const feedConfs: FeedInfo[] = []
-  const defaultFileRows: FileRow[] = []
+  const feedConfs: BFeedInfo[] = []
+  const defaultFileRows: BFileRow[] = []
   Object.keys(feedInfoData.merge).forEach(feed => {
     feedConfs.push({ name: feed, type: 'merge' })
     defaultFileRows.push(createFileRow(K_MERGE, feed))

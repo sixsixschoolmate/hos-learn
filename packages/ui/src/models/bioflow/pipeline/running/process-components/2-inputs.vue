@@ -1,85 +1,22 @@
 <script setup lang="ts">
-import { useElementSize } from '@vueuse/core'
-import { BrTooltip } from '@bios/ui-br'
-import { isTestMode, useInstRef } from '@bios/utils/vue'
-import { isValidJsVariableName } from '@bios/utils/form'
-
-import { UiView, CsvView, JsonView, K_PLACEHOLDER } from './input-views'
+import { useInstRef } from '@bios/utils/vue'
 import { useProcessStore } from './store'
+import { InputSampleList } from '../input-sample-list'
 
+const inst = useInstRef("inst", InputSampleList)
 const store = useProcessStore()
 
-const editComponents: SARecord = { ui: UiView, csv: CsvView, json: JsonView }
-const editComponentExtraProps = ref<any>({ csv: { tsv: false } })
-
-const instList = ref<{ [key: string]: any }>({})
-const onReset = () => { instList.value[store.inputEditor].reset() }
-
-const containerInst = useInstRef('containerInst', HTMLDivElement)
-const { height } = useElementSize(containerInst)
-
-const newRepeat = ref('')
-const addNewRepeat = () => {
-  if (!isValidJsVariableName(newRepeat.value)) {
-    BIOS.$message.error("无效的样本名称")
-    return
-  }
-  const rows = store.feeds.filter(f => f.type === 'repeat').map(f => ({
-    Repeat: newRepeat.value, Feed: f.name, FilePath: K_PLACEHOLDER
-  }))
-  store.files = [...store.files, ...rows]
-  newRepeat.value = ''
-}
-
 const validate = async () => {
-  // validate: 开发模式下不验证路径是否有效
-  if (!isTestMode()) {
-    for (const row of store.files) {
-      const txt = JSON.stringify(row)
-      if (txt.includes(K_PLACEHOLDER)) {
-        return Promise.reject(`第 2 步未就绪: ${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径`)
-      }
-    }
-  }
+  try { await inst.value.validate() }
+  catch (e) { return Promise.reject(`第 2 步未就绪: ${e}`) }
+  console.info('store.files', store.files.length)
   return Promise.resolve(true)
 }
+
 defineExpose({ validate })
 </script>
 
 <template>
-  <div class="h-full">
-    <!-- header -->
-    <div class="fx-b h-35px">
-      <div class="fx-l sx-4">
-        <n-radio-group v-model:value="store.inputEditor" :disabled="store.hasInputEditorError">
-          <n-radio-button value="ui">UI 视图</n-radio-button>
-          <n-radio-button value="csv">CSV 视图</n-radio-button>
-          <n-radio-button value="json">JSON 视图</n-radio-button>
-        </n-radio-group>
-        <BrTooltip content="重置到最近一次格式正确的版本">
-          <n-button type="warning" size="small" @click="onReset">重置</n-button>
-        </BrTooltip>
-        <div v-show="store.inputEditor === 'csv'">
-          <n-checkbox v-model:checked="editComponentExtraProps.csv.tsv" :disabled="store.hasInputEditorError">
-            使用制表符
-          </n-checkbox>
-        </div>
-        <div v-if="store.hasInputEditorError">
-          <n-text type="error">{{ store.inputEditorError }}</n-text>
-        </div>
-      </div>
-      <div class="fx-r sx-2">
-        <n-text class="text-nowrap">新建样本</n-text>
-        <n-input v-model:value="newRepeat" clearable placeholder="输入样本名称" class="w-150px!"></n-input>
-        <n-button type="primary" @click="addNewRepeat">确定</n-button>
-      </div>
-    </div>
-    <!-- body: 不同编辑器视图 -->
-    <div ref="containerInst" class="mt-1 w-full h-[calc(100%-35px)]">
-      <template v-for="k in Object.keys(editComponents)" :key="k">
-        <component :ref="(el: any) => { instList[k] = el }" :is="editComponents[k]" v-show="store.inputEditor === k"
-          :height="height" v-bind="editComponentExtraProps[k]" />
-      </template>
-    </div>
-  </div>
+  <InputSampleList ref="inst" v-model:files="store.files" :feeds="store.feeds"
+    :volume-tree-options="store.volumeTreeOptions" />
 </template>

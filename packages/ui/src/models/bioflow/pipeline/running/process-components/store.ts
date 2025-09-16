@@ -2,7 +2,7 @@ import { uniq } from 'lodash'
 import { defineStore } from 'pinia'
 import type { ShallowRef } from 'vue'
 import type { BrFileTreeSelectProps } from '@bios/ui-br'
-import { type FileRow, type FeedInfo, K_MERGE, K_REPEAT } from './input-views'
+import { K_MERGE, K_REPEAT } from '../input-sample-list'
 
 export type SubmitData = {}
 
@@ -18,28 +18,24 @@ export interface ProcessProps {
 /**
  * 各个组件提供的数据:
  * 1. 流程图组件提供
- *  - `files`: `FileRow[]`
- *  - `feeds`: `FeedInfo[]`
+ *  - `files`: `BFileRow[]`
+ *  - `feeds`: `BFeedInfo[]`
  *  - `pipelineGraphSteps`: `BPipelineStep[]`
  * 2. 输入组件提供
- *  - `files`: `FileRow[]`
+ *  - `files`: `BFileRow[]`
  * 3. 任务图组件提供
  *  - `taskGraphSteps`: `BPipelineStep[]`
  *  - `taskSteps`: `BPipelineStep[]`
  * 4. 资源组件提供的其他信息
  */
 export const useProcessStore = defineStore('running-process', () => {
-  const inputEditor = useLocalStorage('bios-pipeline-run-input-mode', 'ui')
-  const inputEditorError = ref<string | null>(null)
-  const hasInputEditorError = computed(() => inputEditorError.value !== null)
-
   const inited = ref(false)
   const pipeline = shallowRef<BPipelineDownload>() as ShallowRef<BPipelineDownload>
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
 
-  const feeds = ref<FeedInfo[]>([])
-  const files = ref<FileRow[]>([])
+  const feeds = ref<BFeedInfo[]>([])
+  const files = ref<BFileRow[]>([])
 
   // "as Ref<BStepUpload[]>" 使编辑器不展开显示类型
   const pipelineGraphSteps = ref([]) as Ref<BStepUpload[]>
@@ -73,10 +69,6 @@ export const useProcessStore = defineStore('running-process', () => {
   }
 
   return {
-    inputEditor,
-    inputEditorError,
-    hasInputEditorError,
-
     //== 数据初始化 ==//
     /** 本次运行的模板流程 */
     pipeline,

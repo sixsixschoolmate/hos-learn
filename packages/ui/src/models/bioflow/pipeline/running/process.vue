@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PROCESS_COMPONENTS } from './process-components'
+import { PROCESS_COMPONENTS } from './process-components/list'
 import { useProcessStore, type ProcessProps } from './process-components/store'
 import { makeUploadTask, PROCESS_CODE, useProcessData } from './process'
 import type { SubmittedDataType } from './process-components/4-resources.vue'
