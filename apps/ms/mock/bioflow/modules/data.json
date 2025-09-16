@@ -637,7 +637,7 @@
         "long_flag": "--sample-assembly",
         "required": true,
         "default": null,
-        "type": "str",
+        "type": "mflist",
         "props": {},
         "is_input": true,
         "is_output": false,
