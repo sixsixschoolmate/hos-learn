@@ -102,7 +102,7 @@ interface StepUpload extends StepCommon<StepUpload> {
     /** 任务步骤关联的流程步骤 */
     step?: StepUpload
     /** 任务步骤所属的任务 */
-    task?: BTask
+    task?: TaskUpload
   }
 }
 interface StepDownload extends StepCommon<StepDownload> {
@@ -142,7 +142,7 @@ declare global {
   type BStepUpload = StepUpload
 
   /** 下载的任务 */
-  type BTask = TaskDownload
+  // type BTask = TaskDownload
   /** 下载的任务 */
   type BTaskDownload = TaskDownload
   /** 上传的任务 */

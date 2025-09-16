@@ -6,7 +6,7 @@ import { type FileRow, type FeedInfo, K_MERGE, K_REPEAT } from './input-views'
 
 export type SubmitData = {}
 
-export type SubmitMethod = (data: SubmitData) => Promise<BTask>
+export type SubmitMethod = (data: SubmitData) => Promise<BTaskUpload>
 
 export interface ProcessProps {
   project?: BProject

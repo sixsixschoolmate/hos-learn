@@ -3,8 +3,8 @@ import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } fr
 
 const props = withDefaults(
   defineProps<{
-    api: ApiType<BTask>
-    records: BTask[]
+    api: ApiType<BTaskDownload>
+    records: BTaskDownload[]
     obpm?: boolean
     operationKeys?: OperationKeyType[]
   }>(), {

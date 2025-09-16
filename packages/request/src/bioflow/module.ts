@@ -7,7 +7,7 @@ export default (axios: AxiosInstance) => {
     run: async (pk: number, data: any) => {
       const url = apiSet.getExtraUrl('running', pk)
       const resp = await axios.post(url, data)
-      return resp.data as BTask
+      return resp.data as BTaskDownload
     },
     // 获取模块容器列表
     getContainerList: async (pk: number) => {
