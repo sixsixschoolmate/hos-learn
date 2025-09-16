@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BrMovableListItem } from '@bios/ui-br'
 import { USUAL_RULES } from '@bios/utils/form'
-import { diffObjects, uuidv4 } from '@bios/utils/exjs'
+import { diffObjects } from '@bios/utils/exjs'
 
 const props = defineProps<{ value: BModuleOutput[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BModuleOutput[]): void }>()
@@ -18,7 +18,7 @@ const moveItem = (fromIndex: number, toIndex: number) => {
 }
 const removeItem = (index: number) => { items.value.splice(index, 1) }
 const createItem = () => {
-  const newd = { name: '', value: '', description: '', is_dir: false, uuid: uuidv4() } as BModuleOutput
+  const newd = { name: '', value: '', description: '', is_dir: false, uuid: BIOS.uuid() } as BModuleOutput
   items.value.push(newd)
 }
 

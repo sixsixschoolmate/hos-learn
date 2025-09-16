@@ -3,7 +3,7 @@ import { BrSubmitCard } from '@bios/ui-br'
 import { PipelineBaseEditor } from '@bios/ui/models'
 import { pipelineApi, dataTagApi } from '@/api'
 
-const record = ref<any>({})
+const record = ref<BPipelineUpload>({} as BPipelineUpload)
 const { data: tags } = useRequest(dataTagApi.list)
 BIOS.navi.create('PIPELINE')
 

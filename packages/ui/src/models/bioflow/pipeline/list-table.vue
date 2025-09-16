@@ -5,9 +5,9 @@ import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type
 const props = withDefaults(
   defineProps<{
     /** 即 moduleApi 对象 */
-    api: ApiType<BPipeline>
+    api: ApiType<BPipelineDownload>
     /** 模块对象数组 */
-    records?: BPipeline[]
+    records?: BPipelineDownload[]
     /** 是否启用对象权限控制 (default: false) */
     obpm?: boolean
     /** 对象操作按钮配置 (默认展示 detail, edit, run, 隐藏 poster, export, destroy) */
@@ -16,7 +16,7 @@ const props = withDefaults(
   obpm: false,
 })
 
-const extraColumns = (): DataTableColumn<BPipeline>[] => []
+const extraColumns = (): DataTableColumn<BPipelineDownload>[] => []
 
 const operationKeys = useCachedOperationKeys("bios-pipeline-list-operations",
   props.operationKeys ?? [

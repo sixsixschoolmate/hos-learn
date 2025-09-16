@@ -5,7 +5,6 @@ import './chart-preload'
 import './chart-component'
 import './chart-input-adapter'
 import './pipeline'
-import './task'
 import './server'
 import './volume'
 

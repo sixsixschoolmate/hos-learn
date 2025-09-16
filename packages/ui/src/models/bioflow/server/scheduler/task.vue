@@ -4,16 +4,16 @@ import { useStorage } from '@vueuse/core'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { useForm, SchedulerTypeOptions, filterOnScene } from './utils'
 
-type ValueType = Partial<BPipelineResourceData>
+type ValueType = Partial<BPipelineResources>
 const props = defineProps<{ value: ValueType }>()
 const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 
 const { formInst, formData, formRules, isSlurm, coreStep } = useForm<ValueType>(props)
 const showSchedulerDetail = useStorage('bios-show-scheduler-detail', false)
 
-watch(formData, fd => { emit('update:value', filterOnScene('graph', fd)) }, { deep: true, immediate: true })
+watch(formData, fd => { emit('update:value', filterOnScene('task', fd)) }, { deep: true, immediate: true })
 
-defineExpose({ getResources: () => filterOnScene('graph', formData.value) })
+defineExpose({ getResources: () => filterOnScene('task', formData.value) })
 </script>
 
 <template>

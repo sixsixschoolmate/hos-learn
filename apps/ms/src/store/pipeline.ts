@@ -1,18 +1,14 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { raiseUnless, uuidv4 } from '@bios/utils/exjs'
+import { raiseUnless } from '@bios/utils/exjs'
 
 export const usePipelineStore = defineStore('bios-active-pipeline', () => {
   const inited = ref(false)
-  const pipeline = ref<BPipeline>()
+  const pipeline = ref<BPipelineUpload>()
   const modules = ref<BModule[]>([])
-  // const moduleOptions = computed(() => modules.value.map(v => ({ label: v.name, value: v.id })))
   const moduleQueryDict = computed<Record<number, BModule>>(() => Object.fromEntries(modules.value.map(x => [x.id, x])))
 
-  //   let defaultResources: BPipelineStepComputingResource | undefined = undefined
-  // let originPipeline: BPipeline | null = null
-
-  const init = (_pipeline: BPipeline, _modules: BModule[]) => {
+  const init = (_pipeline: BPipelineDownload, _modules: BModule[]) => {
     inited.value = true
     modules.value = _modules
     // initPipeline(bps)
@@ -50,8 +46,8 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       expectedNewStepName = `${module.name}_${suffixIndex++}`
     }
 
-    const feeds: BStepFeed[] = []
-    const params: BStepParam[] = []
+    const feeds: BStepFeedItem[] = []
+    const params: BStepParamItem[] = []
     module.params.forEach(param => {
       if (param.is_input) {
         feeds.push({ param, source: '', required: param.required })
@@ -60,9 +56,8 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       }
     })
 
-    const step: BPipelineStep = {
-      id: -1,
-      uuid: uuidv4(),
+    const step: BStepUpload = {
+      uuid: BIOS.uuid(),
       name: expectedNewStepName,
       description: '',
       is_merge: false,
@@ -109,7 +104,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
 
   return {
     /** 注意：此响应式变量的 `.value` 运行时可能为 `undefined` */
-    pipeline: pipeline as Ref<BPipeline>,
+    pipeline: pipeline as Ref<BPipelineUpload>,
     modules,
     moduleQueryDict,
     // moduleOptions,

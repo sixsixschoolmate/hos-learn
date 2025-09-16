@@ -12,7 +12,7 @@ const { userApi } = getBioAuthApiSet(axios)
 const {
   // APIs for BioFlow
   moduleApi,
-  graphApi,
+  taskApi,
   dataTagApi,
   moduleContainerApi,
   chartApi,
@@ -52,7 +52,7 @@ const complexApi = { getAvailableVolumeTreeOptions }
 
 export {
   moduleApi,
-  graphApi,
+  taskApi,
   dataTagApi,
   moduleContainerApi,
   chartApi,

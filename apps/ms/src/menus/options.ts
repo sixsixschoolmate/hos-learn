@@ -31,7 +31,7 @@ export const menuOptions = [
   gen('CHART', IChart, [gen('CHART_PRELOAD', IChartPreload), gen('CHART_COMPONENT', IChartComponent)]),
   gen('PIPELINE', IPipeline),
   divider,
-  gen('GRAPH', ITask),
+  gen('TASK', ITask),
   // divider,
   // gen('serverVolumes', MdiCloudOutline),
   // divider,

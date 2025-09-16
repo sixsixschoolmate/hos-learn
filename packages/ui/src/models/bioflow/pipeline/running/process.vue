@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { viewJsonData } from '@bios/utils'
-import { PROCESS_COMPONENTS, type PipelineRunningData } from './process-components'
+import { PROCESS_COMPONENTS } from './process-components'
 import { useProcessStore, type ProcessProps } from './process-components/store'
-import { cleanRunningData, PROCESS_CODE, useProcessData } from './process'
+import { makeUploadTask, PROCESS_CODE, useProcessData } from './process'
+import type { SubmittedDataType } from './process-components/4-resources.vue'
 
 const store = useProcessStore()
 const props = defineProps<ProcessProps>()
-const emit = defineEmits<{ (e: 'submit', data: PipelineRunningData): void }>()
+const emit = defineEmits<{ (e: 'submit', data: BTaskUpload): void }>()
 store.init(props)
 
 const { options, confs } = useProcessData(PROCESS_COMPONENTS)
@@ -41,23 +41,29 @@ const styles: StyleDataSet = {
   }
 }
 
-const onSubmit = (data: Partial<PipelineRunningData>) => {
-  const reqdata = cleanRunningData({
-    ...data,
-    steps: store.pipeGraphSteps,
-    subtasks: store.subtaskSteps,
+const onSubmit = (data: SubmittedDataType) => {
+  const basePipeline = store.pipeline
+  const project = props.project ?? basePipeline.project
+  const reqdata = makeUploadTask({
+    ...data, // name, dev_enabled, dev_options
+    resources: data.resources as BPipelineResources,
+    steps: store.pipelineGraphSteps,
+    subtasks: store.getFinalUploadedSubtaskList(),
     feeds: store.feeds,
     files: store.files,
-    repeatNames: store.repeatNames,
-  } as PipelineRunningData)
-  if (reqdata.dev_enabled) {
-    if (reqdata.dev_options!.print_only) {
-      viewJsonData(reqdata, { action: 'save', saveAs: reqdata.name + '.json' })
-      return
-    }
-  } else {
-    delete reqdata.dev_options
-  }
+    samples: store.repeatNames.map(name => ({ name })),
+    // meta
+    uuid: BIOS.uuid(), // 分配一个唯一的 UUID (如果后端冲突，则直接替换)
+    tags: basePipeline.tags, // 与起始流程标签一致
+    server_id: -1, // 由后端自动确定分析服务器
+    // 基于流程的任务: 22 项目内; 20 全局
+    type: project ? 22 : 20,
+    columns: basePipeline.columns,
+    templates: basePipeline.templates,
+    project_uuid: project?.uuid ?? null,
+    description: `BioFlow task from pipeline template ${basePipeline.name} (${basePipeline.uuid})`,
+    x6data: null, // 子任务图的位置数据
+  })
   emit('submit', reqdata)
 }
 </script>

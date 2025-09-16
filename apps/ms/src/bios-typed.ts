@@ -36,6 +36,8 @@ declare global {
     reload: (timeout?: number) => void
     /** 获取面包屑导航配置 */
     getBreadCrumbData: (_: BreadCrumbKey) => BreadCrumbData
+    uuid: () => string
+    brief: <T extends { id?: number; name?: string; uuid?: string }>(obj: T, opt?: { id?: boolean; name?: boolean; uuid?: boolean }) => T
 
     pinia: {
       useThemeStore: () => ThemeStoreType

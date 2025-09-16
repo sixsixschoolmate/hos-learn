@@ -4,7 +4,7 @@ import { useStorage } from '@vueuse/core'
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { useForm, SchedulerTypeOptions, filterOnScene } from './utils'
 
-type ValueType = Partial<BPipelineResourceData & BStepResourceData>
+type ValueType = Partial<BPipelineResources & BStepResources>
 const props = defineProps<{ value: ValueType }>()
 const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 
@@ -21,9 +21,9 @@ const update = debounce(() => {
 watch(formData, update, { deep: true, immediate: true })
 
 const getResources = () => filterOnScene("module", formData.value)
-const getGraphResources = () => filterOnScene('graph', formData.value)
+const getTaskResources = () => filterOnScene('task', formData.value)
 const getSubtaskResources = () => filterOnScene('subtask', formData.value)
-defineExpose({ getResources, getGraphResources, getSubtaskResources })
+defineExpose({ getResources, getTaskResources, getSubtaskResources })
 </script>
 
 <template>

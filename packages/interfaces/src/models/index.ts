@@ -1,1 +1,1 @@
-export {}
+export { toUploadablePipeline } from './pipeline'

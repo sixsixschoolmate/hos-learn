@@ -26,20 +26,21 @@ const update = () => {
   setData()
   updateGuid()
   console.log(`Update subtask graph with GUID: ${guid.value}`)
-  // console.log(`${store.pipeGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
+  // console.log(`${store.pipelineGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
 }
 update()
 watch(() => store.files, update, { deep: true })
-watch(() => store.pipeGraphSteps, (na, oa) => {
+watch(() => store.pipelineGraphSteps, (na, oa) => {
   const nsize = JSON.stringify(na ?? "").length
   const osize = JSON.stringify(oa ?? "").length
   if (nsize !== osize) update()
 }, { deep: true })
 
 const validate = async () => {
-  const { steps } = inst.value.getData()
+  const res = inst.value.getData()
+  const steps = res.steps as BSubtaskUpload[]
 
-  type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
+  type ErrorItem = { step: BSubtaskUpload, param: BModuleParam, message: string }
   const errors: ErrorItem[] = []
   steps.forEach(step => {
     step.module.params.forEach(param => {
@@ -65,7 +66,7 @@ const validate = async () => {
   if (steps.length === 0) {
     return Promise.reject("第 3 步未就绪, 请检查或者等待子任务生成")
   }
-  store.subtaskSteps = steps
+  store.taskSteps = steps
   return Promise.resolve(true)
 }
 defineExpose({ validate })

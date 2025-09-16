@@ -30,7 +30,7 @@ declare global {
     listPaged: (params?: { page?: number; page_size?: number } & QueryParams) => Promise<PagedResponseData<T>>
     /** 获取资源详情 */
     retrieve: (pk: number, params?: QueryParams) => Promise<T>
-    update: (pk: number, data: Partial<T> | FormData) => Promise<T>
+    update: (pk: number, data: any) => Promise<T>
     create: (data: any) => Promise<T>
     /** 导出一个资源 */
     export: (_1: number, ...args: LeftArgs) => Promise<void>

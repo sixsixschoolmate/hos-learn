@@ -3,7 +3,7 @@
 import { BrSugguestiveInput } from '@bios/ui-br'
 import { useForm, filterOnScene } from './utils'
 
-type ValueType = Partial<BStepResourceData>
+type ValueType = Partial<BStepResources>
 const props = defineProps<{ value: ValueType }>()
 const emit = defineEmits<{ (e: 'update:value', value: ValueType): void }>()
 

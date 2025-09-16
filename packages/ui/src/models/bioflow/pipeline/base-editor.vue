@@ -6,8 +6,8 @@ import { DataTagSelector } from '../../data-tag'
 
 const ALLOWED_FIELDS = ['name', 'description', 'tags']
 
-const props = defineProps<{ record: BPipeline; mode: "create" | "edit", tagOptions: BDataTag[] }>()
-const emit = defineEmits<{ (e: 'update:record', record: BPipeline): void }>()
+const props = defineProps<{ record: BPipelineUpload; mode: "create" | "edit", tagOptions: BDataTag[] }>()
+const emit = defineEmits<{ (e: 'update:record', record: BPipelineUpload): void }>()
 
 const origin = pick(props.record, ALLOWED_FIELDS)
 const record = ref({ ...props.record })

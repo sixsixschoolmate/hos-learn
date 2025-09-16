@@ -2,23 +2,32 @@ export const START_NODE_ID = 'START'
 
 let cachedStartStep: X6Step | null = null
 
-export const getStartStep = () => {
+export const getStartStep = (): X6Step => {
   if (cachedStartStep) return cachedStartStep
   cachedStartStep = {
+    // 下面这些是开始节点需要用到的字段
     _is_start: true,
-    id: 0,
     uuid: 'e6cbfc02-139d-469e-b9b6-99258148b9f1',
     name: START_NODE_ID,
-    feeds: [] as BStepFeed[],
-    dependencies: [] as BStepDepend[],
-    params: [] as BStepParam[],
+    feeds: [],
+    dependencies: [],
+    params: [],
     module: {
       id: 0,
       uuid: 'c3b7425b-cb47-47c1-ac46-004753086167',
       params: [] as BModuleParam[],
       outputs: [] as BModuleOutput[],
     } as BModule,
-  } as X6Step
+    // 下面这些是为了满足类型要求加上的字段
+    description: '',
+    is_merge: false,
+    resources: {} as BStepResources,
+    running_mode: 1,
+    running_docker_container: null,
+    running_docker_custom_image: null,
+    x6data: null,
+    templates: [],
+  }
   return cachedStartStep
 }
 

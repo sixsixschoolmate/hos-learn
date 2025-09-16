@@ -1,4 +1,4 @@
-export type SchedulerSceneKeyType = 'module' | 'graph' | 'subtask'
+export type SchedulerSceneKeyType = 'module' | 'task' | 'subtask'
 
 const SchedulerTypeData = { default: 1, slurm: 2 }
 export const SchedulerTypeOptions = [
@@ -8,18 +8,18 @@ export const SchedulerTypeOptions = [
 
 // 不同调度器场景下的可用字段
 const _SLURM_KEYS = ['slurm_account', 'slurm_partition']
-const GRAPH_KEYS = ['scheduler', 'snakemake_cores', 'snakemake_jobs', ..._SLURM_KEYS]
+const TASK_KEYS = ['scheduler', 'snakemake_cores', 'snakemake_jobs', ..._SLURM_KEYS]
 const SUBTASK_KEYS = ['snakemake_threads', 'snakemake_mem_mb', 'snakemake_disk_mb', 'snakemake_runtime']
-const MODULE_KEYS = [...GRAPH_KEYS, ...SUBTASK_KEYS]
+const MODULE_KEYS = [...TASK_KEYS, ...SUBTASK_KEYS]
 const sceneData: Record<SchedulerSceneKeyType, string[]> = {
   module: MODULE_KEYS,
-  graph: GRAPH_KEYS,
+  task: TASK_KEYS,
   subtask: SUBTASK_KEYS,
 }
 
 /** 所有场景都使用此数据中定义的字段默认值 */
 export const DEFAULT_VALUE = {
-  // graph
+  // task
   scheduler: 1,
   snakemake_cores: 32,
   snakemake_jobs: 8,
@@ -62,7 +62,7 @@ export const filterOnScene = <T>(scene: SchedulerSceneKeyType, raw: Partial<T>) 
 export const filterComputingResouce = (<T>(data: T, scene: SchedulerSceneKeyType) => {
   return filterOnScene<T>(scene, data)
 }) as {
-  (data: BPipelineResourceData, scene: 'pipeline'): BPipelineResourceData
-  (data: BStepResourceData, scene: 'subtask'): BStepResourceData
-  (data: BPipelineResourceData & BStepResourceData, scene: 'module'): BPipelineResourceData & BStepResourceData
+  (data: BPipelineResources, scene: 'pipeline'): BPipelineResources
+  (data: BStepResources, scene: 'subtask'): BStepResources
+  (data: BPipelineResources & BStepResources, scene: 'module'): BPipelineResources & BStepResources
 }

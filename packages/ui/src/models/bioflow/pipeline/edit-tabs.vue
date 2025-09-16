@@ -5,8 +5,8 @@ import { X6Editor } from './x6-editor'
 
 
 const props = defineProps<{
-  api: ApiType<BPipeline>;
-  pipeline: BPipeline;
+  api: ApiType<BPipelineDownload>;
+  pipeline: BPipelineUpload;
   modules: BModule[];
   tags: BDataTag[];
 }>()
@@ -23,7 +23,7 @@ const onSave = async ({ tab, delta }: OnSaveOptions) => {
   const xref = get(refs, tab)
   const data = await delta(xref, origin)
   if (data) {
-    const res = await BIOS.await(() => props.api.update(pipeline.value.id, data))
+    const res = await BIOS.await(() => props.api.update(pipeline.value.id!, data))
     BIOS.$message.success("保存成功")
     Object.assign(origin, res)
     pipeline.value = res

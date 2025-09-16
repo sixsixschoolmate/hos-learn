@@ -2,8 +2,8 @@ declare global {
   interface BServer extends BDataModel {
     /** 该服务器使用的镜像注册中心地址（`""`表示使用本地镜像） */
     registry_url: string
-    /** TODO pipeline/graph 级别的资源控制器参数，module/pipeline 实际运行时的资源不能超过此限制 */
-    resources: BPipelineResourceData
+    /** TODO pipeline/task 级别的资源控制器参数，module/pipeline 实际运行时的资源不能超过此限制 */
+    resources: BPipelineResources
     /** 服务名称: 以该名称查询服务注册中心以获取服务器地址 */
     service_name: string
     /** 服务地址: 服务地址可通过服务名称从服务注册中心获取 */

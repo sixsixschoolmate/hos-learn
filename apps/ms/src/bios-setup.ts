@@ -55,6 +55,21 @@ export const useBiosSetup = (custom: BIOSConfData) => {
     getBreadCrumbData: (bck: BreadCrumbKey) => {
       return BIOS.breadcrumb.confdata[bck]
     },
+    uuid: () => {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        const r = (Math.random() * 16) | 0
+        const v = c === 'x' ? r : (r & 0x3) | 0x8
+        return v.toString(16)
+      })
+    },
+    brief: <T extends { id?: number; name?: string; uuid?: string }>(obj: T, opt?: { id?: boolean; name?: boolean; uuid?: boolean }): T => {
+      const c = { id: true, name: true, uuid: true, ...opt }
+      const result: any = {}
+      if (c.id && 'id' in obj) result.id = (obj as any).id
+      if (c.name && 'name' in obj) result.name = (obj as any).name
+      if (c.uuid && 'uuid' in obj) result.uuid = (obj as any).uuid
+      return result as T
+    },
   }
 
   const run = (v: any) => {

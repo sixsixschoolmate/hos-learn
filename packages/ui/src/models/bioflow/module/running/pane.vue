@@ -12,7 +12,7 @@ import { StepRunningModeFormItems, StepFileInputForm } from '../../pipeline'
 import { StepRunningMode, getStepRunningModeFormRules, type RunningModeDataType } from '../../pipeline'
 import { ModuleSchedulerForm } from '../../server'
 import { ModuleAlgoParamForm } from '../param'
-import { DevOptionCard, type DevOptionData } from '../../chore'
+import { DevOptionCard } from '../../chore'
 
 import type { ModuleRunningData } from './typing'
 
@@ -29,19 +29,19 @@ const formData = ref<{
   name: string;
   params: Record<string, any>;
   input_files: { [param: string]: BrUploadedFileOrList };
-  computing_resources: Partial<BPipelineResourceData & BStepResourceData>
-  dev_options: DevOptionData;
+  resources: Partial<BPipelineResources & BStepResources>
+  dev_options: BTaskDevOptions;
 } & RunningModeDataType>({
   name: `${props.module.name}_${getNowTimestampString()}`,
   running_mode: StepRunningMode.Shell,
   running_docker_container: null,
   running_docker_container_id: null,
   running_docker_custom_image: null,
-  computing_resources: {},
+  resources: {},
   input_files: {},
   params: {},
   dev_options: {
-    print_only: false,
+    mode: "submit",
     submit: true,
     submit_but_not_exec: false
   },
@@ -95,7 +95,7 @@ const onSubmit = async () => {
     params: fd.params!,
     files: fd.input_files!,
     resources: {
-      graph: schedulerFormInst.value.getGraphResources(),
+      task: schedulerFormInst.value.getTaskResources(),
       subtask: schedulerFormInst.value.getSubtaskResources(),
     },
     dev_enabled: isDevMode.value,
@@ -106,8 +106,8 @@ const onSubmit = async () => {
   if (reqdata.dev_enabled) {
     refreshTaskName() // 调试模式下提交任务总是刷新任务名称
     const qd = reqdata.dev_options!
-    if (qd.print_only) {
-      viewJsonData(reqdata, { action: 'view' })
+    if (qd.mode === "print" || qd.mode === "download") {
+      viewJsonData(reqdata, qd.mode)
       return
     }
   }
@@ -134,7 +134,7 @@ const onSubmit = async () => {
       <StepRunningModeFormItems :value="formData" :module-id="module.id"
         :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(formData, data)" />
     </n-form>
-    <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.computing_resources" />
+    <ModuleSchedulerForm ref="schedulerFormInst" v-model:value="formData.resources" />
     <n-form-item label="输入文件" class="form-item">
       <template #label>
         <span>输入文件</span>

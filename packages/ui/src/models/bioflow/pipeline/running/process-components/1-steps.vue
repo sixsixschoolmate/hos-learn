@@ -5,7 +5,7 @@ import { X6Editor } from '../../x6-editor'
 import { createFileRow, K_MERGE, K_REPEAT, type FileRow, type FeedInfo } from './input-views'
 import { useProcessStore } from './store'
 
-type ErrorItem = { step: BPipelineStep, param: BModuleParam, message: string }
+type ErrorItem = { step: BStepUpload, param: BModuleParam, message: string }
 const sort = (data: FeedInfo[]) => data.sort((a, b) => a.name.localeCompare(b.name))
 const hash = (data: FeedInfo[]) => hashObject(sort(data))
 
@@ -96,7 +96,7 @@ const validate = async () => {
     ]
     store.feeds = feedConfs
   }
-  store.pipeGraphSteps = steps
+  store.pipelineGraphSteps = steps
   return Promise.resolve(true)
 }
 

@@ -27,23 +27,24 @@ export async function loadExternJsAsync<T = any>(path: string, key: string, depr
  * @param data 要展示/保存的数据
  * @param openInTab 是否在新标签页展示（true，默认），false 时直接下载
  */
-export const viewJsonData = (data: any, options?: { action?: 'save' | 'view'; saveAs?: string }) => {
-  const action = options?.action ?? 'view'
-  const jsonStr = JSON.stringify(data, null, 2)
-  if (action === 'save') {
+export const viewJsonData = (data: any, mode: 'download' | 'print', downloadAs?: string) => {
+  mode = mode ?? 'print'
+  if (mode === 'download') {
+    const jsonStr = JSON.stringify(data, null, 2)
     // 直接下载 JSON 文件
     const blob = new Blob([jsonStr], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = options?.saveAs ?? 'data.json'
+    a.download = downloadAs ?? 'data.json'
     document.body.appendChild(a)
     a.click()
     setTimeout(() => {
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
     }, 100)
-  } else if (action === 'view') {
+  } else if (mode === 'print') {
+    const jsonStr = JSON.stringify(data, null, 2)
     // 新标签页展示
     const html = `
       <!doctype html>

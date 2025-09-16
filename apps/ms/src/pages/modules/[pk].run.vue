@@ -15,9 +15,9 @@ const { data } = useBlockedRetrieveEx({
 const getModuleContainerList = (pk: number) => moduleApi.getContainerList(pk)
 
 const onSubmit = async (payload: ModuleRunningData) => {
-  const graph = await moduleApi.run(data.value!.module.id, payload)
-  BIOS.$message.success(`任务提交成功: ${graph.id} ${graph.name}`)
-  if (!payload.dev_enabled) BIOS.open(`/graphs/${graph.id}`, 300)
+  const task = await moduleApi.run(data.value!.module.id, payload)
+  BIOS.$message.success(`任务提交成功: ${task.id} ${task.name}`)
+  if (!payload.dev_enabled) BIOS.open(`/tasks/${task.id}`, 300)
 }
 </script>
 

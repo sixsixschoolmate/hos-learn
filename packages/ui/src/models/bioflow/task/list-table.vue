@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type OperationKeyType } from '../../data-table'
+import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } from '../../data-table'
 
 const props = withDefaults(
   defineProps<{
-    api: ApiType<BPipelineTask>
-    records: BPipelineTask[]
+    api: ApiType<BTask>
+    records: BTask[]
     obpm?: boolean
     operationKeys?: OperationKeyType[]
   }>(), {
@@ -20,6 +20,6 @@ const operationKeys = useCachedOperationKeys("bios-module-list-operations",
 </script>
 
 <template>
-  <ModelDataTableWrap2 bc-key='GRAPH' :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
+  <ModelDataTableWrap2 bc-key='TASK' :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
     :extra-columns="() => []" />
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { diffObjects, uuidv4 } from '@bios/utils/exjs'
+import { diffObjects } from '@bios/utils/exjs'
 import ParamMovableListItem from './param-movable-list-item.vue'
 
 const props = defineProps<{ value: BModuleParam[] }>()
@@ -18,7 +18,7 @@ const moveItem = (fromIndex: number, toIndex: number) => {
 }
 const removeItem = (index: number) => { params.value.splice(index, 1) }
 const createItem = () => {
-  const newd = { name: '', type: 'string', uuid: uuidv4() } as BModuleParam
+  const newd = { name: '', type: 'string', uuid: BIOS.uuid() } as BModuleParam
   params.value.push(newd)
 }
 

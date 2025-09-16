@@ -41,7 +41,7 @@ export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
             inkey: feed.param,
             adapter_type: 1,
             adapter_code: '',
-          } as BStepDepend)
+          } as BStepDependItem)
         }
       })
     })
@@ -94,7 +94,7 @@ const convertGraphStepsToGraphElements = (steps: X6Step[]) => {
     nodeQdict[id] = node
   }
 
-  const createTaskEdge = (dep: BStepDepend, fromNodeId: string, toNodeId: string) => {
+  const createTaskEdge = (dep: BStepDependItem, fromNodeId: string, toNodeId: string) => {
     const fromNode = nodeQdict[fromNodeId]
     addChildToNode(fromNode, toNodeId)
     const edge: X6EdgeMeta = {
@@ -147,7 +147,7 @@ export const pruneRelationData = <T>(relation: T): T => {
   return pick(relation, ['id', 'name', 'uuid']) as T
 }
 
-export const pruneStep = (step: BPipelineStep) => {
+export const pruneStep = (step: BStepUpload) => {
   step.module = pruneRelationData(step.module)
   step.dependencies = step.dependencies.map(dep => ({
     ...dep,

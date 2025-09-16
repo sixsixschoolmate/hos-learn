@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia'
-import { uuidv4 } from '@bios/utils/exjs'
 import { getStencilData } from '../utils/x6-stencil'
 import { getGraphSteps, getGraphElementsFromSteps } from '../utils/step'
 
@@ -24,7 +23,7 @@ const createStore = (id: string) =>
       const params = module.params.map(param => ({ name: param.name, value: param.default }))
       const step: X6Step = {
         id: -1,
-        uuid: uuidv4(),
+        uuid: BIOS.uuid(),
         name: step_name,
         description: '',
         is_merge: false,

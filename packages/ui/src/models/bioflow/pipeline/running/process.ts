@@ -1,5 +1,4 @@
 import { filterComputingResouce } from '../../server/scheduler/utils'
-import type { PipelineRunningData } from './process-components'
 
 /** 运行进程代码 */
 export const PROCESS_CODE = {
@@ -59,7 +58,7 @@ export const useProcessData = (components: any[]) => {
 }
 
 const brief = <T>(obj: T) => pick(obj, ['id', 'name', 'uuid']) as T
-export const cleanRunningData = (raw: PipelineRunningData) => {
+export const makeUploadTask = (raw: BTaskUpload) => {
   // 流程步骤
   raw.steps = raw.steps.map(step => ({
     ...step,

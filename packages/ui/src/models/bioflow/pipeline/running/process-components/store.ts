@@ -6,10 +6,11 @@ import { type FileRow, type FeedInfo, K_MERGE, K_REPEAT } from './input-views'
 
 export type SubmitData = {}
 
-export type SubmitMethod = (data: SubmitData) => Promise<BPipelineTask>
+export type SubmitMethod = (data: SubmitData) => Promise<BTask>
 
 export interface ProcessProps {
-  pipeline: BPipeline
+  project?: BProject
+  pipeline: BPipelineDownload
   modules: BModule[]
   volumeTreeOptions?: BrFileTreeSelectProps
 }
@@ -19,12 +20,12 @@ export interface ProcessProps {
  * 1. 流程图组件提供
  *  - `files`: `FileRow[]`
  *  - `feeds`: `FeedInfo[]`
- *  - `pipeGraphSteps`: `BPipelineStep[]`
+ *  - `pipelineGraphSteps`: `BPipelineStep[]`
  * 2. 输入组件提供
  *  - `files`: `FileRow[]`
  * 3. 任务图组件提供
  *  - `taskGraphSteps`: `BPipelineStep[]`
- *  - `subtaskSteps`: `BPipelineStep[]`
+ *  - `taskSteps`: `BPipelineStep[]`
  * 4. 资源组件提供的其他信息
  */
 export const useProcessStore = defineStore('running-process', () => {
@@ -33,15 +34,17 @@ export const useProcessStore = defineStore('running-process', () => {
   const hasInputEditorError = computed(() => inputEditorError.value !== null)
 
   const inited = ref(false)
-  const pipeline = shallowRef<BPipeline>() as ShallowRef<BPipeline>
+  const pipeline = shallowRef<BPipelineDownload>() as ShallowRef<BPipelineDownload>
   const modules = shallowRef<BModule[]>([])
   const volumeTreeOptions = shallowRef<BrFileTreeSelectProps>()
 
-  const pipeGraphSteps = ref<BPipelineStep[]>([])
   const feeds = ref<FeedInfo[]>([])
   const files = ref<FileRow[]>([])
-  const taskGraphSteps = ref<BPipelineStep[]>([])
-  const subtaskSteps = ref<BPipelineStep[]>([])
+
+  // "as Ref<BStepUpload[]>" 使编辑器不展开显示类型
+  const pipelineGraphSteps = ref([]) as Ref<BStepUpload[]>
+  const taskGraphSteps = ref([]) as Ref<BStepUpload[]>
+  const taskSteps = ref([]) as Ref<BSubtaskUpload[]>
 
   const repeatNames = computed(() => {
     const names = uniq(files.value.map(r => r.Repeat)).filter(k => k !== K_MERGE)
@@ -49,11 +52,24 @@ export const useProcessStore = defineStore('running-process', () => {
   })
 
   const init = (props: ProcessProps) => {
-    pipeline.value = props.pipeline
+    // pipeline.value = props.pipeline
+    pipeline.value = {
+      ...props.pipeline,
+      steps: props.pipeline.steps.map(step => ({ ...step, id: -1, uuid: BIOS.uuid() })),
+    }
     modules.value = props.modules
     volumeTreeOptions.value = props.volumeTreeOptions
-    pipeGraphSteps.value = [...pipeline.value.steps]
+    pipelineGraphSteps.value = [...pipeline.value.steps]
     inited.value = true
+  }
+
+  const getFinalUploadedSubtaskList = () => {
+    return taskSteps.value.map(upSubtask => {
+      const subtask = omit(upSubtask, ['id', 'pipeline', '$metadata']) as BSubtaskUpload
+      const fakeUpStep = pick(upSubtask.$metadata!.step!, ['name', 'uuid']) as BStepUpload
+      subtask.step = fakeUpStep
+      return subtask
+    })
   }
 
   return {
@@ -80,10 +96,11 @@ export const useProcessStore = defineStore('running-process', () => {
     /** 包括 #default 在内的样本名称列表 */
     repeatNames,
     /** 用于初始化流程图的步骤列表 */
-    pipeGraphSteps,
+    pipelineGraphSteps,
     /** 用于初始化任务图的步骤列表 */
     taskGraphSteps,
     /** 用于初始化子任务的步骤列表 */
-    subtaskSteps,
+    taskSteps,
+    getFinalUploadedSubtaskList,
   }
 })

@@ -4,34 +4,34 @@ import { useStorage } from '@vueuse/core'
 import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
 import { useInstRef, useNFormInstRef } from '@bios/utils/vue'
 import { getNowTimestampString } from '@bios/utils/date'
-import { GraphSchedulerForm } from '../../../server'
-import { DevOptionCard, type DevOptionData } from '../../../chore'
+import { TaskSchedulerForm } from '../../../server'
+import { DevOptionCard } from '../../../chore'
 import { useProcessStore } from './store'
-import type { PipelineRunningData } from './typing'
 
-const emit = defineEmits<{ (e: 'submit', data: Partial<PipelineRunningData>): void }>()
+export type SubmittedDataType = Pick<BTaskUpload, 'name' | 'dev_enabled' | 'dev_options'>
+  & { resources: Partial<BTaskUpload['resources']> }
+
+const emit = defineEmits<{ (e: 'submit', data: SubmittedDataType): void }>()
 defineExpose({ validate: () => Promise.resolve(true) })
 
 const store = useProcessStore()
 const isDevMode = useStorage('bios-pipeline-running-enabled-dev-mode', false)
 const getNewName = () => `${store.pipeline.name}_${getNowTimestampString()}`
 
-const formData = ref<{
-  name: string;
-  computing_resources: Partial<BPipelineResourceData>
-  dev_options: DevOptionData;
-}>({
+
+const formData = ref<SubmittedDataType>({
   name: getNewName(),
-  computing_resources: {},
+  resources: {},
+  dev_enabled: isDevMode.value,
   dev_options: {
-    print_only: false,
+    mode: "submit",
     submit: true,
     submit_but_not_exec: false
   },
 })
 const fromRules: FormRules = {}
 const baseInst = useNFormInstRef('baseInst')
-const schedulerInst = useInstRef('schedulerInst', GraphSchedulerForm)
+const schedulerInst = useInstRef('schedulerInst', TaskSchedulerForm)
 
 const onSubmit = async () => {
   let fd: Partial<typeof formData.value> = { ...formData.value }
@@ -43,7 +43,7 @@ const onSubmit = async () => {
   if (hasError) return
 
   // 请求参数转换
-  const reqdata: Partial<PipelineRunningData> = {
+  const reqdata: SubmittedDataType = {
     name: fd.name!,
     dev_enabled: isDevMode.value,
     dev_options: fd.dev_options,
@@ -76,7 +76,7 @@ const onSubmit = async () => {
         </n-input>
       </n-form-item>
     </n-form>
-    <GraphSchedulerForm ref="schedulerInst" v-model:value="formData.computing_resources" />
+    <TaskSchedulerForm ref="schedulerInst" v-model:value="formData.resources" />
 
     <n-form-item v-if="isDevMode" label="调试选项">
       <BrSugguestiveInput note="启用调试功能后，提交任务总是会停留在当前页面并自动刷新任务名称">

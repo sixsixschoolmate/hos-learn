@@ -3,8 +3,8 @@ import { PortManager } from '@antv/x6/lib/model/port'
 
 declare global {
   /** X6Board 作用域内使用 X6Step 表示一个步骤或者子任务, 禁止使用 pipeline 对象 */
-  type X6Step = BPipelineStep
-  type X6Pipeline = Pick<BPipeline, 'steps' | 'x6data'>
+  type X6Step = BStepUpload
+  type X6Pipeline = Pick<BPipelineUpload, 'steps' | 'x6data'>
 
   class X6Graph extends Graph {}
   class X6Edge extends Edge {}
@@ -52,7 +52,7 @@ declare global {
   }
 
   interface X6EdgeData {
-    dependency: BStepDepend
+    dependency: BStepDependItem
     /** 源节点 ID */
     sourceNodeId: string
     /** 目标节点 ID */

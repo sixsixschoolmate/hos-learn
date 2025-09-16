@@ -1,5 +1,3 @@
-import { uuidv4 } from '@bios/utils/exjs'
-
 import { useProcessStore } from './store'
 import { K_MERGE, K_REPEAT } from './input-views'
 import { X6Editor } from '../../x6-editor'
@@ -19,13 +17,13 @@ export const useSubtaskGenerator = () => {
 /////////////////////////////////////////////////////////////////////////////////////
 
 /** 只保留对象的 name 属性 */
-const shakeDep = (dep: BStepDepend) =>
+const shakeDep = (dep: BStepDependItem) =>
   ({
     ...dep,
     prev: { name: dep.prev.name },
     outkey: { name: dep.outkey.name },
     inkey: { name: dep.inkey.name },
-  } as BStepDepend)
+  } as BStepDependItem)
 
 /** 连接步骤名称和样本名称 */
 const joinRepeat = (stepName: string, repeatName: string) => {
@@ -34,25 +32,34 @@ const joinRepeat = (stepName: string, repeatName: string) => {
 }
 
 /** 深度复制步骤对象，但是保留指定的引用字段，如 module */
-const cloneStep = (rawStep: BPipelineStep, repeat: string): BSubtask => {
+const makeUploadSubtask = (step: BStepUpload, repeat: string): BSubtaskUpload => {
   // 保留指定的引用字段
-  const refkeys = ['module', 'dependencies']
-  let newStep = { ...cloneDeep(omit(rawStep, refkeys)), ...pick(rawStep, refkeys), id: -1 } as BSubtask
-  newStep.uuid = uuidv4()
-  newStep.dependencies = newStep.dependencies!.map(shakeDep)
-  newStep.repeat = repeat
-  return newStep
+  type D = BStepUpload & BSubtaskUpload
+  const refkeys: (keyof D)[] = ['module', 'dependencies']
+  const cloned = cloneDeep(omit(step, refkeys))
+  const picked = pick(step, refkeys) as Pick<D, (typeof refkeys)[number]>
+  return {
+    ...cloned,
+    ...picked,
+    step,
+    repeat,
+    inputs: {},
+    uuid: BIOS.uuid(),
+    dependencies: picked.dependencies.map(shakeDep),
+    // 将流程步骤关联到子任务上
+    $metadata: { step },
+  }
 }
 
-const generateSubtaskSteps = (store: StoreType): BSubtask[] => {
+const generateSubtaskSteps = (store: StoreType): BSubtaskUpload[] => {
   // 先产生所有的任务步骤
-  const taskSteps: BSubtask[] = []
-  store.pipeGraphSteps.forEach(rawStep => {
+  const taskSteps: BSubtaskUpload[] = []
+  store.pipelineGraphSteps.forEach(rawStep => {
     if (rawStep.is_merge) {
-      taskSteps.push(cloneStep(rawStep, K_MERGE))
+      taskSteps.push(makeUploadSubtask(rawStep, K_MERGE))
     } else {
       store.repeatNames.forEach(repeat => {
-        const step = cloneStep(rawStep, repeat)
+        const step = makeUploadSubtask(rawStep, repeat)
         step.name = joinRepeat(step.name, repeat)
         taskSteps.push(step)
       })
@@ -60,7 +67,7 @@ const generateSubtaskSteps = (store: StoreType): BSubtask[] => {
   })
 
   // 再修改步骤的依赖
-  const pipeStepDict = Object.fromEntries(store.pipeGraphSteps.map(step => [step.name, step]))
+  const pipeStepDict = Object.fromEntries(store.pipelineGraphSteps.map(step => [step.name, step]))
   taskSteps.forEach(step => {
     if (step.is_merge) {
       const deps2d = step.dependencies.map(dep => {

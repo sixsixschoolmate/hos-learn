@@ -1,5 +1,4 @@
 import type { BrUploadedFileOrList } from '@bios/ui-br'
-import type { DevOptionData } from '../../chore'
 
 type ParamValueType = any
 export type ModuleRunningData = {
@@ -10,9 +9,9 @@ export type ModuleRunningData = {
   /** 输入文件（输入参数） */
   files: { [paramName: string]: BrUploadedFileOrList }
   resources: {
-    graph: BPipelineResourceData
-    subtask: BStepResourceData
+    task: BPipelineResources
+    subtask: BStepResources
   }
   dev_enabled: boolean
-  dev_options?: DevOptionData
+  dev_options?: BTaskDevOptions
 }

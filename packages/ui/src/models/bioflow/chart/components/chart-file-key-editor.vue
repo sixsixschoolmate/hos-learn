@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BrMovableListItem } from '@bios/ui-br'
 import { USUAL_RULES } from '@bios/utils/form'
-import { diffObjects, uuidv4 } from '@bios/utils/exjs'
+import { diffObjects } from '@bios/utils/exjs'
 
 const props = defineProps<{ value: BChartFileKey[] }>()
 const emit = defineEmits<{ (e: "update:value", _1: BChartFileKey[]): void }>()
@@ -18,7 +18,7 @@ const moveItem = (fromIndex: number, toIndex: number) => {
 }
 const removeItem = (index: number) => { items.value.splice(index, 1) }
 const createItem = () => {
-  const newd = { filekey: '', multiple: false, required: true, uuid: uuidv4() } as BChartFileKey
+  const newd = { filekey: '', multiple: false, required: true, uuid: BIOS.uuid() } as BChartFileKey
   items.value.push(newd)
 }
 
