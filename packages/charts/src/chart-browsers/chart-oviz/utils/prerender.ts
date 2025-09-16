@@ -21,7 +21,7 @@ export const loadOvizAsync = async () => {
 
 /** 在 Oviz 渲染之前执行一些准备工作 */
 export const preRender = async (chart: BChart) => {
-  // console.log('Run preRender at', new Date().toLocaleTimeString())
+  // console.info('Run preRender at', new Date().toLocaleTimeString())
   await Promise.all([loadOvizAsync(), loadLodashAsync(), loadD3Async()])
   const preloads = {} as Record<string, any>
   chart.preloads.map(preload => {

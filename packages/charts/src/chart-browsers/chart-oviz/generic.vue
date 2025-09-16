@@ -48,7 +48,7 @@ const onUpdateOvizEditorConf = async () => {
 }
 
 const _render = () => {
-  console.log("Ovizer visualized at", new Date().toLocaleTimeString())
+  console.info("Ovizer visualized at", new Date().toLocaleTimeString())
   let script = props.data.script;
   if (isEmpty(script)) {
     script = `function visualize(callback){Oviz.visualize({el:'#${props.ovid}',data:{}})}`

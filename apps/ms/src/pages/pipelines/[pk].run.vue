@@ -24,7 +24,7 @@ const onSubmit = (payload: BTaskUpload) => {
       return
     }
     if (dd.mode === "print") {
-      console.log('Request Payload:', payload)
+      console.info(payload)
       return
     }
   }

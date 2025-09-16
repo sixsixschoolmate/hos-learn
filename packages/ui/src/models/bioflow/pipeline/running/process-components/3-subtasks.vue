@@ -25,8 +25,8 @@ const virtualPipeline = computed<X6Pipeline>(() => ({ steps: store.taskGraphStep
 const update = () => {
   setData()
   updateGuid()
-  console.log(`Update subtask graph with GUID: ${guid.value}`)
-  // console.log(`${store.pipelineGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
+  console.info(`Update subtask graph with GUID: ${guid.value}`)
+  // console.info(`${store.pipelineGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
 }
 update()
 watch(() => store.files, update, { deep: true })
