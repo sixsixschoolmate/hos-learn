@@ -1,6 +1,6 @@
 import { useLargeStorageRef } from '@bios/utils/vue'
 
-const log = (guid: string, message: string) => console.log(`%c[${guid}] ${message}`, 'color: green; text-size: 10px')
+const log = (guid: string, message: string) => console.info(`%c[${guid}] ${message}`, 'color: green; text-size: 10px')
 
 type X6CachePayload = {
   getGraphInst: () => X6Graph

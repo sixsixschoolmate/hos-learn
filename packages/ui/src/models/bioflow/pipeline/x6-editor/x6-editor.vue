@@ -76,7 +76,7 @@ const { data, save, clear } = useX6Cache(props.guid, {
       const stepNodeMap = Object.fromEntries(graph.getNodes().map(n => [(n.data as X6NodeData).step!.uuid, n]))
       pipelineStore.steps = pipelineStore.steps.filter(step => stepNodeMap[step.uuid])
       cd.to = pipelineStore.steps.length
-      if (cd.from !== cd.to) { console.log("初始化时移除了 " + (cd.from - cd.to) + " 个步骤") }
+      if (cd.from !== cd.to) { console.info("初始化时移除了 " + (cd.from - cd.to) + " 个步骤") }
 
       graph.getNodes().forEach(node => {
         // 节点详情弹窗需要用到全局事件收发器, 这里直接绑定到节点的数据上
