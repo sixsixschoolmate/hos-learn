@@ -1,3 +1,4 @@
+import { groupBy } from 'lodash'
 import { useProcessStore } from './store'
 import { K_MERGE, K_REPEAT } from '../input-sample-list'
 import { X6Editor } from '../../x6-editor'
@@ -64,6 +65,21 @@ const generateSubtaskSteps = (store: StoreType): BSubtaskUpload[] => {
         taskSteps.push(step)
       })
     }
+  })
+
+  // 分析子任务各个输入参数的输入源
+  const fileQdict: { [repeat: string]: { [feed: string]: BFileRow[] } } = {}
+  Object.entries(groupBy(store.files, 'Repeat')).forEach(([repeat, files]) => {
+    fileQdict[repeat] = groupBy(files, 'Feed')
+  })
+  taskSteps.forEach(step => {
+    const rqd = fileQdict[step.repeat]
+    // 先按参数对输入源分组，因为一个参数可能存在多个输入源
+    const feedGroup = groupBy(step.feeds, d => d.param.name)
+    Object.entries(feedGroup).forEach(([paramName, feeds]) => {
+      const row2d = feeds.map(fd => rqd[fd.source])
+      step.inputs[paramName] = row2d.flat().map(r => r.FilePath)
+    })
   })
 
   // 再修改步骤的依赖

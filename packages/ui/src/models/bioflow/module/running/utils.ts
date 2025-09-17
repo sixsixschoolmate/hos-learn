@@ -1,4 +1,4 @@
-import { uniq } from 'lodash'
+import { groupBy, uniq } from 'lodash'
 import { joinRepeat, type RunningModeDataType } from '../../pipeline'
 
 /** 构建模块任务 */
@@ -25,6 +25,7 @@ export const makeModuleTask = (payload: {
   const paramQda = Object.fromEntries(module.params.map(d => [d.name, d]))
   const taskFeeds = inputParams.map<BFeedInfo>(({ name }) => ({ name, type: 'repeat' }))
   const taskSamples = uniq(payload.files.map(d => d.Repeat)).map(name => ({ name }))
+
   // 模拟一个步骤对象
   const step: BStepUpload = {
     name: module.name,
@@ -39,25 +40,36 @@ export const makeModuleTask = (payload: {
       })),
     feeds: taskFeeds.map(d => {
       const param = paramQda[d.name]
-      return { required: param.required, source: param.name, param }
+      return {
+        required: param.required,
+        source: param.name,
+        param: BIOS.brief(param),
+      }
     }),
     dependencies: [],
     resources: payload.subtaskResources,
-    module: module,
+    module: BIOS.brief(module),
     x6data: null,
     templates: [],
     extra_data: {},
     ...payload.runningModeData,
   }
+
+  const fileQdict: { [repeat: string]: { [feed: string]: BFileRow[] } } = {}
+  Object.entries(groupBy(payload.files, 'Repeat')).forEach(([repeat, files]) => {
+    fileQdict[repeat] = groupBy(files, 'Feed')
+  })
+
   const subtasks = taskSamples.map<BSubtaskUpload>(sample => ({
     ...step,
-    name: joinRepeat(step.name, sample.name),
+    step: BIOS.brief(step),
     uuid: BIOS.uuid(),
-    description: `Subtask for sample '${sample.name}' of module '${module.name}' (UUID: ${module.uuid})`,
-    step: step,
     repeat: sample.name,
-    inputs: {},
+    name: joinRepeat(step.name, sample.name),
+    description: `Subtask for sample '${sample.name}' of module '${module.name}' (UUID: ${module.uuid})`,
+    inputs: Object.fromEntries(step.feeds.map(d => [d.param.name, fileQdict[sample.name][d.source].map(d => d.FilePath)])),
   }))
+
   const taskData: BTaskUpload = {
     // basic info
     name: payload.name,
@@ -82,5 +94,6 @@ export const makeModuleTask = (payload: {
     // dev_options: fd.dev_options!,
     ...payload.optional,
   }
+
   return taskData
 }
