@@ -186,6 +186,20 @@ const getData = () => {
   }
 }
 
+const getDataAsync = async (timeout = 10000) => {
+  const start = Date.now();
+  while (true) {
+    try {
+      return getData();
+    } catch (error) {
+      if (Date.now() - start > timeout) {
+        throw new Error('[X6Editor] Get data timeout');
+      }
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+  }
+}
+
 const getValidatedData = async () => {
   save("validated")
   const { pipelineSteps, pipelineX6Data: graphPositionData } = toPipelineSteps(true)
@@ -195,6 +209,8 @@ const getValidatedData = async () => {
 defineExpose({
   /** 用于运行流程时获取相关信息 */
   getData,
+  /** 用于运行流程时获取相关信息（循环检测） */
+  getDataAsync,
   /** 用于编辑流程时获取流程的更新数据 */
   getValidatedData
 })

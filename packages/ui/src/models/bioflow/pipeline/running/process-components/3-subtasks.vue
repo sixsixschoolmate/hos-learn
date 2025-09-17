@@ -16,7 +16,6 @@ const controlOptions: Partial<X6ControlOption> = {
   disableAddEdge: true,
 }
 
-const inst = useInstRef('inst', X6Editor)
 const { store, setData } = useSubtaskGenerator()
 const { data: guid, setData: updateGuid } = useSettableRef(() => `RunningSubtaskGraph-${Date.now()}`)
 const virtualPipeline = computed<X6Pipeline>(() => ({ steps: store.taskGraphSteps, x6data: null }))
@@ -25,8 +24,8 @@ const virtualPipeline = computed<X6Pipeline>(() => ({ steps: store.taskGraphStep
 const update = () => {
   setData()
   updateGuid()
-  console.info(`Update subtask graph with GUID: ${guid.value}`)
-  // console.info(`${store.pipelineGraphSteps.length} pipeline steps, ${store.taskGraphSteps.length} subtask steps`)
+  const cd = { np: store.pipelineGraphSteps.length, nt: store.taskGraphSteps.length }
+  console.info(`Update subtask graph with GUID: ${guid.value} (${cd.np} pipeline steps, ${cd.nt} subtask steps)`)
 }
 update()
 watch(() => store.files, update, { deep: true })
@@ -36,8 +35,9 @@ watch(() => store.pipelineGraphSteps, (na, oa) => {
   if (nsize !== osize) update()
 }, { deep: true })
 
+const inst = useInstRef('inst', X6Editor)
 const validate = async () => {
-  const res = inst.value.getData()
+  const res = await BIOS.await(inst.value.getDataAsync)
   const steps = res.steps as BSubtaskUpload[]
 
   type ErrorItem = { step: BSubtaskUpload, param: BModuleParam, message: string }

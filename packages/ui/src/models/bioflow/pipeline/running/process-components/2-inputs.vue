@@ -9,7 +9,6 @@ const store = useProcessStore()
 const validate = async () => {
   try { await inst.value.validate() }
   catch (e) { return Promise.reject(`第 2 步未就绪: ${e}`) }
-  console.info('store.files', store.files.length)
   return Promise.resolve(true)
 }
 
