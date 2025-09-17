@@ -20,9 +20,9 @@ const update = debounce(() => {
 }, 500)
 watch(formData, update, { deep: true, immediate: true })
 
-const getResources = () => filterOnScene("module", formData.value)
-const getTaskResources = () => filterOnScene('task', formData.value)
-const getSubtaskResources = () => filterOnScene('subtask', formData.value)
+const getResources = () => filterOnScene("module", formData.value) as BPipelineResources & BStepResources
+const getTaskResources = () => filterOnScene('task', formData.value) as BPipelineResources
+const getSubtaskResources = () => filterOnScene('subtask', formData.value) as BStepResources
 defineExpose({ getResources, getTaskResources, getSubtaskResources })
 </script>
 
