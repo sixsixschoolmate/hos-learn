@@ -150,10 +150,24 @@ export const isTestMode = () => {
 export type ComponentInstType<T extends abstract new (...args: any) => any> = InstanceType<T> & HTMLElement
 export type ComponentInstRef<T extends abstract new (...args: any) => any> = Readonly<ShallowRef<ComponentInstType<T>>>
 
-/** 提升 useTemplateRef 的类型推导 */
-export const useInstRef = <T extends abstract new (...args: any) => any>(key: string, VueComponent: T) => {
+/** 提升 useTemplateRef 的类型推导。
+ * @param options.settable 是否支持手动关联组件实例，使用形式为:
+ * ```vue
+ * <script setup lang="ts">
+ * // 第一个参数不会起作用, 此时相当于 ref(),  只是 useInstRef 添加了组件类型的推导
+ * const inst = useInstRef('inst', SomeComponent, { settable: true })
+ * // 需要定义一个手动关联的函数
+ * const setInst = (el: any) => { inst.value = el }
+ * </script>
+ *
+ * <template>
+ * <SomeComponent :ref="(el) => setInst(el)" />
+ * </template>
+ * ```
+ */
+export const useInstRef = <T extends abstract new (...args: any) => any>(key: string, VueComponent: T, options?: { settable?: boolean }) => {
   type D = ComponentInstType<typeof VueComponent>
-  const inst = useTemplateRef<D>(key)
+  const inst = options?.settable ? ref<D>() : useTemplateRef<D>(key)
   return inst as Ref<D>
 }
 

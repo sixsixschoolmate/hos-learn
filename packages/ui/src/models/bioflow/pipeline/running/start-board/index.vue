@@ -2,10 +2,13 @@
 import { ref } from 'vue'
 import type { FormRules } from 'naive-ui'
 import { useStorage } from '@vueuse/core'
+
 import { BrSubmitButton, BrSugguestiveInput } from '@bios/ui-br'
 import { useInstRef, useNFormInstRef } from '@bios/utils/vue'
 import { getNowTimestampString } from '@bios/utils/date'
 import { getRandomString } from '@bios/utils/random'
+import { USUAL_RULES } from '@bios/utils/form'
+
 import { TaskSchedulerForm } from '../../../server'
 import { DevOptionCard } from '../../../chore'
 
@@ -21,7 +24,7 @@ const emit = defineEmits<{ (e: 'submit', data: TaskPartial): void }>()
 defineExpose({ validate: () => Promise.resolve(true) })
 
 const isDevMode = useStorage('bios-pipeline-running-enabled-dev-mode', false)
-const getNewName = () => `${props.namePrefix}_${getNowTimestampString()}_${getRandomString()}`
+const getNewName = () => `${props.namePrefix}_${getNowTimestampString()}_${getRandomString(8)}`
 
 const formData = ref<TaskPartial>({
   name: getNewName(),
@@ -33,9 +36,12 @@ const formData = ref<TaskPartial>({
     submit_but_not_exec: false
   },
 })
-const fromRules: FormRules = {}
+const fromRules: FormRules = {
+  name: USUAL_RULES.isaVariableStringV2(),
+}
 const baseInst = useNFormInstRef('baseInst')
-const schedulerInst = useInstRef('schedulerInst', TaskSchedulerForm)
+const schedulerInst = useInstRef('schedulerInst', TaskSchedulerForm, { settable: true })
+const setSchedulerInst = (el: any) => { schedulerInst.value = el }
 
 const onSubmit = async () => {
   let fd: Partial<typeof formData.value> = { ...formData.value }
@@ -80,8 +86,9 @@ const onSubmit = async () => {
         </n-input>
       </n-form-item>
     </n-form>
-    <TaskSchedulerForm ref="schedulerInst" v-model:value="formData.resources" />
-    <slot name="extra"></slot>
+    <slot name="extra" :setSchedulerInst="setSchedulerInst">
+      <TaskSchedulerForm :ref="setSchedulerInst" v-model:value="formData.resources" />
+    </slot>
     <n-form-item v-if="isDevMode" label="调试选项">
       <BrSugguestiveInput note="启用调试功能后，提交任务总是会停留在当前页面并自动刷新任务名称">
         <DevOptionCard v-model:value="formData.dev_options!" />
