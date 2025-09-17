@@ -81,13 +81,12 @@ const onSubmit = async () => {
       </n-form-item>
     </n-form>
     <TaskSchedulerForm ref="schedulerInst" v-model:value="formData.resources" />
-
+    <slot name="extra"></slot>
     <n-form-item v-if="isDevMode" label="调试选项">
       <BrSugguestiveInput note="启用调试功能后，提交任务总是会停留在当前页面并自动刷新任务名称">
         <DevOptionCard v-model:value="formData.dev_options!" />
       </BrSugguestiveInput>
     </n-form-item>
-
     <BrSubmitButton show-divider @click="onSubmit" />
   </div>
 </template>
