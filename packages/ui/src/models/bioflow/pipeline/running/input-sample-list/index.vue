@@ -46,20 +46,22 @@ const addNewRepeat = () => {
 }
 
 const validate = async () => {
+
   const raiseError = (msg: string) => {
     store.editingError = msg
-    Promise.reject(msg)
+    return Promise.reject(msg)
   }
+
   // validate: 开发模式下不验证路径是否有效
   if (!isTestMode()) {
     for (const row of store.files) {
       const txt = JSON.stringify(row)
       if (txt.includes(K_PLACEHOLDER)) {
-        raiseError(`${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径`)
-        return
+        return raiseError(`${K_PLACEHOLDER} 是默认添加的路径占位符，你必须将它们替换成具体的文件路径`)
       }
     }
   }
+
   return Promise.resolve(true)
 }
 defineExpose({ validate })
