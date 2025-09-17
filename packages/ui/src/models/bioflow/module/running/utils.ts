@@ -1,5 +1,5 @@
 import { uniq } from 'lodash'
-import type { RunningModeDataType } from '../../pipeline'
+import { joinRepeat, type RunningModeDataType } from '../../pipeline'
 
 /** 构建模块任务 */
 export const makeModuleTask = (payload: {
@@ -51,6 +51,9 @@ export const makeModuleTask = (payload: {
   }
   const subtasks = taskSamples.map<BSubtaskUpload>(sample => ({
     ...step,
+    name: joinRepeat(step.name, sample.name),
+    uuid: BIOS.uuid(),
+    description: `Subtask for sample '${sample.name}' of module '${module.name}' (UUID: ${module.uuid})`,
     step: step,
     repeat: sample.name,
     inputs: {},

@@ -104,7 +104,7 @@ const onSubmit = async (payload: SubmitPayload) => {
     files: inputFileRows.value,
     taskResources: moduleSchedulerInst.value.getTaskResources(),
     subtaskResources: moduleSchedulerInst.value.getSubtaskResources(),
-    runningModeData: fd,
+    runningModeData: pick(fd, ['running_mode', 'running_docker_container', 'running_docker_custom_image']),
     optional: {
       dev_enabled: isDevMode.value,
       dev_options: fd.dev_options!,

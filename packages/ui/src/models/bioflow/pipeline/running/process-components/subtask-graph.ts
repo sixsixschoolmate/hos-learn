@@ -26,7 +26,7 @@ const shakeDep = (dep: BStepDependItem) =>
   } as BStepDependItem)
 
 /** 连接步骤名称和样本名称 */
-const joinRepeat = (stepName: string, repeatName: string) => {
+export const joinRepeat = (stepName: string, repeatName: string) => {
   if (repeatName === K_REPEAT) return stepName
   return `${stepName}_${repeatName}`
 }
