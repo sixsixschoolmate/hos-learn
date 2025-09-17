@@ -6,12 +6,11 @@ const items = Object.values(DATA).sort((a, b) => a.id - b.id)
 
 export default [
   methods.list('/api/modules/', items),
-  methods.detail(/\/api\/modules\/\d+\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
-  methods.update(/\/api\/modules\/\d+\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
+  methods.detail(/\/api\/modules\/\d+\/$/, ({ pk }: { pk: number }) => items.find(c => c.id === pk) || items[0]),
+  methods.update(/\/api\/modules\/\d+\/$/, ({ pk }: { pk: number }) => items.find(c => c.id === pk) || items[0]),
   methods.create('/api/modules/', items[0]),
-  methods.export(/\/api\/modules\/\d+\/export\/$/, ({ pk }) => items.find(c => c.id === pk) || items[0]),
+  methods.export(/\/api\/modules\/\d+\/export\/$/, ({ pk }: { pk: number }) => items.find(c => c.id === pk) || items[0]),
   methods.destroy(/\/api\/modules\/\d+\/$/),
-  methods.imports('/api/modules/import/', [items[0]]),
   methods.uploadPoster(/\/api\/modules\/\d+\/poster\/$/),
   {
     url: /\/api\/modules\/\d+\/containers\/$/,

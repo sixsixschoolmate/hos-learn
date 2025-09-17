@@ -39,7 +39,13 @@ declare global {
     /** 为指定的资源上传海报 */
     uploadPoster: (_1: number, _2: string | File, ...args: LeftArgs) => Promise<{ path: string }>
     /** 批量导入 */
-    imports: (files: File[]) => Promise<{ ok: boolean; message: string; data: T }[]>
+    importInstances: <T>(
+      files: File[],
+      options?: {
+        params?: any
+        onfinish?: (_1: { ok: boolean; message: string; data: T | undefined }) => void
+      }
+    ) => Promise<void>
   }
 }
 

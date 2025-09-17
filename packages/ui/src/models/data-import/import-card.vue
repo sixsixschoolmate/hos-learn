@@ -4,28 +4,21 @@ import { BrSubmitCard } from '@bios/ui-br'
 
 const props = defineProps<{ api: ApiType<T> }>()
 const fileList = ref<UploadFileInfo[]>([])
-const errors = ref<{ ok: boolean; message: string }[]>([])
 
+const logs = ref<string[]>([])
 const save = async () => {
   if (fileList.value.length === 0) {
     BIOS.$message.error('请先上传文件')
     return
   }
-  try {
-    const res = await BIOS.await(() => props.api.imports(fileList.value.map(f => f.file!)))
-    const success = res.filter(r => r.ok)
-    const failed = res.filter(r => !r.ok)
-    if (success.length > 0) {
-      BIOS.$message.success(`${success.length} 个文件成功导入`)
+  const files = fileList.value.map(f => f.file!)
+  await props.api.importInstances<T>(files, {
+    onfinish: ({ ok, message, data }) => {
+      if (ok) logs.value.push(`导入成功: name=${data?.name}, id=${data?.id}, uuid=${data?.uuid}`)
+      else logs.value.push(`导入失败: ${message}`)
     }
-    if (failed.length > 0) {
-      BIOS.$message.error(`${failed.length} 个文件导入失败`)
-      errors.value = res.map(({ ok, message }) => ({ ok, message }))
-    }
-    fileList.value = []
-  } catch (reason) {
-    errors.value = [{ ok: false, message: String(reason) }]
-  }
+  })
+  fileList.value = []
 }
 </script>
 
@@ -40,5 +33,7 @@ const save = async () => {
       </n-upload-dragger>
     </n-upload>
   </BrSubmitCard>
-  <pre v-if="errors.length > 0">{{ errors }}</pre>
+  <template v-if="logs.length > 0" v-for="(log, idx) in logs" :key="idx">
+    <div>[{{ idx + 1 }}] {{ log }}</div>
+  </template>
 </template>

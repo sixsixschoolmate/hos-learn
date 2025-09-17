@@ -83,12 +83,29 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, ro
   }
 
   /** 导入资源 */
-  const imports = async (files: File[], params?: any) => {
-    const url = getExtraUrl('import')
-    const fd = new FormData()
-    files.forEach(f => fd.append('files', f))
-    const response = await axios.post(url, fd, { params })
-    return response.data as { ok: boolean; message: string; data: T }[]
+
+  type FinishPayload<T> = { ok: boolean; message: string; data: T | undefined }
+  const importInstances = async (files: File[], options?: { params?: any; onfinish?: (_: FinishPayload<T>) => void }) => {
+    const params = options?.params || {}
+    params.import = true
+    const finish = options?.onfinish ?? ((_: FinishPayload<T>) => {})
+
+    for (let index = 0; index < files.length; index++) {
+      const file = files[index]
+      let datas: T[]
+      try {
+        datas = JSON.parse(await file.text())
+        datas = Array.isArray(datas) ? datas : [datas]
+      } catch (e) {
+        const message = `第 ${index + 1} 个文件的内容不是合法的 JSON 格式`
+        finish({ ok: false, message, data: undefined })
+        continue
+      }
+      for (const data of datas) {
+        const response = await axios.post(prefix + '/', data, { params })
+        finish({ ok: response.status === 201, message: response.statusText, data: response.data })
+      }
+    }
   }
 
   return {
@@ -110,6 +127,6 @@ export function getRestApiSet<T extends { id: number }>(axios: AxiosInstance, ro
     update,
     uploadPoster,
     export: export_,
-    imports,
+    importInstances,
   } as ApiType<T>
 }

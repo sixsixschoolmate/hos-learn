@@ -67,7 +67,7 @@ export const methods = {
     url,
     method: 'get',
     timeout: 500,
-    rawResponse(req, res) {
+    rawResponse(req: any, res: any) {
       const { rtk, pk } = parseUrl(req.url)
       if (typeof record === 'object') {
         res.end(JSON.stringify(record))
@@ -81,7 +81,7 @@ export const methods = {
     method: 'patch',
     statusCode: 200,
     timeout: 500,
-    rawResponse(req, res) {
+    rawResponse(req: any, res: any) {
       const { rtk, pk } = parseUrl(req.url)
       if (typeof record === 'object') {
         res.end(JSON.stringify(record))
@@ -95,8 +95,8 @@ export const methods = {
     method: 'post',
     statusCode: 201,
     timeout: 500,
-    response: ({ url, body, query, headers }) => {
-      return { ...record, ...body }
+    response: (payload: any) => {
+      return { ...record, ...payload.body }
     },
   }),
   destroy: (url: UrlTyle, threshold = 0) => ({
@@ -104,7 +104,7 @@ export const methods = {
     method: 'delete',
     statusCode: 204,
     timeout: 500,
-    rawResponse(req, res) {
+    rawResponse(req: any, res: any) {
       const { pk } = parseUrl(req.url)
       res.statusCode = pk < threshold ? 403 : 204
       res.end()
@@ -114,7 +114,7 @@ export const methods = {
     url,
     method: 'get',
     timeout: 500,
-    rawResponse(req, res) {
+    rawResponse(req: any, res: any) {
       const { rtk, pk } = parseUrl(req.url)
       const filename = `${rtk}.${pk}.json`
       res.setHeader('Content-Type', 'application/json')
@@ -133,18 +133,5 @@ export const methods = {
     response: () => ({
       path: 'https://ms.byoryn.cn/assets/avatar-4b4566f1.png',
     }),
-  }),
-  imports: (url: UrlTyle, record: any) => ({
-    url,
-    method: 'post',
-    statusCode: 201,
-    timeout: 500,
-    response: ({ url, body, query, headers }) => {
-      return [
-        { ok: true, message: '导入成功', data: { ...record, id: 1 } },
-        { ok: false, message: '导入失败', data: { ...record, id: 2 } },
-        { ok: true, message: '导入成功', data: { ...record, id: 3 } },
-      ]
-    },
   }),
 }
