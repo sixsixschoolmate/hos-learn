@@ -2,7 +2,7 @@
 import { PROCESS_COMPONENTS } from './process-components/list'
 import { useProcessStore, type ProcessProps } from './process-components/store'
 import { makeUploadTask, PROCESS_CODE, useProcessData } from './process'
-import type { SubmittedDataType } from './process-components/4-resources.vue'
+import type { SubmitPayload } from './start-board'
 
 const store = useProcessStore()
 const props = defineProps<ProcessProps>()
@@ -41,12 +41,12 @@ const styles: StyleDataSet = {
   }
 }
 
-const onSubmit = (data: SubmittedDataType) => {
+const onSubmit = (payload: SubmitPayload) => {
   const basePipeline = store.pipeline
   const project = props.project ?? basePipeline.project
   const reqdata = makeUploadTask({
-    ...data, // name, dev_enabled, dev_options
-    resources: data.resources as BPipelineResources,
+    ...payload, // name, dev_enabled, dev_options
+    resources: payload.resources as BPipelineResources,
     steps: store.pipelineGraphSteps,
     subtasks: store.getFinalUploadedSubtaskList(),
     feeds: store.feeds,
