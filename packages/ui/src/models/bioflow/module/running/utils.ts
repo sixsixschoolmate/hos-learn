@@ -1,5 +1,6 @@
-import { groupBy, uniq } from 'lodash'
-import { joinRepeat, type RunningModeDataType } from '../../pipeline'
+import { uniq } from 'lodash'
+import { StepUtils } from '../../pipeline/running/utils'
+import { type RunningModeDataType } from '../../pipeline'
 
 /** 构建模块任务 */
 export const makeModuleTask = (payload: {
@@ -55,20 +56,18 @@ export const makeModuleTask = (payload: {
     ...payload.runningModeData,
   }
 
-  const fileQdict: { [repeat: string]: { [feed: string]: BFileRow[] } } = {}
-  Object.entries(groupBy(payload.files, 'Repeat')).forEach(([repeat, files]) => {
-    fileQdict[repeat] = groupBy(files, 'Feed')
-  })
-
   const subtasks = taskSamples.map<BSubtaskUpload>(sample => ({
     ...step,
     step: BIOS.brief(step),
     uuid: BIOS.uuid(),
     repeat: sample.name,
-    name: joinRepeat(step.name, sample.name),
+    name: StepUtils.getSubtaskName(step.name, sample.name),
     description: `Subtask for sample '${sample.name}' of module '${module.name}' (UUID: ${module.uuid})`,
-    inputs: Object.fromEntries(step.feeds.map(d => [d.param.name, fileQdict[sample.name][d.source].map(d => d.FilePath)])),
+    inputs: {},
   }))
+
+  // 分析子任务各个输入参数的输入源
+  StepUtils.setSubtaskInputs(subtasks, payload.files)
 
   const taskData: BTaskUpload = {
     // basic info
