@@ -2,7 +2,7 @@
 import { useRoutePk, useBlockedRetrieveEx } from '@bios/request/use'
 import { ModuleRunningPane } from '@bios/ui/models'
 import { viewJsonData } from '@bios/utils'
-import { moduleApi, complexApi } from '@/api'
+import { moduleApi, moduleContainerApi, complexApi } from '@/api'
 
 const { data } = useBlockedRetrieveEx({
   page: 'run',
@@ -13,7 +13,7 @@ const { data } = useBlockedRetrieveEx({
   }
 })
 
-const getModuleContainerList = (pk: number) => moduleApi.getContainerList(pk)
+const getModuleContainerList = (pk: number) => moduleContainerApi.list({ module: pk })
 
 const onSubmit = async (payload: BTaskUpload) => {
   // 检查调试选项

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { viewJsonData } from '@bios/utils'
 import { useRoutePk, useBlockedRetrieveEx } from '@bios/request/use'
-import { pipelineApi, moduleApi, complexApi } from '@/api'
+import { pipelineApi, moduleApi, moduleContainerApi, complexApi } from '@/api'
 import { PipelineRunningProcess } from '@bios/ui/models'
 
 // 步骤详情中选择执行镜像时需要用到这个api
-provide('getModuleContainerList', (moduleId: number) => moduleApi.getContainerList(moduleId))
+provide('getModuleContainerList', (moduleId: number) => moduleContainerApi.list({ module: moduleId }))
 
 const { data } = useBlockedRetrieveEx({
   page: 'run',
