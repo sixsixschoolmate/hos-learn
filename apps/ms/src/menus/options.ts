@@ -32,7 +32,8 @@ export const menuOptions = [
   gen('PIPELINE', IPipeline),
   divider,
   gen('TASK', ITask),
-  // divider,
+  divider,
+  gen('SERVER', IModule),
   // gen('serverVolumes', MdiCloudOutline),
   // divider,
   // {
