@@ -30,6 +30,19 @@ declare global {
     readonly is_current_organization_administrator: boolean
     readonly name: string // client only
   }
+
+  interface BOrganization {
+    id: number
+    uuid: string
+    name: string
+  }
+
+  interface BCurrentState {
+    token: string
+    user: BUser
+    organization: BOrganization
+    server: BServer
+  }
 }
 
 export const getUserApiSet = (axios: AxiosInstance) => {
@@ -45,12 +58,12 @@ export const getUserApiSet = (axios: AxiosInstance) => {
     async login(data: { username: string; password: string }) {
       const url = apiSet.getExtraUrl('login')
       const res = await axios.post(url, data)
-      return res.data as { token: string; user: BUser }
+      return res.data as BCurrentState
     },
     async register(data: Partial<BUser>) {
       const url = apiSet.getExtraUrl('register')
       const res = await axios.post(url, data)
-      return res.data as { token: string; user: BUser }
+      return res.data as BCurrentState
     },
   }
 }
