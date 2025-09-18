@@ -6,7 +6,7 @@ import { NSwitch, type DataTableColumn } from 'naive-ui'
 
 /** 只有打开标签页时才请求模块的镜像列表 */
 export const useContainerLazyLoading = (page: 'detail' | 'edit', tab: string, load: () => Promise<BModuleContainer[]>) => {
-  const tabValue = hashableTabRef('intro', `bios-module-${page}-active-tab`)
+  const tabValue = hashableTabRef('base', `bios-module-${page}-active-tab`)
   const containers = ref<BModuleContainer[]>()
   watch(
     tabValue,

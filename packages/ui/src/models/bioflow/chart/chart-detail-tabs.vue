@@ -6,7 +6,7 @@ import ChartReferences from './components/chart-references.vue'
 import { DemoChart } from '@bios/charts/chart-browsers'
 
 defineProps<{ record: BChart; api: ApiType<BChart> }>()
-const tabValue = hashableTabRef('intro', `bios-chart-detail-active-tab`)
+const tabValue = hashableTabRef('base', `bios-chart-detail-active-tab`)
 
 const chartBrowserOptions: ChartOptions = {
   chartAlign: 'center',
@@ -21,7 +21,7 @@ const chartBrowserOptions: ChartOptions = {
 
 <template>
   <n-tabs v-model:value="tabValue" type="line" animated>
-    <n-tab-pane name="intro" tab="可视化介绍" display-directive="show">
+    <n-tab-pane name="base" tab="可视化介绍" display-directive="show">
       <img v-if="record.poster" :src="record.poster" class="max-h-320px" />
       <BrMarkdownViewer v-if="record.document" :text="record.document" />
       <div v-else>暂无介绍文档</div>

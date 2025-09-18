@@ -22,7 +22,7 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
 
 <template>
   <n-tabs v-model:value="tabValue" type="line" animated>
-    <n-tab-pane name="intro" tab="模块介绍">
+    <n-tab-pane name="base" tab="模块介绍">
       <img v-if="record.poster" :src="record.poster" class="max-h-320px" />
       <BrMarkdownViewer v-if="record.document" :text="record.document" />
       <div v-else>暂无介绍文档</div>
