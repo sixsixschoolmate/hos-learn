@@ -2,7 +2,8 @@ import axios, { type AxiosRequestHeaders } from 'axios'
 
 export type GetAxiosInstanceOptions = {
   isLoggedIn: () => boolean
-  getToken: () => string | void
+  getUserToken: () => string | void
+  getSystemToken: () => string | void
   baseURL?: string
 }
 
@@ -15,8 +16,12 @@ export const getAxiosInstance = (options: GetAxiosInstanceOptions) => {
       config.headers = {} as AxiosRequestHeaders
     }
     if (options.isLoggedIn()) {
-      config.headers.Authorization = `Token ${options.getToken()}`
+      config.headers.Authorization = `Token ${options.getUserToken()}`
+      const usrToken = options.getUserToken() || ''
+      if (usrToken) config.headers['X-User-Token'] = usrToken
     }
+    const sysToken = options.getSystemToken() || ''
+    if (sysToken) config.headers['X-System-Token'] = sysToken
     return config
   })
 

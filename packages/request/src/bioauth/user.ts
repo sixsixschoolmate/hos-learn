@@ -9,7 +9,9 @@ declare global {
   interface BUser {
     id: number
     uuid: string
+    name: string
     username: string
+    sys_username: string
     first_name: string
     last_name: string
     email: string
@@ -28,7 +30,6 @@ declare global {
     readonly organization: { id: number; name: string }
     /** 该用户是否是当前组织的管理员 */
     readonly is_current_organization_administrator: boolean
-    readonly name: string // client only
   }
 
   interface BOrganization {
@@ -38,9 +39,12 @@ declare global {
   }
 
   interface BCurrentState {
-    token: string
     user: BUser
+    user_token: string
+    system_token: string
+    /** maybe undefined */
     organization: BOrganization
+    /** maybe undefined */
     server: BServer
   }
 }
@@ -54,6 +58,11 @@ export const getUserApiSet = (axios: AxiosInstance) => {
       const url = apiSet.getExtraUrl('getAvailableOrganizations')
       const res = await axios.get(url)
       return res.data as { id: number; uuid: number; name: string }[]
+    },
+    async prelogin() {
+      const url = apiSet.getExtraUrl('prelogin')
+      const res = await axios.get(url)
+      return res.data as { system_token: string }
     },
     async login(data: { username: string; password: string }) {
       const url = apiSet.getExtraUrl('login')

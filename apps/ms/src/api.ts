@@ -4,7 +4,8 @@ import { getBioAuthApiSet } from '@bios/request/bioauth'
 
 export const axios = getAxiosInstance({
   isLoggedIn: () => BIOS.pinia.useCurrentUserStore().isLoggedIn(),
-  getToken: () => BIOS.pinia.useCurrentUserStore().token,
+  getUserToken: () => BIOS.pinia.useCurrentUserStore().userToken,
+  getSystemToken: () => BIOS.pinia.useCurrentUserStore().systemToken,
   baseURL: import.meta.env.MODE === 'mock' ? '/api' : '/api/v1',
 })
 

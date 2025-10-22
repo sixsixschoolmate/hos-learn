@@ -6,8 +6,9 @@ export const useCurrentUserStore = defineStore(
   'bios-current-user',
   () => {
     const stateData = ref<BCurrentState>()
-    const token = computed(() => stateData.value?.token ?? '')
     const user = computed(() => stateData.value?.user) as ComputedRef<BUser>
+    const userToken = computed(() => stateData.value?.user_token ?? '')
+    const systemToken = computed(() => stateData.value?.system_token ?? '')
     const organization = computed(() => stateData.value?.organization) as ComputedRef<BOrganization>
     const server = computed(() => stateData.value?.server) as ComputedRef<BServer>
 
@@ -30,7 +31,8 @@ export const useCurrentUserStore = defineStore(
       if (!window.gon) window.gon = {} as AnyType
       if (!window.gon.urls) window.gon.urls = {} as AnyType
       window.gon.urls.baseURL = baseURL ?? axios.defaults.baseURL!
-      window.gon.urls.Authorization = `Token ${token.value}`
+      window.gon.urls.Authorization = `Token ${userToken.value}`
+      // TODO 这里如何带上系统令牌？
 
       // 直接指定文件的 URL
       if (typeof target === 'string') {
@@ -38,7 +40,7 @@ export const useCurrentUserStore = defineStore(
         const match = /is_demo=([01])/.exec(target)
         const isDemo = match ? match[1] === '1' : false
         window.gon.urls.chosenPathConfigs = {
-          headers: { Authorization: isDemo ? undefined : `Token ${token.value}` },
+          headers: { Authorization: isDemo ? undefined : `Token ${userToken.value}` },
         }
       } else {
         const url = URL.createObjectURL(new Blob([JSON.stringify(target)]))
@@ -46,12 +48,13 @@ export const useCurrentUserStore = defineStore(
       }
     }
 
-    const isLoggedIn = () => stateData.value !== undefined
+    const isLoggedIn = () => stateData.value?.user_token !== undefined
     const isSuperAdministrator = () => (user.value?.is_staff || user.value?.is_superuser) ?? false
     const isCurrentOrganizationAdministrator = () => user.value?.is_current_organization_administrator || isSuperAdministrator()
     return {
-      token,
       user,
+      userToken,
+      systemToken,
       organization,
       server,
       stateData,
