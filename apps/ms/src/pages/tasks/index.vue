@@ -3,9 +3,9 @@ import { taskApi } from '@/api'
 import { TaskListTable } from '@bios/ui/models'
 
 BIOS.navi.list('TASK')
-const { data: records } = useRequest(() => BIOS.await(taskApi.list))
+const { data } = useRequest(() => BIOS.await(taskApi.list))
 </script>
 
 <template>
-  <TaskListTable v-if="records" :api="taskApi" :records="records" />
+  <TaskListTable v-if="data" :api="taskApi" :records="data.rows" />
 </template>

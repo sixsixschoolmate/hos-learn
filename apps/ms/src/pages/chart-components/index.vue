@@ -3,9 +3,9 @@ import { ChartComponentListTable } from '@bios/ui/models'
 import { chartComponentApi } from '@/api'
 
 BIOS.navi.list('CHART_COMPONENT')
-const { data: records } = useRequest(() => BIOS.await(chartComponentApi.list))
+const { data } = useRequest(() => BIOS.await(chartComponentApi.list))
 </script>
 
 <template>
-  <ChartComponentListTable :api="chartComponentApi" :records="records" />
+  <ChartComponentListTable :api="chartComponentApi" :records="data?.rows" />
 </template>
