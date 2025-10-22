@@ -5,7 +5,7 @@ import { useCachedModuleContainers, StepRunningMode, StepRunningModeOptions, typ
 const allowedKeys = ['running_mode', 'running_docker_container', 'running_docker_container_id', 'running_docker_custom_image']
 
 const initialValue: RunningModeDataType = {
-  running_mode: StepRunningMode.Shell,
+  running_mode: StepRunningMode.DEFAULT,
   running_docker_container: null,
   running_docker_container_id: null,
   running_docker_custom_image: null
@@ -24,7 +24,7 @@ const emit = defineEmits<{
 }>()
 
 const formData = ref<RunningModeDataType>(Object.assign(initialValue, props.value))
-const isDocker = computed(() => formData.value.running_mode === StepRunningMode.Docker)
+const isDocker = computed(() => formData.value.running_mode === StepRunningMode.DOCKER)
 
 // 模块镜像候选列表
 const moduleId = computed(() => props.moduleId)

@@ -2,6 +2,7 @@
 type PipelineCommon<SP> = {
   id?: number
   name: string
+  label: string
   uuid: string
   description: string
   tags: BDataTag[]
@@ -11,9 +12,9 @@ type PipelineCommon<SP> = {
   - `3x`: 基于【分析模块】的任务流程
   - `x0`: 全局流程
   - `x2`: 项目内流程 */
-  type: number
+  type: BPipeType
   /** 输入文件组信息 */
-  feeds: { name: string; type: 'repeat' | 'merge' }[]
+  feeds: { name: string; type: BFeedType }[]
   /** 流程运行时输入文件列的定义(暂无特殊功能) */
   columns: { name: string; description: string }[]
   /** 流程级(任务图级)的资源参数 */
@@ -50,7 +51,7 @@ type TaskUpload = TaskCommon<StepUpload, SubtaskUpload> & {
   dev_options?: BTaskDevOptions
 } & PipelineUpload
 type TaskDownload = TaskCommon<StepDownload, SubtaskDownload> & {
-  status: number
+  status: BTaskStatus
   server: BServer
   submitted_at: number | null
   stopped_at: number | null
@@ -77,17 +78,17 @@ interface StepCommon<STEP> {
   resources: BStepResources
   /** 引用：步骤关联的模块对象 */
   module: BModule
-  /** 步骤的运行方式: 在默认Shell中直接运行(1), 以Docker镜像运行(3) */
-  running_mode: number
+  /** 步骤的运行方式 */
+  running_mode: BStepRunningMode
   /** 以Docker镜像运行时，指定使用的预设镜像 */
-  running_docker_container: { id: number; name: string } | null
+  running_docker_container: { id: number; uuid: string; name: string } | null
   /** 以Docker镜像运行时，指定自定义镜像名称（优先级高于预设镜像） */
   running_docker_custom_image: string | null
   /** 步骤的X6图形化数据 */
   x6data: BStepX6Data | null
   /** 步骤模板变量 */
   templates: BPipelineTemplateItem[]
-  extra_data?: {}
+  // extra_data?: {}
 }
 
 interface StepUpload extends StepCommon<StepUpload> {
@@ -119,7 +120,7 @@ type SubtaskCommon<SP> = {
 }
 type SubtaskUpload = SubtaskCommon<StepUpload> & StepUpload
 type SubtaskDownload = SubtaskCommon<StepDownload> & {
-  status: number
+  status: BSubtaskStatus
   submitted_at: number | null
   stopped_at: number | null
 } & StepDownload
@@ -155,6 +156,23 @@ declare global {
   type BSubtaskUpload = SubtaskUpload
 
   //===================================================================
+
+  type BPipeType = 10 | 12 | 20 | 22 | 30 | 32
+  type BFeedType = 'repeat' | 'merge'
+  type BStepRunningMode = 'DEFAULT' | 'DOCKER'
+  type BTaskStatus =
+    | 'CREATED'
+    | 'PENDING'
+    | 'RUNNING'
+    | 'SUCCESS'
+    | 'FAILED'
+    | 'LOOSE_PAUSING'
+    | 'STRICT_PAUSING'
+    | 'PAUSED'
+    | 'RETRYING'
+    | 'MAX_RETRY_EXCEEDED'
+  type BSubtaskStatus = 'PENDING' | 'RUNNING' | 'SUCCESS' | 'FAILED'
+  type BSchedulerType = 'DEFAULT' | 'SLURM'
 
   type BTaskDevOptions = {
     mode: 'submit' | 'print' | 'download'
@@ -230,7 +248,7 @@ declare global {
   /** 描述 `pipeline.resources` */
   interface BPipelineResources {
     id: number
-    scheduler: 1 | 2
+    scheduler: BSchedulerType
     snakemake_cores: number
     snakemake_jobs: number
     slurm_account: string
@@ -247,7 +265,7 @@ declare global {
 
   type BFeedInfo = {
     name: string
-    type: 'repeat' | 'merge'
+    type: BFeedType
   }
 
   type BFileRowGroup = {

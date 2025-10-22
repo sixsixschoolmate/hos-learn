@@ -1,9 +1,8 @@
 export type SchedulerSceneKeyType = 'module' | 'task' | 'subtask'
 
-const SchedulerTypeData = { default: 1, slurm: 2 }
-export const SchedulerTypeOptions = [
-  { label: '默认', value: SchedulerTypeData.default },
-  { label: 'SLURM', value: SchedulerTypeData.slurm },
+export const SchedulerTypeOptions: LVRecord<BSchedulerType>[] = [
+  { label: '默认', value: 'DEFAULT' },
+  { label: 'SLURM', value: 'SLURM' },
 ]
 
 // 不同调度器场景下的可用字段
@@ -20,7 +19,7 @@ const sceneData: Record<SchedulerSceneKeyType, string[]> = {
 /** 所有场景都使用此数据中定义的字段默认值 */
 export const DEFAULT_VALUE = {
   // task
-  scheduler: 1,
+  scheduler: 'DEFAULT',
   snakemake_cores: 32,
   snakemake_jobs: 8,
   slurm_account: 'root',
@@ -36,7 +35,7 @@ export const useForm = <T>(props: { value: T }) => {
   const formInst = ref()
   const formData = ref<T>(Object.assign(DEFAULT_VALUE, props.value))
   const formRules = { scheduler: [{ required: true, message: '请选择作业调度器' }] }
-  const isSlurm = computed(() => formData.value.scheduler === 2)
+  const isSlurm = computed(() => formData.value.scheduler === 'SLURM')
   const coreStep = computed(() => 4 - (formData.value.snakemake_cores! % 4))
   const memStep = computed(() => 1000 - (formData.value.snakemake_mem_mb! % 1000))
   const diskStep = computed(() => 1000 - (formData.value.snakemake_disk_mb! % 1000))
@@ -53,7 +52,7 @@ export const useForm = <T>(props: { value: T }) => {
 
 export const filterOnScene = <T>(scene: SchedulerSceneKeyType, raw: Partial<T>) => {
   let data = pick(raw, sceneData[scene])
-  if (get(data, 'scheduler') !== SchedulerTypeData.slurm) {
+  if (get(data, 'scheduler') !== 'SLURM') {
     data = omit(data, _SLURM_KEYS)
   }
   return data

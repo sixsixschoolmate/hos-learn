@@ -23,20 +23,20 @@ export const useCachedModuleContainers = (moduleId: Ref<number>, getModuleContai
   return { containers, containerOptions }
 }
 
-export const StepRunningMode: Record<string, number> = {
-  Shell: 1,
+export const StepRunningMode = {
+  DEFAULT: 'DEFAULT',
   // Conda: 2,
-  Docker: 3,
+  DOCKER: 'DOCKER',
 } as const
 
 export const StepRunningModeOptions = [
-  { label: '在默认Shell下运行', value: StepRunningMode.Shell },
-  { label: '在Docker容器中运行', value: StepRunningMode.Docker },
-  // { label: '在Conda环境中运行', value: StepRunningMode.Conda },
+  { label: '在默认Shell下运行', value: 'DEFAULT' },
+  { label: '在Docker容器中运行', value: 'DOCKER' },
+  // { label: '在Conda环境中运行', value: "CONDA" },
 ]
 
 export type RunningModeDataType = {
-  running_mode: number
+  running_mode: BStepRunningMode
   running_docker_container: BModuleContainer | null
   running_docker_container_id: number | null
   running_docker_custom_image: string | null
@@ -48,7 +48,7 @@ export const getStepRunningModeFormRules = (form: Ref<any>): FormRules => {
     running_mode: [{ required: true }],
     $running_docker_image: [
       {
-        required: form.value.running_mode === StepRunningMode.Docker,
+        required: form.value.running_mode === StepRunningMode.DOCKER,
         validator() {
           const d = form.value
           if (!d.running_docker_container_id && !d.running_docker_custom_image) {

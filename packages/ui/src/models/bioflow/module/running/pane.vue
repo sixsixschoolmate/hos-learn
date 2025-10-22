@@ -32,7 +32,7 @@ type FormDataType = {
 } & RunningModeDataType
 
 const formData = ref<FormDataType>({
-  running_mode: StepRunningMode.Shell,
+  running_mode: 'DEFAULT',
   running_docker_container: null,
   running_docker_container_id: null,
   running_docker_custom_image: null,
@@ -77,10 +77,10 @@ const validateFormData = async () => {
   if (hasError) return
 
   // 运行方式和运行镜像参数整理
-  if (rtd.running_mode === StepRunningMode.Shell) {
+  if (rtd.running_mode === StepRunningMode.DEFAULT) {
     rtd.running_docker_container = null
     rtd.running_docker_custom_image = null
-  } else if (rtd.running_mode === StepRunningMode.Docker) {
+  } else if (rtd.running_mode === StepRunningMode.DOCKER) {
     if (rtd.running_docker_custom_image) {
       rtd.running_docker_container = null
     } else {
