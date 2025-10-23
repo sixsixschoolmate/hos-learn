@@ -5,7 +5,7 @@ import { moduleApi, moduleContainerApi } from '@/api'
 
 const operationKeys = ['poster', 'edit', 'export', 'run', 'destroy']
 const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'detail')
-const getContainerList = () => moduleContainerApi.list({ module: record.value!.id })
+const getContainerList = () => moduleApi.getImageList(record.value!.id)
 </script>
 
 <template>

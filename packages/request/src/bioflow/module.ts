@@ -4,6 +4,11 @@ export default (axios: AxiosInstance) => {
   const apiSet = getRestApiSet<BModule>(axios, 'modules')
   return {
     ...apiSet,
+    getImageList: async (pk: number) => {
+      const url = apiSet.getExtraUrl('images', pk)
+      const resp = await axios.get(url)
+      return resp.data as BModuleContainer[]
+    },
     run: async (pk: number, data: any) => {
       const url = apiSet.getExtraUrl('running', pk)
       const resp = await axios.post(url, data)

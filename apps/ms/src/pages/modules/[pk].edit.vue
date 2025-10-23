@@ -5,7 +5,7 @@ import { moduleApi, dataTagApi, moduleContainerApi } from '@/api'
 
 const { data: tags } = useRequest(dataTagApi.list)
 const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'edit')
-const getContainerList = () => moduleContainerApi.list({ module: record.value!.id })
+const getContainerList = () => moduleApi.getImageList(record.value!.id)
 </script>
 
 <template>
