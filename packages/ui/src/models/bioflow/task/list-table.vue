@@ -21,5 +21,9 @@ const operationKeys = useCachedOperationKeys("bios-module-list-operations",
 
 <template>
   <ModelDataTableWrap2 bc-key='TASK' :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
-    :extra-columns="() => []" />
+    :extra-columns="() => []">
+    <template #custom-actions>
+      <slot name="custom-actions"></slot>
+    </template>
+  </ModelDataTableWrap2>
 </template>

@@ -104,5 +104,8 @@ const destroyRecords = async (pks: number[]) => {
       <PosterModal :data="activePosterRef!" :view-options="{ imgId: posterImgId! }"
         :edit-options="{ upload: (r, f) => api.uploadPoster(r.id, f) }" />
     </template>
+    <template #custom-actions>
+      <slot name="custom-actions"></slot>
+    </template>
   </ModelDataTable>
 </template>

@@ -160,6 +160,8 @@ const columns = computed(() => {
         </div>
       </template>
 
+      <slot name="custom-actions"></slot>
+
       <!-- 搜索功能 -->
       <template v-if="enableKeywordFilter">
         <n-input clearable size="small" :placeholder="keywordFilterOptions?.placeholder ?? '搜索'"
