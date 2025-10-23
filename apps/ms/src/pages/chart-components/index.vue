@@ -7,5 +7,5 @@ const { data } = useRequest(() => BIOS.await(chartComponentApi.list))
 </script>
 
 <template>
-  <ChartComponentListTable :api="chartComponentApi" :records="data?.rows" />
+  <ChartComponentListTable :api="chartComponentApi" :records="data" />
 </template>

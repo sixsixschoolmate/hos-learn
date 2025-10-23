@@ -26,7 +26,7 @@ declare global {
     routeKey: string
     getExtraUrl: (extra: string, pk?: number) => string
     /** 一次性获取所有资源 */
-    list: (params?: QueryParams) => Promise<PagedResponseData<T>>
+    list: (params?: QueryParams) => Promise<T[]>
     listPaged: (params?: { page?: number; page_size?: number } & QueryParams) => Promise<PagedResponseData<T>>
     /** 获取资源详情 */
     retrieve: (pk: number, params?: QueryParams) => Promise<T>

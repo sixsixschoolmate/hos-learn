@@ -7,5 +7,5 @@ const { data } = useRequest(() => BIOS.await(pipelineApi.list))
 </script>
 
 <template>
-  <PipelineListTable :api="pipelineApi" :records="data?.rows" />
+  <PipelineListTable :api="pipelineApi" :records="data" />
 </template>

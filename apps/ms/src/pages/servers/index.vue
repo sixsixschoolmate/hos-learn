@@ -7,5 +7,5 @@ const { data } = useRequest(() => BIOS.await(serverApi.list))
 </script>
 
 <template>
-  <ServerListTable :api="serverApi" :records="data?.rows" />
+  <ServerListTable :api="serverApi" :records="data" />
 </template>

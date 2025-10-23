@@ -7,5 +7,5 @@ const { data } = useRequest(() => BIOS.await(moduleApi.list))
 </script>
 
 <template>
-  <ModuleListTable :api="moduleApi" :records="data?.rows" />
+  <ModuleListTable :api="moduleApi" :records="data" />
 </template>

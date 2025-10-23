@@ -7,5 +7,5 @@ const { data } = useRequest(() => BIOS.await(chartPreloadApi.list))
 </script>
 
 <template>
-  <ChartPreloadListTable :api="chartPreloadApi" :records="data?.rows" />
+  <ChartPreloadListTable :api="chartPreloadApi" :records="data" />
 </template>
