@@ -68,7 +68,7 @@ const _render = () => {
     }
   }
 
-  let template = props.data.template.replace('${', '\\${').replace('`', '\\`')
+  let template = props.data.template.replaceAll('${', '\\${').replaceAll('`', '\\`')
   template = `const template = \`${template}\``
   const content = `${template}\n${props.data.editor ?? ""}\n${script}\nreturn visualize`
   const visualize = new Function(content)()

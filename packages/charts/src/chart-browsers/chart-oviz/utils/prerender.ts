@@ -19,13 +19,20 @@ export const loadOvizAsync = async () => {
   window.Oviz.event = window.Oviz.utils.event
 }
 
+/** 创建一个函数对象。
+ * 在代码字符串末尾添加了 `//# sourceURL=...` 注释。
+ * 让浏览器开发者工具将动态生成的代码识别为一个虚拟文件，并在出错时提供更精确的定位。*/
+const createFunctionObject = (code: string, filename: string) => {
+  return new Function(`${code}\n//# sourceURL=${filename}`)
+}
+
 /** 在 Oviz 渲染之前执行一些准备工作 */
 export const preRender = async (chart: BChart) => {
   // console.info('Run preRender at', new Date().toLocaleTimeString())
   await Promise.all([loadOvizAsync(), loadLodashAsync(), loadD3Async()])
   const preloads = {} as Record<string, any>
   chart.preloads.map(preload => {
-    const fun = new Function(preload.content + '\nreturn preload()')
+    const fun = createFunctionObject(preload.content + '\nreturn preload()', `preload-${preload.key}.js`)
     preloads[preload.key] = fun()
   })
   window.oviz.$preloads = preloads
@@ -36,8 +43,8 @@ export const preRender = async (chart: BChart) => {
   chart.components.forEach(comp => {
     const d = getOvizComponentCode(comp)
     try {
-      components[d.componentClassName] = new Function(d.componentClassBody)()
-      const fn = new Function(d.defineEditorFunctionBody)()
+      components[d.componentClassName] = createFunctionObject(d.componentClassBody, `component-${comp.name}.js`)()
+      const fn = createFunctionObject(d.defineEditorFunctionBody, `editor-${comp.name}.js`)()
       if (fn !== undefined) editordefs[d.defineEditorFunctionName] = fn
     } catch (r) {
       console.error(`[0x2240] 解析组件 ${d.componentClassName} 时出错了`, r)

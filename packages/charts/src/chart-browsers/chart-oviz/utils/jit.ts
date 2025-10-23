@@ -7,7 +7,7 @@ export function getOvizComponentClassName(script: string) {
 
 export function getOvizComponentCode(data: BChartComponent) {
   const compName = getOvizComponentClassName(data.script)
-  const template = data.template.replace('${', '\\${').replace('`', '\\`')
+  const template = data.template.replaceAll('${', '\\${').replaceAll('`', '\\`')
   const compDef = data.script.replace('${template}', template)
   return {
     componentClassName: compName,

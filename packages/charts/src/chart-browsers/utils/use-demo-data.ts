@@ -24,7 +24,7 @@ export const useDemoData = (chart: Ref<BChart>) => {
   const downloadActiveDemoData = async () => {
     if (isNil(chart.value) || isNil(activeDemoData.value)) return
     const { name, datasets } = activeDemoData.value
-    const prefix = `${chart.value.name.replace(/\s+/g, '_')}-${name.replace(/\s+/g, '_')}`
+    const prefix = `${chart.value.name.replaceAll(/\s+/g, '_')}-${name.replaceAll(/\s+/g, '_')}`
     const zip = new JSZip()
     datasets.forEach(({ filekey, files }) => {
       if (files.length === 0) throw new Error(`${filekey} 对应的文件列表是空的`)
