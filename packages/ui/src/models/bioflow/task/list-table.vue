@@ -1,15 +1,23 @@
 <script setup lang="ts">
+import type { DataTableColumn } from 'naive-ui'
 import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType } from '../../data-table'
+
+export type ShownTaskType = 'PIPELINE' | 'MODULE' | 'ALL'
 
 const props = withDefaults(
   defineProps<{
     api: ApiType<BTaskDownload>
     records: BTaskDownload[]
+    taskType: ShownTaskType
     obpm?: boolean
     operationKeys?: OperationKeyType[]
   }>(), {
   obpm: false,
 })
+
+const extraColumns = (): DataTableColumn<BTaskDownload>[] => props.taskType === 'MODULE' ? [
+  { title: "分析模块", key: "module", render: row => row.module ? row.module.label : '<!--ERROR-->' }
+] : []
 
 const operationKeys = useCachedOperationKeys("bios-module-list-operations",
   props.operationKeys ?? [
@@ -21,7 +29,7 @@ const operationKeys = useCachedOperationKeys("bios-module-list-operations",
 
 <template>
   <ModelDataTableWrap2 bc-key='TASK' :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
-    :extra-columns="() => []">
+    :extra-columns="extraColumns">
     <template #custom-actions>
       <slot name="custom-actions"></slot>
     </template>

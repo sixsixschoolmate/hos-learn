@@ -1,1 +1,1 @@
-export { default as TaskListTable } from './list-table.vue'
+export { default as TaskListTable, type ShownTaskType } from './list-table.vue'

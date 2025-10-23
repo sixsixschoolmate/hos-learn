@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { taskApi } from '@/api'
-import { TaskListTable } from '@bios/ui/models'
+import { TaskListTable, type ShownTaskType } from '@bios/ui/models'
 BIOS.navi.list('TASK')
 
-const dtype = useLocalStorage("bios-task-dtype", "PIPELINE")
+const dtype = useLocalStorage<ShownTaskType>("bios-task-dtype", "PIPELINE")
 const ptype = computed(() => {
   if (dtype.value === 'PIPELINE') return 20
   if (dtype.value === 'MODULE') return 30
@@ -14,7 +14,7 @@ watch(dtype, run)
 </script>
 
 <template>
-  <TaskListTable v-if="data" :api="taskApi" :records="data">
+  <TaskListTable v-if="data" :api="taskApi" :records="data" :task-type="dtype">
     <template #custom-actions>
       <div class="fx-l text-nowrap">
         <n-radio-group v-model:value="dtype" size="small">
