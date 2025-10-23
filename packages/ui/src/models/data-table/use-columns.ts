@@ -33,9 +33,9 @@ export const getUserColumn = <T>(options: { title: string; key: string }): DataT
   return { title, key, align: 'center', width: 100, ellipsis: true, render: (row: T) => getk(row)?.name ?? '--' }
 }
 
-export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'created_by' })
+export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'creator' })
 
-export const getUpdatedByColumn = <T>() => getUserColumn<T>({ title: '更新者', key: 'updated_by' })
+export const getUpdatedByColumn = <T>() => getUserColumn<T>({ title: '更新者', key: 'updater' })
 
 type UseNameColumnOption<T> = {
   ckey: string

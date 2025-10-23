@@ -41,10 +41,10 @@ const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: stri
           <span class="font-extrabold text-24px">{{ record.name }}</span>
           <span class="sx-1">
             <n-tag type="info">
-              C {{ record.created_by?.name }} {{ formatMillisecondsEx(record.created_at) }}
+              C {{ record.creator?.name }} {{ formatMillisecondsEx(record.created_at) }}
             </n-tag>
             <n-tag type="info">
-              U {{ record.updated_by?.name }} {{ formatMillisecondsEx(record.updated_at) }}
+              U {{ record.updater?.name }} {{ formatMillisecondsEx(record.updated_at) }}
             </n-tag>
             <template v-if="record.tags">
               <n-tag v-for="t in record.tags" type="success">{{ t.label }}</n-tag>
