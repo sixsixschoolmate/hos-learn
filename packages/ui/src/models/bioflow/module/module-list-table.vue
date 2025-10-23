@@ -31,6 +31,14 @@ const extraColumns = (): DataTableColumn<T>[] => [{
     const vnodes = charts.map(x => h('a', { href: `/charts/${x.id}`, target }, x.name))
     return h('div', { class: 'fy-l' }, vnodes)
   },
+},
+{
+  title: '镜像数目',
+  key: 'image_count',
+  align: "center",
+  sorter: "default",
+  width: 100,
+  render: (row: T) => row.image_count === 0 ? '' : row.image_count
 }]
 
 const operationKeys = useCachedOperationKeys("bios-module-list-operations",

@@ -66,6 +66,7 @@ declare global {
     project_uuid: string | null
     /** 项目内模块所属项目 (BA) */
     project: { id: number; uuid: string; name: string } | null
+    readonly image_count: number
   }
 }
 
