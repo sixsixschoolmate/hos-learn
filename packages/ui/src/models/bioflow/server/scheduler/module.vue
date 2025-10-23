@@ -15,7 +15,7 @@ const update = debounce(() => {
   const fd = cloneDeep(formData.value)
   // 模块任务的唯一子任务的线程数就是其任务图的核心数
   fd.snakemake_jobs = 1
-  fd.snakemake_threads = -1
+  fd.snakemake_threads = 0
   emit('update:value', filterOnScene('module', fd))
 }, 500)
 watch(formData, update, { deep: true, immediate: true })

@@ -26,8 +26,8 @@ export const DEFAULT_VALUE = {
   slurm_partition: 'normal',
   // subtask
   snakemake_threads: 8,
-  snakemake_mem_mb: -1,
-  snakemake_disk_mb: -1,
+  snakemake_mem_mb: 0,
+  snakemake_disk_mb: 0,
   snakemake_runtime: '96h',
 }
 

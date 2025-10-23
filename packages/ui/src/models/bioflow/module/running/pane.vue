@@ -28,7 +28,6 @@ const emit = defineEmits<{ (e: "submit", _1: BTaskUpload): void }>()
 type FormDataType = {
   params: Record<string, any>;
   resources: Partial<BPipelineResources & BStepResources>
-  dev_options: BTaskDevOptions;
 } & RunningModeDataType
 
 const formData = ref<FormDataType>({
@@ -38,11 +37,7 @@ const formData = ref<FormDataType>({
   running_docker_custom_image: null,
   resources: {},
   params: {},
-  dev_options: {
-    mode: "submit",
-    submit: true,
-    submit_but_not_exec: false
-  },
+
 })
 
 const runningModeFormInst = useNFormInstRef("runningModeFormInst")
@@ -51,7 +46,6 @@ const runningModeFormRules = getStepRunningModeFormRules(formData)
 const paramFormInst = ref()
 const showInputCard = useStorage('bios-module-running-show-input-card', true)
 const showParamCard = useStorage('bios-module-running-show-param-card', true)
-const isDevMode = useStorage('bios-module-running-enabled-dev-mode', false)
 
 // 输入组件实例、输入参数列表、输入源信息、输入文件行
 const inputInst = useInstRef('inputInst', InputSampleList)
@@ -106,8 +100,8 @@ const onSubmit = async (payload: SubmitPayload) => {
     subtaskResources: moduleSchedulerInst.value.getSubtaskResources(),
     runningModeData: pick(fd, ['running_mode', 'running_docker_container', 'running_docker_custom_image']),
     optional: {
-      dev_enabled: isDevMode.value,
-      dev_options: fd.dev_options!,
+      dev_enabled: payload.dev_enabled,
+      dev_options: payload.dev_options,
     }
   })
   emit('submit', taskData)

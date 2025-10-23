@@ -25,7 +25,8 @@ export const makeModuleTask = (payload: {
   // 构建 BTaskUpload 对象
   const paramQda = Object.fromEntries(module.params.map(d => [d.name, d]))
   const taskFeeds = inputParams.map<BFeedInfo>(({ name }) => ({ name, type: 'repeat' }))
-  const taskSamples = uniq(payload.files.map(d => d.Repeat)).map(name => ({ name }))
+  // TODO 用户提供了额外的样本信息时怎么将其传递到 samples 字段中？
+  const taskSamples = uniq(payload.files.map(d => d.Repeat)).map(repeat => ({ repeat, name: repeat }))
 
   // 模拟一个步骤对象
   const step: BStepUpload = {
@@ -52,7 +53,7 @@ export const makeModuleTask = (payload: {
     module: BIOS.brief(module),
     x6data: null,
     templates: [],
-    extra_data: {},
+    // extra_data: {},
     ...payload.runningModeData,
   }
 
@@ -60,9 +61,9 @@ export const makeModuleTask = (payload: {
     ...step,
     step: BIOS.brief(step),
     uuid: BIOS.uuid(),
-    repeat: sample.name,
-    name: StepUtils.getSubtaskName(step.name, sample.name),
-    description: `Subtask for sample '${sample.name}' of module '${module.name}' (UUID: ${module.uuid})`,
+    repeat: sample.repeat,
+    name: StepUtils.getSubtaskName(step.name, sample.repeat),
+    description: `Subtask for sample '${sample.repeat}' of module '${module.name}' (UUID: ${module.uuid})`,
     inputs: {},
   }))
 

@@ -46,16 +46,17 @@ const onSubmit = (payload: SubmitPayload) => {
   const project = props.project ?? basePipeline.project
   const reqdata = makeUploadTask({
     ...payload, // name, dev_enabled, dev_options
+    label: payload.name,
     resources: payload.resources as BPipelineResources,
     steps: store.pipelineGraphSteps,
     subtasks: store.getFinalUploadedSubtaskList(),
     feeds: store.feeds,
     files: store.files,
-    samples: store.repeatNames.map(name => ({ name })),
+    samples: store.repeatNames.map(repeat => ({ repeat, name: repeat })),
     // meta
     uuid: BIOS.uuid(), // 分配一个唯一的 UUID (如果后端冲突，则直接替换)
     tags: basePipeline.tags, // 与起始流程标签一致
-    server_id: -1, // 由后端自动确定分析服务器
+    server_id: -1, // 由应用补充服务器 ID
     // 基于流程的任务: 22 项目内; 20 全局
     type: project ? 22 : 20,
     columns: basePipeline.columns,

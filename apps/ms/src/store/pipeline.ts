@@ -66,7 +66,7 @@ export const usePipelineStore = defineStore('bios-active-pipeline', () => {
       feeds,
       dependencies: [],
       templates: [],
-      resources: { snakemake_threads: -1, snakemake_runtime: '', snakemake_mem_mb: -1, snakemake_disk_mb: -1 },
+      resources: { snakemake_threads: 0, snakemake_runtime: '', snakemake_mem_mb: 0, snakemake_disk_mb: 0 },
       running_mode: 'DEFAULT',
       running_docker_container: null,
       running_docker_custom_image: '',

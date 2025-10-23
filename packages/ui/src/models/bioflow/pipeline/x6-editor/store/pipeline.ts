@@ -32,10 +32,10 @@ const createStore = (id: string) =>
         feeds: [],
         dependencies: [],
         resources: {
-          snakemake_threads: -1,
+          snakemake_threads: 0,
           snakemake_runtime: '',
-          snakemake_mem_mb: -1,
-          snakemake_disk_mb: -1,
+          snakemake_mem_mb: 0,
+          snakemake_disk_mb: 0,
         },
         templates: [],
         running_mode: 'DEFAULT',

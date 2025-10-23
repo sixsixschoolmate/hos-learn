@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { viewJsonData } from '@bios/utils'
 import { useRoutePk, useBlockedRetrieveEx } from '@bios/request/use'
-import { pipelineApi, moduleApi, complexApi } from '@/api'
+import { pipelineApi, moduleApi, serverApi, complexApi } from '@/api'
 import { PipelineRunningProcess } from '@bios/ui/models'
 
 // 步骤详情中选择执行镜像时需要用到这个api
@@ -16,7 +16,10 @@ const { data } = useBlockedRetrieveEx({
     treeOptions: () => complexApi.getAvailableVolumeTreeOptions()
   },
 })
-const onSubmit = (payload: BTaskUpload) => {
+const onSubmit = async (payload: BTaskUpload) => {
+  const server = await serverApi.getCachableCurrentServer()
+  payload.server_id = server.id
+
   if (payload.dev_enabled) {
     const dd = payload.dev_options!
     if (dd.mode === "download") {
