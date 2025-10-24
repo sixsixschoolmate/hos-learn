@@ -6,8 +6,16 @@ export const raiseWhen = (cond: boolean, message: string) => {
   if (cond) throw new Error(message)
 }
 
-export const raiseUnless = (cond: any, message: string) => {
-  if (!cond) throw new Error(message)
+export const raiseUnless = (cond: any, message: string, alert = false) => {
+  if (!!cond) return
+  if (alert) {
+    BIOS.$message.error(message, { duration: 10000 })
+    setTimeout(() => {
+      throw new Error(message)
+    }, 0)
+  } else {
+    throw new Error(message)
+  }
 }
 
 export const exdict = {

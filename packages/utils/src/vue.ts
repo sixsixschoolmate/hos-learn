@@ -113,12 +113,31 @@ export function useRouteQueryPk(name: string) {
 }
 
 /** 提取父组件注入的工具，并且提供一个确定的错误码方便调试 */
-export const getInject = <T>(key: string, code: string) => {
-  const res = inject(key)
-  if (res === undefined) {
-    throw new Error(`[${code}] 请使用 provide 注入 ${key}`)
+export const getInject = <T>(
+  key: string,
+  options?: {
+    required?: boolean
+    message?: string
+    errcode?: string
+    alert?: boolean
   }
-  return res as T
+) => {
+  const injected = inject(key)
+  if ((options?.required ?? true) && isNil(injected)) {
+    let message = options?.message ?? `应用需要注入 ${key}`
+    if (options?.errcode) {
+      message = `[${options.errcode}] ` + message
+    }
+    if (options?.alert) {
+      BIOS.$message.error(message, { duration: 10000 })
+      setTimeout(() => {
+        throw new Error(message)
+      }, 0)
+    } else {
+      throw new Error(message)
+    }
+  }
+  return injected as T
 }
 
 type LocaRefOptions = {
