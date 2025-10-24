@@ -140,6 +140,10 @@ export const getInject = <T>(
   return injected as T
 }
 
+export const getRequiredInject = <T>(key: string, comp: string) => {
+  return getInject<T>(key, { required: true, message: `${comp} requires ${key}`, alert: true })
+}
+
 type LocaRefOptions = {
   debounce?: number
   /** 在数据从本地恢复后执行的回调 */
