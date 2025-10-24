@@ -70,6 +70,15 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
   return tabRef as Ref<string> & { reset: typeof reset }
 }
 
+export const hashableLazyLoadingTabRef = (defaultValue: string, cachedKey?: string) => {
+  const tabValue = hashableTabRef(defaultValue, cachedKey)
+  const loadedTabs = reactive<Record<string, boolean>>({ [tabValue.value]: true })
+  watch(tabValue, newValue => {
+    loadedTabs[newValue] = true
+  })
+  return { tabValue, loadedTabs }
+}
+
 /** 从 URL 查询参数中提取资源主键 */
 export function useRouteQueryPk(name: string) {
   const route = useRoute()
