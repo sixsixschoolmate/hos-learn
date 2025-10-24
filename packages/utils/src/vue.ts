@@ -70,10 +70,25 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
   return tabRef as Ref<string> & { reset: typeof reset }
 }
 
-export const hashableLazyLoadingTabRef = (defaultValue: string, cachedKey?: string) => {
+export const hashableLazyLoadingTabRef = (
+  defaultValue: string,
+  cachedKey?: string,
+  options?: {
+    /** 第一次加载指定标签页时的回调 */
+    onFirstLoad?: (tab: string) => Promise<void>
+    /** 每次进入指定标签页时的回调 */
+    onEnter?: (tab: string) => Promise<void>
+  }
+) => {
   const tabValue = hashableTabRef(defaultValue, cachedKey)
   const loadedTabs = reactive<Record<string, boolean>>({ [tabValue.value]: true })
   watch(tabValue, newValue => {
+    if (!loadedTabs[newValue] && options?.onFirstLoad) {
+      options.onFirstLoad(newValue)
+    }
+    if (options?.onEnter) {
+      options.onEnter(newValue)
+    }
     loadedTabs[newValue] = true
   })
   return { tabValue, loadedTabs }
