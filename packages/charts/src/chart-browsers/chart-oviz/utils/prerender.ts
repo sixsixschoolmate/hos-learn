@@ -22,7 +22,7 @@ export const loadOvizAsync = async () => {
 /** 创建一个函数对象。
  * 在代码字符串末尾添加了 `//# sourceURL=...` 注释。
  * 让浏览器开发者工具将动态生成的代码识别为一个虚拟文件，并在出错时提供更精确的定位。*/
-const createFunctionObject = (code: string, filename: string) => {
+export const createFunctionObject = (code: string, filename: string) => {
   return new Function(`${code}\n//# sourceURL=${filename}`)
 }
 
@@ -30,31 +30,37 @@ const createFunctionObject = (code: string, filename: string) => {
 export const preRender = async (chart: BChart) => {
   // console.info('Run preRender at', new Date().toLocaleTimeString())
   await Promise.all([loadOvizAsync(), loadLodashAsync(), loadD3Async()])
-  const preloads = {} as Record<string, any>
+  window.oviz.$preloads = {}
   chart.preloads.map(preload => {
-    const fun = createFunctionObject(preload.content + '\nreturn preload()', `preload-${preload.key}.js`)
-    preloads[preload.key] = fun()
+    try {
+      // 创建预加载模块
+      const mod = createFunctionObject(preload.content + '\nreturn preload()', `preload-${preload.key}.js`)()
+      window.oviz.$preloads[preload.key] = mod
+      Object.defineProperty(window.oviz, preload.key, { value: mod })
+    } catch (r) {
+      console.error(`[0x2230] 解析预加载 ${preload.key} 时出错了`, r)
+    }
   })
-  window.oviz.$preloads = preloads
-  Object.assign(window.oviz, preloads)
 
-  const components: SARecord = {}
-  const editordefs: SARecord = {}
+  window.oviz.$components = {}
+  window.oviz.$editors = {}
   chart.components.forEach(comp => {
     const d = getOvizComponentCode(comp)
     try {
-      components[d.componentClassName] = createFunctionObject(d.componentClassBody, `component-${comp.name}.js`)()
-      const fn = createFunctionObject(d.defineEditorFunctionBody, `editor-${comp.name}.js`)()
-      if (fn !== undefined) editordefs[d.defineEditorFunctionName] = fn
+      // 创建组件模块
+      const componentMod = createFunctionObject(d.componentClassBody, `component-${comp.name}.js`)()
+      window.oviz.$components[d.componentClassName] = componentMod
+      Object.defineProperty(window.oviz, d.componentClassName, { value: componentMod })
+      // 创建编辑器模块
+      const editorMod = createFunctionObject(d.defineEditorFunctionBody, `editor-${comp.name}.js`)()
+      if (editorMod !== undefined) {
+        window.oviz.$editors[d.defineEditorFunctionName] = editorMod
+        Object.defineProperty(window.oviz, d.defineEditorFunctionName, { value: editorMod })
+      }
     } catch (r) {
       console.error(`[0x2240] 解析组件 ${d.componentClassName} 时出错了`, r)
     }
   })
-
-  window.oviz.$editors = editordefs
-  window.oviz.$components = components
-  Object.assign(window.oviz, components)
-  Object.assign(window.oviz, editordefs)
 }
 
 export const usePreRender = (chart: BChart) => {

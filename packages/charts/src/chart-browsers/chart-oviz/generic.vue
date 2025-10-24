@@ -6,6 +6,7 @@ import { debounce, isEmpty } from 'lodash'
 import css from '@bios/utils/css'
 import { ScriptAST } from './utils/ast'
 import { saveOvizSVG } from './utils/saver'
+import { createFunctionObject } from './utils/prerender'
 </script>
 
 <script setup lang="ts">
@@ -71,7 +72,8 @@ const _render = () => {
   let template = props.data.template.replaceAll('${', '\\${').replaceAll('`', '\\`')
   template = `const template = \`${template}\``
   const content = `${template}\n${props.data.editor ?? ""}\n${script}\nreturn visualize`
-  const visualize = new Function(content)()
+  const visualize = createFunctionObject(content, `oviz-visualize-${props.ovid}.js`)()
+  // const visualize = new Function(content)()
   visualize(
     async (...args: AnyType[]) => {
       isOvizSetup.value = true
