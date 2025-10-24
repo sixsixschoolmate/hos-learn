@@ -29,10 +29,10 @@ declare global {
   }
 
   interface BModuleChartBinding {
-    id: number
+    id?: number
     chart: { id: number; name: string; uuid: string }
-    chart_filekey: { id: number; filekey: string; multiple: string; uuid: string }
-    chart_input_adapters: { id: number; uuid: string; name: string }
+    chart_filekey: { id: number; filekey: string; multiple: boolean; uuid: string }
+    chart_input_adapters: { id: number; uuid: string; name: string }[]
     module_output: BModuleOutput
   }
 

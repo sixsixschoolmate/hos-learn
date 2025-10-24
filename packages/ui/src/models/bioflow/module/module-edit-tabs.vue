@@ -3,6 +3,7 @@ import { get, pick } from 'lodash'
 import { diffObjects } from '@bios/utils/exjs'
 import { ModuleParamEditor } from './param'
 import { ModuleOutputEditor } from './output'
+import { ModuleChartBindingEditor } from './binding'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
 import { useContainerLazyLoading, useDefaultContainerColumn } from './use'
@@ -31,7 +32,8 @@ const baseRef = ref<InstanceType<typeof ModuleBaseEditor>>()
 const paramRef = ref<InstanceType<typeof ModuleParamEditor>>()
 const outputRef = ref<InstanceType<typeof ModuleOutputEditor>>()
 const extraRef = ref<InstanceType<typeof ModuleExtraEditor>>()
-const refs = { base: baseRef, params: paramRef, outputs: outputRef, extra: extraRef }
+const bindingRef = ref<InstanceType<typeof ModuleChartBindingEditor>>()
+const refs = { base: baseRef, params: paramRef, outputs: outputRef, extra: extraRef, bindings: bindingRef }
 
 const save = async () => {
   const xref = get(refs, tabValue.value)
@@ -69,6 +71,11 @@ const save = async () => {
       <template v-if="loadedTabs.containers">
         <ModuleContainerListTable editable :api="containerApi" :records="containers" :module="record"
           :default-container-column="defaultContainerColumn" />
+      </template>
+    </n-tab-pane>
+    <n-tab-pane name="bindings" tab="图表关联设置" display-directive="show">
+      <template v-if="loadedTabs.bindings">
+        <ModuleChartBindingEditor ref="bindingRef" :module="record" />
       </template>
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
