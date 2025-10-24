@@ -19,7 +19,7 @@ const props = defineProps<Props>()
 
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
-const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
+const { tabValue, loadedTabs, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
 const { column: defaultContainerColumn } = useDefaultContainerColumn({
   editable: true,
   moduleRef: record,
@@ -50,21 +50,31 @@ const save = async () => {
   <!-- TODO 使用 DataEditTabs 重构 -->
   <n-tabs v-model:value="tabValue" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
-      <ModuleBaseEditor ref="baseRef" :record="record" :tag-options="tags ?? []" />
+      <template v-if="loadedTabs.base">
+        <ModuleBaseEditor ref="baseRef" :record="record" :tag-options="tags ?? []" />
+      </template>
     </n-tab-pane>
     <n-tab-pane name="params" tab="参数管理" display-directive="show">
-      <ModuleParamEditor ref="paramRef" :value="record.params" />
+      <template v-if="loadedTabs.params">
+        <ModuleParamEditor ref="paramRef" :value="record.params" />
+      </template>
     </n-tab-pane>
     <n-tab-pane name="outputs" tab="输出接口管理" display-directive="show">
-      <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递。</n-text>
-      <ModuleOutputEditor ref="outputRef" :value="record.outputs" class="mt-4 " />
+      <template v-if="loadedTabs.outputs">
+        <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递。</n-text>
+        <ModuleOutputEditor ref="outputRef" :value="record.outputs" class="mt-4 " />
+      </template>
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
-      <ModuleContainerListTable editable :api="containerApi" :records="containers" :module="record"
-        :default-container-column="defaultContainerColumn" />
+      <template v-if="loadedTabs.containers">
+        <ModuleContainerListTable editable :api="containerApi" :records="containers" :module="record"
+          :default-container-column="defaultContainerColumn" />
+      </template>
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
-      <ModuleExtraEditor ref="extraRef" :record="record" />
+      <template v-if="loadedTabs.extra">
+        <ModuleExtraEditor ref="extraRef" :record="record" />
+      </template>
     </n-tab-pane>
     <template #suffix>
       <div class="sx-2">
