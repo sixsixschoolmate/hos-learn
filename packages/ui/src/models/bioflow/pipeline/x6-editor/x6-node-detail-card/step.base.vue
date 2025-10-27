@@ -43,7 +43,7 @@ defineExpose({ validate: async () => { await formInst.value.validate() } })
       <span class="ml-2">该步骤是否用于对所有样本独立结果的综合分析？即输入是所有样本的独立结果，输出是与具体样本无关的综合结果。</span>
     </n-form-item>
     <!-- 此处不用 v-model 双向绑定，避免 baseData 的其他属性被覆盖  -->
-    <StepRunningModeFormItems :value="(store.baseData as any)" :module-id="store.step.module.id"
+    <StepRunningModeFormItems :value="(store.baseData as any)" :module="store.step.module"
       :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(store.baseData, data)" />
   </n-form>
 </template>

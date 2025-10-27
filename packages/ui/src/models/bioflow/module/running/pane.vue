@@ -113,8 +113,8 @@ const onSubmit = async (payload: SubmitPayload) => {
     <template #extra="{ setSchedulerInst }">
       <n-form ref="runningModeFormInst" :rules="runningModeFormRules" :model="formData">
         <!-- 此处不用 v-model 双向绑定，避免 formData 的其他属性被覆盖  -->
-        <StepRunningModeFormItems :value="formData" :module-id="module.id"
-          :get-module-container-list="getModuleContainerList" @update-value="data => Object.assign(formData, data)" />
+        <StepRunningModeFormItems :value="formData" :module="module" :get-module-container-list="getModuleContainerList"
+          @update-value="data => Object.assign(formData, data)" />
       </n-form>
       <n-form-item label="输入文件" class="form-item">
         <template #label>

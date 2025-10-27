@@ -13,10 +13,10 @@ const initialValue: RunningModeDataType = {
 
 const props = defineProps<{
   value: RunningModeDataType;
-  moduleId: number;
+  module: BModule;
   getModuleContainerList: (m: number) => Promise<BModuleContainer[]>
-
 }>()
+const { module: MODULE_OBJ } = props
 
 const emit = defineEmits<{
   // 此处不用 v-model 双向绑定，避免 stepEx 的其他属性被覆盖 
@@ -27,8 +27,16 @@ const formData = ref<RunningModeDataType>(Object.assign(initialValue, props.valu
 const isDocker = computed(() => formData.value.running_mode === StepRunningMode.DOCKER)
 
 // 模块镜像候选列表
-const moduleId = computed(() => props.moduleId)
+const moduleId = computed(() => props.module.id)
 const { containers, containerOptions } = useCachedModuleContainers(moduleId, props.getModuleContainerList)
+
+watch(() => formData.value.running_mode, val => {
+  // 当切换到镜像运行时，若模块有默认镜像且用户未指定自定义镜像，则自动填充默认镜像
+  if (val === StepRunningMode.DOCKER && MODULE_OBJ.default_container && !formData.value.running_docker_custom_image) {
+    formData.value.running_docker_container = MODULE_OBJ.default_container
+    formData.value.running_docker_container_id = MODULE_OBJ.default_container.id
+  }
+})
 
 watch(formData, fd => {
   const _container = containers.value?.find(c => c.id === fd.running_docker_container_id)
