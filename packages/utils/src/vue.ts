@@ -82,14 +82,16 @@ export const hashableLazyLoadingTabRef = (
 ) => {
   const tabValue = hashableTabRef(defaultValue, cachedKey)
   const loadedTabs = reactive<Record<string, boolean>>({ [tabValue.value]: true })
-  watch(tabValue, newValue => {
-    if (!loadedTabs[newValue] && options?.onFirstLoad) {
-      options.onFirstLoad(newValue)
-    }
-    if (options?.onEnter) {
-      options.onEnter(newValue)
-    }
-    loadedTabs[newValue] = true
+  const execHooks = (val: string, mounted = false) => {
+    const { onFirstLoad, onEnter } = options || {}
+    // 仅在“直接进入目标标签页”或者“第一次从其他标签页手动切换到目标标签页”时执行 onFirstLoad
+    if (onFirstLoad && (mounted || !loadedTabs[val])) onFirstLoad(val)
+    if (onEnter) onEnter(val)
+  }
+  execHooks(tabValue.value, true)
+  watch(tabValue, val => {
+    execHooks(val)
+    loadedTabs[val] = true
   })
   return { tabValue, loadedTabs }
 }
