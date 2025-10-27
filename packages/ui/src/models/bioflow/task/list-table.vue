@@ -16,7 +16,7 @@ const props = withDefaults(
 })
 
 const extraColumns = (): DataTableColumn<BTaskDownload>[] => props.taskType === 'MODULE' ? [
-  { title: "分析模块", key: "module", render: row => row.module ? row.module.label : '<!--ERROR-->' }
+  { title: "分析模块", key: "module", render: row => row.module ? row.module.name : '<!--ERROR-->' }
 ] : []
 
 const operationKeys = useCachedOperationKeys("bios-module-list-operations",

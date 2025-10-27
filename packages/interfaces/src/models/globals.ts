@@ -14,7 +14,7 @@ declare global {
     id: number
     uuid: string
     name: string
-    label: string
+    // label: string
     description: string
   }
 
