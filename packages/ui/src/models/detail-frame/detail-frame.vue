@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends BDataModel">
-import { formatMillisecondsEx } from '@bios/utils/date';
+// import { formatMillisecondsEx } from '@bios/utils/date';
 import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';
 
@@ -40,12 +40,12 @@ const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: stri
         <div class="fx-l items-end sx-4">
           <span class="font-extrabold text-24px">{{ record.name }}</span>
           <span class="sx-1">
-            <n-tag type="info">
+            <!-- <n-tag type="info">
               C {{ record.creator?.name }} {{ formatMillisecondsEx(record.created_at) }}
             </n-tag>
             <n-tag type="info">
               U {{ record.updater?.name }} {{ formatMillisecondsEx(record.updated_at) }}
-            </n-tag>
+            </n-tag> -->
             <template v-if="record.tags">
               <n-tag v-for="t in record.tags" type="success">{{ t.label }}</n-tag>
             </template>
