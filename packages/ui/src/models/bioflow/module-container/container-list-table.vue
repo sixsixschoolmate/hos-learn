@@ -2,6 +2,7 @@
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
 import { NButton, type DataTableColumn } from 'naive-ui'
 import { BrTooltip } from '@bios/ui-br'
+import { computedRef } from '@bios/utils/vue'
 import { IError, ISuccess, ILoading } from '@bios/ui-br/iconset1'
 import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType, type ModelDataTableExtraOption } from '../../data-table'
 
@@ -22,6 +23,7 @@ const props = withDefaults(
   obpm: false,
 })
 const { editable } = props
+const images = computedRef(() => props.records ?? [])
 
 /** 每个资源的错误日志 */
 const errors = ref<SSRecord>({})
@@ -72,9 +74,19 @@ const operationKeys = useCachedOperationKeys("bios-module-container-list-operati
     { key: "export", checked: false },
     { key: "destroy", checked: false },
   ])
+
+// 计算未准备好的镜像
+const unreadyImageIdList = computed(() => images.value.filter(d => !d.is_ready).map(d => d.id))
+useRequest(async () => {
+  if (unreadyImageIdList.value.length === 0) return
+  const id__in = unreadyImageIdList.value.join(',')
+  const latestImageList = await props.api.list({ refresh: true, id__in })
+  const prevImageDict = Object.fromEntries(images.value.map(d => [d.id, d]))
+  latestImageList.forEach(image => { prevImageDict[image.id] = image })
+}, { pollingInterval: 1000, pollingWhenHidden: false })
 </script>
 
 <template>
-  <ModelDataTableWrap2 bc-key="MODULE_CONTAINER" :api="api" :records="records" :obpm="obpm"
+  <ModelDataTableWrap2 bc-key="MODULE_CONTAINER" :api="api" :records="images" :obpm="obpm"
     v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :extra-options="extraOptions" />
 </template>
