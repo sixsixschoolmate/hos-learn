@@ -6,21 +6,24 @@
   "exports": {
     ".": "./src/index.ts",
     "./chart-browsers": "./src/chart-browsers/index.ts",
-    "./vue-charts": "./src/vue-charts/index.ts"
+    "./vue-charts": "./src/vue-charts/index.ts",
+    "./digraph": "./src/digraph/index.ts"
   },
   "dependencies": {
-    "crux": "file:../../externs/crux",
+    "@babel/parser": "^7.28.0",
+    "@babel/types": "^7.28.2",
     "@bios/interfaces": "workspace:*",
     "@bios/ui-br": "workspace:*",
     "@bios/utils": "workspace:*",
-    "@babel/parser": "^7.28.0",
-    "@babel/types": "^7.28.2",
+    "crux": "file:../../externs/crux",
     "d3": "^7.9.0",
+    "d3-graphviz": "^5.6.0",
     "file-saver": "^2.0.5",
     "jszip": "^3.10.1"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
+    "@types/d3-graphviz": "^2.6.10",
     "@types/file-saver": "^2.0.7"
   }
 }
