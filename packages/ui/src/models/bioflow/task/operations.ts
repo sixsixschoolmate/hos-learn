@@ -1,3 +1,6 @@
+import { NButton } from 'naive-ui'
+import IReport from '~icons/carbon/report'
+import IResult from '~icons/icon-park-outline/view-grid-detail'
 import type { OperationKeyType } from '../../data-table/use-operation-column'
 import { renderConfirmButton } from '../../data-table/use-operation-buttons'
 
@@ -49,6 +52,40 @@ export const getTaskOperationButtons = (payload: { showDetailButton: boolean }) 
   if (payload.showDetailButton) {
     buttons.push({ key: 'detail', checked: true })
   }
+  buttons.push({
+    label: '结果',
+    key: 'taskResult',
+    checked: true,
+    render: (row: BTask) =>
+      h(
+        NButton,
+        {
+          type: 'info',
+          disabled: row.permissions?.can_view ?? false,
+          onClick: () => {
+            BIOS.open(`/tasks/${row.id}/result`)
+          },
+        },
+        { default: () => [h(IResult), '结果'] }
+      ),
+  })
+  buttons.push({
+    label: '报告',
+    key: 'taskReport',
+    checked: true,
+    render: (row: BTask) =>
+      h(
+        NButton,
+        {
+          type: 'info',
+          disabled: row.permissions?.can_view ?? false,
+          onClick: () => {
+            BIOS.open(`/tasks/${row.id}/report`)
+          },
+        },
+        { default: () => [h(IReport), '报告'] }
+      ),
+  })
   buttons.push({ key: 'export', checked: false })
   buttons.push({ key: 'destroy', checked: false })
   return buttons
