@@ -25,54 +25,60 @@ type _Option<T extends BDataModel> = {
   onDestroySuccess?: (_1: T) => void
 }
 
-export type OperationKeyType = OperationItem | string
+export type OperationKeyType = string | OperationItem
 
 const useOperationItems = <T extends BDataModel>(keys: OperationKeyType[], options: _Option<T>) => {
   const { obpm, ckey, api } = options
   const items: Required<OperationItem<T>>[] = []
   let posterData: Ref<ModelPosterData<T>> | null = null
   let posterImgId: string | null = null
+
+  type KeyType = keyof typeof operationButtonQueryDict
+
+  /** 添加一个简单的通用操作按钮 */
+  const pushPresetButton = (key: KeyType, checked: boolean, options: any) => {
+    const useButton = operationButtonQueryDict[key]
+    if (!useButton) throw new Error(`操作按钮 ${key} 不存在`)
+    const { config } = useButton(checked, obpm, options)
+    items.push(config())
+  }
+
   for (const d of keys) {
-    const key = typeof d === 'string' ? d : d.key
-    const checked = typeof d === 'string' ? true : d.checked ?? true
-    if (key === 'poster') {
-      const useButton = operationButtonQueryDict[key]
-      const { config, data, elementId } = useButton<T>(checked, obpm)
-      posterData = data
-      posterImgId = elementId
-      items.push(config({ tableKeyRef: options.tableKeyRef }))
-    } else if (key === 'detail') {
-      const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { ckey })
-      items.push(config())
-    } else if (key === 'edit') {
-      const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { ckey })
-      items.push(config())
-    } else if (key === 'export') {
-      const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { confirm: r => BIOS.await(() => api.export(r.id)) })
-      items.push(config())
-    } else if (key === 'destroy') {
-      const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, {
-        confirm: r => {
-          BIOS.await(async () => {
-            const ok = await api.destroy(r.id)
-            if (ok) {
-              BIOS.$message.success('删除成功！')
-              if (options.onDestroySuccess) {
-                options.onDestroySuccess(r as T)
-              }
-            }
-          })
-        },
+    // 在操作项中传入了自定义渲染函数时
+    if (typeof d !== 'string' && d.render) {
+      items.push({
+        key: d.key,
+        checked: d.checked ?? true,
+        label: d.label ?? d.key,
+        render: d.render,
       })
-      items.push(config())
-    } else if (key === 'run') {
-      const useButton = operationButtonQueryDict[key]
-      const { config } = useButton(checked, obpm, { ckey })
-      items.push(config())
+    } else {
+      const key = (typeof d === 'string' ? d : d.key) as KeyType
+      const checked = typeof d === 'string' ? true : d.checked ?? true
+      if (key === 'poster') {
+        const useButton = operationButtonQueryDict[key]
+        const { config, data, elementId } = useButton<T>(checked, obpm)
+        posterData = data
+        posterImgId = elementId
+        items.push(config({ tableKeyRef: options.tableKeyRef }))
+      } else if (key === 'export') {
+        pushPresetButton(key, checked, {
+          confirm: (obj: T) => BIOS.await(() => api.export(obj.id)),
+        })
+      } else if (key === 'destroy') {
+        pushPresetButton(key, checked, {
+          confirm: (obj: T) => {
+            BIOS.await(async () => {
+              if (await api.destroy(obj.id)) {
+                BIOS.$message.success('删除成功！')
+                options.onDestroySuccess?.(obj as T)
+              }
+            })
+          },
+        })
+      } else {
+        pushPresetButton(key, checked, { ckey })
+      }
     }
   }
   return { items, posterData, posterImgId }
@@ -140,8 +146,14 @@ export const useOperationButtonGroup = <T extends BDataModel>(keys: OperationKey
 /** 支持本地缓存的操作列表，会自动移除默认值中不存在的操作 */
 export const useCachedOperationKeys = (key: string, initialValue: OperationKeyType[]) => {
   const initial = initialValue.map(v => (typeof v === 'string' ? { key: v, checked: true } : v))
+  const renderQd = Object.fromEntries(initial.filter(d => d.render).map(d => [d.key, d.render]))
   const data = useLocalStorage(key, initial)
   const cachedDict = Object.fromEntries(data.value.map(d => [d.key, d]))
   data.value = initial.map(d => cachedDict[d.key] ?? d)
+  data.value
+    .filter(d => renderQd[d.key])
+    .forEach(d => {
+      d.render = renderQd[d.key]
+    })
   return data
 }

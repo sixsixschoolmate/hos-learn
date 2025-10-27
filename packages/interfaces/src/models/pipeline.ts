@@ -142,9 +142,8 @@ declare global {
   type BStepUpload = StepUpload
 
   /** 下载的任务 */
-  // type BTask = TaskDownload
-  /** 下载的任务 */
   type BTaskDownload = TaskDownload
+  type BTask = TaskDownload
   /** 上传的任务 */
   type BTaskUpload = TaskUpload
 

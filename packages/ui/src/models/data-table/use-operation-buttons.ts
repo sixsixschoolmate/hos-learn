@@ -1,8 +1,34 @@
 // 这里是操作列用到的所有按钮
 import { h, ref, type Ref } from 'vue'
-import { NButton, NPopconfirm } from 'naive-ui'
+import { NButton, NPopconfirm, type ButtonProps } from 'naive-ui'
 import { IPoster, IEdit, IExport, IDetail, IDestroy, IRun } from '@bios/ui-br/iconset1'
 import { raiseUnless } from '@bios/utils/exjs'
+
+export const renderConfirmButton = (payload: {
+  label: string
+  disabled: boolean
+  tooltip: string
+  confirm: () => void
+  Icon?: any
+  type?: ButtonProps['type']
+}) => {
+  return h(
+    NPopconfirm,
+    { positiveText: '确认', negativeText: '取消', onPositiveClick: payload.confirm },
+    {
+      trigger: () => {
+        return h(
+          NButton,
+          { type: payload.type ?? 'default', disabled: payload.disabled },
+          { default: () => (payload.Icon ? [h(payload.Icon), payload.label] : [payload.label]) }
+        )
+      },
+      default: () => payload.tooltip,
+    }
+  )
+}
+
+//## 通用操作按钮 ##//
 
 export const usePosterButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options?: { elementId?: string }) => {
   const elementId = options?.elementId ?? 'bios-modal-poster-img'
@@ -99,26 +125,21 @@ export const useExportButton = <T extends BDataModel>(checked: boolean, obpm: bo
   return { config }
 }
 
-export const useDestroyButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => {
-  const config = () => {
-    const render = (row: T) => {
-      return h(
-        NPopconfirm,
-        {
-          positiveText: '确认',
-          negativeText: '取消',
-          onPositiveClick: () => options.confirm(row),
-        },
-        {
-          trigger: () => h(NButton, { type: 'error', disabled: obpm && !row.permissions?.can_delete }, { default: () => [h(IDestroy), '删除'] }),
-          default: () => '确认删除此资源吗?',
-        }
-      )
-    }
-    return { label: '删除', key: 'destroy', checked, render }
-  }
-  return { config }
-}
+export const useDestroyButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { confirm: (_1: T) => void }) => ({
+  config: () => ({
+    label: '删除',
+    key: 'destroy',
+    checked,
+    render: (row: T) =>
+      renderConfirmButton({
+        confirm: () => options.confirm(row),
+        disabled: obpm && !row.permissions?.can_delete,
+        Icon: IDestroy,
+        label: '删除',
+        tooltip: '确认删除此资源吗?',
+      }),
+  }),
+})
 
 export const useRunningButton = <T extends BDataModel>(checked: boolean, obpm: boolean, options: { ckey?: string; click?: (_1: T) => void }) => {
   const config = () => {

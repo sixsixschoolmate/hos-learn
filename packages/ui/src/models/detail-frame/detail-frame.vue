@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends BDataModel">
+import type { OperationKeyType } from '@bios/ui/models';
 // import { formatMillisecondsEx } from '@bios/utils/date';
 import { PosterModal, useOperationButtonGroup } from '../data-table';
 import { computedRef } from '@bios/utils/vue';
@@ -6,7 +7,7 @@ import { computedRef } from '@bios/utils/vue';
 const props = defineProps<{
   bcKey: BreadCrumbKey
   record?: T | undefined
-  operationKeys: string[]
+  operationKeys: OperationKeyType[]
   api: ApiType<T>
   width?: number
 }>()
@@ -49,8 +50,8 @@ const onUploadPosterFinish = ({ success, path }: { success: boolean; path?: stri
             <template v-if="record.tags">
               <n-tag v-for="t in record.tags" type="success">{{ t.label }}</n-tag>
             </template>
-            <slot name="extra-subtitle"></slot>
           </span>
+          <slot name="extra-subtitle"></slot>
         </div>
         <div>
           <slot name="operations">

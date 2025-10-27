@@ -19,7 +19,7 @@ const extraColumns = (): DataTableColumn<BTaskDownload>[] => props.taskType === 
   { title: "分析模块", key: "module", render: row => row.module ? row.module.name : '<!--ERROR-->' }
 ] : []
 
-const operationKeys = useCachedOperationKeys("bios-module-list-operations",
+const operationKeys = useCachedOperationKeys("bios-task-list-operations",
   props.operationKeys ?? [
     { key: 'detail', checked: true },
     { key: "export", checked: false },
