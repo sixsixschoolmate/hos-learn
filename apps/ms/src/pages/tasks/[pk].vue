@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ModelDetailFrame, TaskDetailCard, getTaskSpecialOperationButtons } from '@bios/ui/models'
+import { ModelDetailFrame, TaskDetailCard, getTaskOperationButtons } from '@bios/ui/models'
 import { useBlockedRetrieve } from '@bios/request/use'
 import { taskApi } from '@/api'
 
-const operationKeys = [...getTaskSpecialOperationButtons(), 'export', 'destroy']
+const operationKeys = getTaskOperationButtons({ showDetailButton: false })
 const { record: task } = useBlockedRetrieve(taskApi.retrieve, 'TASK', 'detail')
 </script>
 

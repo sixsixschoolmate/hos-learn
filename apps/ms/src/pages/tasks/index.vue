@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { taskApi } from '@/api'
-import { TaskListTable, getTaskSpecialOperationButtons, type ShownTaskType } from '@bios/ui/models'
+import { TaskListTable, getTaskOperationButtons, type ShownTaskType } from '@bios/ui/models'
 
 BIOS.navi.list('TASK')
 
+const operationKeys = getTaskOperationButtons({ showDetailButton: true })
+console.log(operationKeys)
 const dtype = useLocalStorage<ShownTaskType>("bios-task-dtype", "PIPELINE")
 const ptype = computed(() => {
   if (dtype.value === 'PIPELINE') return 20
@@ -13,12 +15,6 @@ const ptype = computed(() => {
 const { data, run } = useRequest(() => BIOS.await(() => taskApi.list({ type: ptype.value })))
 watch(dtype, run)
 
-const operationKeys = [
-  ...getTaskSpecialOperationButtons(),
-  { key: 'detail', checked: true },
-  { key: "export", checked: false },
-  { key: "destroy", checked: false },
-]
 </script>
 
 <template>
