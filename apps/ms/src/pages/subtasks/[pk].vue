@@ -13,7 +13,7 @@ const { data: subtask } = useRequest(async () => {
 })
 
 const operations = getSubtaskOperationButtons()
-provide('getStatusOfTask', async (pk: number) => subtaskApi.retrieve(pk, { scene: 'status' }))
+provide('getStatusOfSubtask', async (pk: number) => subtaskApi.retrieve(pk, { scene: 'status' }))
 </script>
 
 <template>
