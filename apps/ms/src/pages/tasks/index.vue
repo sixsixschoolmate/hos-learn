@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { taskApi } from '@/api'
-import { TaskListTable, getTaskOperationButtons, type ShownTaskType } from '@bios/ui/models'
+import { TaskListDataTable, getTaskOperationButtons, type ShownTaskType } from '@bios/ui/models'
 
 BIOS.navi.list('TASK')
 
@@ -17,7 +17,7 @@ watch(dtype, run)
 </script>
 
 <template>
-  <TaskListTable v-if="data" :api="taskApi" :records="data" :task-type="dtype" :operation-keys="operationKeys">
+  <TaskListDataTable v-if="data" :api="taskApi" :records="data" :task-type="dtype" :operation-keys="operationKeys">
     <template #custom-actions>
       <div class="fx-l text-nowrap">
         <n-radio-group v-model:value="dtype" size="small">
@@ -27,5 +27,5 @@ watch(dtype, run)
         </n-radio-group>
       </div>
     </template>
-  </TaskListTable>
+  </TaskListDataTable>
 </template>
