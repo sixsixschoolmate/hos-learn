@@ -18,7 +18,7 @@ export const useCachedModuleContainersStore = defineStore('cachedModuleContainer
 export const useCachedModuleContainers = (moduleId: Ref<number>, getModuleContainerList: (m: number) => Promise<BModuleContainer[]>) => {
   const { getContainers } = useCachedModuleContainersStore()
   const { data: containers, run } = useRequest(() => getContainers(moduleId.value, () => getModuleContainerList(moduleId.value)))
-  const containerOptions = computed(() => containers.value?.map(c => ({ label: c.shortname, value: c.id })) ?? [])
+  const containerOptions = computed(() => containers.value?.map(c => ({ label: c.name, value: c.id })) ?? [])
   watch(moduleId, run)
   return { containers, containerOptions }
 }

@@ -81,6 +81,10 @@ const validateFormData = async () => {
       rtd.running_docker_custom_image = null
     }
   }
+  if (rtd.running_docker_container) {
+    const picked = pick(rtd.running_docker_container, ['id', 'uuid', 'fullname'])
+    rtd.running_docker_container = picked as BModuleContainer
+  }
 
   return rtd
 }
