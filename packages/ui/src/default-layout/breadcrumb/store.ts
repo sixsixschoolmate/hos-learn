@@ -76,12 +76,16 @@ export const BiosNaviUtils = {
     useBreadcrumbStore().setItems(items)
     return record
   },
-  setAction(bck: BreadCrumbKey, action: { label: string; key: string }) {
+  //##
+  setAction(bck: BreadCrumbKey, action: { label: string; key?: string }, suffix?: string) {
     const bc = BIOS.breadcrumb.confdata[bck]
     const items: BcItemType[] = [
       { title: bc.label, route: `/${bc.ckey}` },
-      { title: action.label, route: `/${bc.ckey}/${action.key}` },
+      { title: action.label, route: action.key ? `/${bc.ckey}/${action.key}` : '' },
     ]
+    if (suffix) {
+      items.push({ title: suffix, route: '' })
+    }
     useBreadcrumbStore().setItems(items)
   },
 }

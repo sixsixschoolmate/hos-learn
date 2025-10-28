@@ -120,6 +120,7 @@ type SubtaskCommon<SP> = {
 }
 type SubtaskUpload = SubtaskCommon<StepUpload> & StepUpload
 type SubtaskDownload = SubtaskCommon<StepDownload> & {
+  task: BTask // 子任务会附带任务基本信息
   status: BSubtaskStatus
   submitted_at: number | null
   stopped_at: number | null
