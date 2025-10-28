@@ -1,7 +1,27 @@
 <script setup lang="ts">
-const props = defineProps<{ subtask: BSubtask | undefined }>()
+import { hashableLazyLoadingTabRef } from '@bios/utils/vue'
+import SubtaskFiles from './subtask-tabs/SubtaskFiles.vue'
+import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
+import SubtaskParams from './subtask-tabs/SubtaskParams.vue'
+
+// const props = 
+defineProps<{ subtask: BSubtask | undefined }>()
+
+const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('files', 'bios-subtask-detail-active-tab', {
+  onFirstLoad: async _current => { },
+})
 </script>
 
 <template>
-  <div>{{ props }}</div>
+  <n-tabs v-model:value="tabValue" type="line" animated>
+    <n-tab-pane name="files" tab="运行结果" display-directive="show">
+      <SubtaskFiles v-if="subtask && loadedTabs.files" :subtask="subtask" />
+    </n-tab-pane>
+    <n-tab-pane name="logs" tab="运行日志" display-directive="show">
+      <SubtaskLogs v-if="subtask && loadedTabs.logs" :subtask="subtask" />
+    </n-tab-pane>
+    <n-tab-pane name="params" tab="参数详情" display-directive="show">
+      <SubtaskParams v-if="subtask && loadedTabs.params" :subtask="subtask" />
+    </n-tab-pane>
+  </n-tabs>
 </template>
