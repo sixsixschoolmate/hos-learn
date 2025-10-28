@@ -16,6 +16,7 @@ const props = withDefaults(
 })
 
 const extraColumns = (): DataTableColumn<BTaskDownload>[] => props.taskType === 'MODULE' ? [
+  { title: "任务状态", key: "status", align: 'center' },
   { title: "分析模块", key: "module", render: row => row.module ? row.module.name : '<!--ERROR-->' }
 ] : []
 
