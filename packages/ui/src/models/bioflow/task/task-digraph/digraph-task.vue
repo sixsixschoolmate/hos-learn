@@ -18,7 +18,6 @@ const clickNode = (node: Node) => { if (node.subtaskId) router.push(`/subtasks/$
 const clickEdge = (_edge: Edge) => { }
 
 const setDiGraph = (task: BTask) => {
-  console.log('graph changed')
   nodes.value = [{ id: 'start', label: 'start', tooltip: 'start', fill: '#c1b2ff' }]
   edges.value = []
   task.subtasks.forEach(subtask => {

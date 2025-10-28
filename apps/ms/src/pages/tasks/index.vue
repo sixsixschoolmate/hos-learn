@@ -5,7 +5,6 @@ import { TaskListTable, getTaskOperationButtons, type ShownTaskType } from '@bio
 BIOS.navi.list('TASK')
 
 const operationKeys = getTaskOperationButtons({ showDetailButton: true })
-console.log(operationKeys)
 const dtype = useLocalStorage<ShownTaskType>("bios-task-dtype", "PIPELINE")
 const ptype = computed(() => {
   if (dtype.value === 'PIPELINE') return 20
