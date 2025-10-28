@@ -19,7 +19,7 @@ const props = withDefaults(
 const extraColumns = (): DataTableColumn<BServer>[] => [
   { title: '服务名称', key: 'service_name' },
   { title: '服务地址', key: 'service_address' },
-  { title: '状态', key: 'status_display' },
+  { title: '状态', key: 'status' },
   { title: '镜像注册中心', key: 'registry_url' },
 ]
 
