@@ -1,7 +1,7 @@
 import { getRestApiSet, type AxiosInstance } from '../utils'
 
 export default (axios: AxiosInstance) => {
-  const apiSet = getRestApiSet<BSubtaskDownload>(axios, 'subtasks')
+  const apiSet = getRestApiSet<BSubtask>(axios, 'subtasks')
 
   type GetOutputTextFileOptions = { relpath?: string; outputkey?: string }
 
