@@ -2,7 +2,7 @@
 /**
  * route.meta 可使用以下配置项：
  * - `noContentBodyPadding`
- * - `contentScrollingDisabled`
+ * - `disableContentScrolling`
  */
 
 import { computed } from 'vue'
@@ -15,56 +15,56 @@ const route = useRoute()
 const store = useDefaultLayoutStore()
 
 const rightStyle = computed<StyleData>(() => ({
-    marginLeft: px(DLC.NAVI_MARGIN_LEFT + store.siderWidth),
-    marginRight: px(DLC.NAVI_MARGIN_RIGHT),
-    transition: 'margin-left 250ms',
+  marginLeft: px(DLC.NAVI_MARGIN_LEFT + store.siderWidth),
+  marginRight: px(DLC.NAVI_MARGIN_RIGHT),
+  transition: 'margin-left 250ms',
 }))
 
 const headerStyle = computed<StyleData>(() => ({
-    width: store.topboxWidth,
-    height: px(DLC.NAVI_HEIGHT),
-    marginTop: px((DLC.MENU_HEADER_HEIGHT - DLC.NAVI_HEIGHT) / 2),
-    transition: 'width 250ms',
-    position: 'fixed',
-    top: 0,
+  width: store.topboxWidth,
+  height: px(DLC.NAVI_HEIGHT),
+  marginTop: px((DLC.MENU_HEADER_HEIGHT - DLC.NAVI_HEIGHT) / 2),
+  transition: 'width 250ms',
+  position: 'fixed',
+  top: 0,
 }))
 
 const contentStyle: StyleData = { marginTop: px(DLC.MENU_HEADER_HEIGHT) }
 
 const contentBodyStyle: StyleData = {
-    height: mcalc('100vh', DLC.MENU_HEADER_HEIGHT),
-    overflowY: route.meta.contentScrollingDisabled ? 'hidden' : 'auto',
+  height: mcalc('100vh', DLC.MENU_HEADER_HEIGHT),
+  overflowY: route.meta.disableContentScrolling ? 'hidden' : 'auto',
 }
 
 const cardContentStyle: StyleData = {
-    padding: px(DLC.CONTENT_PADDING),
-    height: route.meta.contentScrollingDisabled ? '100%' : 'auto'
+  padding: px(DLC.CONTENT_PADDING),
+  height: route.meta.disableContentScrolling ? '100%' : 'auto'
 }
 </script>
 
 <template>
-    <n-layout has-sider>
-        <div class="h-screen fixed" style="position: fixed">
-            <slot name="menu">
-                The 'menu' slot is unrealized!
-            </slot>
+  <n-layout has-sider>
+    <div class="h-screen fixed" style="position: fixed">
+      <slot name="menu">
+        The 'menu' slot is unrealized!
+      </slot>
+    </div>
+    <n-layout :style="rightStyle">
+      <n-layout-header>
+        <div :style="headerStyle">
+          <slot name="header">
+            The 'header' slot is unrealized!
+          </slot>
         </div>
-        <n-layout :style="rightStyle">
-            <n-layout-header>
-                <div :style="headerStyle">
-                    <slot name="header">
-                        The 'header' slot is unrealized!
-                    </slot>
-                </div>
-            </n-layout-header>
-            <n-layout-content :style="contentStyle">
-                <div v-if="route.meta.noContentBodyPadding" :style="contentBodyStyle">
-                    <router-view />
-                </div>
-                <n-card v-else :content-style="cardContentStyle" :style="contentBodyStyle">
-                    <router-view />
-                </n-card>
-            </n-layout-content>
-        </n-layout>
+      </n-layout-header>
+      <n-layout-content :style="contentStyle">
+        <div v-if="route.meta.noContentBodyPadding" :style="contentBodyStyle">
+          <router-view />
+        </div>
+        <n-card v-else :content-style="cardContentStyle" :style="contentBodyStyle">
+          <router-view />
+        </n-card>
+      </n-layout-content>
     </n-layout>
+  </n-layout>
 </template>
