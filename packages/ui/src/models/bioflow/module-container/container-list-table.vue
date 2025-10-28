@@ -31,7 +31,7 @@ const errors = ref<SSRecord>({})
 const getDetailStatus = (_: M) => { }
 const extraColumns = () => {
   const columns: DataTableColumn<M>[] = [
-    { title: '镜像名称', key: 'shortname', titleAlign: 'center', width: 300, resizable: true },
+    { title: '镜像名称', key: 'name', titleAlign: 'center', width: 300, resizable: true },
     { title: '镜像源', key: 'source', align: "center", width: 120, resizable: true, sorter: true },
     {
       title: '就绪', key: 'is_ready', align: "center", width: 70, resizable: true,
@@ -60,7 +60,7 @@ const extraOptions: ModelDataTableExtraOption<M> = {
   enableImportButton: editable,
   enableKeywordFilter: true,
   keywordFilterOptions: {
-    template: r => r.shortname,
+    template: r => r.name,
     placeholder: "搜索名称",
     ignoreCase: true
   },

@@ -48,7 +48,6 @@ declare global {
     image_id: string
     process_info: unknown
     module: BModule
-    shortname: string
     fullname: Readonly<string>
   }
 
