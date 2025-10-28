@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { graphviz, GraphvizOptions } from 'd3-graphviz'
+import { graphviz, type GraphvizOptions } from 'd3-graphviz'
 import { getRandomString } from '@bios/utils/random'
-import { DiNode, setupDiNodes } from './di-node'
-import { DiEdge, setupDiEdges } from './di-edge'
-import { DiTooltipOptions } from './di-tooltip'
+import { setupDiNodes, type DiNode } from './di-node'
+import { setupDiEdges, type DiEdge } from './di-edge'
+import { type DiTooltipOptions } from './di-tooltip'
 import { isObject } from 'lodash'
 
 export type NodeStyle = {
@@ -50,15 +50,15 @@ const props = withDefaults(
 let nodes: DiNode[] = []
 let edges: DiEdge[] = []
 
-const container = getRandomString(16, { chars: ['uppercase', 'lowercase'] })
+const containerName = getRandomString(16, { chars: ['uppercase', 'lowercase'] })
 onMounted(() =>
-  graphviz(`#${container}`, { ...props.graphvizOptions, useWorker: false })
+  graphviz(`#${containerName}`, { ...props.graphvizOptions, useWorker: false })
     .renderDot(props.text)
     .on('end', () => {
       const tooltipOptions = isObject(props.customTooltip) ? props.customTooltip : undefined
-      nodes = setupDiNodes({ container, emit, props, eventTypes, tooltipOptions })
-      edges = setupDiEdges({ container, emit, props, eventTypes })
-      const svg = document.querySelector(`#${container} > svg`)
+      nodes = setupDiNodes({ container: containerName, emit, props, eventTypes, tooltipOptions })
+      edges = setupDiEdges({ container: containerName, emit, props, eventTypes })
+      const svg = document.querySelector(`#${containerName} > svg`)
       if (svg) {
         svg.setAttribute('width', '100%')
         svg.setAttribute('height', '100%')
@@ -69,5 +69,5 @@ onMounted(() =>
 </script>
 
 <template>
-  <div :id="container"></div>
+  <div :id="containerName"></div>
 </template>

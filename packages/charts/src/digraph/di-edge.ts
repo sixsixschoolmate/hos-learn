@@ -58,9 +58,9 @@ export const setupDiEdges = (options: { container: string; emit: any; props: any
   })
 
   eventTypes.forEach(key => {
-    d3edges.on(key, d => {
-      const el = d3.select<DiEdge, any>(`#${container} #${d.attributes.id}`).node()!
-      emit(`${key}-edge` as any, el, (d3 as any).event)
+    d3edges.on(key, event => {
+      const edge = event.currentTarget as DiEdge
+      emit(`${key}-edge` as any, edge, event)
     })
   })
 

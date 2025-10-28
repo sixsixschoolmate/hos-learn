@@ -1,7 +1,7 @@
 import * as d3 from 'd3'
 import type { Selection } from 'd3'
 import { debounce, entries } from 'lodash'
-import { getDiTooltip, DiTooltip, DiTooltipOptions } from './di-tooltip'
+import { getDiTooltip, type DiTooltip, type DiTooltipOptions } from './di-tooltip'
 
 export type DiNode = SVGGElement & {
   d3: Selection<SVGGElement, { id: string; key: string }, any, any>
@@ -16,6 +16,7 @@ export type DiNode = SVGGElement & {
 const DEFAULT_STROKE_WIDTH = 1
 const DEFAULT_HIGHLIGHT_STROKE_WIDTH = 2
 const DEFAULT_STROKE_COLOR = '#3399ff'
+
 export const setupDiNodes = (options: { container: string; emit: any; props: any; eventTypes: string[]; tooltipOptions?: DiTooltipOptions }) => {
   const { container, emit, props } = options
   const d3nodes = d3.selectAll<DiNode, any>(`#${container} .node`)
@@ -57,14 +58,13 @@ export const setupDiNodes = (options: { container: string; emit: any; props: any
   const dShowTooltip = debounce((el: DiNode, ev: PointerEvent) => el.tooltip.show(ev), 300)
 
   options.eventTypes.forEach(key => {
-    d3nodes.on(key, d => {
-      const event = (d3 as any).event as PointerEvent
-      const el = d3.select<DiNode, any>(`#${container} #${d.attributes.id}`).node()!
+    d3nodes.on(key, event => {
+      const node = event.currentTarget as DiNode
       if (props.customTooltip) {
-        if (key === 'mousemove') dShowTooltip(el, event)
-        if (key === 'mouseleave') setTimeout(el.tooltip.hide, 400)
+        if (key === 'mousemove') dShowTooltip(node, event)
+        if (key === 'mouseleave') setTimeout(node.tooltip.hide, 400)
       }
-      emit(`${key}-node` as any, el, event)
+      emit(`${key}-node`, node, event)
     })
   })
 
