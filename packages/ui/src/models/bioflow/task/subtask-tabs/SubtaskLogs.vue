@@ -3,7 +3,7 @@ import { BrMtLogger } from '@bios/ui-br'
 
 interface Props { subtask: BSubtask }
 const props = defineProps<Props>()
-const subtask = toRef(props, 'subtask')
+const subtask = toRef(props.subtask)
 console.log('subtask in SubtaskLogs:', subtask)
 </script>
 

@@ -11,7 +11,7 @@ const getStatusOfSubtask = getInject<(pk: number) => Promise<BSubtask>>("getStat
 })
 
 const props = defineProps<{ subtask: BSubtask | undefined }>()
-const subtask = toRef(props, 'subtask')
+const subtask = toRef(props.subtask)
 
 const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('files', 'bios-subtask-detail-active-tab', {
   onFirstLoad: async _current => { },
@@ -25,7 +25,7 @@ const { cancel } = useRequest(async () => {
   subtaskProxy.submitted_at = subtaskResp.submitted_at
   subtaskProxy.stopped_at = subtaskResp.stopped_at
   subtask.value = subtaskProxy // 触发更新
-  if (isStoppedCode(subtask.value.status)) cancel()
+  if (isStoppedCode(subtask.value!.status)) cancel()
 }, { pollingInterval: 10000 })
 </script>
 
