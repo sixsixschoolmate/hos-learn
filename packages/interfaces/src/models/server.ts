@@ -1,4 +1,5 @@
 declare global {
+  type BServerStatus = 'UNKNOWN' | 'OFFLINE' | 'STARTING' | 'RUNNING' | 'STOPPING' | 'STOPPED' | 'ERROR' | 'MAINTENANCE'
   interface BServer extends BDataModel {
     /** 该服务器使用的镜像注册中心地址（`""`表示使用本地镜像） */
     registry_url: string
@@ -9,8 +10,7 @@ declare global {
     /** 服务地址: 服务地址可通过服务名称从服务注册中心获取 */
     readonly service_address: string
     /** 服务器状态: 1 未知; 2 正常; 3 连不上; 4 维护中 */
-    readonly status: number
-
+    status: BServerStatus
     /** 该服务器上定义的数据卷列表 (Relation) */
     readonly volumes: BVolume[]
   }

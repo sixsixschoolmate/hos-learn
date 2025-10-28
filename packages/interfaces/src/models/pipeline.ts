@@ -148,9 +148,8 @@ declare global {
   type BTaskUpload = TaskUpload
 
   /** 下载的子任务 */
-  // type BSubtask = SubtaskDownload
-  /** 下载的子任务 */
   type BSubtaskDownload = SubtaskDownload
+  type BSubtask = SubtaskDownload
   /** 上传的子任务 */
   type BSubtaskUpload = SubtaskUpload
 
