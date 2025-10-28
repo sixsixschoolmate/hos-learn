@@ -1,12 +1,14 @@
 <script setup lang="ts">
-const props = defineProps<{ task: BTask }>()
+import { getRouteQueryParam } from '@bios/utils'
+import { RefreshableTaskDigraph } from './task-digraph'
+
+defineProps<{ task: BTask }>()
+const intervalStr = getRouteQueryParam('interval')
+const interval = intervalStr ? Number(intervalStr) : 10
 </script>
 
 <template>
-  <div>{{ props }}</div>
+  <div v-if="task" class="h-[calc(100vh-150px)]">
+    <RefreshableTaskDigraph ref="el" :task="task" :interval="interval" />
+  </div>
 </template>
-
-<route lang="yaml">
-meta:
-  disableContentScrolling: true
-</route>

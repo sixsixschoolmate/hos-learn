@@ -5,6 +5,8 @@ import { taskApi } from '@/api'
 
 const operationKeys = getTaskOperationButtons({ showDetailButton: false })
 const { record: task } = useBlockedRetrieve(taskApi.retrieve, 'TASK', 'detail')
+
+provide('getStatusOfTask', async (pk: number) => taskApi.retrieve(pk, { scene: 'status' }))
 </script>
 
 <template>
@@ -12,3 +14,8 @@ const { record: task } = useBlockedRetrieve(taskApi.retrieve, 'TASK', 'detail')
     <TaskDetailCard v-if="task" :task="task" />
   </ModelDetailFrame>
 </template>
+
+<route lang="yaml">
+meta:
+  disableContentScrolling: true
+</route>
