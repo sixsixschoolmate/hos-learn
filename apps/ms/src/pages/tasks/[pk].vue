@@ -5,8 +5,7 @@ import { taskApi } from '@/api'
 
 const operationKeys = getTaskOperationButtons({ showDetailButton: false })
 const { record: task } = useBlockedRetrieve(taskApi.retrieve, 'TASK', 'detail')
-
-provide('getStatusOfTask', async (pk: number) => taskApi.retrieve(pk, { scene: 'status' }))
+provide('getStatusForTask', taskApi.getStatusForTask)
 </script>
 
 <template>

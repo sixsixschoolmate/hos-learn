@@ -19,11 +19,14 @@ watch(taskType, getTaskList)
 // 轮询请求刷新任务状态
 const INTERVAL = 2000
 const dataTableKey = ref(0)
-useRequest(async () => {
+const { cancel } = useRequest(async () => {
   if (!taskList.value?.length) return
   const unstoppedTaskList = taskList.value?.filter(d => !isStoppedCode(d.status))
   const unstoppedTaskIdList = unstoppedTaskList.map(d => d.id)
-  if (!unstoppedTaskIdList.length) return
+  if (unstoppedTaskIdList.length === 0) {
+    cancel()
+    return
+  }
   const respTaskList = await taskApi.getStatusForTaskList(unstoppedTaskIdList)
   for (let index = 0; index < unstoppedTaskList.length; index++) {
     const task = unstoppedTaskList[index]

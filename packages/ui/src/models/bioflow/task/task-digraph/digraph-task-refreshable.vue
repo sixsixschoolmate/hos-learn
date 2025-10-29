@@ -4,8 +4,8 @@ import { getInject } from '@bios/utils/vue'
 import { isStoppedCode } from './status'
 import TaskDigraphCard from './digraph-task.vue'
 
-const getStatusOfTask = getInject<(pk: number) => Promise<BTask>>('getStatusOfTask', {
-  message: "Component 'RefreshableTaskDigraph' requires injection 'getStatusOfTask'.",
+const getStatusForTask = getInject<(pk: number) => Promise<BTask>>('getStatusForTask', {
+  message: "Component 'RefreshableTaskDigraph' requires injection 'getStatusForTask'.",
   required: true, alert: true,
 })
 
@@ -16,7 +16,7 @@ const task = toRef(props.task)
 const { cancel, run: refreshTaskStatus } = useRequest(
   async () => {
     const taskProxy = { ...task.value }
-    const taskResp = await getStatusOfTask(task.value.id)
+    const taskResp = await getStatusForTask(task.value.id)
     Object.assign(taskProxy, omit(taskResp, ['server', 'subtasks']))
     taskProxy.server.status = taskResp.server.status
     const subtaskDict = Object.fromEntries(taskResp.subtasks.map(subtask => [subtask.name, subtask]))
@@ -25,7 +25,8 @@ const { cancel, run: refreshTaskStatus } = useRequest(
   },
   {
     manual: true,
-    pollingInterval: props.interval * 1000
+    pollingInterval: props.interval * 1000,
+    loadingDelay: props.interval * 1000,
   }
 )
 
