@@ -5,6 +5,7 @@ import { getRequiredInject, hashableLazyLoadingTabRef } from '@bios/utils/vue'
 import SubtaskFiles from './subtask-tabs/SubtaskFiles.vue'
 import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
 import SubtaskParams from './subtask-tabs/SubtaskParams.vue'
+import SubtaskReport from './subtask-tabs/SubtaskReport.vue'
 import { isStoppedCode } from './task-digraph/status'
 
 const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'SubtaskDetailTabs')
@@ -72,6 +73,9 @@ const chartBrowserOptions: ChartOptions = {
     </n-tab-pane>
     <n-tab-pane name="params" tab="参数详情" display-directive="show">
       <SubtaskParams v-if="subtask && loadedTabs.params" :subtask="subtask" />
+    </n-tab-pane>
+    <n-tab-pane name="reports" tab="分析报告" display-directive="show">
+      <SubtaskReport v-if="subtask && loadedTabs.params" :subtask="subtask" />
     </n-tab-pane>
     <template v-for="chartName in chartNameList" :key="chartName">
       <n-tab-pane :name="`chart-${chartName}`" :tab="`可视化 - ${chartName}`" display-directive="show">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ModelDetailFrame, SubtaskDetailTabs, getSubtaskOperationButtons } from '@bios/ui/models'
+import { ModelDetailFrame, SubtaskDetailTabs } from '@bios/ui/models'
 import { useRoutePk } from '@bios/request/use'
 import { subtaskApi, chartApi } from '@/api'
 import type { BrTreeNode } from '@bios/ui-br'
@@ -13,7 +13,6 @@ const { data: subtask } = useRequest(async () => {
   return subtaskResp
 })
 
-const operations = getSubtaskOperationButtons()
 provide('getSubtaskStatus', async (pk: number) => subtaskApi.getStatus(pk))
 provide('getSubtaskOutputTree', async (pk: number, relpath?: string): Promise<BrTreeNode> => subtaskApi.getOutputTree(pk, { relpath }))
 provide('getSubtaskLogs', async (pk: number, offsetInfo: [number, number]) => subtaskApi.getLogs(pk, offsetInfo, 1024 * 200))
@@ -22,7 +21,7 @@ provide('getSubtaskFileUrl', (pk: number, relpath: string) => subtaskApi.getFile
 </script>
 
 <template>
-  <ModelDetailFrame bc-key="SUBTASK" v-model:record="subtask" :operation-keys="operations" :api="subtaskApi">
+  <ModelDetailFrame bc-key="SUBTASK" v-model:record="subtask" :operation-keys="[]" :api="subtaskApi">
     <template #extra-subtitle>
       <div class="sx-2">
         <n-text>{{ subtask?.status }}</n-text>
