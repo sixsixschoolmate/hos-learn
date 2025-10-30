@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { uniq, zip } from 'lodash'
-import { getInject, useInstRef } from '@bios/utils/vue'
+import { useInstRef, getRequiredInject } from '@bios/utils/vue'
 import BaseViewer from './generic.vue'
 import { usePreRender } from './utils/prerender'
 
-const getSubtaskFileLink = getInject<(pk: number, relpath: string) => Promise<string>>('getSubtaskFileLink', {
-  message: 'SubtaskFiles 必须在提供 getSubtaskFileLink 的组件内使用',
-})
+const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'OvizTaskChart')
+const getSubtaskFileUrl = getInjected<(pk: number, relpath: string) => string>('getSubtaskFileUrl')
 
 const props = withDefaults(
   defineProps<{
@@ -52,16 +50,16 @@ const getChartInputData = async () => {
       groupedByFk[fk.filekey].outputs.push(bd.module_output)
     }
   }
+
   type Item = { url: string }
-  const outputKeyList = uniq(Object.values(groupedByFk).map(d => d.outputs.map(x => x.name)).flat()) // prettier-ignore
-  const outputPathList = await Promise.all(outputKeyList.map(k => getSubtaskFileLink(subtask.value.id, `output=${k}`)))
-  const outputPathDict = Object.fromEntries(zip(outputKeyList, outputPathList))
+  const getFileUrl = (k: string) => getSubtaskFileUrl(subtask.value.id, 'output::' + k)
   const chartInputData: Record<string, Item | Item[]> = Object.fromEntries(
     Object.entries(groupedByFk).map(([fk, { meta, outputs }]) => {
-      if (meta.multiple) return [fk, outputs.map(d => ({ url: outputPathDict[d.name] }))]
-      else return [fk, { url: outputPathDict[outputs[0].name] }]
+      if (meta.multiple) return [fk, outputs.map(d => ({ url: getFileUrl(d.name) }))]
+      else return [fk, { url: getFileUrl(outputs[0].name) }]
     })
   )
+
   return chartInputData
 }
 

@@ -31,13 +31,6 @@ export default (axios: AxiosInstance) => {
     return resp.data
   }
 
-  /** 获取文件下载链接 */
-  const getFileLink = async (pk: number, params: { relpath: string }) => {
-    const url = apiSet.getExtraUrl('filelink', pk)
-    const resp = await axios.get(url, { params })
-    return resp.data as string
-  }
-
   const getStatus = async (pk: number) => {
     const url = apiSet.getExtraUrl('status', pk)
     const resp = await axios.get(url)
@@ -51,14 +44,27 @@ export default (axios: AxiosInstance) => {
     return resp.data as { stdout: string; stderr: string; offsets: [number, number] }
   }
 
+  const download = async (pk: number, relpath: string) => {
+    const url = apiSet.getExtraUrl('download', pk)
+    const resp = await axios.get(url, { params: { relpath }, responseType: 'blob' })
+    return resp.data as Blob
+  }
+
+  const getFileUrl = (pk: number, relpath: string) => {
+    const base = axios.defaults.baseURL
+    const url = apiSet.getExtraUrl('download', pk)
+    return `${base}/${url}?relpath=${encodeURIComponent(relpath)}`
+  }
+
   return {
     ...apiSet,
     getOutputTextFile,
     getOutputTextFileAsJson,
     getOutputTextFileAsList,
     getOutputTree,
-    getFileLink,
     getStatus,
     getLogs,
+    download,
+    getFileUrl,
   }
 }

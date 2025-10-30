@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { groupBy } from 'lodash'
 import { TaskChart } from '@bios/charts/chart-browsers'
-import { getInject, hashableLazyLoadingTabRef } from '@bios/utils/vue'
+import { getRequiredInject, hashableLazyLoadingTabRef } from '@bios/utils/vue'
 import SubtaskFiles from './subtask-tabs/SubtaskFiles.vue'
 import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
 import SubtaskParams from './subtask-tabs/SubtaskParams.vue'
 import { isStoppedCode } from './task-digraph/status'
 
-const getSubtaskStatus = getInject<(pk: number) => Promise<BSubtask>>('getSubtaskStatus', {
-  message: 'SubtaskDetailTabs 必须在提供 getSubtaskStatus 的组件内使用',
-})
+const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'SubtaskDetailTabs')
+const getSubtaskStatus = getInjected<(pk: number) => Promise<BSubtask>>('getSubtaskStatus')
 
 const props = defineProps<{ subtask: BSubtask | undefined }>()
 const subtask = toRef(props.subtask)

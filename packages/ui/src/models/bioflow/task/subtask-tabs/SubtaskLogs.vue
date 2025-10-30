@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { NLog } from 'naive-ui'
 import { BrMtLogger } from '@bios/ui-br'
-import { getInject, useInstRef } from '@bios/utils/vue'
+import { getRequiredInject, useInstRef } from '@bios/utils/vue'
 import { isStoppedCode } from '../task-digraph/status'
 
-const getSubtaskLogs = getInject<
+const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'SubtaskLogs')
+
+const getSubtaskLogs = getInjected<
   (
     pk: number,
     offsetInfo: [number, number]
@@ -13,11 +15,7 @@ const getSubtaskLogs = getInject<
     stderr: string
     offsets: [number, number]
   }>
->('getSubtaskLogs', {
-  message: 'SubtaskLogs 必须在提供 getSubtaskLogs 的组件内使用',
-  required: true,
-  alert: true,
-})
+>('getSubtaskLogs')
 
 const props = defineProps<{ subtask: BSubtask }>()
 const subtask = toRef(props.subtask)

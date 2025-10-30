@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { getInject } from '@bios/utils/vue'
+import { getRequiredInject } from '@bios/utils/vue'
 import { OvizTaskChart } from '../chart-oviz'
 import { WebTaskChart } from '../chart-web'
 
-const getChartInstance = getInject<(pk: number) => Promise<BChart>>('getChartInstance', {
-  message: 'TaskChart 必须在提供 getChartInstance 的组件内使用',
-})
+const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'TaskChart')
+const getChartInstance = getInjected<(pk: number) => Promise<BChart>>('getChartInstance')
 
 interface Props {
   subtask: BSubtask

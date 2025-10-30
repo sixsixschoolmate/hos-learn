@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { watch } from 'vue'
-import { getInject } from '@bios/utils/vue'
+import { getRequiredInject } from '@bios/utils/vue'
 import { isStoppedCode } from './status'
 import TaskDigraphCard from './digraph-task.vue'
 
-const getStatusForTask = getInject<(pk: number) => Promise<BTask>>('getStatusForTask', {
-  message: "Component 'RefreshableTaskDigraph' requires injection 'getStatusForTask'.",
-  required: true, alert: true,
-})
+const getInjected = <T>(key: string) => getRequiredInject<T>(key, 'RefreshableTaskDigraph')
+const getStatusForTask = getInjected<(pk: number) => Promise<BTask>>('getStatusForTask')
 
-interface Props { task: BTask; interval?: number }
+interface Props {
+  task: BTask
+  interval?: number
+}
 const props = withDefaults(defineProps<Props>(), { interval: 10 })
 const task = toRef(props.task)
 
@@ -31,9 +32,13 @@ const { cancel, run: refreshTaskStatus } = useRequest(
 )
 
 if (!task.value.status || !isStoppedCode(task.value.status)) refreshTaskStatus()
-watch(task, () => { if (isStoppedCode(task.value.status)) cancel() })
+watch(task, () => {
+  if (isStoppedCode(task.value.status)) cancel()
+})
 
-const mutate = (_task: BTask) => { task.value = _task }
+const mutate = (_task: BTask) => {
+  task.value = _task
+}
 defineExpose({ refresh: refreshTaskStatus, mutate })
 </script>
 
