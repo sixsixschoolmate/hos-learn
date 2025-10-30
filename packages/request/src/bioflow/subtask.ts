@@ -44,6 +44,13 @@ export default (axios: AxiosInstance) => {
     return resp.data as BSubtask
   }
 
+  const getLogs = async (pk: number, offsetInfo: [number, number], length?: number) => {
+    const url = apiSet.getExtraUrl('logs', pk)
+    const offsets = `${offsetInfo[0]},${offsetInfo[1]}`
+    const resp = await axios.get(url, { params: { offsets, length } })
+    return resp.data as { stdout: string; stderr: string; offsets: [number, number] }
+  }
+
   return {
     ...apiSet,
     getOutputTextFile,
@@ -52,5 +59,6 @@ export default (axios: AxiosInstance) => {
     getOutputTree,
     getFileLink,
     getStatus,
+    getLogs,
   }
 }

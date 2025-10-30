@@ -19,20 +19,10 @@ defineProps<{ title?: string }>()
 </script>
 
 <style lang="css" scoped>
-body {
-  background-color: #000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
-  font-family: 'Roboto Mono', monospace;
-}
-
 .terminal {
-  width: 80%;
-  max-width: 800px;
-  background-color: #000;
+  /* width: 80%;
+  max-width: 800px; */
+  background-color: #5e5e5e;
   color: #fff;
   border-radius: 8px;
   /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); */
@@ -82,7 +72,6 @@ body {
 }
 
 @keyframes blink {
-
   0%,
   50% {
     opacity: 1;
