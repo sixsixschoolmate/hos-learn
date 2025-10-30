@@ -25,10 +25,17 @@ export default (axios: AxiosInstance) => {
     return content.split('\n').filter(v => v !== '')
   }
 
+  const getOutputTree = async (pk: number, params: { relpath?: string; depth?: number }) => {
+    const url = apiSet.getExtraUrl('tree', pk)
+    const resp = await axios.get(url, { params })
+    return resp.data
+  }
+
   return {
     ...apiSet,
     getOutputTextFile,
     getOutputTextFileAsJson,
     getOutputTextFileAsList,
+    getOutputTree,
   }
 }

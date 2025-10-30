@@ -2,6 +2,7 @@
 import { ModelDetailFrame, SubtaskDetailTabs, getSubtaskOperationButtons } from '@bios/ui/models'
 import { useRoutePk } from '@bios/request/use'
 import { subtaskApi } from '@/api'
+import type { BrTreeNode } from '@bios/ui-br'
 
 const SUBTASK_ID = useRoutePk()
 const { data: subtask } = useRequest(async () => {
@@ -14,6 +15,7 @@ const { data: subtask } = useRequest(async () => {
 
 const operations = getSubtaskOperationButtons()
 provide('getStatusOfSubtask', async (pk: number) => subtaskApi.retrieve(pk, { scene: 'status' }))
+provide('getSubtaskOutputTree', async (pk: number, relpath?: string): Promise<BrTreeNode> => subtaskApi.getOutputTree(pk, { relpath }))
 </script>
 
 <template>
