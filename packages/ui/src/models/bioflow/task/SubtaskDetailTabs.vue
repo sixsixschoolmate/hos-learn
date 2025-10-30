@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { groupBy } from 'lodash'
+import { TaskChart } from '@bios/charts/chart-browsers'
 import { getInject, hashableLazyLoadingTabRef } from '@bios/utils/vue'
 import SubtaskFiles from './subtask-tabs/SubtaskFiles.vue'
 import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
@@ -7,8 +9,6 @@ import { isStoppedCode } from './task-digraph/status'
 
 const getSubtaskStatus = getInject<(pk: number) => Promise<BSubtask>>('getSubtaskStatus', {
   message: 'SubtaskDetailTabs 必须在提供 getSubtaskStatus 的组件内使用',
-  required: true,
-  alert: true,
 })
 
 const props = defineProps<{ subtask: BSubtask | undefined }>()
@@ -18,6 +18,7 @@ const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('files', 'bios-subtas
   onFirstLoad: async _current => {},
 })
 
+// 定时刷新子任务状态
 const INTERVAL = 2 * 1000
 const { cancel, run } = useRequest(
   async () => {
@@ -37,6 +38,29 @@ const { cancel, run } = useRequest(
 )
 // 初始状态不是停止态则启动轮询
 if (!isStoppedCode(subtask.value?.status)) run()
+
+// 可视化绑定分组
+const bindings = computed(() => subtask.value?.module.bindings || [])
+const groupedBindings = computed(() => groupBy(bindings.value, d => d.chart.name))
+const chartNameList = computed(() => Object.keys(groupedBindings.value))
+const chartNameIdDict = computed(() => {
+  const dict: Record<string, number> = {}
+  chartNameList.value.forEach(name => {
+    const bindingList = groupedBindings.value[name]
+    dict[name] = bindingList[0].chart.id
+  })
+  return dict
+})
+
+const chartBrowserOptions: ChartOptions = {
+  chartAlign: 'center',
+  toolboxPosition: 'inner',
+  toolboxOuterOffset: 50,
+  keepSize: false,
+  showSettingButton: true,
+  showDemoDataSelectionButton: false,
+  showDemoDataDownloadButton: false,
+}
 </script>
 
 <template>
@@ -50,5 +74,12 @@ if (!isStoppedCode(subtask.value?.status)) run()
     <n-tab-pane name="params" tab="参数详情" display-directive="show">
       <SubtaskParams v-if="subtask && loadedTabs.params" :subtask="subtask" />
     </n-tab-pane>
+    <template v-for="chartName in chartNameList" :key="chartName">
+      <n-tab-pane :name="`chart-${chartName}`" :tab="`可视化 - ${chartName}`" display-directive="show">
+        <template v-if="subtask && loadedTabs[`chart-${chartName}`]">
+          <TaskChart :subtask="subtask" :chart="chartNameIdDict[chartName]" :options="chartBrowserOptions" />
+        </template>
+      </n-tab-pane>
+    </template>
   </n-tabs>
 </template>

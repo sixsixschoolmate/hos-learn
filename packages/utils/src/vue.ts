@@ -130,7 +130,7 @@ export const getInject = <T>(
     if (options?.errcode) {
       message = `[${options.errcode}] ` + message
     }
-    if (options?.alert) {
+    if (options?.alert ?? true) {
       BIOS.$message.error(message, { duration: 10000 })
       setTimeout(() => {
         throw new Error(message)
