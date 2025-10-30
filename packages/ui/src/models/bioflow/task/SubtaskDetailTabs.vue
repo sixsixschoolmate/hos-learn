@@ -5,8 +5,8 @@ import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
 import SubtaskParams from './subtask-tabs/SubtaskParams.vue'
 import { isStoppedCode } from './task-digraph/status'
 
-const getStatusOfSubtask = getInject<(pk: number) => Promise<BSubtask>>('getStatusOfSubtask', {
-  message: 'SubtaskDetailTabs 必须在提供 getStatusOfSubtask 的组件内使用',
+const getSubtaskStatus = getInject<(pk: number) => Promise<BSubtask>>('getSubtaskStatus', {
+  message: 'SubtaskDetailTabs 必须在提供 getSubtaskStatus 的组件内使用',
   required: true,
   alert: true,
 })
@@ -18,19 +18,25 @@ const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('files', 'bios-subtas
   onFirstLoad: async _current => {},
 })
 
-const { cancel } = useRequest(
+const INTERVAL = 2 * 1000
+const { cancel, run } = useRequest(
   async () => {
-    if (!props.subtask) return
-    const subtaskResp = await getStatusOfSubtask(props.subtask.id)
+    if (!subtask.value) return
+    const subtaskResp = await getSubtaskStatus(subtask.value.id)
     const subtaskProxy = { ...subtask.value } as BSubtask
     subtaskProxy.status = subtaskResp.status
     subtaskProxy.submitted_at = subtaskResp.submitted_at
     subtaskProxy.stopped_at = subtaskResp.stopped_at
     subtask.value = subtaskProxy // 触发更新
-    if (isStoppedCode(subtask.value!.status)) cancel()
+    if (isStoppedCode(subtask.value.status)) cancel()
   },
-  { pollingInterval: 10000 }
+  {
+    manual: true,
+    pollingInterval: INTERVAL,
+  }
 )
+// 初始状态不是停止态则启动轮询
+if (!isStoppedCode(subtask.value?.status)) run()
 </script>
 
 <template>

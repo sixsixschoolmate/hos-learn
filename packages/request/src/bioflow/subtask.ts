@@ -38,6 +38,12 @@ export default (axios: AxiosInstance) => {
     return resp.data as string
   }
 
+  const getStatus = async (pk: number) => {
+    const url = apiSet.getExtraUrl('status', pk)
+    const resp = await axios.get(url)
+    return resp.data as BSubtask
+  }
+
   return {
     ...apiSet,
     getOutputTextFile,
@@ -45,5 +51,6 @@ export default (axios: AxiosInstance) => {
     getOutputTextFileAsList,
     getOutputTree,
     getFileLink,
+    getStatus,
   }
 }
