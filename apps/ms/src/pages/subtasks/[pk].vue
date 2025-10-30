@@ -17,7 +17,7 @@ const operations = getSubtaskOperationButtons()
 provide('getSubtaskStatus', async (pk: number) => subtaskApi.getStatus(pk))
 provide('getSubtaskOutputTree', async (pk: number, relpath?: string): Promise<BrTreeNode> => subtaskApi.getOutputTree(pk, { relpath }))
 provide('getSubtaskFileLink', async (pk: number, relpath: string): Promise<string> => subtaskApi.getFileLink(pk, { relpath }))
-provide('getSubtaskLogs', async (pk: number, offsetInfo: [number, number]) => subtaskApi.getLogs(pk, offsetInfo, 100))
+provide('getSubtaskLogs', async (pk: number, offsetInfo: [number, number]) => subtaskApi.getLogs(pk, offsetInfo, 1024 * 200))
 </script>
 
 <template>
