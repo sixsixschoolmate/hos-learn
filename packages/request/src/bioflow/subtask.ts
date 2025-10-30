@@ -31,11 +31,19 @@ export default (axios: AxiosInstance) => {
     return resp.data
   }
 
+  /** 获取文件下载链接 */
+  const getFileLink = async (pk: number, params: { relpath: string }) => {
+    const url = apiSet.getExtraUrl('filelink', pk)
+    const resp = await axios.get(url, { params })
+    return resp.data as string
+  }
+
   return {
     ...apiSet,
     getOutputTextFile,
     getOutputTextFileAsJson,
     getOutputTextFileAsList,
     getOutputTree,
+    getFileLink,
   }
 }

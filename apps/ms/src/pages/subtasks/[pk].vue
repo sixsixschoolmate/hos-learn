@@ -16,6 +16,7 @@ const { data: subtask } = useRequest(async () => {
 const operations = getSubtaskOperationButtons()
 provide('getStatusOfSubtask', async (pk: number) => subtaskApi.retrieve(pk, { scene: 'status' }))
 provide('getSubtaskOutputTree', async (pk: number, relpath?: string): Promise<BrTreeNode> => subtaskApi.getOutputTree(pk, { relpath }))
+provide('getSubtaskFileLink', async (pk: number, relpath: string): Promise<string> => subtaskApi.getFileLink(pk, { relpath }))
 </script>
 
 <template>

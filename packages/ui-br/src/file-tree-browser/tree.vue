@@ -10,6 +10,7 @@ type BrTreeOptions = BrTreeOption[]
 
 interface Props {
   onLoad: (relpath: string) => Promise<FileNode>
+  onDownload?: (relpath: string) => Promise<void>
 }
 const props = defineProps<Props>()
 
@@ -78,7 +79,9 @@ const nodeProps = (payload: { option: BrTreeOption }) => {
 const onNodeDropdownSelect = (key: string) => {
   dropdownShownRef.value = false
   const fnode = dropdownFileNodeRef.value!
-  console.log(key, fnode)
+  if (key === 'DOWNLOAD_FILE') {
+    if (props.onDownload) props.onDownload(fnode.relpath)
+  }
 }
 </script>
 

@@ -77,6 +77,11 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_BASE_API,
           changeOrigin: true,
         },
+        '/tgrpc': {
+          target: env.VITE_TGRPC_HTTP_API,
+          changeOrigin: true,
+          rewrite: p => p.replace(/^\/tgrpc/, ''),
+        },
       },
     },
   }
