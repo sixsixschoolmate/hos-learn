@@ -24,6 +24,7 @@ export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
     stepQd[StartStep.name] = StartStep // 此时必定包含 StartStep
     // 处理用户节点和开始步骤节点之间的依赖项
     steps.forEach(step => {
+      const depends = [...step.dependencies]
       step.feeds.forEach(feed => {
         if (isEmpty(feed.source)) return
         // 开始节点是否已经存在相应的输出端口？
@@ -31,11 +32,9 @@ export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
         // 不存在时为开始节点创建输出端口
         if (!res) StartStep!.module.outputs.push({ name: feed.source } as BModuleOutput)
         // 将依赖项添加到步骤的 dependencies 中
-        const index = step.dependencies.findIndex(
-          d => d.prev.name === StartStep!.name && d.outkey.name === feed.source && d.inkey.name === feed.param.name
-        )
+        const index = depends.findIndex(d => d.prev.name === StartStep!.name && d.outkey.name === feed.source && d.inkey.name === feed.param.name)
         if (index === -1) {
-          step.dependencies.push({
+          depends.push({
             prev: StartStep,
             outkey: { name: feed.source } as BModuleOutput,
             inkey: feed.param,
@@ -44,6 +43,7 @@ export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
           } as BStepDependItem)
         }
       })
+      step.dependencies = depends
     })
     // 如果 pipeline.x6data 提供了开始节点的端口列表，直接使用它
     if (x6data?.startstep.module.outputs) {

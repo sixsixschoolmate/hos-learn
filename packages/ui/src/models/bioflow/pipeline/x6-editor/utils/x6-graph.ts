@@ -34,13 +34,16 @@ export const cleanInvalidEdges = (graph: X6Graph) => {
 
 export const layoutNodesAndEdges = async (payload: { nodes: X6NodeMeta[]; edges: X6EdgeMeta[] }) => {
   const nodes: X6NodeMeta[] = payload.nodes.map(md => ({ ...md, zIndex: 5 }))
-  const edges: X6EdgeMeta[] = payload.edges.map(({ data }) => ({
-    source: { cell: data.sourceNodeId, port: data.sourceOutput.name },
-    target: { cell: data.targetNodeId, port: data.targetParam.name },
-    attrs: { line: data.disabled ? theme.edge.disabled : theme.edge.default },
-    zIndex: -1,
-    data,
-  }))
+  // 此处过滤掉没有 sourceOutput 的边（一般是开始节点的边）
+  const edges: X6EdgeMeta[] = payload.edges
+    .filter(({ data }) => !!data.sourceOutput)
+    .map(({ data }) => ({
+      source: { cell: data.sourceNodeId, port: data.sourceOutput.name },
+      target: { cell: data.targetNodeId, port: data.targetParam.name },
+      attrs: { line: data.disabled ? theme.edge.disabled : theme.edge.default },
+      zIndex: -1,
+      data,
+    }))
   const graphlib = new GraphLib({
     nodes: nodes.map((n, i) => ({ id: n.id, data: { index: i, ...n.data } })),
     edges: edges.map((e, i) => ({ id: i.toString(), data: {}, source: e.source!.cell, target: e.target!.cell })),
