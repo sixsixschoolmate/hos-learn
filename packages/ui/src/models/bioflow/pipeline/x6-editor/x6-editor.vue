@@ -12,26 +12,26 @@ import { pruneStep } from './utils/step'
 import { START_NODE_ID } from './utils/x6-node'
 
 const props = defineProps<{
-  pipeline: X6Pipeline;
-  modules?: BModule[];
+  pipeline: X6Pipeline
+  modules?: BModule[]
   /** 每个 X6Editor 组件都需要分配一个唯一的 guid */
-  guid: string;
+  guid: string
   controlOptions?: Partial<X6ControlOption>
 }>()
 
 const enableStencil = !props.controlOptions?.disableStencil
-provide("x6ControlOptions", props.controlOptions ?? {})
+provide('x6ControlOptions', props.controlOptions ?? {})
 
 const eventEmitter = new EventEmitter()
 const getEventEmitter = () => eventEmitter
-provide("x6EventEmitter", eventEmitter)
+provide('x6EventEmitter', eventEmitter)
 
 const useX6GraphStore = createX6GraphStore(`${props.guid}-x6graph`)
-provide("useX6GraphStore", useX6GraphStore)
+provide('useX6GraphStore', useX6GraphStore)
 const graphStore = useX6GraphStore()
 
 const useX6PipelineStore = createX6PipelineStore(`${props.guid}-x6pipeline`)
-provide("useX6PipelineStore", useX6PipelineStore)
+provide('useX6PipelineStore', useX6PipelineStore)
 const pipelineStore = useX6PipelineStore()
 
 const showStencil = ref(false)
@@ -42,7 +42,7 @@ const { data, save, clear } = useX6Cache(props.guid, {
   onLoaded: ({ hasCached, loadGraph, loadSteps }) => {
     const pipeline: X6Pipeline = {
       steps: loadSteps(props.pipeline.steps),
-      x6data: props.pipeline.x6data
+      x6data: props.pipeline.x6data,
     }
     pipelineStore.init({ pipeline, modules: props.modules })
     const stencilData = enableStencil ? pipelineStore.getStencilData() : undefined
@@ -58,8 +58,13 @@ const { data, save, clear } = useX6Cache(props.guid, {
         // #BOOKMARK pipeline.x6data: restore to x6 graph
         if (props.pipeline.x6data) {
           const {
-            graph: { zoom, translate: { tx, ty } },
-            startstep: { x6data: { position } }
+            graph: {
+              zoom,
+              translate: { tx, ty },
+            },
+            startstep: {
+              x6data: { position },
+            },
           } = props.pipeline.x6data
           graph.zoomTo(zoom)
           graph.translate(tx, ty)
@@ -76,7 +81,9 @@ const { data, save, clear } = useX6Cache(props.guid, {
       const stepNodeMap = Object.fromEntries(graph.getNodes().map(n => [(n.data as X6NodeData).step!.uuid, n]))
       pipelineStore.steps = pipelineStore.steps.filter(step => stepNodeMap[step.uuid])
       cd.to = pipelineStore.steps.length
-      if (cd.from !== cd.to) { console.info("初始化时移除了 " + (cd.from - cd.to) + " 个步骤") }
+      if (cd.from !== cd.to) {
+        console.info('初始化时移除了 ' + (cd.from - cd.to) + ' 个步骤')
+      }
 
       graph.getNodes().forEach(node => {
         // 节点详情弹窗需要用到全局事件收发器, 这里直接绑定到节点的数据上
@@ -89,12 +96,15 @@ const { data, save, clear } = useX6Cache(props.guid, {
         setAdapterMark(edge, !!code && code.length > 0)
       })
     }
-  }
+  },
 })
 if (props.controlOptions?.disableLocalCache) data.value.enabled = false
 
 const onEnableCache = () => BIOS.reload(1)
-const onResetCache = () => { clear(); BIOS.reload(1) }
+const onResetCache = () => {
+  clear()
+  BIOS.reload(1)
+}
 
 /** 将制图步骤转换成流程步骤 */
 const toPipelineSteps = (prune: boolean) => {
@@ -108,17 +118,20 @@ const toPipelineSteps = (prune: boolean) => {
   // 移除开始节点，将连接到开始节点的依赖同步到开始步骤的feeds中
   steps.forEach(step => {
     const node = stepNodeDict[step.uuid]
-    step.feeds = step.dependencies.filter(dep => dep.prev._is_start).map(dep => ({
-      source: dep.outkey.name,
-      param: dep.inkey,
-      required: dep.inkey.required,
-    }))
+    // 忽略掉无效的边
+    step.feeds = step.dependencies
+      .filter(dep => dep.prev._is_start && dep.outkey)
+      .map(dep => ({
+        source: dep.outkey.name,
+        param: dep.inkey,
+        required: dep.inkey.required,
+      }))
     step.dependencies = step.dependencies.filter(dep => !dep.prev._is_start)
     // #BOOKMARK pipeline.step.x6data: dump from x6 graph
     step.x6data = {
       position: node.position(),
       inports: node.getPortsByGroup('input').map(d => d.id!),
-      outports: node.getPortsByGroup('output').map(d => d.id!)
+      outports: node.getPortsByGroup('output').map(d => d.id!),
     }
     if (prune) pruneStep(step)
   })
@@ -130,17 +143,17 @@ const toPipelineSteps = (prune: boolean) => {
     },
     startstep: {
       x6data: {
-        position: stepNodeDict[startStep.uuid].position()
+        position: stepNodeDict[startStep.uuid].position(),
       },
       module: {
-        outputs: startStep.module.outputs
-      }
+        outputs: startStep.module.outputs,
+      },
     },
   }
   startStep.x6data = {
     position: stepNodeDict[startStep.uuid].position(),
     inports: [],
-    outports: startStep.module.outputs.map(o => o.name)
+    outports: startStep.module.outputs.map(o => o.name),
   }
 
   return { pipelineSteps: steps, startStep, pipelineX6Data }
@@ -153,7 +166,7 @@ const getData = () => {
   const feedData: X6FeedInfoSet = {}
   steps.forEach(step => {
     step.feeds.forEach(feed => {
-      if (!feedData[feed.source]) { feedData[feed.source] = [] }
+      if (!feedData[feed.source]) feedData[feed.source] = []
       feedData[feed.source].push({ step, param: feed.param })
     })
   })
@@ -162,11 +175,10 @@ const getData = () => {
   Object.entries(feedData).forEach(([feed, items]) => {
     items.forEach(({ step, param }) => {
       if (step.is_merge) {
-        if (!mdict[feed]) { mdict[feed] = [] }
+        if (!mdict[feed]) mdict[feed] = []
         mdict[feed].push({ step, param })
-      }
-      else {
-        if (!rdict[feed]) { rdict[feed] = [] }
+      } else {
+        if (!rdict[feed]) rdict[feed] = []
         rdict[feed].push({ step, param })
       }
     })
@@ -182,26 +194,26 @@ const getData = () => {
     /** 用于绘图的所有步骤（开始步骤+所有流程步骤） */
     graphSteps: pipelineStore.steps,
     /** feed 分布信息 */
-    feedInfoData
+    feedInfoData,
   }
 }
 
 const getDataAsync = async (timeout = 10000) => {
-  const start = Date.now();
+  const start = Date.now()
   while (true) {
     try {
-      return getData();
+      return getData()
     } catch (error) {
       if (Date.now() - start > timeout) {
-        throw new Error('[X6Editor] Get data timeout');
+        throw new Error('[X6Editor] Get data timeout')
       }
-      await new Promise(resolve => setTimeout(resolve, 200));
+      await new Promise(resolve => setTimeout(resolve, 200))
     }
   }
 }
 
 const getValidatedData = async () => {
-  save("validated")
+  save('validated')
   const { pipelineSteps, pipelineX6Data: graphPositionData } = toPipelineSteps(true)
   return { steps: pipelineSteps, x6data: graphPositionData }
 }
@@ -212,22 +224,19 @@ defineExpose({
   /** 用于运行流程时获取相关信息（循环检测） */
   getDataAsync,
   /** 用于编辑流程时获取流程的更新数据 */
-  getValidatedData
+  getValidatedData,
 })
 </script>
 
 <template>
-  <div v-if="!controlOptions?.disableOperationContainer" :id="`${guid}-OperationContainer`" class="fixed right-0 z-100">
-  </div>
-  <div class="w-full" style="height: calc(100vh - 130px);">
+  <div v-if="!controlOptions?.disableOperationContainer" :id="`${guid}-OperationContainer`" class="fixed right-0 z-100"></div>
+  <div class="w-full" style="height: calc(100vh - 130px)">
     <template v-if="init">
       <X6Board :guid="guid" :stencil="showStencil" :init="init" :persist="save" :disable-stencil="!enableStencil" />
     </template>
     <Teleport :to="`#${guid}-OperationContainer`" defer>
       <div class="fx-c sx-2 mr-2">
-        <n-button v-if="enableStencil" @click="showStencil = !showStencil">
-          {{ showStencil ? '隐藏' : '显示' }}节点库
-        </n-button>
+        <n-button v-if="enableStencil" @click="showStencil = !showStencil">{{ showStencil ? '隐藏' : '显示' }}节点库</n-button>
         <n-popover v-if="!controlOptions?.disableLocalCache" placement="bottom">
           <template #trigger>
             <n-button type="warning" class="mr-2">
