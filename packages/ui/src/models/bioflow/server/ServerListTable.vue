@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
-import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type OperationKeyType } from '../../data-table'
+import { ModelDataTableWrap2, useCacheInstanceOperationList, type DataTableColumn, type OperationKeyType } from '../../data-table'
 
 const props = withDefaults(
   defineProps<{
@@ -25,8 +25,8 @@ const extraColumns = (): DataTableColumn<BServer>[] => [
   { title: '镜像注册中心', key: 'registry_url' },
 ]
 
-const operationKeys = useCachedOperationKeys(
-  'bios-server-list-operations',
+const operationKeys = useCacheInstanceOperationList(
+  'server',
   props.operationKeys ?? [
     { key: 'edit', checked: true },
     { key: 'export', checked: false },

@@ -144,16 +144,33 @@ export const useOperationButtonGroup = <T extends BDataModel>(keys: OperationKey
 }
 
 /** 支持本地缓存的操作列表，会自动移除默认值中不存在的操作 */
-export const useCachedOperationKeys = (key: string, initialValue: OperationKeyType[]) => {
-  const initial = initialValue.map(v => (typeof v === 'string' ? { key: v, checked: true } : v))
-  const renderQd = Object.fromEntries(initial.filter(d => d.render).map(d => [d.key, d.render]))
-  const data = useLocalStorage(key, initial)
-  const cachedDict = Object.fromEntries(data.value.map(d => [d.key, d]))
-  data.value = initial.map(d => cachedDict[d.key] ?? d)
-  data.value
-    .filter(d => renderQd[d.key])
-    .forEach(d => {
-      d.render = renderQd[d.key]
-    })
+export const useCacheInstanceOperationList = (cacheKey: string, initialValue: OperationKeyType[]) => {
+  const formatItems = (items: OperationKeyType[]): OperationItem[] => {
+    return items.map(v => (typeof v === 'string' ? { key: v, checked: true } : v))
+  }
+
+  // 保存渲染函数，防止丢失
+  const formattedItems = formatItems(initialValue)
+  const renderQd = Object.fromEntries(formattedItems.filter(d => d.render).map(d => [d.key, d.render]))
+
+  const totalKey = 'site-instance-operations'
+  const totalRef = useLocalStorage<Record<string, OperationItem[]>>(totalKey, {})
+
+  if (cacheKey in totalRef.value) {
+    // 存在缓存，则按缓存优先的原则合并新传入的配置（主要是为了解决开发时缓存不更新的问题）
+    const cachedDict = Object.fromEntries(totalRef.value[cacheKey].map(d => [d.key, d]))
+    totalRef.value[cacheKey] = formattedItems.map(d => cachedDict[d.key] ?? d)
+  } else {
+    // 不存在缓存，则直接使用新传入的配置
+    totalRef.value[cacheKey] = formattedItems
+  }
+
+  // 还原渲染函数
+  // prettier-ignore
+  totalRef.value[cacheKey].filter(d => renderQd[d.key]).forEach(d => { d.render = renderQd[d.key] })
+
+  // 即时同步到本地缓存
+  const data = ref(totalRef.value[cacheKey])
+  watch(data, v => {totalRef.value[cacheKey] = v}, { deep: true }) // prettier-ignore
   return data
 }

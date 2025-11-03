@@ -4,7 +4,7 @@ import { NButton, type DataTableColumn } from 'naive-ui'
 import { BrTooltip } from '@bios/ui-br'
 import { computedRef } from '@bios/utils/vue'
 import { IError, ISuccess, ILoading } from '@bios/ui-br/iconset1'
-import { ModelDataTableWrap2, useCachedOperationKeys, type OperationKeyType, type ModelDataTableExtraOption } from '../../data-table'
+import { ModelDataTableWrap2, useCacheInstanceOperationList, type OperationKeyType, type ModelDataTableExtraOption } from '../../data-table'
 
 type M = BModuleContainer
 
@@ -18,24 +18,31 @@ const props = withDefaults(
     operationKeys?: OperationKeyType[]
     /** 默认容器列 */
     defaultContainerColumn?: DataTableColumn<M>
-  }>(), {
-  editable: false,
-  obpm: false,
-})
+  }>(),
+  {
+    editable: false,
+    obpm: false,
+  }
+)
 const { editable } = props
 const images = computedRef(() => props.records ?? [])
 
 /** 每个资源的错误日志 */
 const errors = ref<SSRecord>({})
 
-const getDetailStatus = (_: M) => { }
+const getDetailStatus = (_: M) => {}
 const extraColumns = () => {
   const columns: DataTableColumn<M>[] = [
     { title: '镜像名称', key: 'name', titleAlign: 'center', width: 300, resizable: true },
-    { title: '镜像源', key: 'source', align: "center", width: 120, resizable: true, sorter: true },
+    { title: '镜像源', key: 'source', align: 'center', width: 120, resizable: true, sorter: true },
     {
-      title: '就绪', key: 'is_ready', align: "center", width: 70, resizable: true,
-      sorter: true, render: row => {
+      title: '就绪',
+      key: 'is_ready',
+      align: 'center',
+      width: 70,
+      resizable: true,
+      sorter: true,
+      render: row => {
         const iStyle = (color?: string) => ({ width: '1.5rem', height: '1.5rem', color })
         if (row.is_ready) {
           return h(ISuccess, iStyle('green'))
@@ -61,32 +68,46 @@ const extraOptions: ModelDataTableExtraOption<M> = {
   enableKeywordFilter: true,
   keywordFilterOptions: {
     template: r => r.name,
-    placeholder: "搜索名称",
-    ignoreCase: true
+    placeholder: '搜索名称',
+    ignoreCase: true,
   },
-  onCreateButtonClick: () => BIOS.open({ name: "/modules/[pk].containers.create", params: { pk: props.module.id } }),
-  onImportButtonClick: () => BIOS.open({ name: "/modules/[pk].containers.import", params: { pk: props.module.id } }),
+  onCreateButtonClick: () => BIOS.open({ name: '/modules/[pk].containers.create', params: { pk: props.module.id } }),
+  onImportButtonClick: () => BIOS.open({ name: '/modules/[pk].containers.import', params: { pk: props.module.id } }),
 }
 
-const operationKeys = useCachedOperationKeys("bios-module-container-list-operations",
+const operationKeys = useCacheInstanceOperationList(
+  'modulecontainer',
   props.operationKeys ?? [
-    { key: "edit", checked: true },
-    { key: "export", checked: false },
-    { key: "destroy", checked: false },
-  ])
+    { key: 'edit', checked: true },
+    { key: 'export', checked: false },
+    { key: 'destroy', checked: false },
+  ]
+)
 
 // 计算未准备好的镜像
 const unreadyImageIdList = computed(() => images.value.filter(d => !d.is_ready).map(d => d.id))
-useRequest(async () => {
-  if (unreadyImageIdList.value.length === 0) return
-  const id__in = unreadyImageIdList.value.join(',')
-  const latestImageList = await props.api.list({ refresh: true, id__in })
-  const prevImageDict = Object.fromEntries(images.value.map(d => [d.id, d]))
-  latestImageList.forEach(image => { prevImageDict[image.id] = image })
-}, { pollingInterval: 1000, pollingWhenHidden: false })
+useRequest(
+  async () => {
+    if (unreadyImageIdList.value.length === 0) return
+    const id__in = unreadyImageIdList.value.join(',')
+    const latestImageList = await props.api.list({ refresh: true, id__in })
+    const prevImageDict = Object.fromEntries(images.value.map(d => [d.id, d]))
+    latestImageList.forEach(image => {
+      prevImageDict[image.id] = image
+    })
+  },
+  { pollingInterval: 1000, pollingWhenHidden: false }
+)
 </script>
 
 <template>
-  <ModelDataTableWrap2 bc-key="MODULE_CONTAINER" :api="api" :records="images" :obpm="obpm"
-    v-model:operation-keys="operationKeys" :extra-columns="extraColumns" :extra-options="extraOptions" />
+  <ModelDataTableWrap2
+    bc-key="MODULE_CONTAINER"
+    :api="api"
+    :records="images"
+    :obpm="obpm"
+    v-model:operation-keys="operationKeys"
+    :extra-columns="extraColumns"
+    :extra-options="extraOptions"
+  />
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 适用于展示【模块】资源的数据表，除表格外还包含顶部标签列表、搜索栏和功能按钮。
-import { ModelDataTableWrap2, useCachedOperationKeys, type DataTableColumn, type OperationKeyType } from '../../data-table'
+import { ModelDataTableWrap2, useCacheInstanceOperationList, type DataTableColumn, type OperationKeyType } from '../../data-table'
 
 type M = BChart
 const props = withDefaults(
@@ -13,24 +13,34 @@ const props = withDefaults(
     obpm?: boolean
     /** 对象操作按钮配置 (默认展示 detail, edit, run, 隐藏 poster, export, destroy) */
     operationKeys?: OperationKeyType[]
-  }>(), {
-  obpm: false,
-})
+  }>(),
+  {
+    obpm: false,
+  }
+)
 
 const extraColumns = (): DataTableColumn<M>[] => []
 
-const operationKeys = useCachedOperationKeys("bios-chart-list-operations",
+const operationKeys = useCacheInstanceOperationList(
+  'chart',
   props.operationKeys ?? [
     { key: 'poster', checked: false },
     { key: 'detail', checked: true },
-    { key: "edit", checked: true },
-    { key: "export", checked: false },
+    { key: 'edit', checked: true },
+    { key: 'export', checked: false },
     // { key: "run", checked: true },
-    { key: "destroy", checked: false },
-  ])
+    { key: 'destroy', checked: false },
+  ]
+)
 </script>
 
 <template>
-  <ModelDataTableWrap2 bc-key="CHART" :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
-    :extra-columns="extraColumns" />
+  <ModelDataTableWrap2
+    bc-key="CHART"
+    :api="api"
+    :records="records"
+    :obpm="obpm"
+    v-model:operation-keys="operationKeys"
+    :extra-columns="extraColumns"
+  />
 </template>
