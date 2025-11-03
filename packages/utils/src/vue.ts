@@ -39,7 +39,7 @@ export function computedRef<T>(
   return data as Ref<T> & { reset: typeof reset }
 }
 
-/** 用于 NTabs 组件的 model 值，支持从 URL 读取，支持使用 localStorage 缓存到本地 */
+/** Deprecated! 用于 NTabs 组件的 model 值，支持从 URL 读取，支持使用 localStorage 缓存到本地 */
 export function hashableTabRef(defaultValue: string, cachedKey?: string) {
   const route = useRoute()
   const router = useRouter()
@@ -70,16 +70,17 @@ export function hashableTabRef(defaultValue: string, cachedKey?: string) {
   return tabRef as Ref<string> & { reset: typeof reset }
 }
 
-export const hashableLazyLoadingTabRef = (
-  defaultValue: string,
-  cachedKey?: string,
-  options?: {
-    /** 第一次加载指定标签页时的回调 */
-    onFirstLoad?: (tab: string) => Promise<void>
-    /** 每次进入指定标签页时的回调 */
-    onEnter?: (tab: string) => Promise<void>
-  }
-) => {
+type HashTabOption = {
+  /** 保存标签数据的根对象 */
+  rootKey?: string
+  /** 第一次加载指定标签页时的回调 */
+  onFirstLoad?: (tab: string) => Promise<void>
+  /** 每次进入指定标签页时的回调 */
+  onEnter?: (tab: string) => Promise<void>
+}
+
+/** Deprecated! Use `useLazyHashTabRef` instead! */
+export const hashableLazyLoadingTabRef = (defaultValue: string, cachedKey?: string, options?: HashTabOption) => {
   const tabValue = hashableTabRef(defaultValue, cachedKey)
   const loadedTabs = reactive<Record<string, boolean>>({ [tabValue.value]: true })
   const execHooks = (val: string, mounted = false) => {
@@ -94,6 +95,53 @@ export const hashableLazyLoadingTabRef = (
     loadedTabs[val] = true
   })
   return { tabValue, loadedTabs }
+}
+
+const useHashTabRef = (defaultValue: string, cacheKey: string, rootKey?: string) => {
+  rootKey = rootKey ?? 'site-lazy-hash-tabs'
+
+  const route = useRoute()
+  const router = useRouter()
+
+  // 从 localStorage 恢复缓存数据，结合 URL hash 初始化标签页
+  const cacheText = localStorage.getItem(rootKey) ?? '{}'
+  const cacheData = JSON.parse(cacheText) as Record<string, string>
+  const cacheValue = cacheData[cacheKey] ?? defaultValue
+  const tabRef = ref(route.hash === '' ? cacheValue : route.hash.slice(1))
+
+  // 切换标签页时保存到 localStorage 并更新 URL hash
+  const handleChange = (val: string) => {
+    cacheData[cacheKey] = val
+    localStorage.setItem(rootKey, JSON.stringify(cacheData))
+    router.replace({ ...route, hash: '#' + val })
+  }
+  watch(tabRef, handleChange, { immediate: true })
+
+  // 支持 reset 方法重置标签页为默认值
+  const reset = () => {
+    tabRef.value = defaultValue
+  }
+  Object.defineProperty(tabRef, 'reset', { value: reset })
+
+  // 优化响应式对象的类型推导
+  return tabRef as Ref<string> & { reset: typeof reset }
+}
+
+export const useLazyHashTabRef = (defaultValue: string, cacheKey: string, options?: HashTabOption) => {
+  const tabRef = useHashTabRef(defaultValue, cacheKey, options?.rootKey)
+  const loadedTabs = reactive<Record<string, boolean>>({ [tabRef.value]: true })
+  const execHooks = (val: string, mounted = false) => {
+    const { onFirstLoad, onEnter } = options || {}
+    // 仅在“直接进入目标标签页”或者“第一次从其他标签页手动切换到目标标签页”时执行 onFirstLoad
+    if (onFirstLoad && (mounted || !loadedTabs[val])) onFirstLoad(val)
+    if (onEnter) onEnter(val)
+  }
+  execHooks(tabRef.value, true)
+  watch(tabRef, val => {
+    execHooks(val)
+    loadedTabs[val] = true
+  })
+  return { tabRef, loadedTabs }
 }
 
 /** 从 URL 查询参数中提取资源主键 */
