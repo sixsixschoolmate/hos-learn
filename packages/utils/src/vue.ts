@@ -39,37 +39,6 @@ export function computedRef<T>(
   return data as Ref<T> & { reset: typeof reset }
 }
 
-/** Deprecated! 用于 NTabs 组件的 model 值，支持从 URL 读取，支持使用 localStorage 缓存到本地 */
-export function hashableTabRef(defaultValue: string, cachedKey?: string) {
-  const route = useRoute()
-  const router = useRouter()
-
-  let value: string
-  if (cachedKey === undefined) {
-    value = defaultValue
-  } else {
-    const val = localStorage.getItem(cachedKey)
-    value = val === null ? defaultValue : val
-  }
-
-  const tabRef = ref(route.hash === '' ? value : route.hash.slice(1))
-
-  const change = (v: string) => {
-    if (cachedKey !== undefined) {
-      localStorage.setItem(cachedKey, v)
-    }
-    router.replace({ ...route, hash: '#' + v })
-  }
-
-  watch(tabRef, change, { immediate: true })
-
-  const reset = () => {
-    tabRef.value = defaultValue
-  }
-  Object.defineProperty(tabRef, 'reset', { value: reset })
-  return tabRef as Ref<string> & { reset: typeof reset }
-}
-
 type HashTabOption = {
   /** 保存标签数据的根对象 */
   rootKey?: string
@@ -77,24 +46,6 @@ type HashTabOption = {
   onFirstLoad?: (tab: string) => Promise<void>
   /** 每次进入指定标签页时的回调 */
   onEnter?: (tab: string) => Promise<void>
-}
-
-/** Deprecated! Use `useLazyHashTabRef` instead! */
-export const hashableLazyLoadingTabRef = (defaultValue: string, cachedKey?: string, options?: HashTabOption) => {
-  const tabValue = hashableTabRef(defaultValue, cachedKey)
-  const loadedTabs = reactive<Record<string, boolean>>({ [tabValue.value]: true })
-  const execHooks = (val: string, mounted = false) => {
-    const { onFirstLoad, onEnter } = options || {}
-    // 仅在“直接进入目标标签页”或者“第一次从其他标签页手动切换到目标标签页”时执行 onFirstLoad
-    if (onFirstLoad && (mounted || !loadedTabs[val])) onFirstLoad(val)
-    if (onEnter) onEnter(val)
-  }
-  execHooks(tabValue.value, true)
-  watch(tabValue, val => {
-    execHooks(val)
-    loadedTabs[val] = true
-  })
-  return { tabValue, loadedTabs }
 }
 
 const useHashTabRef = (defaultValue: string, cacheKey: string, rootKey?: string) => {

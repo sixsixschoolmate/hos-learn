@@ -1,20 +1,20 @@
 import { ref } from 'vue'
 import { pick } from 'lodash'
-import { hashableLazyLoadingTabRef } from '@bios/utils/vue'
+import { useLazyHashTabRef } from '@bios/utils/vue'
 import { diffObjects } from '@bios/utils/exjs'
 import { NSwitch, type DataTableColumn } from 'naive-ui'
 
 /** 只有打开标签页时才请求模块的镜像列表 */
 export const useContainerLazyLoading = (page: 'detail' | 'edit', targetTab: string, load: () => Promise<BModuleContainer[]>) => {
   const containers = ref<BModuleContainer[]>()
-  const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('base', `bios-module-${page}-active-tab`, {
+  const { tabRef, loadedTabs } = useLazyHashTabRef('base', `module-${page}`, {
     onFirstLoad: async currentTab => {
       if (currentTab === targetTab && containers.value === undefined) {
         containers.value = await BIOS.await(load)
       }
     },
   })
-  return { tabValue, loadedTabs, containers }
+  return { tabRef, loadedTabs, containers }
 }
 
 /** 记录原始对象，当响应式对象发生变化时方便进行比对 */

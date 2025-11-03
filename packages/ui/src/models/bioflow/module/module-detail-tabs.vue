@@ -7,12 +7,12 @@ import { useContainerLazyLoading, useDefaultContainerColumn } from './use'
 
 type M = BModule
 interface Props {
-  record: M;
-  containerApi: ApiType<BModuleContainer>;
-  getContainerList: () => Promise<BModuleContainer[]>;
+  record: M
+  containerApi: ApiType<BModuleContainer>
+  getContainerList: () => Promise<BModuleContainer[]>
 }
 const props = defineProps<Props>()
-const { tabValue, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
+const { tabRef, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
 const { column: defaultContainerColumn } = useDefaultContainerColumn({
   editable: false,
   module: props.record,
@@ -21,7 +21,7 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
 </script>
 
 <template>
-  <n-tabs v-model:value="tabValue" type="line" animated>
+  <n-tabs v-model:value="tabRef" type="line" animated>
     <n-tab-pane name="base" tab="模块介绍">
       <img v-if="record.poster" :src="record.poster" class="max-h-320px" />
       <BrMarkdownViewer v-if="record.document" :text="record.document" />
@@ -37,8 +37,7 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
       <ModuleAlgoParamTable :data="record.params" />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="容器镜像">
-      <ModuleContainerListTable :api="containerApi" :records="containers" :module="record"
-        :default-container-column="defaultContainerColumn" />
+      <ModuleContainerListTable :api="containerApi" :records="containers" :module="record" :default-container-column="defaultContainerColumn" />
     </n-tab-pane>
   </n-tabs>
 </template>

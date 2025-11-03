@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { groupBy } from 'lodash'
 import { TaskChart } from '@bios/charts/chart-browsers'
-import { getRequiredInject, hashableLazyLoadingTabRef } from '@bios/utils/vue'
+import { getRequiredInject, useLazyHashTabRef } from '@bios/utils/vue'
 import SubtaskFiles from './subtask-tabs/SubtaskFiles.vue'
 import SubtaskLogs from './subtask-tabs/SubtaskLogs.vue'
 import SubtaskParams from './subtask-tabs/SubtaskParams.vue'
@@ -14,9 +14,7 @@ const getSubtaskStatus = getInjected<(pk: number) => Promise<BSubtask>>('getSubt
 const props = defineProps<{ subtask: BSubtask | undefined }>()
 const subtask = toRef(props.subtask)
 
-const { tabValue, loadedTabs } = hashableLazyLoadingTabRef('files', 'bios-subtask-detail-active-tab', {
-  onFirstLoad: async _current => {},
-})
+const { tabRef, loadedTabs } = useLazyHashTabRef('files', 'subtask-detail')
 
 // 定时刷新子任务状态
 const INTERVAL = 2 * 1000
@@ -64,7 +62,7 @@ const chartBrowserOptions: ChartOptions = {
 </script>
 
 <template>
-  <n-tabs v-model:value="tabValue" type="line" animated>
+  <n-tabs v-model:value="tabRef" type="line" animated>
     <n-tab-pane name="files" tab="运行结果" display-directive="show">
       <SubtaskFiles v-if="subtask && loadedTabs.files" :subtask="subtask" />
     </n-tab-pane>

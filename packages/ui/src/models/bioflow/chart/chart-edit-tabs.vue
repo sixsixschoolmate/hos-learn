@@ -3,22 +3,21 @@ import { get, pick } from 'lodash'
 import { onKeyStroke } from '@vueuse/core'
 import { BrTooltip } from '@bios/ui-br'
 import { diffObjects } from '@bios/utils/exjs'
-import { hashableTabRef } from '@bios/utils/vue'
+import { useLazyHashTabRef } from '@bios/utils/vue'
 import ChartBaseEditor from './components/chart-base-editor.vue'
 import ChartFileKeyEditor from './components/chart-file-key-editor.vue'
 import { DemoDataManager } from './demo-data-manager'
 import OvizChartCoder from './coder/oviz-chart-coder.vue'
 
-
 const props = defineProps<{
-  chart: BChart;
-  tags: BDataTag[];
-  api: ApiType<BChart>;
+  chart: BChart
+  tags: BDataTag[]
+  api: ApiType<BChart>
 }>()
 
 const origin = cloneDeep(props.chart)
 const chart = ref(cloneDeep(props.chart))
-const tabValue = hashableTabRef('base', 'bios-chart-edit-active-tab')
+const { tabRef } = useLazyHashTabRef('base', 'chart-edit')
 
 const baseRef = ref()
 const fkRef = ref()
@@ -26,20 +25,20 @@ const demoRef = ref()
 const coderRef = ref()
 const refs = { base: baseRef, filekeys: fkRef, demodata: demoRef, coder: coderRef }
 const save = async () => {
-  const xref = get(refs, tabValue.value)
+  const xref = get(refs, tabRef.value)
   let delta = await xref.value!.getValidatedData()
-  if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
+  if (isEmpty(delta)) return BIOS.$message.info('没有修改内容')
   delta = diffObjects(pick(origin, Object.keys(delta)), delta)
-  if (isEmpty(delta)) return BIOS.$message.info("没有修改内容")
+  if (isEmpty(delta)) return BIOS.$message.info('没有修改内容')
   const res = await BIOS.await(() => props.api.update(chart.value.id, delta))
-  BIOS.$message.success("保存成功")
+  BIOS.$message.success('保存成功')
   Object.assign(origin, res)
   chart.value = res
 }
 
 const isSavable = computed(() => {
-  if (tabValue.value === 'containers') return false
-  if (chart.value.category === 'vue' && tabValue.value === 'coder') return false
+  if (tabRef.value === 'containers') return false
+  if (chart.value.category === 'vue' && tabRef.value === 'coder') return false
   return true
 })
 
@@ -55,7 +54,7 @@ onKeyStroke('s', e => {
 
 <template>
   <!-- TODO 使用 DataEditTabs 重构 -->
-  <n-tabs v-model:value="tabValue" type="line" animated>
+  <n-tabs v-model:value="tabRef" type="line" animated>
     <n-tab-pane name="base" tab="基本信息" display-directive="show">
       <ChartBaseEditor ref="baseRef" :record="chart" :tagOptions="props.tags" />
     </n-tab-pane>
@@ -69,9 +68,7 @@ onKeyStroke('s', e => {
       <template v-if="chart.category === 'default'">
         <OvizChartCoder ref="coderRef" :chart="chart" :api="api" />
       </template>
-      <n-alert v-else type="warning" show-icon>
-        该图表类型不支持代码编辑。
-      </n-alert>
+      <n-alert v-else type="warning" show-icon>该图表类型不支持代码编辑。</n-alert>
     </n-tab-pane>
     <template v-if="isSavable" #suffix>
       <BrTooltip content="支持 Ctrl/Cmd + S 保存当前修改">
