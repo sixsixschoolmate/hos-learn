@@ -12,9 +12,11 @@ const props = withDefaults(
     obpm?: boolean
     /** 对象操作按钮配置 (默认展示 detail, edit, run, 隐藏 poster, export, destroy) */
     operationKeys?: OperationKeyType[]
-  }>(), {
-  obpm: false,
-})
+  }>(),
+  {
+    obpm: false,
+  }
+)
 
 const extraColumns = (): DataTableColumn<BServer>[] => [
   { title: '服务名称', key: 'service_name' },
@@ -23,15 +25,24 @@ const extraColumns = (): DataTableColumn<BServer>[] => [
   { title: '镜像注册中心', key: 'registry_url' },
 ]
 
-const operationKeys = useCachedOperationKeys("bios-server-list-operations",
+const operationKeys = useCachedOperationKeys(
+  'bios-server-list-operations',
   props.operationKeys ?? [
-    { key: "edit", checked: true },
-    { key: "export", checked: false },
-    { key: "destroy", checked: false },
-  ])
+    { key: 'edit', checked: true },
+    { key: 'export', checked: false },
+    { key: 'destroy', checked: false },
+  ]
+)
 </script>
 
 <template>
-  <ModelDataTableWrap2 bc-key="SERVER" :api="api" :records="records" :obpm="obpm" v-model:operation-keys="operationKeys"
-    :extra-columns="extraColumns" :extra-options="{ enableTagFilter: false, enableSelectionColumn: false }" />
+  <ModelDataTableWrap2
+    bc-key="SERVER"
+    :api="api"
+    :records="records"
+    :obpm="obpm"
+    v-model:operation-keys="operationKeys"
+    :extra-columns="extraColumns"
+    :extra-options="{ enableTagFilter: false, enableSelectionColumn: false }"
+  />
 </template>
