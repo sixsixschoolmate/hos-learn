@@ -25,9 +25,15 @@ export const batchOperateHelper = async (name: string, pks: number[], task: (pk:
 export const useShowSelectionColumn = (cacheKey: string) => {
   const totalKey = 'site-show-selection-column'
   const totalRef = useLocalStorage<Record<string, boolean>>(totalKey, {})
+  const dataRef = ref(totalRef.value[cacheKey] ?? false)
+  watch(dataRef, v => (totalRef.value[cacheKey] = v))
+  return dataRef
+}
 
-  const shownRef = ref(totalRef.value[cacheKey] ?? false)
-  watch(shownRef, v => (totalRef.value[cacheKey] = v))
-
-  return shownRef
+export const useShowTagFilter = (cacheKey: string) => {
+  const totalKey = 'site-show-tag-filter'
+  const totalRef = useLocalStorage<Record<string, boolean>>(totalKey, {})
+  const dataRef = ref(totalRef.value[cacheKey] ?? false)
+  watch(dataRef, v => (totalRef.value[cacheKey] = v))
+  return dataRef
 }
