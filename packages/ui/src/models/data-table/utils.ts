@@ -37,3 +37,11 @@ export const useShowTagFilter = (cacheKey: string) => {
   watch(dataRef, v => (totalRef.value[cacheKey] = v))
   return dataRef
 }
+
+export const useShowActiveTagIndex = (cacheKey: string) => {
+  const totalKey = 'site-active-tag-index'
+  const totalRef = useLocalStorage<Record<string, number>>(totalKey, {})
+  const dataRef = ref(totalRef.value[cacheKey] ?? 0)
+  watch(dataRef, v => (totalRef.value[cacheKey] = v))
+  return dataRef
+}
