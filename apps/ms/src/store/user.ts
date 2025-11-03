@@ -3,7 +3,7 @@ import { axios, userApi } from '../api'
 
 /** 当前登录用户 */
 export const useCurrentUserStore = defineStore(
-  'bios-current-user',
+  'site-current-user',
   () => {
     const stateData = ref<BCurrentState>()
     const user = computed(() => stateData.value?.user) as ComputedRef<BUser>
@@ -69,7 +69,7 @@ export const useCurrentUserStore = defineStore(
   },
   {
     persist: {
-      key: 'bios-current-user',
+      key: 'site-current-user',
       storage: localStorage,
       pick: ['stateData'],
     },

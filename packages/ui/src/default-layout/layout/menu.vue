@@ -48,13 +48,21 @@ const styled = computed<StyleDataSet>(() => ({
 const router = useRouter()
 const clickSiteLogo = () => router.push('/')
 
-const expandedKeys = useLocalStorage<string[]>('bios-menu-expanded-keys', [])
+const expandedKeys = useLocalStorage<string[]>('site-menu-expanded-keys', [])
 </script>
 
 <template>
-  <n-layout-sider position="absolute" collapse-mode="width" :collapsed-width="DLC.MENU_COLLAPSED_WIDTH"
-    :width="DLC.MENU_EXPANDED_WIDTH" :collapsed="layoutStore.isSiderCollapsed" show-trigger
-    @collapse="setCollapsed(true)" @expand="setCollapsed(false)" :native-scrollbar="false">
+  <n-layout-sider
+    position="absolute"
+    collapse-mode="width"
+    :collapsed-width="DLC.MENU_COLLAPSED_WIDTH"
+    :width="DLC.MENU_EXPANDED_WIDTH"
+    :collapsed="layoutStore.isSiderCollapsed"
+    show-trigger
+    @collapse="setCollapsed(true)"
+    @expand="setCollapsed(false)"
+    :native-scrollbar="false"
+  >
     <n-card content-style="padding:0" header-style="padding: 0" class="min-h-screen rounded-none" :style="cardStyle">
       <template #header>
         <div class="fx-l cursor-pointer" :style="{ height: px(DLC.MENU_HEADER_HEIGHT) }" @click="clickSiteLogo">
@@ -69,8 +77,12 @@ const expandedKeys = useLocalStorage<string[]>('bios-menu-expanded-keys', [])
         </div>
         <n-divider :style="{ marginTop: 0, marginBottom: 0 }" />
       </template>
-      <BrMenu :menu-options="menuOptions" :active-key="breadcrumbStore.key" v-model:expanded-keys="expandedKeys"
-        :collapsed="layoutStore.isSiderCollapsed" />
+      <BrMenu
+        :menu-options="menuOptions"
+        :active-key="breadcrumbStore.key"
+        v-model:expanded-keys="expandedKeys"
+        :collapsed="layoutStore.isSiderCollapsed"
+      />
     </n-card>
   </n-layout-sider>
 </template>
