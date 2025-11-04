@@ -39,6 +39,7 @@ export const useX6Cache = (guid: string, payload: X6CachePayload) => {
   const { data, dump } = useLargeStorageRef<LocalDataType>({}, CKEY, { onLoaded })
   watch(() => data.value.enabled, dump)
 
+  /** 是否启用本地缓存 */
   const enabled = () => data.value?.enabled ?? true
 
   lsrPayload.enabled = enabled

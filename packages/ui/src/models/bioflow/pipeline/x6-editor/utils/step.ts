@@ -5,10 +5,18 @@ import { layoutNodesAndEdges } from './x6-graph'
 /** 连接步骤名称和样本名称形成子任务名称 */
 export const join = (stepName: string, sampleName: string | null) => (sampleName ? `${stepName}_${sampleName}` : stepName)
 
+/** 将后端流程步骤列表转换为前端 X6Graph 的节点列表 */
 export const getGraphSteps = (pipeline: X6Pipeline, modules?: BModule[]) => {
   // 子任务图不需要提供模块列表
   const enableModuleData = modules !== undefined
   const { steps, x6data } = pipeline
+
+  // steps 为空时需要单独添加一个开始步骤，并设置一个供显示的端点
+  if (steps.length === 0) {
+    const StartStep = getStartStep()
+    StartStep.module.outputs = [{ name: 'user_input' } as BModuleOutput]
+    return [StartStep]
+  }
 
   // 此时必定不包含 StartModule, 无modules时从步骤中读取模块对象
   const moduleQd = enableModuleData
