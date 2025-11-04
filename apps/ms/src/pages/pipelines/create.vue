@@ -10,8 +10,9 @@ BIOS.navi.create('PIPELINE')
 const el = ref()
 const save = async () => {
   if (!(await el.value!.validate())) return
+  record.value.type = 10 // 全局流程模板
   const res = await BIOS.await(() => pipelineApi.create(record.value))
-  BIOS.$message.success("创建成功")
+  BIOS.$message.success('创建成功')
   BIOS.open({ name: '/pipelines/[pk].edit', params: { pk: res.id }, hash: '#steps' }, true)
 }
 </script>
