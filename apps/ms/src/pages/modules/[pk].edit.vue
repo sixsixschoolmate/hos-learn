@@ -4,15 +4,17 @@ import { ModuleEditTabs } from '@bios/ui/models'
 import { moduleApi, dataTagApi, moduleContainerApi, chartApi, chartInputAdapterApi } from '@/api'
 
 const { data: tags } = useRequest(dataTagApi.list)
-const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'edit')
-const getContainerList = () => moduleApi.getImageList(record.value!.id)
+const { record: module } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'edit')
 
+provide('moduleApi', moduleApi)
+provide('containerApi', moduleContainerApi)
 provide('getChartList', () => chartApi.list({ fields: 'id,uuid,name,filekeys' }))
 provide('getChartInstance', chartApi.retrieve)
 provide('getChartInputAdapterList', chartInputAdapterApi.list)
+provide('getModuleDockerImageList', () => moduleApi.getImageList(module.value!.id))
+provide('getModuleReportTemplateList', () => moduleApi.getReportTemplateList(module.value!.id))
 </script>
 
 <template>
-  <ModuleEditTabs v-if="record" :record="record" :tags="tags ?? []" :api="moduleApi" :container-api="moduleContainerApi"
-    :get-container-list="getContainerList" />
+  <ModuleEditTabs v-if="module" :record="module" :tags="tags ?? []" />
 </template>

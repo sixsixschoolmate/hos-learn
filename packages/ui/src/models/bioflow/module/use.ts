@@ -17,6 +17,34 @@ export const useContainerLazyLoading = (page: 'detail' | 'edit', targetTab: stri
   return { tabRef, loadedTabs, containers }
 }
 
+export const useLazyData = (
+  page: 'detail' | 'edit',
+  options: {
+    getDockerImageList: () => Promise<BModuleContainer[]>
+    getReportTemplateList: () => Promise<BReportTemplate[]>
+  }
+) => {
+  const reportTemplateList = ref<BReportTemplate[]>()
+  const dockerImageList = ref<BModuleContainer[]>()
+  const { tabRef, loadedTabs } = useLazyHashTabRef('base', `module-${page}`, {
+    onFirstLoad: async currentTab => {
+      switch (currentTab) {
+        case 'containers':
+          if (dockerImageList.value === undefined) {
+            dockerImageList.value = await BIOS.await(options.getDockerImageList)
+          }
+          break
+        case 'reports':
+          if (reportTemplateList.value === undefined) {
+            reportTemplateList.value = await BIOS.await(options.getReportTemplateList)
+          }
+          break
+      }
+    },
+  })
+  return { tabRef, loadedTabs, dockerImageList, reportTemplateList }
+}
+
 /** 记录原始对象，当响应式对象发生变化时方便进行比对 */
 export const useComparableRecords = <T>(initialRecord: T) => {
   const origin = cloneDeep(initialRecord)

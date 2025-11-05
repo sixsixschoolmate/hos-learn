@@ -114,7 +114,7 @@ export function useRouteQueryPk(name: string) {
 }
 
 /** 提取父组件注入的工具，并且提供一个确定的错误码方便调试 */
-export const getInject = <T>(
+const getInject = <T>(
   key: string,
   options?: {
     required?: boolean
@@ -143,6 +143,13 @@ export const getInject = <T>(
 
 export const getRequiredInject = <T>(key: string, comp: string) => {
   return getInject<T>(key, { required: true, message: `${comp} requires ${key}`, alert: true })
+}
+
+export const getProvidedFor = (comp: string) => {
+  const getInjected = <T>(key: string) => {
+    return getInject<T>(key, { required: true, message: `${comp} requires ${key}`, alert: true })
+  }
+  return getInjected
 }
 
 type LocaRefOptions = {

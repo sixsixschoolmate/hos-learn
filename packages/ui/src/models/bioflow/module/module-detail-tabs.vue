@@ -1,22 +1,26 @@
 <script setup lang="ts">
+import { getProvidedFor } from '@bios/utils/vue'
 import { BrMarkdownViewer } from '@bios/ui-br'
 import { ModuleContainerListTable } from '../module-container'
+import ReportTemplateListDataTable from '../../bioflow/report/ReportTemplateListDataTable.vue'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
-import { useContainerLazyLoading, useDefaultContainerColumn } from './use'
+import { useLazyData, useDefaultContainerColumn } from './use'
 
-type M = BModule
-interface Props {
-  record: M
-  containerApi: ApiType<BModuleContainer>
-  getContainerList: () => Promise<BModuleContainer[]>
-}
-const props = defineProps<Props>()
-const { tabRef, containers } = useContainerLazyLoading('detail', 'containers', props.getContainerList)
+const getProvided = getProvidedFor('ModuleDetailTabs')
+const containerApi = getProvided<ApiType<BModuleContainer>>('containerApi')
+const getModuleDockerImageList = getProvided<() => Promise<BModuleContainer[]>>('getModuleDockerImageList')
+const getModuleReportTemplateList = getProvided<() => Promise<BReportTemplate[]>>('getModuleReportTemplateList')
+
+const props = defineProps<{ record: BModule }>()
+const { tabRef, dockerImageList, reportTemplateList } = useLazyData('detail', {
+  getDockerImageList: getModuleDockerImageList,
+  getReportTemplateList: getModuleReportTemplateList,
+})
 const { column: defaultContainerColumn } = useDefaultContainerColumn({
   editable: false,
   module: props.record,
-  containersRef: containers,
+  containersRef: dockerImageList,
 })
 </script>
 
@@ -37,7 +41,10 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
       <ModuleAlgoParamTable :data="record.params" />
     </n-tab-pane>
     <n-tab-pane name="containers" tab="容器镜像">
-      <ModuleContainerListTable :api="containerApi" :records="containers" :module="record" :default-container-column="defaultContainerColumn" />
+      <ModuleContainerListTable :api="containerApi" :records="dockerImageList" :module="record" :default-container-column="defaultContainerColumn" />
+    </n-tab-pane>
+    <n-tab-pane name="reports" tab="报告模板">
+      <ReportTemplateListDataTable :data="reportTemplateList ?? []" mode="view" :module="record" />
     </n-tab-pane>
   </n-tabs>
 </template>

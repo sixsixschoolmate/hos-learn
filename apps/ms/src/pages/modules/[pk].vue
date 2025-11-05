@@ -4,13 +4,15 @@ import { ModelDetailFrame, ModuleDetailTabs } from '@bios/ui/models'
 import { moduleApi, moduleContainerApi } from '@/api'
 
 const operationKeys = ['poster', 'edit', 'export', 'run', 'destroy']
-const { record } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'detail')
-const getContainerList = () => moduleApi.getImageList(record.value!.id)
+const { record: module } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'detail')
+
+provide('containerApi', moduleContainerApi)
+provide('getModuleDockerImageList', () => moduleApi.getImageList(module.value!.id))
+provide('getModuleReportTemplateList', () => moduleApi.getReportTemplateList(module.value!.id))
 </script>
 
 <template>
-  <ModelDetailFrame bc-key="MODULE" v-model:record="record" :operation-keys="operationKeys" :api="moduleApi">
-    <ModuleDetailTabs v-if="record" :record="record" :container-api="moduleContainerApi"
-      :get-container-list="getContainerList" />
+  <ModelDetailFrame bc-key="MODULE" v-model:record="module" :operation-keys="operationKeys" :api="moduleApi">
+    <ModuleDetailTabs v-if="module" :record="module" />
   </ModelDetailFrame>
 </template>

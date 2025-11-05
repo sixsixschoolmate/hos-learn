@@ -24,6 +24,8 @@ const {
   pipelineApi,
   serverApi,
   volumeApi,
+  reportApi,
+  reportTemplateApi,
 } = getBioFlowApiSet(axios)
 
 import type { BrFileTreeSelectProps } from '@bios/ui-br'
@@ -67,6 +69,9 @@ export {
   complexApi,
   // auth
   userApi,
+  // report
+  reportApi,
+  reportTemplateApi,
 }
 
 declare global {

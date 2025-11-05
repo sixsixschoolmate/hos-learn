@@ -129,9 +129,8 @@ type SubtaskDownload = SubtaskCommon<StepDownload> & {
 
 declare global {
   /** 下载的模板流程 */
-  // type BPipeline = PipelineDownload
-  /** 下载的模板流程 */
   type BPipelineDownload = PipelineDownload
+  type BPipeline = PipelineDownload
   /** 上传的模板流程 */
   type BPipelineUpload = PipelineUpload
 

@@ -7,6 +7,7 @@ import './chart-input-adapter'
 import './pipeline'
 import './server'
 import './volume'
+import './report'
 
 declare global {
   /** 提供 BIOFLOW 数据模型的四个基本字段: `id`, `uuid`, `name`, `description` */
