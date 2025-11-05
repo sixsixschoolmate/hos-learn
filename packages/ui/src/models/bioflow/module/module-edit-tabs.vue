@@ -7,6 +7,7 @@ import { ModuleOutputEditor } from './output'
 import { ModuleChartBindingEditor } from './binding'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
+import ReportTemplateListDataTable from '../../bioflow/report/ReportTemplateListDataTable.vue'
 import { useLazyData, useDefaultContainerColumn } from './use'
 
 const getProvided = getProvidedFor('ModuleDetailTabs')
@@ -23,7 +24,7 @@ const props = defineProps<Props>()
 
 const origin = cloneDeep(props.record)
 const record = ref(cloneDeep(props.record))
-const { tabRef, loadedTabs, dockerImageList } = useLazyData('edit', {
+const { tabRef, loadedTabs, dockerImageList, reportTemplateList } = useLazyData('edit', {
   getDockerImageList: getModuleDockerImageList,
   getReportTemplateList: getModuleReportTemplateList,
 })
@@ -67,10 +68,15 @@ const save = async () => {
         <ModuleParamEditor ref="paramRef" :value="record.params" />
       </template>
     </n-tab-pane>
-    <n-tab-pane name="outputs" tab="输出接口管理" display-directive="show">
+    <n-tab-pane name="outputs" tab="输出接口" display-directive="show">
       <template v-if="loadedTabs.outputs">
         <n-text>声明模块的输出结果的路径，此接口定义用于自动绑定可视化图表和流程定义中上下游步骤之间的数据传递。</n-text>
         <ModuleOutputEditor ref="outputRef" :value="record.outputs" class="mt-4" />
+      </template>
+    </n-tab-pane>
+    <n-tab-pane name="bindings" tab="图表关联" display-directive="show">
+      <template v-if="loadedTabs.bindings">
+        <ModuleChartBindingEditor ref="bindingRef" :module="record" />
       </template>
     </n-tab-pane>
     <n-tab-pane name="containers" tab="镜像管理" display-directive="show">
@@ -84,9 +90,9 @@ const save = async () => {
         />
       </template>
     </n-tab-pane>
-    <n-tab-pane name="bindings" tab="图表关联设置" display-directive="show">
-      <template v-if="loadedTabs.bindings">
-        <ModuleChartBindingEditor ref="bindingRef" :module="record" />
+    <n-tab-pane name="reports" tab="报告模板">
+      <template v-if="loadedTabs.reports">
+        <ReportTemplateListDataTable :data="reportTemplateList ?? []" mode="edit" :module="record" />
       </template>
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
