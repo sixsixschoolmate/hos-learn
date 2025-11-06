@@ -32,7 +32,7 @@ const extraOptions: ModelDataTableExtraOption<BReportTemplate> = {
     placeholder: '搜索名称',
     ignoreCase: true,
   },
-  onCreateButtonClick: () => BIOS.open({ name: '/modules/[pk].reports.create', params: { pk: props.module.id } }),
+  onCreateButtonClick: () => BIOS.open({ name: '/module-reports/create', query: { module: props.module.id } }),
 }
 </script>
 
