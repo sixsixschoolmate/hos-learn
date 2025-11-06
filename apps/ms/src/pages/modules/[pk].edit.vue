@@ -9,6 +9,7 @@ const { record: module } = useBlockedRetrieve(moduleApi.retrieve, 'MODULE', 'edi
 provide('moduleApi', moduleApi)
 provide('containerApi', moduleContainerApi)
 provide('reportTemplateApi', reportTemplateApi)
+
 provide('getChartList', () => chartApi.list({ fields: 'id,uuid,name,filekeys' }))
 provide('getChartInstance', chartApi.retrieve)
 provide('getChartInputAdapterList', chartInputAdapterApi.list)

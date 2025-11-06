@@ -1,30 +1,31 @@
 <script lang="ts">
-const navi = (obj?: BModule) => BIOS.navi.edit('MODULE', obj, ['新建镜像'])
-navi()
+const setNavi = (module?: BModule) => BIOS.navi.edit('MODULE', module, ['新建镜像'])
 </script>
 
 <script setup lang="ts">
-import { useRoutePk } from '@bios/request/use';
-import { BrSubmitCard } from '@bios/ui-br';
-import { ModuleContainerEditor } from '@bios/ui/models';
-import { moduleApi, moduleContainerApi } from '@/api';
+import { useInstRef } from '@bios/utils/vue'
+import { useRoutePk } from '@bios/request/use'
+import { BrSubmitCard } from '@bios/ui-br'
+import { ModuleContainerEditor } from '@bios/ui/models'
+import { moduleApi, moduleContainerApi } from '@/api'
 
-const pk = useRoutePk()
-const record = ref<any>({ module: pk, source: "biocontainers" })
-const { data: module } = useRequest(() => moduleApi.retrieve(pk, { fields: "id,name" }).then(navi))
+setNavi()
+const MODULE_ID = useRoutePk()
+const imageRef = ref<any>({ module: MODULE_ID, source: 'biocontainers' })
+const { data: moduleRef } = useRequest(() => moduleApi.retrieve(MODULE_ID, { fields: 'id,name' }).then(setNavi))
 
-const el = ref()
+const editorInstRef = useInstRef('editorInstRef', ModuleContainerEditor)
 const save = async () => {
-  if (await el.value?.validate()) {
-    await BIOS.await(() => moduleContainerApi.create(record.value))
+  if (await editorInstRef.value?.validate()) {
+    await BIOS.await(() => moduleContainerApi.create(imageRef.value))
     BIOS.$message.success('创建成功')
-    BIOS.open({ name: "/modules/[pk]", params: { pk }, hash: '#containers' }, true)
+    BIOS.open({ name: '/modules/[pk]', params: { pk: MODULE_ID }, hash: '#containers' }, true)
   }
 }
 </script>
 
 <template>
   <BrSubmitCard @submit="save">
-    <ModuleContainerEditor ref="el" v-model:record="record" :module="module" />
+    <ModuleContainerEditor ref="editorInstRef" v-model:record="imageRef" :module="moduleRef" />
   </BrSubmitCard>
 </template>

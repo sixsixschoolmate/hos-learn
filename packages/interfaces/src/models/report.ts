@@ -3,7 +3,7 @@ declare global {
     poster: string
     auto_on_task_success: boolean
     content: string
-    stylesheets: string
+    style_sheet: string
     renderer: string
     demodata: string
     module_id: number | null

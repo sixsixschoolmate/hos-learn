@@ -15,17 +15,17 @@ const editable = props.mode === 'edit'
 
 const operationKeys = useCacheInstanceOperationList('reporttemplate', [
   { key: 'edit', checked: true },
-  // { key: 'export', checked: false },
+  { key: 'export', checked: false },
   { key: 'destroy', checked: false },
 ])
 const extraColumns = () => []
 
 const extraOptions: ModelDataTableExtraOption<BReportTemplate> = {
-  enableNameColumn: false,
+  enableNameColumn: true,
   enableOperationColumn: editable,
   enableSelectionColumn: editable,
   enableCreateButton: editable,
-  enableImportButton: false,
+  enableImportButton: editable,
   enableKeywordFilter: true,
   keywordFilterOptions: {
     template: r => r.name,

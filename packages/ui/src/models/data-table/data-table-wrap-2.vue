@@ -12,14 +12,17 @@ import { batchOperateHelper, useShowSelectionColumn } from './utils'
 const props = withDefaults(
   defineProps<{
     api: ApiType<T>
-    records?: T[]
-    obpm: boolean
     bcKey: BreadCrumbKey
-    operationKeys: OperationKeyType[]
+    records?: T[]
+    obpm?: boolean
+    operationKeys?: OperationKeyType[]
     extraColumns?: () => DataTableColumn<T>[]
     extraOptions?: ExtraOption<T>
   }>(),
-  {}
+  {
+    obpm: false,
+    operationKeys: () => [],
+  }
 )
 const emit = defineEmits<{ (e: 'update:operation-keys', _1: OperationItem[]): void }>()
 const { obpm, api, operationKeys } = props
