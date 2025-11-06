@@ -2,7 +2,7 @@
 import { getProvidedFor } from '@bios/utils/vue'
 import { BrMarkdownViewer } from '@bios/ui-br'
 import { ModuleContainerListTable } from '../module-container'
-import ReportTemplateListDataTable from '../../bioflow/report/ReportTemplateListDataTable.vue'
+import ReportTemplateListTable from '../../bioflow/report/ReportTemplateListTable.vue'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
 import { useLazyData, useDefaultContainerColumn } from './use'
@@ -60,7 +60,7 @@ const { column: defaultContainerColumn } = useDefaultContainerColumn({
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板">
       <template v-if="loadedTabs.reports">
-        <ReportTemplateListDataTable :data="reportTemplateList ?? []" mode="view" :module="record" />
+        <ReportTemplateListTable :data="reportTemplateList ?? []" mode="view" :module="record" />
       </template>
     </n-tab-pane>
   </n-tabs>

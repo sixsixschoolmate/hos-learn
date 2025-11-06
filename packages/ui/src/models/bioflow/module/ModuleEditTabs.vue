@@ -7,7 +7,7 @@ import { ModuleOutputEditor } from './output'
 import { ModuleChartBindingEditor } from './binding'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
-import ReportTemplateListDataTable from '../../bioflow/report/ReportTemplateListDataTable.vue'
+import ReportTemplateListTable from '../../bioflow/report/ReportTemplateListTable.vue'
 import { useLazyData, useDefaultContainerColumn } from './use'
 
 const getProvided = getProvidedFor('ModuleDetailTabs')
@@ -92,7 +92,7 @@ const save = async () => {
     </n-tab-pane>
     <n-tab-pane name="reports" tab="报告模板">
       <template v-if="loadedTabs.reports">
-        <ReportTemplateListDataTable :data="reportTemplateList ?? []" mode="edit" :module="record" />
+        <ReportTemplateListTable :data="reportTemplateList ?? []" mode="edit" :module="record" />
       </template>
     </n-tab-pane>
     <n-tab-pane name="extra" tab="其他设置" display-directive="show">
