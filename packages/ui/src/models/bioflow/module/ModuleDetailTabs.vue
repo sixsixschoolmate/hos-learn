@@ -2,7 +2,7 @@
 import { getProvidedFor } from '@bios/utils/vue'
 import { BrMarkdownViewer } from '@bios/ui-br'
 import { ModuleContainerListTable } from '../module-container'
-import ReportTemplateListTable from '../../bioflow/report/ReportTemplateListTable.vue'
+import { ReportTemplateListTable } from '../../bioflow/report'
 import { ModuleAlgoParamTable, ModuleInputParamTable } from './param'
 import { ModuleOutputTable } from './output'
 import { useLazyData, useDefaultContainerColumn } from './use'

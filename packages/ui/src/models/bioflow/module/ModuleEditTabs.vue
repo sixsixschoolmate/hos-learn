@@ -7,7 +7,7 @@ import { ModuleOutputEditor } from './output'
 import { ModuleChartBindingEditor } from './binding'
 import { ModuleBaseEditor, ModuleExtraEditor } from './base'
 import { ModuleContainerListTable } from '../module-container'
-import ReportTemplateListTable from '../../bioflow/report/ReportTemplateListTable.vue'
+import { ReportTemplateListTable } from '../../bioflow/report'
 import { useLazyData, useDefaultContainerColumn } from './use'
 
 const getProvided = getProvidedFor('ModuleDetailTabs')
