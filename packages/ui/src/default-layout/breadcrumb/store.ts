@@ -44,7 +44,7 @@ export const BiosNaviUtils = {
     if (record) {
       items.push(record.name)
     } else {
-      items.push('-')
+      items.push('----')
     }
     useBreadcrumbStore().setItems(items)
     return record
@@ -56,7 +56,7 @@ export const BiosNaviUtils = {
       items.push({ title: record.name, route: `/${bc.ckey}/${record.id}` })
       items.push(extra ? { title: '编辑', route: `/${bc.ckey}/${record.id}/edit` } : '编辑')
     } else {
-      items.push('-', '编辑')
+      items.push('----', '编辑')
     }
     if (extra && extra.length > 0) {
       items.push(...extra)
@@ -71,7 +71,7 @@ export const BiosNaviUtils = {
       items.push({ title: record.name, route: `/${bc.ckey}/${record.id}` })
       items.push('运行')
     } else {
-      items.push('-', '运行')
+      items.push('----', '运行')
     }
     useBreadcrumbStore().setItems(items)
     return record

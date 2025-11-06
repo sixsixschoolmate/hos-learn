@@ -6,7 +6,7 @@ import type { BrTreeNode } from '@bios/ui-br'
 
 const SUBTASK_ID = useRoutePk()
 const { data: subtask } = useRequest(async () => {
-  BIOS.navi.setAction('TASK', { label: '-' })
+  BIOS.navi.setAction('TASK', { label: '----' })
   const subtaskResp = await BIOS.await(() => subtaskApi.retrieve(SUBTASK_ID))
   const taskConf = { label: subtaskResp.task.name, key: String(subtaskResp.task.id) }
   BIOS.navi.setAction('TASK', taskConf, subtaskResp.name)
