@@ -12,6 +12,22 @@ const app = createApp(App)
 import { createRouter, createWebHistory } from 'vue-router'
 import { routes } from 'vue-router/auto-routes'
 import { setupLayouts } from 'virtual:generated-layouts'
+// 在这里添加诊断代码：
+console.log('自动生成的路由:', routes)
+console.log('路由数量:', routes.length)
+// 检查是否有登录路由
+const loginRoute = routes.find(route => 
+  route.path === '/login' || 
+  route.name === 'login' || 
+  (route.path && route.path.includes('login'))
+)
+console.log('登录路由:', loginRoute)
+
+// 检查所有路由路径
+console.log('所有路由路径:')
+routes.forEach((route, index) => {
+  console.log(`[${index}] path: ${route.path}, name: ${String(route.name)}, component: ${route.component}`)
+})
 const router = createRouter({
   history: createWebHistory(),
   routes: setupLayouts(routes),
@@ -20,8 +36,9 @@ const router = createRouter({
 import { SUPER_ADMIN_PAGES, ORGAN_ADMIN_PAGES } from './menus'
 router.beforeEach((to, _, next) => {
   const store = BIOS.pinia.useCurrentUserStore()
-  if (store.isLoggedIn()) {
-    if (to.name === '/login') {
+  if(1==1){
+  //if (store.isLoggedIn()) {
+     if (to.name === '/login') {
       BIOS.$message.info('您已登录, 无需重复登录。如需切换用户, 请先退出登录')
       next('/')
     } else if (to.name === '/register') {
@@ -36,7 +53,8 @@ router.beforeEach((to, _, next) => {
     } else next()
   } else if (to.meta.allowUnauthenticatedAccess === false) next()
   else {
-    BIOS.$message.info('访问此页面需要您登录')
+    BIOS.$message.info('访问此页面不正常')
+    //正常命令 BIOS.$message.info('访问此页面需要您登录')
     if (to.path === '/') next('/login')
     else next(`/login?goto=${to.path}`)
   }
@@ -54,3 +72,4 @@ import { useMonacoEditor } from '@bios/ui-br'
 useMonacoEditor(app)
 
 app.mount('#app')
+

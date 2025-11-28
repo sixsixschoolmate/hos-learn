@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, toRefs } from 'vue';
+import { computed, toRefs,h } from 'vue';
+import { useRouter } from 'vue-router';
 import { NCard, NPopover, NAvatar, NTag, NMenu, NDivider, type MenuOption, NIcon } from 'naive-ui';
 import { ILogout } from '@bios/ui-br/iconset1';
 import DefaultAvatar from './avatar.png';
@@ -21,6 +22,7 @@ const cardContentStyle = { width: '200px' }
 
 
 const router = useRouter()
+
 const userStore = BIOS.pinia.useCurrentUserStore()
 const menuOptions = computed<MenuOption[]>(() => [
   {

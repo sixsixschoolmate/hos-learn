@@ -48,7 +48,14 @@ export const useCurrentUserStore = defineStore(
       }
     }
 
-    const isLoggedIn = () => stateData.value?.user_token !== undefined
+    // const isLoggedIn = () => stateData.value?.user_token !== undefined
+const isLoggedIn = () => {
+  console.log('🔑 检查登录状态 - user_token:', stateData.value?.user_token)
+  console.log('👤 检查用户数据:', user.value)
+  const result = stateData.value?.user_token !== undefined
+  console.log('✅ 最终登录状态:', result)
+  return result
+}
     const isSuperAdministrator = () => (user.value?.is_staff || user.value?.is_superuser) ?? false
     const isCurrentOrganizationAdministrator = () => user.value?.is_current_organization_administrator || isSuperAdministrator()
     return {

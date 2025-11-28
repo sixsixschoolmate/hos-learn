@@ -26,25 +26,30 @@ const VITE_DATA = '.vitedata'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
+
+   // 设置默认值，避免 undefined
+  const VITE_BASE_API = env.VITE_BASE_API || 'http://127.0.0.1:8000'
+  const VITE_API_PREFIX = env.VITE_API_PREFIX || '/api'
+  const VITE_TGRPC_HTTP_API = env.VITE_TGRPC_HTTP_API || 'http://127.0.0.1:8001'
   // 有mock时不会触发下面的代理
-  const proxy: Record<string, ProxyOptions> = {
+  const proxy: Record<string, ProxyOptions> | {} = mode === 'mock' ? {} : {
     '/api': {
-      target: env.VITE_BASE_API,
+      target: VITE_BASE_API,
       changeOrigin: true,
-      rewrite: p => p.replace(/^\/api/, env.VITE_API_PREFIX),
+      rewrite: (p: string) => p.replace(/^\/api/, VITE_API_PREFIX),
     },
     '/media': {
-      target: env.VITE_BASE_API,
+      target: VITE_BASE_API,
       changeOrigin: true,
     },
     '/tgrpc': {
-      target: env.VITE_TGRPC_HTTP_API,
+      target: VITE_TGRPC_HTTP_API,
       changeOrigin: true,
-      rewrite: p => p.replace(/^\/tgrpc/, ''),
+      rewrite: (p: string) => p.replace(/^\/tgrpc/, ''),
     },
   }
   if (env.VITE_USE_STATIC_MEDIA_FILES === 'true') {
-    delete proxy['/media']
+    delete (proxy as Record<string, ProxyOptions>)['/media']
   }
   return {
     plugins: [
@@ -86,7 +91,7 @@ export default defineConfig(({ mode }) => {
     server: {
       host: env.VITE_HOST,
       port: parseInt(env.VITE_PORT),
-      proxy,
+      proxy: proxy as Record<string, ProxyOptions>,
     },
   }
 })

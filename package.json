@@ -15,10 +15,12 @@
     "@types/lodash": "^4.17.20",
     "@types/node": "^24.1.0",
     "lodash": "^4.17.21",
+    "mockjs": "^1.1.0",
     "naive-ui": "^2.42.0",
     "sass-embedded": "^1.89.2",
     "unocss": "^66.3.3",
     "unplugin-icons": "^22.1.0",
+    "vite-plugin-mock": "^3.0.2",
     "vue-tsc": "^2.2.12"
   },
   "dependencies": {
