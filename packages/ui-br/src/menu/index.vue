@@ -37,7 +37,7 @@ const activatedKey = computedRef(() => {
       }
     }
   })
-  expandedKeys.value = expkeys
+  //expandedKeys.value = expkeys//会重置展开状态
   return props.activeKey
 })
 
@@ -137,7 +137,7 @@ const calcSubOptions = (item: MenuOption) => {
     }
 
     .menu-item-label {
-      width: calc(100% - 24px - 8px);
+      width: calc(100% - 12px - 8px);
       height: 1.5rem;
       overflow: hidden;
     }

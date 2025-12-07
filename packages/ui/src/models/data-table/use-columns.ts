@@ -1,4 +1,4 @@
-// 这里是数据表的常用列
+// 这里是数据表的常用列,表格列定义的通用工具函数
 import { h, type Ref } from 'vue'
 import { type DataTableColumn } from 'naive-ui'
 import { raiseUnless } from '@bios/utils/exjs'
@@ -33,9 +33,9 @@ export const getUserColumn = <T>(options: { title: string; key: string }): DataT
   return { title, key, align: 'center', width: 100, ellipsis: true, render: (row: T) => getk(row)?.name ?? '--' }
 }
 
-export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'creator' })
+export const getCreatedByColumn = <T>() => getUserColumn<T>({ title: '创建者', key: 'created_by' })
 
-export const getUpdatedByColumn = <T>() => getUserColumn<T>({ title: '更新者', key: 'updater' })
+export const getUpdatedByColumn = <T>() => getUserColumn<T>({ title: '更新者', key: 'updated_by' })
 
 type UseNameColumnOption<T> = {
   ckey: string
